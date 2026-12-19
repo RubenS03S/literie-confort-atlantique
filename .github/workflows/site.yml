@@ -1,0 +1,25 @@
+name: Site (mise en ligne)
+# À chaque modification poussée sur main : construit le site et le met en ligne sur Cloudflare Pages.
+# Secrets à définir dans GitHub (Settings > Secrets > Actions) : CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+concurrency: { group: site, cancel-in-progress: false }
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - name: Mise en ligne Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          npx -y wrangler@3 pages project create literie-confort-atlantique --production-branch main || true
+          npx -y wrangler@3 pages deploy out --project-name literie-confort-atlantique --branch main --commit-dirty=true

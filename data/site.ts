@@ -1,0 +1,61 @@
+// Configuration centrale du site Literie Confort Atlantique.
+// Toutes les infos de l'entreprise sont ici : une seule source pour tout le site.
+
+export const SITE = {
+  url: "https://literie-confort-atlantique.fr",
+  nom: "Literie Confort Atlantique",
+  nomCourt: "Confort Atlantique",
+  slogan: "Le confort au meilleur prix",
+  activite: "Matelas, sommiers, oreillers, couettes et accessoires",
+  // Le client ne veut pas son nom sur le site : il apparaît seulement dans les mentions légales et les CGV (obligatoire).
+  prenom: "William",
+  raisonSociale: "William Chasagrande (entrepreneur individuel)",
+  siren: "434 323 168",
+  siret: "43432316800048",
+  tvaNonApplicable: true, // TVA non applicable, art. 293 B du CGI
+  // ⚠️ Nouveau numéro de William à venir : tant qu'il est vide, les boutons « Appeler » sont masqués.
+  telephone: "",
+  telephoneLien: "",
+  email: "williamchasagrande44@gmail.com", // à remplacer par contact@literie-confort-atlantique.fr une fois la boîte OVH activée
+  adresse: {
+    rue: "Bureau 3, 2 place Jean V",
+    codePostal: "44000",
+    ville: "Nantes",
+    departement: "Loire-Atlantique",
+    region: "Pays de la Loire",
+    pays: "FR",
+  },
+  geo: { lat: 47.2112, lng: -1.5664 }, // place Jean V, Nantes (approximatif)
+  horaires: "Du lundi au samedi, de 7 h à 23 h",
+  horairesSchema: ["Mo-Sa 07:00-23:00"],
+  rayonKm: 100,
+  // Paiement en ligne : myPOS Checkout (compte de William). Tant que ce n'est pas branché,
+  // la commande part par e-mail et William rappelle le client pour confirmer et faire payer.
+  paiementEnLigne: false,
+  gaId: process.env.NEXT_PUBLIC_GA_ID || "",
+  ads: {
+    id: process.env.NEXT_PUBLIC_ADS_ID || "",
+    commande: process.env.NEXT_PUBLIC_ADS_COMMANDE || "",
+  },
+  // ⚠️ Médiateur de la consommation : obligatoire pour vendre aux particuliers. À choisir avec William.
+  mediateur: "",
+};
+
+// Les 3 engagements de William, repris partout sur le site.
+export const ENGAGEMENTS = [
+  {
+    titre: "Livraison gratuite",
+    texte: "Votre literie arrive chez vous sans frais, dans un rayon de 100 km autour de Nantes. On fixe ensemble le jour qui vous arrange.",
+    lien: "/livraison-installation-gratuite",
+  },
+  {
+    titre: "Installation offerte",
+    texte: "On monte le sommier, on pose le matelas, on retire les emballages. Vous n'avez rien à porter ni à jeter.",
+    lien: "/livraison-installation-gratuite",
+  },
+  {
+    titre: "Reprise de l'ancienne literie",
+    texte: "Votre vieux matelas et votre ancien sommier repartent avec nous le jour de la livraison.",
+    lien: "/reprise-ancienne-literie",
+  },
+];

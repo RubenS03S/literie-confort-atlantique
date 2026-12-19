@@ -1,0 +1,10 @@
+# L'adresse provisoire *.pages.dev ne doit pas être indexée par Google (contenu en double avec le vrai domaine)
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+/photos/*
+  Cache-Control: public, max-age=31536000, immutable
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
