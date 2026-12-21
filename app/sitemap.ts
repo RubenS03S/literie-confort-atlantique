@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...VILLES.map((v) => u(`/literie-${v.slug}`)),
     u("/livraison-installation-gratuite"),
     u("/reprise-ancienne-literie"),
+    u("/garanties-satisfait-ou-rembourse"),
     u("/zone-de-livraison"),
     u("/commander"),
     u("/contact"),

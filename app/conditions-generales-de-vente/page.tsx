@@ -24,6 +24,9 @@ export default function Cgv() {
         <p>Le client particulier dispose de 14 jours à compter de la livraison pour se rétracter, sans avoir à se justifier, en informant le vendeur par écrit. Les produits sont alors repris dans leur état d'origine et le remboursement intervient dans les 14 jours. Ce droit ne s'applique pas aux biens descellés par le client après la livraison et qui ne peuvent être renvoyés pour des raisons d'hygiène (article L221-28 du Code de la consommation).</p>
         <h2>6. Garanties</h2>
         <p>Les produits bénéficient de la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation) et de la garantie des vices cachés (articles 1641 et suivants du Code civil).</p>
+        <p>En plus de ces garanties légales, les matelas bénéficient d'une garantie commerciale de 2 à 5 ans selon la gamme, indiquée sur la fiche du produit. Un certificat de garantie est remis au client à la livraison ; il précise la durée et l'étendue de la garantie.</p>
+        <h2>6 bis. Essai « satisfait ou remboursé »</h2>
+        <p>Pour les gammes de matelas indiquées comme telles sur le site, le client peut essayer le matelas et demander son remboursement s'il n'est pas satisfait du confort, dans les conditions et le délai indiqués sur la fiche du produit et confirmés lors de la commande. Cet engagement commercial s'ajoute au droit de rétractation et ne le remplace pas.</p>
         <h2>7. Médiation</h2>
         <p>En cas de litige, le client peut recourir gratuitement au médiateur de la consommation{SITE.mediateur ? ` : ${SITE.mediateur}` : " (coordonnées communiquées sur demande)"}.</p>
       </section>

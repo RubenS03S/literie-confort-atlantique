@@ -52,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {RAYONS.map((r) => <li key={r.slug}><Link href={`/${r.slug}`}>{r.nom}</Link></li>)}
               <li><Link href="/livraison-installation-gratuite">Livraison et installation gratuites</Link></li>
               <li><Link href="/reprise-ancienne-literie">Reprise de l'ancienne literie</Link></li>
+              <li><Link href="/garanties-satisfait-ou-rembourse">Garanties et satisfait ou remboursé</Link></li>
               <li><Link href="/commander">Commander</Link></li>
             </ul>
           </div>

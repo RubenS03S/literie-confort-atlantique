@@ -73,6 +73,11 @@ export default async function PageProduit({ params }: { params: Promise<{ slug: 
           <p className="mention">Livraison, installation et reprise de l'ancienne literie gratuites à 100 km autour de Nantes.</p>
           <h2>Caractéristiques</h2>
           <ul>{p.caracteristiques.map((c) => <li key={c}>{c}</li>)}</ul>
+          <ul className="garanties-produit">
+            <li>Fabriqué en France</li>
+            {p.garantieAns && <li>Garantie {p.garantieAns} ans, certificat de garantie remis à la livraison</li>}
+            {p.essaiGratuit && <li>Essai gratuit, satisfait ou remboursé</li>}
+          </ul>
           {p.description.map((d) => <p key={d.slice(0, 30)}>{d}</p>)}
         </div>
       </article>

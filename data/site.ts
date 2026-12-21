@@ -58,4 +58,21 @@ export const ENGAGEMENTS = [
     texte: "Votre vieux matelas et votre ancien sommier repartent avec nous le jour de la livraison.",
     lien: "/reprise-ancienne-literie",
   },
+  {
+    titre: "Satisfait ou remboursé",
+    texte: "Vous pouvez essayer plusieurs gammes de matelas gratuitement. Si le confort ne vous convient pas, on vous rembourse.",
+    lien: "/garanties-satisfait-ou-rembourse",
+  },
+  {
+    titre: "Matelas fabriqués en France",
+    texte: "Nos matelas sont fabriqués en France, par des fabricants qu'on connaît.",
+    lien: "/garanties-satisfait-ou-rembourse",
+  },
+  {
+    titre: "Garantie 2 à 5 ans",
+    texte: "Chaque matelas est garanti de 2 à 5 ans selon la gamme, avec un certificat de garantie remis à la livraison.",
+    lien: "/garanties-satisfait-ou-rembourse",
+  },
 ];
+// ⚠️ À faire préciser par William (21/12/2026) : durée de l'essai gratuit, gammes concernées,
+// conditions du remboursement, garantie exacte de chaque gamme (2, 3 ou 5 ans).

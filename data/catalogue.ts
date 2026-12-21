@@ -12,6 +12,8 @@ export type Produit = {
   caracteristiques: string[];
   tailles: Taille[];
   photo?: string; // /photos/<fichier>.webp
+  garantieAns?: number; // 2 à 5 ans selon la gamme (certificat de garantie remis à la livraison)
+  essaiGratuit?: boolean; // gamme concernée par l'essai satisfait ou remboursé
   exemple?: boolean;
 };
 
