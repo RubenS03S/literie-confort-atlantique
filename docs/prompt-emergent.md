@@ -4,7 +4,7 @@
 
 Bonjour ! Nouveau projet : le **design du site de Literie Confort Atlantique**, un vendeur de literie à Nantes (matelas, sommiers, oreillers, couettes) qui **livre, installe et reprend l'ancienne literie gratuitement** dans un rayon de 100 km.
 
-**Ce qui est déjà fait :** avec Claude, tout le contenu, le référencement et la technique sont faits dans ce dépôt GitHub (Next.js 15 en export statique, mis en ligne sur Cloudflare). Il y a l'accueil, 4 rayons, des fiches produits, 18 pages villes, la commande, le contact, la livraison, la reprise, les CGV et les mentions légales. Le style actuel est volontairement très simple : **tout le design est pour toi**.
+**Ce qui est déjà fait :** avec Claude, tout le contenu, le référencement et la technique sont faits dans ce dépôt GitHub (Next.js 15 en export statique, mis en ligne sur Cloudflare). Il y a l'accueil, 4 rayons, des fiches produits, 11 pages types et guides (matelas mémoire de forme, 140x190, sommier tapissier…), 45 pages villes, la commande, le contact, la livraison, la reprise, les CGV et les mentions légales. Le style actuel est volontairement très simple : **tout le design est pour toi**.
 
 **À lire d'abord :** `REGLES-EMERGENT.md` (à la racine) et `docs/design-emergent.md`.
 
