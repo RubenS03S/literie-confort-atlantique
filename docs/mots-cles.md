@@ -80,3 +80,13 @@ Hors zone mais forte demande : Vannes (literie 400, magasin 210) ~110 km, La Roc
 Ces mots-clés nationaux sont très concurrencés (Emma, Ikea, Conforama). Le site ne les gagnera pas
 en France entière, mais les pages types répondent aux recherches locales (« matelas 140x190 nantes »)
 et servent de pages d'arrivée pour Google Ads.
+
+## 4. Fauteuils releveurs (ajoutés le 21/12/2026)
+
+| Mot-clé | Volume | Page |
+|---|---|---|
+| fauteuil releveur | 2 200 | `/fauteuils-releveurs` |
+| fauteuil releveur électrique (2 orthographes) | 1 100 + 1 000 | `/fauteuils-releveurs` |
+| fauteuil releveur électrique 2 moteurs | 800 + 769 | produit Bordeaux |
+| fauteuil releveur électrique remboursé sécurité sociale | 1 455 + 800 | ⚠️ ne pas promettre de remboursement sans info de William |
+| fauteuil releveur nantes / fauteuil relax nantes | 10 + 10 | `/fauteuils-releveurs` |
