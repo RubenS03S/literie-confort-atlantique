@@ -63,6 +63,9 @@ Hors zone mais forte demande : Vannes (literie 400, magasin 210) ~110 km, La Roc
 | matelas mémoire de forme | 6 600 | `/matelas-memoire-de-forme` |
 | matelas latex | 4 000 | `/matelas-latex` |
 | matelas pas cher | 4 200 | `/matelas` |
+| matelas mal de dos (meilleur matelas pour le dos, quel matelas pour mal de dos, lombaire…) | 2 400 + 2 300 + 1 812 + 1 200 + 1 200 + 1 100 + 900… | `/matelas-mal-de-dos` + produit latex |
+| surmatelas | 34 300 | `/surmatelas` + produit surmatelas grand confort |
+| surmatelas 140x190 / 160x200 | 20 200 + 13 500 | `/surmatelas` |
 | sommier 140x190 | 36 800 + 30 200 | `/sommiers` |
 | sommier 160x200 | 29 100 | `/sommiers` |
 | sommier tapissier | 11 400 | `/sommier-tapissier` |

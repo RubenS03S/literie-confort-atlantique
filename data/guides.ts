@@ -5,7 +5,7 @@
 export type Guide = {
   slug: string;
   nom: string; // nom court pour les liens
-  rayon: "matelas" | "sommiers" | "guide";
+  rayon: "matelas" | "sommiers" | "accessoires-literie" | "guide";
   motCle: string;
   metaTitle: string;
   metaDesc: string;
@@ -113,6 +113,65 @@ export const GUIDES: Guide[] = [
     ],
     faq: [
       { q: "Un matelas à ressorts est-il bruyant ?", a: "Non : avec des ressorts ensachés, chaque ressort est isolé dans sa poche, il ne grince pas." },
+    ],
+  },
+  {
+    slug: "matelas-mal-de-dos",
+    nom: "Matelas pour le mal de dos",
+    rayon: "matelas",
+    motCle: "matelas mal de dos",
+    metaTitle: "Matelas pour le mal de dos à Nantes : latex, livré et installé | Literie Confort Atlantique",
+    metaDesc:
+      "Mal au dos le matin ? Notre matelas latex spécial mal de dos, fabriqué en France. " + LIVRAISON,
+    h1: "Matelas pour le mal de dos, livré et installé à Nantes",
+    intro:
+      "Se réveiller avec mal au dos, c'est souvent le signe d'un matelas fatigué ou mal adapté. Notre matelas latex spécial mal de dos garde la colonne droite et soulage les points de pression. " +
+      LIVRAISON,
+    sections: [
+      {
+        h2: "Quel matelas quand on a mal au dos ?",
+        p: [
+          "Ni trop dur, ni trop mou. Un matelas trop ferme crée des points de pression aux épaules et aux hanches ; un matelas trop mou laisse le bassin s'enfoncer et cambre le bas du dos. Il faut un soutien ferme, avec un accueil qui épouse le corps.",
+          "Le latex fait exactement ça : il soutient le dos sur toute sa longueur et s'adapte à la forme du corps. Il est aussi aéré et dure longtemps.",
+        ],
+      },
+      {
+        h2: "Le matelas ne fait pas tout",
+        p: [
+          "Un sommier affaissé annule l'effet d'un bon matelas : s'il a plus de 10 ans, changez les deux. Un oreiller trop haut ou trop plat peut aussi donner mal à la nuque. Et si la douleur dure, parlez-en à votre médecin : un matelas aide, il ne soigne pas.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Mousse ou latex pour le mal de dos ?", a: "Les deux peuvent convenir. Le latex est plus souple et plus durable, la mousse haute densité plus ferme et moins chère. Appelez-nous, on vous conseille selon votre poids et votre façon de dormir." },
+      { q: "Combien de temps pour s'habituer à un nouveau matelas ?", a: "Comptez deux à trois semaines : le corps doit perdre les habitudes prises sur l'ancien matelas." },
+    ],
+  },
+  {
+    slug: "surmatelas",
+    nom: "Surmatelas",
+    rayon: "accessoires-literie",
+    motCle: "surmatelas",
+    metaTitle: "Surmatelas grand confort à Nantes, livré gratuitement | Literie Confort Atlantique",
+    metaDesc: "Surmatelas grand confort pour redonner du moelleux à votre matelas, toutes tailles. Livré gratuitement autour de Nantes.",
+    h1: "Surmatelas grand confort, livré à Nantes",
+    intro:
+      "Votre matelas est trop ferme ou commence à fatiguer ? Un surmatelas lui redonne du moelleux, pour bien moins cher qu'un matelas neuf. Livré gratuitement à 100 km autour de Nantes.",
+    sections: [
+      {
+        h2: "À quoi sert un surmatelas ?",
+        p: [
+          "Il se pose sur le matelas et ajoute une couche de confort. Il rend un matelas ferme plus agréable, protège le matelas de l'usure et prolonge sa vie de quelques années.",
+          "Attention : un surmatelas ne répare pas un matelas affaissé ou creusé. Dans ce cas, il vaut mieux changer le matelas : on reprend l'ancien gratuitement.",
+        ],
+      },
+      {
+        h2: "Les tailles",
+        p: ["Prenez la même taille que votre matelas : 140 × 190, 160 × 200… Dites-nous la taille, on vous livre le bon."],
+      },
+    ],
+    faq: [
+      { q: "Surmatelas ou nouveau matelas ?", a: "Si votre matelas est en bon état mais trop ferme, le surmatelas suffit. S'il est creusé ou a plus de 10 ans, changez le matelas." },
     ],
   },
   {

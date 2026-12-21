@@ -26,7 +26,7 @@ export default function Accueil() {
   return (
     <>
       <header className="hero">
-        <p className="sur-titre">{SITE.slogan}</p>
+        <p className="sur-titre">{SITE.slogan} · Dormez mieux, dépensez moins !</p>
         <h1>Literie à Nantes : matelas et sommiers livrés et installés chez vous</h1>
         <p className="intro">
           Matelas, sommiers, oreillers, couettes : choisissez votre literie, on vous la livre et on l'installe gratuitement à 100 km autour de Nantes. Et on repart avec l'ancienne. Matelas fabriqués en France, garantis 2 à 5 ans, satisfait ou remboursé.

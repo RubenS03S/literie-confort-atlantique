@@ -1,6 +1,5 @@
 // Catalogue : rayons et produits.
-// ⚠️ PRODUITS D'EXEMPLE : en attente de la vraie liste de William (noms, tailles, prix, photos).
-// Ils servent seulement à montrer la mise en page à Emergent. `exemple: true` = à remplacer.
+// Produits réels de William (liste du 21/12/2026). Tailles, prix et photos à compléter.
 
 export type Taille = { dimensions: string; prix: number | null }; // prix TTC en euros, null = prix à venir
 export type Produit = {
@@ -143,65 +142,65 @@ export const RAYONS: Rayon[] = [
 ];
 
 export const PRODUITS: Produit[] = [
+  // Liste donnée par William le 21/12/2026. Prix : seul « matelas mousse dès 149 € TTC » est connu.
+  // ⚠️ À compléter avec William : tailles et prix de chaque produit, garantie de chaque modèle, photos.
   {
-    slug: "matelas-mousse-haute-densite",
+    slug: "matelas-mousse-21-cm",
     rayon: "matelas",
-    nom: "Matelas mousse haute densité",
-    accroche: "Soutien ferme, excellent rapport qualité-prix.",
-    description: ["Exemple de fiche produit : la description réelle sera fournie par William."],
-    caracteristiques: ["Âme mousse haute densité", "Soutien ferme", "Housse déhoussable"],
-    tailles: [{ dimensions: "90 × 190", prix: null }, { dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
-    exemple: true,
+    nom: "Matelas mousse 21 cm",
+    accroche: "Un vrai matelas épais et confortable, au meilleur prix.",
+    description: [
+      "Notre matelas en mousse de 21 cm d'épaisseur : un soutien ferme et régulier, un bon accueil, et un prix qui reste accessible. Fabriqué en France.",
+      "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
+    ],
+    caracteristiques: ["Mousse", "Épaisseur 21 cm", "Fabrication française"],
+    tailles: [{ dimensions: "90 × 190", prix: 149 }, { dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
   },
   {
-    slug: "matelas-memoire-de-forme",
+    slug: "matelas-latex-mal-de-dos",
     rayon: "matelas",
-    nom: "Matelas mémoire de forme",
-    accroche: "Épouse le corps et soulage les points de pression.",
-    description: ["Exemple de fiche produit : la description réelle sera fournie par William."],
-    caracteristiques: ["Accueil mémoire de forme", "Soutien mi-ferme", "Idéal sommeil sur le côté"],
-    tailles: [{ dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }, { dimensions: "180 × 200", prix: null }],
-    exemple: true,
-  },
-  {
-    slug: "matelas-ressorts-ensaches",
-    rayon: "matelas",
-    nom: "Matelas ressorts ensachés",
-    accroche: "Aéré, indépendance de couchage à deux.",
-    description: ["Exemple de fiche produit : la description réelle sera fournie par William."],
-    caracteristiques: ["Ressorts ensachés", "Bonne aération", "Indépendance de couchage"],
+    nom: "Matelas latex spécial mal de dos",
+    accroche: "Pensé pour ceux qui se réveillent avec mal au dos.",
+    description: [
+      "Un matelas en latex qui soutient le dos sur toute sa longueur et garde la colonne bien droite, tout en restant souple aux épaules et aux hanches. Le latex est aéré et durable. Fabriqué en France.",
+      "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
+    ],
+    caracteristiques: ["Latex", "Soutien adapté au mal de dos", "Fabrication française"],
     tailles: [{ dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
-    exemple: true,
   },
   {
-    slug: "sommier-tapissier",
+    slug: "sommier",
     rayon: "sommiers",
-    nom: "Sommier tapissier",
-    accroche: "Une literie plus haute et plus ferme.",
-    description: ["Exemple de fiche produit : la description réelle sera fournie par William."],
-    caracteristiques: ["Lattes sous tissu", "Pieds fournis", "Montage compris"],
-    tailles: [{ dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
-    exemple: true,
+    nom: "Sommier",
+    accroche: "La base d'un bon lit, livrée et montée chez vous.",
+    description: [
+      "Un sommier solide qui soutient votre matelas sur toute sa surface et prolonge sa durée de vie. Fabriqué en France.",
+      "On le livre, on le monte et on repart avec votre ancien sommier, gratuitement.",
+    ],
+    caracteristiques: ["Fabrication française", "Montage compris"],
+    tailles: [{ dimensions: "90 × 190", prix: null }, { dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
   },
   {
-    slug: "oreiller-memoire-de-forme",
-    rayon: "oreillers-couettes",
-    nom: "Oreiller mémoire de forme",
-    accroche: "Maintient la nuque dans l'axe.",
-    description: ["Exemple de fiche produit : la description réelle sera fournie par William."],
-    caracteristiques: ["Mémoire de forme", "Housse lavable"],
-    tailles: [{ dimensions: "60 × 40", prix: null }],
-    exemple: true,
-  },
-  {
-    slug: "protege-matelas",
+    slug: "surmatelas-grand-confort",
     rayon: "accessoires-literie",
-    nom: "Protège-matelas imperméable",
-    accroche: "Protège des taches et de l'humidité.",
-    description: ["Exemple de fiche produit : la description réelle sera fournie par William."],
-    caracteristiques: ["Imperméable et respirant", "Lavable en machine"],
+    nom: "Surmatelas grand confort",
+    accroche: "Plus de moelleux sur votre matelas, tout de suite.",
+    description: [
+      "Le surmatelas grand confort se pose sur votre matelas et lui apporte une couche de moelleux en plus. Idéal pour redonner du confort à un matelas un peu ferme.",
+    ],
+    caracteristiques: ["Accueil moelleux", "Se pose sur le matelas"],
     tailles: [{ dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
-    exemple: true,
+  },
+  {
+    slug: "oreiller-confort",
+    rayon: "oreillers-couettes",
+    nom: "Oreiller confort",
+    accroche: "La nuque bien soutenue, la tête bien posée.",
+    description: [
+      "Un oreiller confortable qui garde la tête et la nuque dans l'axe du dos. À ajouter à votre commande de matelas ou à commander seul.",
+    ],
+    caracteristiques: ["Soutien de la nuque", "Confort moelleux"],
+    tailles: [{ dimensions: "60 × 60", prix: null }],
   },
 ];
 
