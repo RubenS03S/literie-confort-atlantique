@@ -3,7 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import { SITE } from "@/data/site";
 import { RAYONS } from "@/data/catalogue";
-import { VILLES } from "@/data/villes";
+import { VILLES, VILLES_PIED } from "@/data/villes";
 import { JsonLd } from "@/components/ui";
 import { schemaEntreprise } from "@/lib/seo";
 import Cookies from "@/components/Cookies";
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div>
             <strong>Zone de livraison</strong>
             <ul>
-              {VILLES.map((v) => <li key={v.slug}><Link href={`/literie-${v.slug}`}>Literie {v.nom}</Link></li>)}
+              {VILLES_PIED.map((slug) => VILLES.find((v) => v.slug === slug)).filter(Boolean).map((v) => <li key={v!.slug}><Link href={`/literie-${v!.slug}`}>Literie {v!.nom}</Link></li>)}
               <li><Link href="/zone-de-livraison">Toute la zone de livraison</Link></li>
             </ul>
           </div>

@@ -1,24 +1,79 @@
 # Mots-clés — Literie Confort Atlantique (Nantes, 100 km)
 
-Relevés avec **Ubersuggest** (France, français) les 18 et 19/12/2026. Volumes = recherches par mois. Difficulté SEO sur 100.
-Haloscan et SE Ranking : pas de crédit / pas de connexion ces jours-là.
+Relevés le 21/12/2026 avec **Haloscan** (France, outil « Keyword match », volumes Google mensuels),
+complétés par **Ubersuggest** (18-19/12/2026). Volume = recherches par mois.
 
-| Mot-clé | Volume | Difficulté | Page visée |
-|---|---|---|---|
-| literie nantes | 390 | 16 | Accueil `/` |
-| magasin literie nantes | 210 | 17 | Accueil `/` (section « Un magasin de literie à Nantes, sans le magasin ») |
-| matelas nantes | 170 | 16 | `/matelas` |
-| déstockage literie nantes | 90 | 18 | ⚠️ seulement si William fait du déstockage (à lui demander) |
-| destockage matelas nantes | 30 | 44 | idem |
-| literie reze | 50 | 49 | `/literie-reze` |
-| matelas nantes pas cher | 40 | 36 | `/matelas` (« au meilleur prix ») |
-| matelas sur mesure nantes | 10 | 34 | — (si William en propose) |
-| vente matelas nantes | 10 | 37 | `/matelas` |
-| matelas discount nantes | 10 | 44 | `/matelas` |
+## 1. Nantes (cible principale : accueil + /matelas)
 
-Recherches de marques concurrentes (on ne les vise pas) : Emma literie Nantes (1,6 k), France Literie Basse-Goulaine, Equipa Literie, Maison de la Literie Saint-Herblain, Le Roi du Matelas Saint-Herblain.
-→ Ces magasins sont surtout à Saint-Herblain (Atlantis), Orvault (route de Vannes), Rezé et Basse-Goulaine : notre argument = livraison + installation + reprise gratuites, sans se déplacer.
+| Mot-clé | Volume | Page visée |
+|---|---|---|
+| literie nantes | 720 | Accueil `/` |
+| magasin literie nantes | 390 | Accueil `/` |
+| matelas nantes | 320 | `/matelas` |
+| magasin de literie nantes | 110 | Accueil `/` |
+| magasin matelas nantes | 90 | `/matelas` |
+| déstockage / destockage literie nantes | 70 + 10 | `/destockage-literie-nantes` (page à part, pas de lien depuis l'accueil) |
+| déstockage / destockage matelas nantes | 70 + 50 | `/destockage-literie-nantes` |
+| literie route de vannes (Nantes) | 70 + 40 + 140 | Accueil (phrase « sans aller route de Vannes ») |
+| matelas nantes pas cher | 45 | `/matelas` |
+| literie nantes pas cher | 30 | Accueil |
+| magasin de matelas nantes | 30 | `/matelas` |
+| literie discount / dépôt nantes | 10 + 10 | `/destockage-literie-nantes` |
 
-## À faire
-- Relever les volumes par ville (literie / matelas + Saint-Nazaire, Cholet, Angers, La Roche-sur-Yon, La Baule…) dès qu'un outil a des crédits, puis ajouter des pages villes (50 maximum).
-- Relever « sommier nantes », « oreiller nantes », « matelas mémoire de forme nantes ».
+Marques concurrentes recherchées (on ne les vise pas) : Maison de la Literie Nantes (320), Equipa (90), Choc Literie (40), Ma Literie (50), Point Literie Saint-Herblain (90), Emma, Dunlopillo, Tempur, Bultex.
+
+## 2. Villes de la zone (100 km)
+
+Volumes « literie <ville> » + « magasin literie <ville> » + « matelas <ville> ». Tri par potentiel.
+
+| Ville | literie | magasin literie | matelas | Remarque |
+|---|---|---|---|---|
+| Angers | 390 (+390 « angers literie ») | 191 | 170 | gros potentiel, + destockage matelas angers 40 |
+| La Roche-sur-Yon | 217 | 110 | 8 | + déstockage literie 40+40 |
+| Cholet | 210 | 110 | 70 | |
+| Challans | 210 | 50 | 50 | **nouvelle ville à fort potentiel** |
+| Rezé | 90 + 30 | 40 | — | |
+| Saint-Herblain | 70 + 30 | 50 | — | zone des magasins (Atlantis) |
+| Saint-Nazaire | 40 + 13 | 70 | 40 | |
+| Ancenis | 70 | 30 | — | |
+| Basse-Goulaine | 70 | — | — | zone commerciale (France Literie) |
+| Redon | 70 | 20 | — | |
+| Les Herbiers | 40 | 20 | — | |
+| Les Sables-d'Olonne | — | 50 + 40 | — | |
+| Montaigu | 50 | 10 | — | |
+| Châteaubriant | 50 | — | — | |
+| Clisson | 40 | — | — | |
+| Carquefou | 40 | 10 | — | |
+| La Baule | 30 | 20 | — | |
+| Saint-Brevin | 20 | — | — | |
+| Pornic | — | 5 | — | |
+| Vertou, Guérande, Pornichet, Orvault… | 0 à 10 | | | trop petit pour Google, page quand même (longue traîne + pub) |
+
+Hors zone mais forte demande : Vannes (literie 400, magasin 210) ~110 km, La Rochelle (170) ~140 km.
+→ Vannes seulement si William accepte d'aller jusqu'à 110 km.
+
+## 3. Produits (France entière, pour les pages types)
+
+| Mot-clé | Volume | Page |
+|---|---|---|
+| matelas 140x190 | 56 200 | `/matelas-140x190` |
+| matelas 160x200 | 43 700 | `/matelas-160x200` |
+| matelas 90x190 | 37 400 | `/matelas-90x190` |
+| matelas 180x200 | 13 500 | `/matelas-160x200` (section) |
+| matelas mémoire de forme | 6 600 | `/matelas-memoire-de-forme` |
+| matelas latex | 4 000 | `/matelas-latex` |
+| matelas pas cher | 4 200 | `/matelas` |
+| sommier 140x190 | 36 800 + 30 200 | `/sommiers` |
+| sommier 160x200 | 29 100 | `/sommiers` |
+| sommier tapissier | 11 400 | `/sommier-tapissier` |
+| sommier coffre | 4 600 | `/sommier-coffre` |
+| sommier et matelas / ensemble matelas sommier | 3 600 + 3 000 + 1 000 | `/ensemble-matelas-sommier` |
+| matelas ou sommier (quoi changer) | 3 600 | `/comment-choisir-son-matelas` |
+| meilleur matelas | 8 600 | `/comment-choisir-son-matelas` |
+| destock / destockage matelas | 1 900 + 800 | `/destockage-literie-nantes` |
+| matelas livraison / livraison gratuite | 320 + 260 + 82 | `/livraison-installation-gratuite` |
+| reprise matelas / reprise ancien matelas | 170 + 210 (obligation) + 40 | `/reprise-ancienne-literie` |
+
+Ces mots-clés nationaux sont très concurrencés (Emma, Ikea, Conforama). Le site ne les gagnera pas
+en France entière, mais les pages types répondent aux recherches locales (« matelas 140x190 nantes »)
+et servent de pages d'arrivée pour Google Ads.
