@@ -11,6 +11,7 @@ export type Produit = {
   caracteristiques: string[];
   tailles: Taille[];
   photo?: string; // /photos/<fichier>.webp
+  galerie?: string[]; // photos supplémentaires
   garantieAns?: number; // 2 à 5 ans selon la gamme (certificat de garantie remis à la livraison)
   essaiGratuit?: boolean; // gamme concernée par l'essai satisfait ou remboursé
   exemple?: boolean;
@@ -139,6 +140,36 @@ export const RAYONS: Rayon[] = [
       { q: "Le protège-matelas est-il indispensable ?", a: "On le conseille vivement : il protège le matelas des taches et de l'humidité, et se lave facilement." },
     ],
   },
+  {
+    slug: "fauteuils-releveurs",
+    nom: "Fauteuils releveurs",
+    motCle: "fauteuil releveur électrique nantes",
+    metaTitle: "Fauteuil releveur électrique à Nantes, livré et installé | Literie Confort Atlantique",
+    metaDesc:
+      "Fauteuils relax releveurs électriques 1 ou 2 moteurs, tissu beige ou gris, garantie 2 ans. Livrés, installés et branchés gratuitement à 100 km autour de Nantes.",
+    h1: "Fauteuils releveurs électriques, livrés et installés à Nantes",
+    intro:
+      "Un fauteuil relax releveur, c'est le confort pour se détendre et l'aide pour se lever sans effort. On vous le livre, on l'installe et on le branche gratuitement, partout à 100 km autour de Nantes.",
+    sections: [
+      {
+        h2: "1 moteur ou 2 moteurs ?",
+        p: [
+          "Avec 1 moteur, le dossier et le repose-pieds bougent ensemble : simple et efficace. Avec 2 moteurs, on règle le dossier et le repose-pieds séparément, pour trouver la position exacte, par exemple dossier droit et jambes surélevées.",
+        ],
+      },
+      {
+        h2: "Pour qui ?",
+        p: [
+          "Pour se reposer devant la télé, faire la sieste, surélever les jambes, ou pour les personnes qui ont du mal à se relever d'un fauteuil classique : la fonction releveur soulève doucement l'assise pour aider à se mettre debout.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Le fauteuil est-il livré monté ?", a: "Oui, on le livre, on le place où vous voulez, on le branche et on vous montre comment utiliser la télécommande." },
+      { q: "Quelles couleurs ?", a: "Les deux modèles existent en tissu beige ou gris, traité anti-taches." },
+      { q: "Quelle garantie ?", a: "Les fauteuils sont garantis 2 ans." },
+    ],
+  },
 ];
 
 export const PRODUITS: Produit[] = [
@@ -155,6 +186,7 @@ export const PRODUITS: Produit[] = [
     ],
     caracteristiques: ["Mousse", "Épaisseur 21 cm", "Fabrication française"],
     tailles: [{ dimensions: "90 × 190", prix: 149 }, { dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
+    photo: "/photos/matelas-mousse-21-cm-nantes.webp",
   },
   {
     slug: "matelas-latex-mal-de-dos",
@@ -167,6 +199,7 @@ export const PRODUITS: Produit[] = [
     ],
     caracteristiques: ["Latex", "Soutien adapté au mal de dos", "Fabrication française"],
     tailles: [{ dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
+    photo: "/photos/matelas-latex-mal-de-dos-nantes.webp", // ⚠️ photo Dycaflex à confirmer avec William
   },
   {
     slug: "sommier",
@@ -181,15 +214,25 @@ export const PRODUITS: Produit[] = [
     tailles: [{ dimensions: "90 × 190", prix: null }, { dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
   },
   {
-    slug: "surmatelas-grand-confort",
+    slug: "surmatelas-royal-palace",
     rayon: "accessoires-literie",
-    nom: "Surmatelas grand confort",
-    accroche: "Plus de moelleux sur votre matelas, tout de suite.",
+    nom: "Surmatelas Royal Palace grand confort",
+    accroche: "7 cm de mémoire de forme pour transformer votre lit.",
     description: [
-      "Le surmatelas grand confort se pose sur votre matelas et lui apporte une couche de moelleux en plus. Idéal pour redonner du confort à un matelas un peu ferme.",
+      "Le surmatelas Royal Palace ajoute 7 cm de mémoire de forme sur votre matelas : il épouse le corps, soulage les épaules et les hanches et redonne un grand confort à un matelas trop ferme.",
+      "Sa housse se retire et se lave en machine. Il tient en place grâce à 4 attaches.",
     ],
-    caracteristiques: ["Accueil moelleux", "Se pose sur le matelas"],
-    tailles: [{ dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
+    caracteristiques: [
+      "Épaisseur : 7 cm",
+      "Âme 100 % mémoire de forme certifiée CertiPUR",
+      "Coutil certifié Oeko-Tex",
+      "Aération naturelle",
+      "Déhoussable, lavable en machine à 30 °C (pas de sèche-linge)",
+      "4 attaches",
+    ],
+    // ⚠️ Prix relevé sur la fiche envoyée par William (890 €) : taille correspondante à confirmer.
+    tailles: [{ dimensions: "140 × 190", prix: 890 }, { dimensions: "160 × 200", prix: null }],
+    photo: "/photos/surmatelas-grand-confort-nantes.webp",
   },
   {
     slug: "oreiller-confort",
@@ -201,6 +244,76 @@ export const PRODUITS: Produit[] = [
     ],
     caracteristiques: ["Soutien de la nuque", "Confort moelleux"],
     tailles: [{ dimensions: "60 × 60", prix: null }],
+  },
+  {
+    slug: "fauteuil-relax-paris",
+    rayon: "fauteuils-releveurs",
+    nom: "Fauteuil relax releveur Paris",
+    accroche: "Relax électrique, 1 moteur, encombrement réduit.",
+    description: [
+      "Le fauteuil Paris s'incline d'une simple pression sur la télécommande, avec repose-pieds intégré, pour se détendre ou faire la sieste. Son format compact trouve sa place même dans un petit salon.",
+      "Tissu d'ameublement traité anti-taches (waterproof), assise en mousse et pochette de rangement sur le côté pour la télécommande ou les lunettes.",
+      "Livré, installé et branché gratuitement chez vous, à 100 km autour de Nantes.",
+    ],
+    caracteristiques: [
+      "1 moteur électrique, télécommande",
+      "Dimensions : L 86 × P 95 × H 108 cm",
+      "Encombrement réduit",
+      "Assise en mousse",
+      "Tissu d'ameublement waterproof, beige ou gris",
+      "Pochette de rangement latérale",
+      "Norme européenne",
+      "Garantie 2 ans",
+    ],
+    tailles: [{ dimensions: "Beige ou gris", prix: 1590 }],
+    garantieAns: 2,
+    photo: "/photos/fauteuil-releveur-electrique-paris-01.webp",
+    galerie: [
+      "/photos/fauteuil-releveur-electrique-paris-02.webp",
+      "/photos/fauteuil-releveur-electrique-paris-03.webp",
+      "/photos/fauteuil-releveur-electrique-paris-04.webp",
+      "/photos/fauteuil-releveur-electrique-paris-05.webp",
+      "/photos/fauteuil-releveur-electrique-paris-06.webp",
+      "/photos/fauteuil-releveur-electrique-paris-07.webp",
+      "/photos/fauteuil-releveur-electrique-paris-08.webp",
+      "/photos/fauteuil-releveur-electrique-paris-09.webp",
+      "/photos/fauteuil-releveur-electrique-paris-10.webp",
+    ],
+  },
+  {
+    slug: "fauteuil-relax-bordeaux",
+    rayon: "fauteuils-releveurs",
+    nom: "Fauteuil relax releveur Bordeaux",
+    accroche: "2 moteurs : dossier et repose-pieds réglés séparément.",
+    description: [
+      "Le fauteuil Bordeaux a deux moteurs : on règle le dossier et le repose-pieds chacun de son côté, pour trouver exactement la bonne position. La fonction releveur aide à se lever et à s'asseoir sans effort.",
+      "Tissu d'ameublement traité anti-taches (waterproof), assise en mousse, têtière confortable et pochette de rangement latérale.",
+      "Livré, installé et branché gratuitement chez vous, à 100 km autour de Nantes.",
+    ],
+    caracteristiques: [
+      "2 moteurs électriques, télécommande",
+      "Dimensions : L 91 × P 94 × H 109 cm",
+      "Encombrement réduit",
+      "Assise en mousse",
+      "Tissu d'ameublement waterproof, beige ou gris",
+      "Pochette de rangement latérale",
+      "Norme européenne",
+      "Garantie 2 ans",
+    ],
+    tailles: [{ dimensions: "Beige ou gris", prix: 1990 }],
+    garantieAns: 2,
+    photo: "/photos/fauteuil-releveur-electrique-bordeaux-01.webp",
+    galerie: [
+      "/photos/fauteuil-releveur-electrique-bordeaux-02.webp",
+      "/photos/fauteuil-releveur-electrique-bordeaux-03.webp",
+      "/photos/fauteuil-releveur-electrique-bordeaux-04.webp",
+      "/photos/fauteuil-releveur-electrique-bordeaux-05.webp",
+      "/photos/fauteuil-releveur-electrique-bordeaux-06.webp",
+      "/photos/fauteuil-releveur-electrique-bordeaux-07.webp",
+      "/photos/fauteuil-releveur-electrique-bordeaux-08.webp",
+      "/photos/fauteuil-releveur-electrique-bordeaux-09.webp",
+      "/photos/fauteuil-releveur-electrique-bordeaux-10.webp",
+    ],
   },
 ];
 

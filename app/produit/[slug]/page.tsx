@@ -53,6 +53,14 @@ export default async function PageProduit({ params }: { params: Promise<{ slug: 
           ) : (
             <span className="photo-attente">Photo à venir</span>
           )}
+          {p.galerie && p.galerie.length > 0 && (
+            <div className="galerie-produit">
+              {p.galerie.map((g, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={g} src={g} alt={`${p.nom}, vue ${i + 2}`} width={200} height={133} loading="lazy" />
+              ))}
+            </div>
+          )}
         </div>
         <div>
           {p.exemple && <span className="badge-exemple">Exemple — à remplacer par les vrais produits</span>}
@@ -74,7 +82,7 @@ export default async function PageProduit({ params }: { params: Promise<{ slug: 
           <h2>Caractéristiques</h2>
           <ul>{p.caracteristiques.map((c) => <li key={c}>{c}</li>)}</ul>
           <ul className="garanties-produit">
-            <li>Fabriqué en France</li>
+            {p.rayon !== "fauteuils-releveurs" && <li>Fabriqué en France</li>}
             {p.garantieAns && <li>Garantie {p.garantieAns} ans, certificat de garantie remis à la livraison</li>}
             {p.essaiGratuit && <li>Essai gratuit, satisfait ou remboursé</li>}
           </ul>
