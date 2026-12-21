@@ -84,7 +84,7 @@ export default async function PageProduit({ params }: { params: Promise<{ slug: 
           <ul className="garanties-produit">
             {p.rayon !== "fauteuils-releveurs" && <li>Fabriqué en France</li>}
             {p.garantieAns && <li>Garantie {p.garantieAns} ans, certificat de garantie remis à la livraison</li>}
-            {p.essaiGratuit && <li>Essai gratuit, satisfait ou remboursé</li>}
+            {p.essaiGratuit && <li>Essai 15 jours, satisfait ou remboursé</li>}
           </ul>
           {p.description.map((d) => <p key={d.slice(0, 30)}>{d}</p>)}
         </div>

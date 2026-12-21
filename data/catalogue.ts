@@ -187,6 +187,7 @@ export const PRODUITS: Produit[] = [
     caracteristiques: ["Mousse", "Épaisseur 21 cm", "Fabrication française"],
     tailles: [{ dimensions: "90 × 190", prix: 149 }, { dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
     photo: "/photos/matelas-mousse-21-cm-nantes.webp",
+    essaiGratuit: true, // matelas premier prix : essai 15 jours
   },
   {
     slug: "matelas-latex-mal-de-dos",

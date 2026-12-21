@@ -60,7 +60,7 @@ export const ENGAGEMENTS = [
   },
   {
     titre: "Satisfait ou remboursé",
-    texte: "Vous pouvez essayer plusieurs gammes de matelas gratuitement. Si le confort ne vous convient pas, on vous rembourse.",
+    texte: "Nos matelas premier prix s'essaient 15 jours chez vous. Si le confort ne vous convient pas, on vous rembourse.",
     lien: "/garanties-satisfait-ou-rembourse",
   },
   {
@@ -74,5 +74,4 @@ export const ENGAGEMENTS = [
     lien: "/garanties-satisfait-ou-rembourse",
   },
 ];
-// ⚠️ À faire préciser par William (21/12/2026) : durée de l'essai gratuit, gammes concernées,
-// conditions du remboursement, garantie exacte de chaque gamme (2, 3 ou 5 ans).
+// Essai : 15 jours, sur les matelas premier prix (William, 21/12/2026). Garantie exacte de chaque modèle : avec ses fiches techniques.
