@@ -14,8 +14,8 @@ export const SITE = {
   siret: "43432316800048",
   tvaNonApplicable: true, // TVA non applicable, art. 293 B du CGI
   // ⚠️ Nouveau numéro de William à venir : tant qu'il est vide, les boutons « Appeler » sont masqués.
-  telephone: "",
-  telephoneLien: "",
+  telephone: "06 37 25 11 92",
+  telephoneLien: "+33637251192",
   email: "williamchasagrande44@gmail.com", // à remplacer par contact@literie-confort-atlantique.fr une fois la boîte OVH activée
   adresse: {
     rue: "Bureau 3, 2 place Jean V",

@@ -18,6 +18,10 @@ Bonjour ! Nouveau projet : le **design du site de Literie Confort Atlantique**, 
 7. **Vitesse** : rester au-dessus de 90 sur Lighthouse (images WebP, pas de grosse bibliothèque).
 8. `npm run build` doit passer avant chaque envoi sur `main`.
 
+**Prix :** les vrais prix arrivent plus tard. Pour le design, mets des prix fictifs réalistes et des badges (ex. « Prix de lancement », « Fabriqué en France », « Livraison offerte ») pour voir le rendu, mais garde-les dans un seul endroit facile à remplacer (`data/catalogue.ts`). Aucun faux prix ne doit rester à la mise en ligne.
+
+**Le parcours d'achat à dessiner :** rayon (grille de produits) → fiche produit (photos, choix de la taille ou de la couleur, prix qui change avec la taille, bouton « Commander ») → page Commander (coordonnées, adresse de livraison, ancienne literie à reprendre ou non) → paiement par carte (myPOS, branché à la fin) → page de confirmation. Pas de compte client, pas de panier compliqué : une commande = un ou quelques produits.
+
 **Photos :** elles sont déjà dans `public/photos/`, en WebP, renommées pour le référencement (liste et usage dans `docs/photos.md`). Utilise-les telles quelles, ne les renomme pas.
 
 **Pour commencer :** ton avis franc et un plan d'attaque (ordre des pages, 2 ou 3 directions de style pour l'accueil). On valide ensemble avant que tu codes.
