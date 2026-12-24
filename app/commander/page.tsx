@@ -1,6 +1,6 @@
 import { meta } from "@/lib/seo";
-import { FilAriane, Engagements } from "@/components/ui";
-import FormulaireCommande from "@/components/FormulaireCommande";
+import { FilAriane } from "@/components/ui";
+import Commande from "@/components/boutique/Commande";
 
 export const metadata = meta({
   title: "Commander votre literie | Literie Confort Atlantique",
@@ -12,12 +12,7 @@ export default function Commander() {
   return (
     <>
       <FilAriane items={[{ nom: "Commander", url: "/commander" }]} />
-      <header className="entete-page">
-        <h1>Commander votre literie</h1>
-        <p className="intro">Remplissez le formulaire : on vous rappelle pour tout confirmer avec vous.</p>
-      </header>
-      <FormulaireCommande />
-      <Engagements />
+      <Commande />
     </>
   );
 }

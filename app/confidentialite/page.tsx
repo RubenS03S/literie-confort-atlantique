@@ -13,6 +13,7 @@ export default function Confidentialite() {
         <h1>Confidentialité et cookies</h1>
         <h2>Vos données</h2>
         <p>Les informations envoyées par les formulaires (nom, téléphone, e-mail, adresse) servent uniquement à traiter votre commande ou votre demande, à vous livrer et à vous recontacter. Elles sont conservées 3 ans après le dernier contact, puis supprimées. Elles ne sont jamais vendues.</p>
+        <p>Votre commande reste consultable pendant 2 ans sur la page de suivi. Pendant que vous commandez, ce que vous écrivez est gardé seulement dans votre navigateur, et s'efface quand vous fermez l'onglet.</p>
         <p>Prestataires : Cloudflare (hébergement), Resend (envoi des e-mails), myPOS (paiement par carte), Google (mesure d'audience, avec votre accord).</p>
         <h2>Vos droits</h2>
         <p>Vous pouvez accéder à vos données, les corriger ou les faire supprimer en écrivant à {SITE.email}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>

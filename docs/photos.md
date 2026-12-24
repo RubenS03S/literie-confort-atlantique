@@ -11,7 +11,7 @@ Toutes en WebP, 1600 px de large maximum, renommées pour le référencement.
 | matelas-140x190-livre-nantes.webp | Rayon Matelas, page /matelas-140x190 |
 | matelas-haut-de-gamme-fabrication-francaise.webp | Rayon Matelas, page garanties / fabriqué en France |
 | surmatelas-grand-confort-nantes.webp | Produit « Surmatelas Royal Palace », page /surmatelas |
-| sommier-relevable-electrique-nantes.webp | Rayon Sommiers (si William vend le sommier électrique) |
+| sommier-relevable-electrique-nantes.webp | Rayon Sommiers (pas utilisée : William ne vend pas de sommier électrique) |
 | fauteuil-releveur-electrique-paris-01 à 10.webp | Produit « Fauteuil relax releveur Paris » (01 = photo principale) |
 | fauteuil-releveur-electrique-bordeaux-01 à 10.webp | Produit « Fauteuil relax releveur Bordeaux » (01 = photo principale) |
 

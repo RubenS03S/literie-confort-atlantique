@@ -22,9 +22,9 @@ export default function Mentions() {
         </p>
         <p>Directeur de la publication : le représentant légal de l'entreprise.</p>
         <h2>Hébergement</h2>
-        <p>Cloudflare, Inc. — 101 Townsend Street, San Francisco, CA 94107, États-Unis — cloudflare.com</p>
+        <p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis, cloudflare.com</p>
         <h2>Nom de domaine</h2>
-        <p>OVH SAS — 2 rue Kellermann, 59100 Roubaix, France</p>
+        <p>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France</p>
         <h2>Propriété intellectuelle</h2>
         <p>Les textes et éléments graphiques du site appartiennent à {SITE.nom} ou sont utilisés avec autorisation. Toute reproduction sans accord est interdite.</p>
       </section>
