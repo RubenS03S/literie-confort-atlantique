@@ -1,0 +1,127 @@
+"use client";
+// Après l'achat : c'est commandé, voilà la suite, et voilà votre bon de commande. Sert aussi au retour de la page de paiement (?paye=numéro).
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { CheckCircle, Phone } from "@phosphor-icons/react/dist/ssr";
+import { SITE } from "@/data/site";
+import { dateJour, dateLongue, type Commande } from "@/lib/bon";
+import { derniere, garder, garderCoord, preparerBon } from "@/lib/commander";
+import { requete } from "@/lib/nav";
+import BonDeCommande, { BoutonBon } from "./BonDeCommande";
+import { usePanier } from "./Panier";
+
+/** Où en est la commande : fait, en cours, à venir. */
+export function etapesDe(c: Commande): [string, string, "ok" | "la" | ""][] {
+  if (c.etat === "annulee") return [["Commande annulée", "Vous n'avez rien à faire. Une question ? Appelez-nous.", "la"]];
+  const fini = c.etat === "livree",
+    jour = !!c.livraison,
+    paye = !!c.paye;
+  return [
+    ["Commande reçue", `Le ${dateLongue(c.le)}`, "ok"],
+    paye
+      ? ["Paiement reçu", `Par carte bancaire, le ${dateLongue(c.paye!)}`, "ok"]
+      : ["On confirme ensemble", "On vous appelle pour confirmer la commande et le paiement", jour || fini ? "ok" : "la"],
+    jour
+      ? ["Le jour est fixé", `${dateJour(c.livraison!.jour)}, ${c.livraison!.creneau}`, "ok"]
+      : ["On fixe le jour", "On vous appelle pour choisir le jour qui vous arrange", fini ? "ok" : paye ? "la" : ""],
+    [
+      "On livre et on installe",
+      c.reprise ? "Dans la chambre, et on repart avec l'ancienne literie" : "Dans la chambre, et on repart avec les emballages",
+      fini ? "ok" : jour ? "la" : "",
+    ],
+    ["Bonne nuit", "Vous avez 14 jours pour changer d'avis", fini ? "la" : ""],
+  ];
+}
+export const Suite = ({ c }: { c: Commande }) => (
+  <ol className="suivi">
+    {etapesDe(c).map(([t, d, e]) => (
+      <li key={t} className={e}>
+        <strong>{t}</strong>
+        <span>{d}</span>
+      </li>
+    ))}
+  </ol>
+);
+
+export default function Merci() {
+  const { vider } = usePanier(),
+    [c, setC] = useState<Commande | null>(null),
+    [n, setN] = useState("");
+  useEffect(() => {
+    const paye = requete().get("paye") || "",
+      d = derniere();
+    if (paye) {
+      setN(paye);
+      vider();
+      garderCoord(null);
+    }
+    if (d && (!paye || paye === d.n)) {
+      const x: Commande = paye && !d.paye ? { ...d, etat: "payee", paye: new Date().toISOString() } : d;
+      if (x !== d) garder(x);
+      setC(x);
+      preparerBon().catch(() => {});
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!c)
+    return (
+      // un message envoyé depuis la page contact, ou un paiement terminé sur un autre appareil
+      <header className="entete-page">
+        <h1>{n ? "C'est payé, merci !" : "Merci, c'est bien reçu !"}</h1>
+        <p className="intro">
+          {n ? (
+            <>
+              Commande <strong>{n}</strong>. Votre bon de commande est dans l'e-mail de confirmation.
+            </>
+          ) : (
+            "On vous rappelle rapidement pour tout confirmer avec vous."
+          )}
+        </p>
+        <p className="appel">
+          {n && (
+            <Link href="/suivi" className="bouton">
+              Suivre ma commande
+            </Link>
+          )}
+          <Link href="/" className={"bouton" + (n ? " bouton-ligne" : "")}>
+            Retour à l'accueil
+          </Link>
+        </p>
+      </header>
+    );
+  const p = c.nom.split(" ")[0];
+  return (
+    <section className="pl fin">
+      <div className="in fin-g">
+        <div className="fin-t">
+          <CheckCircle size={46} weight="fill" aria-hidden />
+          <h1>{c.paye ? `C'est payé, merci ${p} !` : `C'est commandé, merci ${p} !`}</h1>
+          <p className="chapo">
+            {c.email ? (
+              <>
+                Votre bon de commande est là, et il part aussi par e-mail à <b>{c.email}</b>.
+              </>
+            ) : (
+              "Votre bon de commande est là : gardez-le."
+            )}
+          </p>
+          <div className="fin-b">
+            <BoutonBon c={c} />
+            <Link href={`/suivi?n=${c.n}`} className="bouton bouton-ligne">
+              Suivre ma commande
+            </Link>
+          </div>
+        </div>
+        <BonDeCommande c={c} />
+        <div className="fin-s">
+          <h2>Et maintenant ?</h2>
+          <Suite c={c} />
+          {SITE.telephone && (
+            <p className="petit">
+              <Phone size={17} aria-hidden /> Une question : <a href={`tel:${SITE.telephoneLien}`}>{SITE.telephone}</a>, {SITE.horaires.toLowerCase()}
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

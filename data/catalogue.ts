@@ -1,11 +1,17 @@
 // Catalogue : rayons et produits.
 // Produits réels de William (liste du 21/12/2026). Tailles, prix et photos à compléter.
 
-export type Taille = { dimensions: string; prix: number | null }; // prix TTC en euros, null = prix à venir
+export type Taille = {
+  dimensions: string;
+  prix: number | null;
+  /** éco-participation comprise dans le prix, en euros (à demander au fournisseur, obligatoire à afficher) */ eco?: number;
+  exemple?: boolean;
+}; // prix TTC en euros, null = prix à venir
 export type Produit = {
   slug: string;
   rayon: string; // slug du rayon
   nom: string;
+  court: string; // une ligne sous le nom, dans les cases de la boutique
   accroche: string;
   description: string[];
   caracteristiques: string[];
@@ -62,9 +68,15 @@ export const RAYONS: Rayon[] = [
       },
     ],
     faq: [
-      { q: "Livrez-vous les matelas à domicile ?", a: "Oui, la livraison est gratuite dans un rayon de 100 km autour de Nantes, et on installe le matelas chez vous." },
+      {
+        q: "Livrez-vous les matelas à domicile ?",
+        a: "Oui, la livraison est gratuite dans un rayon de 100 km autour de Nantes, et on installe le matelas chez vous.",
+      },
       { q: "Reprenez-vous mon ancien matelas ?", a: "Oui, on repart avec votre ancien matelas le jour de la livraison, sans frais." },
-      { q: "Comment savoir si un matelas me convient ?", a: "Appelez-nous : selon votre poids, votre position de sommeil et vos habitudes, on vous conseille la fermeté et la matière adaptées." },
+      {
+        q: "Comment savoir si un matelas me convient ?",
+        a: "Appelez-nous : selon votre poids, votre position de sommeil et vos habitudes, on vous conseille la fermeté et la matière adaptées.",
+      },
     ],
   },
   {
@@ -93,7 +105,10 @@ export const RAYONS: Rayon[] = [
     ],
     faq: [
       { q: "Montez-vous le sommier ?", a: "Oui, le montage est compris : on installe le sommier et le matelas, et on retire les emballages." },
-      { q: "Puis-je garder mon sommier et changer seulement le matelas ?", a: "Oui, si votre sommier est en bon état. On vous dit franchement s'il vaut mieux le changer." },
+      {
+        q: "Puis-je garder mon sommier et changer seulement le matelas ?",
+        a: "Oui, si votre sommier est en bon état. On vous dit franchement s'il vaut mieux le changer.",
+      },
     ],
   },
   {
@@ -101,8 +116,7 @@ export const RAYONS: Rayon[] = [
     nom: "Oreillers et couettes",
     motCle: "oreiller couette nantes",
     metaTitle: "Oreillers et couettes à Nantes | Literie Confort Atlantique",
-    metaDesc:
-      "Oreillers ergonomiques, à mémoire de forme ou moelleux, couettes chaudes ou légères : livrés avec votre literie autour de Nantes.",
+    metaDesc: "Oreillers ergonomiques, à mémoire de forme ou moelleux, couettes chaudes ou légères : livrés avec votre literie autour de Nantes.",
     h1: "Oreillers et couettes",
     intro:
       "L'oreiller compte autant que le matelas pour bien dormir. On vous aide à choisir l'oreiller adapté à votre position de sommeil, et la couette qui convient à votre chambre.",
@@ -115,7 +129,10 @@ export const RAYONS: Rayon[] = [
       },
     ],
     faq: [
-      { q: "Livrez-vous les oreillers et couettes seuls ?", a: "Ils sont livrés avec votre literie. Pour une commande d'oreillers ou de couettes seule, appelez-nous." },
+      {
+        q: "Livrez-vous les oreillers et couettes seuls ?",
+        a: "Ils sont livrés avec votre literie. Pour une commande d'oreillers ou de couettes seule, appelez-nous.",
+      },
     ],
   },
   {
@@ -137,7 +154,10 @@ export const RAYONS: Rayon[] = [
       },
     ],
     faq: [
-      { q: "Le protège-matelas est-il indispensable ?", a: "On le conseille vivement : il protège le matelas des taches et de l'humidité, et se lave facilement." },
+      {
+        q: "Le protège-matelas est-il indispensable ?",
+        a: "On le conseille vivement : il protège le matelas des taches et de l'humidité, et se lave facilement.",
+      },
     ],
   },
   {
@@ -165,7 +185,10 @@ export const RAYONS: Rayon[] = [
       },
     ],
     faq: [
-      { q: "Le fauteuil est-il livré monté ?", a: "Oui, on le livre, on le place où vous voulez, on le branche et on vous montre comment utiliser la télécommande." },
+      {
+        q: "Le fauteuil est-il livré monté ?",
+        a: "Oui, on le livre, on le place où vous voulez, on le branche et on vous montre comment utiliser la télécommande.",
+      },
       { q: "Quelles couleurs ?", a: "Les deux modèles existent en tissu beige ou gris, traité anti-taches." },
       { q: "Quelle garantie ?", a: "Les fauteuils sont garantis 2 ans." },
     ],
@@ -179,13 +202,18 @@ export const PRODUITS: Produit[] = [
     slug: "matelas-mousse-21-cm",
     rayon: "matelas",
     nom: "Matelas mousse 21 cm",
+    court: "Ferme. 15 jours pour l'essayer",
     accroche: "Un vrai matelas épais et confortable, au meilleur prix.",
     description: [
       "Notre matelas en mousse de 21 cm d'épaisseur : un soutien ferme et régulier, un bon accueil, et un prix qui reste accessible. Fabriqué en France.",
       "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
     ],
     caracteristiques: ["Mousse", "Épaisseur 21 cm", "Fabrication française"],
-    tailles: [{ dimensions: "90 × 190", prix: 149 }, { dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
+    tailles: [
+      { dimensions: "90 × 190", prix: 149 },
+      { dimensions: "140 × 190", prix: null },
+      { dimensions: "160 × 200", prix: null },
+    ],
     photo: "/photos/matelas-mousse-21-cm-nantes.webp",
     essaiGratuit: true, // matelas premier prix : essai 15 jours
   },
@@ -193,31 +221,41 @@ export const PRODUITS: Produit[] = [
     slug: "matelas-latex-mal-de-dos",
     rayon: "matelas",
     nom: "Matelas latex spécial mal de dos",
+    court: "Soutient bien le dos",
     accroche: "Pensé pour ceux qui se réveillent avec mal au dos.",
     description: [
       "Un matelas en latex qui soutient le dos sur toute sa longueur et garde la colonne bien droite, tout en restant souple aux épaules et aux hanches. Le latex est aéré et durable. Fabriqué en France.",
       "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
     ],
     caracteristiques: ["Latex", "Soutien adapté au mal de dos", "Fabrication française"],
-    tailles: [{ dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
+    tailles: [
+      { dimensions: "140 × 190", prix: null },
+      { dimensions: "160 × 200", prix: null },
+    ],
     photo: "/photos/matelas-latex-mal-de-dos-nantes.webp", // ⚠️ photo Dycaflex à confirmer avec William
   },
   {
     slug: "sommier",
     rayon: "sommiers",
     nom: "Sommier",
+    court: "Livré monté, fabriqué en France",
     accroche: "La base d'un bon lit, livrée et montée chez vous.",
     description: [
       "Un sommier solide qui soutient votre matelas sur toute sa surface et prolonge sa durée de vie. Fabriqué en France.",
       "On le livre, on le monte et on repart avec votre ancien sommier, gratuitement.",
     ],
     caracteristiques: ["Fabrication française", "Montage compris"],
-    tailles: [{ dimensions: "90 × 190", prix: null }, { dimensions: "140 × 190", prix: null }, { dimensions: "160 × 200", prix: null }],
+    tailles: [
+      { dimensions: "90 × 190", prix: null },
+      { dimensions: "140 × 190", prix: null },
+      { dimensions: "160 × 200", prix: null },
+    ],
   },
   {
     slug: "surmatelas-royal-palace",
     rayon: "accessoires-literie",
     nom: "Surmatelas Royal Palace grand confort",
+    court: "7 cm de mémoire de forme",
     accroche: "7 cm de mémoire de forme pour transformer votre lit.",
     description: [
       "Le surmatelas Royal Palace ajoute 7 cm de mémoire de forme sur votre matelas : il épouse le corps, soulage les épaules et les hanches et redonne un grand confort à un matelas trop ferme.",
@@ -232,16 +270,20 @@ export const PRODUITS: Produit[] = [
       "4 attaches",
     ],
     // ⚠️ Prix relevé sur la fiche envoyée par William (890 €) : taille correspondante à confirmer.
-    tailles: [{ dimensions: "140 × 190", prix: 890 }, { dimensions: "160 × 200", prix: null }],
+    tailles: [
+      { dimensions: "140 × 190", prix: 890 },
+      { dimensions: "160 × 200", prix: null },
+    ],
     photo: "/photos/surmatelas-grand-confort-nantes.webp",
   },
   {
     slug: "oreiller-confort",
     rayon: "oreillers-couettes",
     nom: "Oreiller confort",
+    court: "La nuque bien soutenue",
     accroche: "La nuque bien soutenue, la tête bien posée.",
     description: [
-      "Un oreiller confortable qui garde la tête et la nuque dans l'axe du dos. À ajouter à votre commande de matelas ou à commander seul.",
+      "Un oreiller confortable qui garde la tête et la nuque dans l'axe du dos. À ajouter à votre commande de matelas. Pour des oreillers seuls, appelez-nous.",
     ],
     caracteristiques: ["Soutien de la nuque", "Confort moelleux"],
     tailles: [{ dimensions: "60 × 60", prix: null }],
@@ -250,6 +292,7 @@ export const PRODUITS: Produit[] = [
     slug: "fauteuil-relax-paris",
     rayon: "fauteuils-releveurs",
     nom: "Fauteuil relax releveur Paris",
+    court: "Vous aide à vous lever, 1 moteur",
     accroche: "Relax électrique, 1 moteur, encombrement réduit.",
     description: [
       "Le fauteuil Paris s'incline d'une simple pression sur la télécommande, avec repose-pieds intégré, pour se détendre ou faire la sieste. Son format compact trouve sa place même dans un petit salon.",
@@ -266,7 +309,10 @@ export const PRODUITS: Produit[] = [
       "Norme européenne",
       "Garantie 2 ans",
     ],
-    tailles: [{ dimensions: "Beige ou gris", prix: 1590 }],
+    tailles: [
+      { dimensions: "Beige", prix: 1590 },
+      { dimensions: "Gris", prix: 1590 },
+    ],
     garantieAns: 2,
     photo: "/photos/fauteuil-releveur-electrique-paris-01.webp",
     galerie: [
@@ -285,6 +331,7 @@ export const PRODUITS: Produit[] = [
     slug: "fauteuil-relax-bordeaux",
     rayon: "fauteuils-releveurs",
     nom: "Fauteuil relax releveur Bordeaux",
+    court: "Vous aide à vous lever, 2 moteurs",
     accroche: "2 moteurs : dossier et repose-pieds réglés séparément.",
     description: [
       "Le fauteuil Bordeaux a deux moteurs : on règle le dossier et le repose-pieds chacun de son côté, pour trouver exactement la bonne position. La fonction releveur aide à se lever et à s'asseoir sans effort.",
@@ -301,7 +348,10 @@ export const PRODUITS: Produit[] = [
       "Norme européenne",
       "Garantie 2 ans",
     ],
-    tailles: [{ dimensions: "Beige ou gris", prix: 1990 }],
+    tailles: [
+      { dimensions: "Gris", prix: 1990 },
+      { dimensions: "Beige", prix: 1990 },
+    ],
     garantieAns: 2,
     photo: "/photos/fauteuil-releveur-electrique-bordeaux-01.webp",
     galerie: [

@@ -19,9 +19,20 @@ export default function FormulaireCommande() {
       <input type="hidden" name="type" value="commande" />
       <label>
         Produit
-        <select name="produit" value={produit} onChange={(e) => { setProduit(e.target.value); setTaille(""); }}>
+        <select
+          name="produit"
+          value={produit}
+          onChange={(e) => {
+            setProduit(e.target.value);
+            setTaille("");
+          }}
+        >
           <option value="">Je ne sais pas encore, j'ai besoin de conseils</option>
-          {PRODUITS.map((x) => <option key={x.slug} value={x.slug}>{x.nom}</option>)}
+          {PRODUITS.map((x) => (
+            <option key={x.slug} value={x.slug}>
+              {x.nom}
+            </option>
+          ))}
         </select>
       </label>
       {p && (
@@ -29,16 +40,38 @@ export default function FormulaireCommande() {
           Taille
           <select name="taille" value={taille} onChange={(e) => setTaille(e.target.value)} required>
             <option value="">Choisir une taille</option>
-            {p.tailles.map((t) => <option key={t.dimensions} value={t.dimensions}>{t.dimensions} cm</option>)}
+            {p.tailles.map((t) => (
+              <option key={t.dimensions} value={t.dimensions}>
+                {t.dimensions} cm
+              </option>
+            ))}
           </select>
         </label>
       )}
-      <label>Nom<input name="nom" autoComplete="name" required /></label>
-      <label>Téléphone<input name="telephone" type="tel" autoComplete="tel" required /></label>
-      <label>E-mail (pour recevoir la confirmation)<input name="email" type="email" autoComplete="email" /></label>
-      <label>Adresse de livraison<input name="adresse" autoComplete="street-address" required /></label>
-      <label>Code postal<input name="cp" inputMode="numeric" pattern="[0-9]{5}" autoComplete="postal-code" required /></label>
-      <label>Ville<input name="ville" autoComplete="address-level2" required /></label>
+      <label>
+        Nom
+        <input name="nom" autoComplete="name" required />
+      </label>
+      <label>
+        Téléphone
+        <input name="telephone" type="tel" autoComplete="tel" required />
+      </label>
+      <label>
+        E-mail (pour recevoir la confirmation)
+        <input name="email" type="email" autoComplete="email" />
+      </label>
+      <label>
+        Adresse de livraison
+        <input name="adresse" autoComplete="street-address" required />
+      </label>
+      <label>
+        Code postal
+        <input name="cp" inputMode="numeric" pattern="[0-9]{5}" autoComplete="postal-code" required />
+      </label>
+      <label>
+        Ville
+        <input name="ville" autoComplete="address-level2" required />
+      </label>
       <label>
         Reprise de l'ancienne literie
         <select name="reprise" defaultValue="oui">
@@ -46,8 +79,13 @@ export default function FormulaireCommande() {
           <option value="non">Non merci</option>
         </select>
       </label>
-      <label>Précisions (étage, ascenseur, jours qui vous arrangent…)<textarea name="message" rows={4} /></label>
-      <button type="submit" className="bouton">Envoyer ma commande</button>
+      <label>
+        Précisions (étage, ascenseur, jours qui vous arrangent…)
+        <textarea name="message" rows={4} />
+      </label>
+      <button type="submit" className="bouton">
+        Envoyer ma commande
+      </button>
       <p className="mention">
         On vous rappelle rapidement pour confirmer votre commande, le paiement et le jour de livraison. Livraison gratuite à 100 km autour de Nantes.
       </p>

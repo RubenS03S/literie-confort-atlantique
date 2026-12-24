@@ -10,6 +10,7 @@ export const SITE = {
   // Le client ne veut pas son nom sur le site : il apparaît seulement dans les mentions légales et les CGV (obligatoire).
   prenom: "William",
   raisonSociale: "William Chasagrande (entrepreneur individuel)",
+  responsable: "William Chasagrande", // directeur de la publication : son nom est obligatoire dans les mentions légales
   siren: "434 323 168",
   siret: "43432316800048",
   tvaNonApplicable: true, // TVA non applicable, art. 293 B du CGI
@@ -37,8 +38,11 @@ export const SITE = {
     id: process.env.NEXT_PUBLIC_ADS_ID || "",
     commande: process.env.NEXT_PUBLIC_ADS_COMMANDE || "",
   },
-  // ⚠️ Médiateur de la consommation : obligatoire pour vendre aux particuliers. À choisir avec William.
-  mediateur: "",
+  // ⚠️ Les quatre informations qui manquent pour ouvrir. Vides, elles s'affichent en jaune (« À compléter ») sur les pages légales.
+  mediateur: "", // médiateur de la consommation : nom, adresse et site. Obligatoire pour vendre aux particuliers.
+  immatriculation: "", // par exemple "RCS Nantes 434 323 168" : c'est écrit sur l'extrait d'immatriculation
+  retours: "", // qui paie le retour quand le client change d'avis, et combien. Exemple : "La reprise est gratuite."
+  repMeubles: "", // identifiant unique « éléments d'ameublement » (éco-participation), donné par l'éco-organisme ou le fournisseur
 };
 
 // Les 3 engagements de William, repris partout sur le site.

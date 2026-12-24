@@ -17,10 +17,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u("/reprise-ancienne-literie"),
     u("/garanties-satisfait-ou-rembourse"),
     u("/zone-de-livraison"),
-    u("/commander"),
+    u("/composer-mon-lit"),
     u("/contact"),
     u("/conditions-generales-de-vente"),
     u("/mentions-legales"),
     u("/confidentialite"),
+    u("/cookies"),
+    u("/garantie-legale"),
+    u("/retractation"),
   ];
 }

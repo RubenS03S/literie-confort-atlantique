@@ -1,0 +1,19 @@
+# Avant d'ouvrir la boutique
+
+Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles sont vides, elles s'affichent en jaune sur les pages légales, et `npm run controle` les rappelle.
+
+- [ ] `immatriculation` : le numéro et la ville du registre, écrits sur l'extrait d'immatriculation.
+- [ ] `mediateur` : le nom, l'adresse et le site du médiateur de la consommation. Obligatoire pour vendre à des particuliers.
+- [ ] `retours` : qui paie le retour quand un client change d'avis, et combien.
+- [ ] `repMeubles` : l'identifiant unique « éléments d'ameublement », donné par l'éco-organisme ou le fournisseur.
+- [ ] Le prix de chaque produit, par taille (`data/catalogue.ts`). Sans prix, la case dit « Prix sur demande » et le bouton « Demander le prix ».
+- [ ] L'éco-participation de chaque produit : champ `eco` à côté du prix, elle s'affiche alors toute seule.
+- [ ] Le paiement par carte : clé myPOS dans Cloudflare, puis `paiementEnLigne: true` (`docs/achat.md`).
+- [ ] Google Analytics et Google Ads : variables `NEXT_PUBLIC_GA_ID` et `NEXT_PUBLIC_ADS_ID`. Dès qu'elles sont remplies, le bandeau des cookies apparaît. Sans elles, il n'y a rien à demander : il reste caché.
+- [ ] Les conditions de vente relues par un professionnel du droit. Le texte est complet, mais ce n'est pas un avis d'avocat.
+- [ ] La garantie de 2 à 5 ans des matelas : si c'est le fabricant qui la donne, sans supplément et sur tout le matelas, le label européen GARAN doit être affiché à côté du produit depuis le 27 septembre 2026. Demander au fournisseur.
+- [ ] La notice européenne (`public/legal/`) : elle vient de la page officielle de l'Union européenne. La version vectorielle se télécharge sur commission.europa.eu, « EU notice and label product guarantees ».
+- [ ] Une commande d'essai à 1 € avec une vraie carte, puis son remboursement.
+
+## Images fabriquées par ordinateur, à remplacer dès qu'il y a une vraie photo
+Le sommier, le surmatelas et l'oreiller des cases ; les lits dans la chambre bleue ; le camion, l'escalier et la chambre de la page Livraison. Les deux matelas et les deux fauteuils des cases sont de vraies photos.

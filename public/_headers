@@ -4,7 +4,28 @@ https://:project.pages.dev/*
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
 
-/photos/*
-  Cache-Control: public, max-age=31536000, immutable
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+/photos/*
+  Cache-Control: public, max-age=604800
+/produits/*
+  Cache-Control: public, max-age=604800
+/rayons/*
+  Cache-Control: public, max-age=604800
+/accueil/*
+  Cache-Control: public, max-age=604800
+/guides/*
+  Cache-Control: public, max-age=604800
+/villes/*
+  Cache-Control: public, max-age=604800
+/lit-net/*
+  Cache-Control: public, max-age=604800
+/legal/*
+  Cache-Control: public, max-age=604800
+/bon/*
+  Cache-Control: public, max-age=604800
+/gestion
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/suivi
+  Cache-Control: no-store

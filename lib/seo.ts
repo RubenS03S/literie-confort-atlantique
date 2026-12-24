@@ -9,12 +9,20 @@ export function meta(o: { title: string; description: string; path: string; imag
   if (title.length > 62) title = title.replace(/ \| Literie Confort Atlantique$/, "");
   let description = o.description;
   if (description.length > 158) description = description.slice(0, 155).replace(/[ ,;:.]+[^ ]*$/, "") + "…";
-  const image = SITE.url + (o.image || "/logo.png");
+  const image = SITE.url + (o.image || "/partage.jpg");
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: SITE.nom, locale: "fr_FR", type: "website", images: [{ url: image }] },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: SITE.nom,
+      locale: "fr_FR",
+      type: "website",
+      images: [o.image ? { url: image } : { url: image, width: 1200, height: 630 }],
+    },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }

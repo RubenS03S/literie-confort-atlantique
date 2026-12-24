@@ -1,0 +1,26 @@
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 14px 16px 22px;
+  background: #fff3cf;
+  font-size: 0.875rem;
+}
+.demo b {
+  flex: 1 0 100%;
+  font-weight: 600;
+}
+.demo button {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.demo-note {
+  margin: 0;
+  padding: 10px 16px;
+  background: #fff3cf;
+  font-size: 0.9rem;
+}

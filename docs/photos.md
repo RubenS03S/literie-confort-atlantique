@@ -1,18 +1,15 @@
-# Photos du site (public/photos/)
+# Les images
 
-Source : fiche Google de Dycaflex (fournisseur de William, accord pour reprendre ses photos) et fiches des fauteuils sur la-fabrique-a-matelas.fr (mêmes photos fournisseur).
-Toutes en WebP, 1600 px de large maximum, renommées pour le référencement.
+| Dossier | Ce que c'est |
+| --- | --- |
+| `public/produits/` | Les photos des cases et des fiches. Les matelas : vraies photos du fournisseur, sans fond. Le sommier, le surmatelas et l'oreiller : images calculées. |
+| `public/produits/m/` et `public/photos/m/` | Les mêmes en petit, pour les téléphones. |
+| `public/photos/` | Les photos d'origine du fournisseur : dix par fauteuil, les matelas, le surmatelas. Trois ne servent pas encore : la chambre, le matelas livré, le matelas vu de près. |
+| `public/photos/detoure/` | Deux matelas et deux fauteuils sans leur fond, prêts pour une nouvelle mise en page. Pas utilisés pour l'instant. |
+| `public/rayons/` | Les petites photos du menu et de la rangée des catégories. |
+| `public/accueil/` | Le haut de l'accueil (téléphone, ordinateur), les trois tailles de lit, la case « Le lit complet ». |
+| `public/guides/` | Une image par guide. |
+| `public/villes/` | Le matelas en forme de chaque commune. |
+| `public/lit-net/` | Les calques du lit de la page « Le lit complet ». Ne pas y toucher. |
 
-| Fichier | Usage |
-|---|---|
-| chambre-literie-confort-atlantique-nantes.webp | Grande photo de l'accueil (chambre déco) |
-| matelas-mousse-21-cm-nantes.webp | Produit « Matelas mousse 21 cm » |
-| matelas-latex-mal-de-dos-nantes.webp | Produit « Matelas latex spécial mal de dos » (à confirmer par William) |
-| matelas-140x190-livre-nantes.webp | Rayon Matelas, page /matelas-140x190 |
-| matelas-haut-de-gamme-fabrication-francaise.webp | Rayon Matelas, page garanties / fabriqué en France |
-| surmatelas-grand-confort-nantes.webp | Produit « Surmatelas Royal Palace », page /surmatelas |
-| sommier-relevable-electrique-nantes.webp | Rayon Sommiers (si William vend le sommier électrique) |
-| fauteuil-releveur-electrique-paris-01 à 10.webp | Produit « Fauteuil relax releveur Paris » (01 = photo principale) |
-| fauteuil-releveur-electrique-bordeaux-01 à 10.webp | Produit « Fauteuil relax releveur Bordeaux » (01 = photo principale) |
-
-Non reprises : la façade de l'entrepôt Dycaflex, le logo Dycaflex, la capture de vidéo, le matelas roulé (marque visible).
+Pour changer une photo de produit : remplacer les deux fichiers (grand et petit) en gardant le même nom. La liste est dans `data/images.ts`.

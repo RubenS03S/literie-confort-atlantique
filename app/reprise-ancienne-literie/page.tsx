@@ -1,5 +1,5 @@
+import PageService from "@/components/PageService";
 import { meta } from "@/lib/seo";
-import { FilAriane, Faq, Appel } from "@/components/ui";
 
 export const metadata = meta({
   title: "Reprise de votre ancien matelas à Nantes | Literie Confort Atlantique",
@@ -15,18 +15,20 @@ const FAQ = [
 
 export default function Reprise() {
   return (
-    <>
-      <FilAriane items={[{ nom: "Reprise de l'ancienne literie", url: "/reprise-ancienne-literie" }]} />
-      <header className="entete-page">
-        <h1>Reprise de votre ancien matelas et sommier, gratuite</h1>
-        <p className="intro">Se débarrasser d'un vieux matelas, c'est souvent la vraie corvée. On s'en occupe le jour de la livraison.</p>
-      </header>
-      <section className="texte">
-        <h2>Comment ça marche ?</h2>
-        <p>Au moment de commander, dites-nous ce qu'il faut reprendre. Le jour de la livraison, on installe votre nouvelle literie et on repart avec l'ancienne. Pas de déchetterie, pas de voiture à charger.</p>
-      </section>
-      <Faq faq={FAQ} />
-      <Appel />
-    </>
+    <PageService
+      nom="Reprise de l'ancienne literie"
+      lien="/reprise-ancienne-literie"
+      titre="Reprise de votre ancien matelas et sommier, gratuite"
+      intro="Se débarrasser d'un vieux matelas, c'est souvent la vraie corvée. On s'en occupe le jour de la livraison."
+      etapes={[
+        { titre: "Vous nous le dites en commandant", texte: "Une case à toucher pendant la commande : « Vous l'emportez »." },
+        { titre: "On installe la nouvelle", texte: "On monte votre literie neuve dans la chambre, à la place de l'ancienne." },
+        {
+          titre: "On repart avec l'ancienne",
+          texte: "Pas de déchetterie, pas de voiture à charger. Elle part dans la filière de collecte des meubles usagés.",
+        },
+      ]}
+      faq={FAQ}
+    />
   );
 }

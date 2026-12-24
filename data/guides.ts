@@ -16,8 +16,7 @@ export type Guide = {
   horsMenu?: boolean;
 };
 
-const LIVRAISON =
-  "Livré et installé gratuitement chez vous, partout à 100 km autour de Nantes, avec reprise de votre ancienne literie.";
+const LIVRAISON = "Livré et installé gratuitement chez vous, partout à 100 km autour de Nantes, avec reprise de votre ancienne literie.";
 
 export const GUIDES: Guide[] = [
   {
@@ -26,8 +25,7 @@ export const GUIDES: Guide[] = [
     rayon: "matelas",
     motCle: "matelas mémoire de forme",
     metaTitle: "Matelas mémoire de forme à Nantes, livré et installé | Literie Confort Atlantique",
-    metaDesc:
-      "Matelas à mémoire de forme : soulage les points de pression, idéal pour dormir sur le côté. " + LIVRAISON,
+    metaDesc: "Matelas à mémoire de forme : soulage les points de pression, idéal pour dormir sur le côté. " + LIVRAISON,
     h1: "Matelas mémoire de forme, livré et installé à Nantes",
     intro:
       "La mémoire de forme épouse votre corps et répartit votre poids. Les épaules et les hanches s'enfoncent juste ce qu'il faut, le dos reste droit. " +
@@ -52,7 +50,10 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
-      { q: "Un matelas mémoire de forme est-il bon pour le dos ?", a: "Il soulage bien les points de pression et garde la colonne alignée quand on dort sur le côté. Si vous dormez sur le ventre, un soutien plus ferme est souvent préférable : on vous conseille au téléphone." },
+      {
+        q: "Un matelas mémoire de forme est-il bon pour le dos ?",
+        a: "Il soulage bien les points de pression et garde la colonne alignée quand on dort sur le côté. Si vous dormez sur le ventre, un soutien plus ferme est souvent préférable : on vous conseille au téléphone.",
+      },
       { q: "Combien de temps dure un matelas mémoire de forme ?", a: "Comptez 8 à 10 ans pour un bon modèle, selon la densité de la mousse." },
     ],
   },
@@ -64,8 +65,7 @@ export const GUIDES: Guide[] = [
     metaTitle: "Matelas latex à Nantes, livré et installé gratuitement | Literie Confort Atlantique",
     metaDesc: "Matelas en latex : souple, aéré et durable. " + LIVRAISON,
     h1: "Matelas en latex, livré et installé à Nantes",
-    intro:
-      "Le latex est une matière souple et élastique : il reprend sa forme tout de suite, laisse passer l'air et dure longtemps. " + LIVRAISON,
+    intro: "Le latex est une matière souple et élastique : il reprend sa forme tout de suite, laisse passer l'air et dure longtemps. " + LIVRAISON,
     sections: [
       {
         h2: "Les points forts du latex",
@@ -82,7 +82,10 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
-      { q: "Le latex convient-il aux allergiques ?", a: "Le latex résiste bien aux acariens. Les personnes allergiques au latex doivent par contre l'éviter : dites-le-nous, on vous oriente vers un autre modèle." },
+      {
+        q: "Le latex convient-il aux allergiques ?",
+        a: "Le latex résiste bien aux acariens. Les personnes allergiques au latex doivent par contre l'éviter : dites-le-nous, on vous oriente vers un autre modèle.",
+      },
     ],
   },
   {
@@ -111,9 +114,7 @@ export const GUIDES: Guide[] = [
         ],
       },
     ],
-    faq: [
-      { q: "Un matelas à ressorts est-il bruyant ?", a: "Non : avec des ressorts ensachés, chaque ressort est isolé dans sa poche, il ne grince pas." },
-    ],
+    faq: [{ q: "Un matelas à ressorts est-il bruyant ?", a: "Non : avec des ressorts ensachés, chaque ressort est isolé dans sa poche, il ne grince pas." }],
   },
   {
     slug: "matelas-mal-de-dos",
@@ -121,8 +122,7 @@ export const GUIDES: Guide[] = [
     rayon: "matelas",
     motCle: "matelas mal de dos",
     metaTitle: "Matelas pour le mal de dos à Nantes : latex, livré et installé | Literie Confort Atlantique",
-    metaDesc:
-      "Mal au dos le matin ? Notre matelas latex spécial mal de dos, fabriqué en France. " + LIVRAISON,
+    metaDesc: "Mal au dos le matin ? Notre matelas latex spécial mal de dos, fabriqué en France. " + LIVRAISON,
     h1: "Matelas pour le mal de dos, livré et installé à Nantes",
     intro:
       "Se réveiller avec mal au dos, c'est souvent le signe d'un matelas fatigué ou mal adapté. Notre matelas latex spécial mal de dos garde la colonne droite et soulage les points de pression. " +
@@ -143,8 +143,14 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
-      { q: "Mousse ou latex pour le mal de dos ?", a: "Les deux peuvent convenir. Le latex est plus souple et plus durable, la mousse haute densité plus ferme et moins chère. Appelez-nous, on vous conseille selon votre poids et votre façon de dormir." },
-      { q: "Combien de temps pour s'habituer à un nouveau matelas ?", a: "Comptez deux à trois semaines : le corps doit perdre les habitudes prises sur l'ancien matelas." },
+      {
+        q: "Mousse ou latex pour le mal de dos ?",
+        a: "Les deux peuvent convenir. Le latex est plus souple et plus durable, la mousse haute densité plus ferme et moins chère. Appelez-nous, on vous conseille selon votre poids et votre façon de dormir.",
+      },
+      {
+        q: "Combien de temps pour s'habituer à un nouveau matelas ?",
+        a: "Comptez deux à trois semaines : le corps doit perdre les habitudes prises sur l'ancien matelas.",
+      },
     ],
   },
   {
@@ -171,7 +177,10 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
-      { q: "Surmatelas ou nouveau matelas ?", a: "Si votre matelas est en bon état mais trop ferme, le surmatelas suffit. S'il est creusé ou a plus de 10 ans, changez le matelas." },
+      {
+        q: "Surmatelas ou nouveau matelas ?",
+        a: "Si votre matelas est en bon état mais trop ferme, le surmatelas suffit. S'il est creusé ou a plus de 10 ans, changez le matelas.",
+      },
     ],
   },
   {
@@ -182,8 +191,7 @@ export const GUIDES: Guide[] = [
     metaTitle: "Matelas 140x190 à Nantes, livré et installé gratuitement | Literie Confort Atlantique",
     metaDesc: "Matelas 140 × 190 cm, la taille deux places la plus courante. " + LIVRAISON,
     h1: "Matelas 140 × 190 cm, livré et installé à Nantes",
-    intro:
-      "Le 140 × 190 cm est la taille deux places la plus répandue en France : c'est souvent celle de votre lit actuel. " + LIVRAISON,
+    intro: "Le 140 × 190 cm est la taille deux places la plus répandue en France : c'est souvent celle de votre lit actuel. " + LIVRAISON,
     sections: [
       {
         h2: "Le 140 × 190 est-il assez grand pour deux ?",
@@ -199,7 +207,10 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
-      { q: "Un matelas 140 × 190 va-t-il sur un lit 140 × 200 ?", a: "Non, il manquera 10 cm. Mesurez l'intérieur de votre cadre de lit avant de commander, ou demandez-nous." },
+      {
+        q: "Un matelas 140 × 190 va-t-il sur un lit 140 × 200 ?",
+        a: "Non, il manquera 10 cm. Mesurez l'intérieur de votre cadre de lit avant de commander, ou demandez-nous.",
+      },
     ],
   },
   {
@@ -210,8 +221,7 @@ export const GUIDES: Guide[] = [
     metaTitle: "Matelas 160x200 et 180x200 à Nantes, livrés et installés | Literie Confort Atlantique",
     metaDesc: "Matelas 160 × 200 (queen size) et 180 × 200 (king size). " + LIVRAISON,
     h1: "Matelas 160 × 200 et 180 × 200 cm, livrés et installés à Nantes",
-    intro:
-      "Plus de place pour dormir à deux : le 160 × 200 (queen size) et le 180 × 200 (king size) sont de plus en plus choisis. " + LIVRAISON,
+    intro: "Plus de place pour dormir à deux : le 160 × 200 (queen size) et le 180 × 200 (king size) sont de plus en plus choisis. " + LIVRAISON,
     sections: [
       {
         h2: "160 ou 180 de large ?",
@@ -238,8 +248,7 @@ export const GUIDES: Guide[] = [
     metaTitle: "Matelas 90x190 une place à Nantes, livré et installé | Literie Confort Atlantique",
     metaDesc: "Matelas une place 90 × 190 cm pour chambre d'enfant, d'ado ou d'amis. " + LIVRAISON,
     h1: "Matelas une place 90 × 190 cm, livré et installé à Nantes",
-    intro:
-      "Le 90 × 190 cm est la taille une place standard : chambre d'enfant, d'ado, d'amis ou lit d'appoint. " + LIVRAISON,
+    intro: "Le 90 × 190 cm est la taille une place standard : chambre d'enfant, d'ado, d'amis ou lit d'appoint. " + LIVRAISON,
     sections: [
       {
         h2: "Quel matelas pour un enfant ou un ado ?",
@@ -252,9 +261,7 @@ export const GUIDES: Guide[] = [
         p: ["On livre plusieurs matelas en une seule fois, installés dans chaque chambre, et on reprend les anciens."],
       },
     ],
-    faq: [
-      { q: "Livrez-vous un seul matelas une place ?", a: "Oui, la livraison et l'installation sont gratuites, même pour un seul matelas." },
-    ],
+    faq: [{ q: "Livrez-vous un seul matelas une place ?", a: "Oui, la livraison et l'installation sont gratuites, même pour un seul matelas." }],
   },
   {
     slug: "sommier-tapissier",
@@ -291,9 +298,7 @@ export const GUIDES: Guide[] = [
     metaTitle: "Sommier coffre à Nantes, livré et installé gratuitement | Literie Confort Atlantique",
     metaDesc: "Sommier coffre avec rangement sous le lit, toutes tailles. " + LIVRAISON,
     h1: "Sommier coffre avec rangement, livré et installé à Nantes",
-    intro:
-      "Le sommier coffre se soulève pour ranger couettes, linge de lit et affaires de saison sous le lit. Parfait pour les petites chambres. " +
-      LIVRAISON,
+    intro: "Le sommier coffre se soulève pour ranger couettes, linge de lit et affaires de saison sous le lit. Parfait pour les petites chambres. " + LIVRAISON,
     sections: [
       {
         h2: "Comment ça marche ?",
@@ -302,9 +307,7 @@ export const GUIDES: Guide[] = [
         ],
       },
     ],
-    faq: [
-      { q: "Le montage est-il compliqué ?", a: "Pas pour vous : on monte le sommier coffre sur place et on vérifie l'ouverture avant de partir." },
-    ],
+    faq: [{ q: "Le montage est-il compliqué ?", a: "Pas pour vous : on monte le sommier coffre sur place et on vérifie l'ouverture avant de partir." }],
   },
   {
     slug: "ensemble-matelas-sommier",
@@ -314,8 +317,7 @@ export const GUIDES: Guide[] = [
     metaTitle: "Ensemble matelas et sommier à Nantes, livré et installé | Literie Confort Atlantique",
     metaDesc: "Ensemble matelas + sommier assortis, toutes tailles, au meilleur prix. " + LIVRAISON,
     h1: "Ensemble matelas et sommier, livré et installé à Nantes",
-    intro:
-      "Changer le matelas et le sommier en même temps, c'est la garantie d'un lit qui va ensemble et d'un matelas qui dure. " + LIVRAISON,
+    intro: "Changer le matelas et le sommier en même temps, c'est la garantie d'un lit qui va ensemble et d'un matelas qui dure. " + LIVRAISON,
     sections: [
       {
         h2: "Pourquoi changer les deux ?",
@@ -328,9 +330,7 @@ export const GUIDES: Guide[] = [
         p: ["On livre l'ensemble, on monte le sommier, on pose le matelas et on repart avec l'ancien lit. Vous n'avez rien à faire."],
       },
     ],
-    faq: [
-      { q: "Peut-on garder son cadre de lit ?", a: "Oui : dites-nous les dimensions intérieures du cadre, on vous propose un sommier qui s'y pose." },
-    ],
+    faq: [{ q: "Peut-on garder son cadre de lit ?", a: "Oui : dites-nous les dimensions intérieures du cadre, on vous propose un sommier qui s'y pose." }],
   },
   {
     slug: "comment-choisir-son-matelas",
@@ -338,8 +338,7 @@ export const GUIDES: Guide[] = [
     rayon: "guide",
     motCle: "comment choisir son matelas",
     metaTitle: "Comment choisir son matelas : le guide simple | Literie Confort Atlantique",
-    metaDesc:
-      "Fermeté, matière, taille, quand changer de matelas ou de sommier : le guide simple pour bien choisir, par un vendeur de literie à Nantes.",
+    metaDesc: "Fermeté, matière, taille, quand changer de matelas ou de sommier : le guide simple pour bien choisir, par un vendeur de literie à Nantes.",
     h1: "Comment choisir son matelas : le guide simple",
     intro:
       "Il n'existe pas de meilleur matelas pour tout le monde : il y a celui qui convient à votre corps et à votre façon de dormir. Voici les questions à se poser, sans jargon.",
@@ -368,14 +367,18 @@ export const GUIDES: Guide[] = [
       },
       {
         h2: "5. La bonne taille",
-        p: [
-          "Prenez un matelas 15 à 20 cm plus long que la personne la plus grande. À deux, le 160 × 200 donne autant de place à chacun qu'un lit une place.",
-        ],
+        p: ["Prenez un matelas 15 à 20 cm plus long que la personne la plus grande. À deux, le 160 × 200 donne autant de place à chacun qu'un lit une place."],
       },
     ],
     faq: [
-      { q: "Ferme ou moelleux, que choisir pour le dos ?", a: "Ni trop dur ni trop mou : le dos doit rester droit. Un matelas trop ferme crée des points de pression, un matelas trop mou laisse le bassin s'enfoncer." },
-      { q: "Pouvez-vous me conseiller par téléphone ?", a: "Oui, c'est ce qu'on fait tous les jours : quelques questions sur votre sommeil et on vous oriente vers le bon modèle, livré et installé gratuitement autour de Nantes." },
+      {
+        q: "Ferme ou moelleux, que choisir pour le dos ?",
+        a: "Ni trop dur ni trop mou : le dos doit rester droit. Un matelas trop ferme crée des points de pression, un matelas trop mou laisse le bassin s'enfoncer.",
+      },
+      {
+        q: "Pouvez-vous me conseiller par téléphone ?",
+        a: "Oui, c'est ce qu'on fait tous les jours : quelques questions sur votre sommeil et on vous oriente vers le bon modèle, livré et installé gratuitement autour de Nantes.",
+      },
     ],
   },
   {
@@ -407,7 +410,10 @@ export const GUIDES: Guide[] = [
     ],
     faq: [
       { q: "Les matelas en déstockage sont-ils neufs ?", a: "Oui, ce sont des articles neufs : fins de séries ou dernières pièces." },
-      { q: "La livraison est-elle aussi gratuite en déstockage ?", a: "Oui, livraison, installation et reprise de l'ancienne literie sont gratuites, comme pour tout le reste." },
+      {
+        q: "La livraison est-elle aussi gratuite en déstockage ?",
+        a: "Oui, livraison, installation et reprise de l'ancienne literie sont gratuites, comme pour tout le reste.",
+      },
     ],
   },
 ];

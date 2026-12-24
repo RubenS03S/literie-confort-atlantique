@@ -1,0 +1,301 @@
+"use client";
+// Panier : gardé dans le navigateur du client (localStorage), tiroir latéral, vente complémentaire.
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { ShoppingBag, X, Minus, Plus, Check } from "@phosphor-icons/react/dist/ssr";
+import { PRODUITS, euros } from "@/data/catalogue";
+import { VUES } from "@/data/images";
+import { trouver, taille, enCm, oreillersSeuls } from "@/lib/boutique";
+import { SITE } from "@/data/site";
+import { fr } from "@/lib/typo";
+import Eco from "./Eco";
+
+export type Ligne = { slug: string; dim: string; qte: number };
+type Ctx = {
+  lignes: Ligne[];
+  total: number;
+  nombre: number;
+  ouvert: boolean;
+  ouvrir: (v: boolean) => void;
+  ajouter: (l: Ligne[], photo?: string) => void;
+  photo: string | null; // la photo du lit composé
+  changer: (slug: string, dim: string, qte: number) => void;
+  vider: () => void;
+};
+const PanierCtx = createContext<Ctx | null>(null);
+export const usePanier = () => {
+  const c = useContext(PanierCtx);
+  if (!c) throw new Error("usePanier doit être utilisé dans <PanierFournisseur>");
+  return c;
+};
+const CLE = "lca-panier";
+const prixLigne = (l: Ligne) => {
+  const p = trouver(l.slug);
+  return (p && taille(p, l.dim)?.prix) || 0;
+};
+
+export function PanierFournisseur({ children }: { children: React.ReactNode }) {
+  const [lignes, setLignes] = useState<Ligne[]>([]);
+  const [pret, setPret] = useState(false);
+  const [ouvert, ouvrir] = useState(false);
+  const [photo, setPhoto] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      setPhoto(sessionStorage.getItem("lca-photo"));
+    } catch {
+      /* pas grave */
+    }
+  }, []);
+  useEffect(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem(CLE) || "[]");
+      if (Array.isArray(v)) setLignes(v.filter((l) => l && l.qte > 0 && prixLigne(l) > 0));
+    } catch {
+      /* navigation privée : panier en mémoire seulement */
+    }
+    setPret(true);
+  }, []);
+  useEffect(() => {
+    if (pret)
+      try {
+        localStorage.setItem(CLE, JSON.stringify(lignes));
+      } catch {
+        /* idem */
+      }
+  }, [lignes, pret]);
+  useEffect(() => {
+    if (pret && !lignes.length) {
+      setPhoto(null);
+      try {
+        sessionStorage.removeItem("lca-photo");
+      } catch {
+        /* pas grave */
+      }
+    }
+  }, [lignes, pret]); // panier vidé : la photo du lit s'en va avec
+
+  const valeur = useMemo<Ctx>(
+    () => ({
+      lignes,
+      ouvert,
+      ouvrir,
+      photo,
+      nombre: lignes.reduce((n, l) => n + l.qte, 0),
+      total: lignes.reduce((n, l) => n + l.qte * prixLigne(l), 0),
+      ajouter: (nouv, ph) => {
+        if (ph) {
+          setPhoto(ph);
+          try {
+            sessionStorage.setItem("lca-photo", ph);
+          } catch {
+            /* pas grave */
+          }
+        }
+        setLignes((av) => {
+          const s = av.map((l) => ({ ...l }));
+          for (const n of nouv) {
+            if (!prixLigne(n)) continue;
+            const e = s.find((l) => l.slug === n.slug && l.dim === n.dim);
+            if (e) e.qte = Math.min(9, e.qte + n.qte);
+            else s.push({ ...n });
+          }
+          return s;
+        });
+        ouvrir(true);
+      },
+      changer: (slug, dim, qte) =>
+        setLignes((av) => av.map((l) => (l.slug === slug && l.dim === dim ? { ...l, qte: Math.min(9, qte) } : l)).filter((l) => l.qte > 0)),
+      vider: () => {
+        try {
+          localStorage.setItem(CLE, "[]"); // tout de suite : la page change juste après
+        } catch {
+          /* navigation privée */
+        }
+        setLignes([]);
+      },
+    }),
+    [lignes, ouvert, photo],
+  );
+  return (
+    <PanierCtx.Provider value={valeur}>
+      {children}
+      <TiroirPanier />
+    </PanierCtx.Provider>
+  );
+}
+
+export function BoutonPanier() {
+  const { nombre, ouvrir } = usePanier();
+  return (
+    <button type="button" className="b-panier" onClick={() => ouvrir(true)} aria-haspopup="dialog">
+      <ShoppingBag size={24} aria-hidden />
+      <span className="b-panier-txt">Panier</span>
+      {nombre > 0 && (
+        <span className="b-panier-n">
+          {nombre}
+          <span className="visually-hidden"> article{nombre > 1 ? "s" : ""}</span>
+        </span>
+      )}
+    </button>
+  );
+}
+
+export function LignesPanier({ modifiable = true }: { modifiable?: boolean }) {
+  const { lignes, changer } = usePanier();
+  return (
+    <ul className="pan-lignes">
+      {lignes.map((l) => {
+        const p = trouver(l.slug)!,
+          vues = VUES[l.slug] || [],
+          v = vues.find((x) => x.couleur === l.dim) || vues[0];
+        return (
+          <li key={l.slug + l.dim}>
+            <span className={"pan-img" + (v?.fond ? " fond" : "")}>{v && <img src={v.petite || v.src} alt="" width={84} height={64} />}</span>
+            <div>
+              <strong>{p.nom}</strong>
+              <span className="petit">
+                {enCm(l.dim)}
+                {!modifiable && ` × ${l.qte}`}
+              </span>
+              {modifiable && (
+                <div className="qte">
+                  <button
+                    type="button"
+                    onClick={() => changer(l.slug, l.dim, l.qte - 1)}
+                    aria-label={l.qte === 1 ? `Retirer ${p.nom}` : `Un ${p.nom} de moins`}
+                  >
+                    <Minus size={16} aria-hidden />
+                  </button>
+                  <span aria-live="polite">{l.qte}</span>
+                  <button type="button" onClick={() => changer(l.slug, l.dim, l.qte + 1)} disabled={l.qte >= 9} aria-label={`Un ${p.nom} de plus`}>
+                    <Plus size={16} aria-hidden />
+                  </button>
+                </div>
+              )}
+            </div>
+            <span className="pan-prix">{euros(prixLigne(l) * l.qte)}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function Recap() {
+  const { total, lignes } = usePanier(),
+    eco = lignes.reduce((n, l) => {
+      const p = trouver(l.slug);
+      return n + l.qte * ((p && taille(p, l.dim)?.eco) || 0);
+    }, 0);
+  return (
+    <dl className="recap">
+      {["Livraison à 100 km de Nantes", "Montage et installation", "Reprise de l'ancienne literie"].map((t) => (
+        <div key={t}>
+          <dt>{t}</dt>
+          <dd>0 €</dd>
+        </div>
+      ))}
+      <div className="recap-total">
+        <dt>Total TTC</dt>
+        <dd>
+          {euros(total)}
+          <Eco n={eco} />
+        </dd>
+      </div>
+    </dl>
+  );
+}
+
+function TiroirPanier() {
+  const { lignes, ouvert, ouvrir, ajouter, photo } = usePanier();
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (ouvert && !d.open) d.showModal();
+    if (!ouvert && d.open) d.close();
+  }, [ouvert]);
+  // Idée d'ajout : le premier produit vendu à l'unité, pas encore dans le panier, qui va avec un lit.
+  const lit = lignes.some((l) => ["matelas", "sommiers"].includes(trouver(l.slug)!.rayon));
+  const idee = lit ? PRODUITS.find((p) => p.rayon === "oreillers-couettes" && p.tailles[0].prix && !lignes.some((l) => l.slug === p.slug)) : undefined;
+  return (
+    <dialog
+      ref={ref}
+      className="tiroir"
+      aria-labelledby="tiroir-titre"
+      onClose={() => ouvrir(false)}
+      onClick={(e) => e.target === ref.current && ouvrir(false)}
+    >
+      <div className="tiroir-in">
+        <header>
+          <h2 id="tiroir-titre">Votre panier</h2>
+          <button type="button" className="rond" onClick={() => ouvrir(false)} aria-label="Fermer le panier">
+            <X size={22} aria-hidden />
+          </button>
+        </header>
+        {lignes.length === 0 ? (
+          <div className="pan-vide">
+            <p>Votre panier est vide.</p>
+            <Link href="/matelas" className="bouton" onClick={() => ouvrir(false)}>
+              Voir les matelas
+            </Link>
+          </div>
+        ) : (
+          <>
+            <div className="tiroir-corps">
+              {lit && photo && <img className="pan-photo" src={photo} alt="Le lit que vous avez composé" width={360} height={240} />}
+              <LignesPanier />
+              {idee && (
+                <div className="pan-idee">
+                  <p>
+                    <strong>On vous livre aussi l'oreiller ?</strong>
+                    <br />
+                    {fr(`${idee.nom}, ${enCm(idee.tailles[0].dimensions)}, ${euros(idee.tailles[0].prix!)}. Même livraison.`)}
+                  </p>
+                  <button type="button" className="bouton bouton-ligne" onClick={() => ajouter([{ slug: idee.slug, dim: idee.tailles[0].dimensions, qte: 1 }])}>
+                    Ajouter
+                  </button>
+                </div>
+              )}
+            </div>
+            <footer>
+              {oreillersSeuls(lignes) ? (
+                <OreillersSeuls />
+              ) : (
+                <>
+                  <Recap />
+                  <Link href="/commander" className="bouton bouton-or large" onClick={() => ouvrir(false)}>
+                    Commander
+                  </Link>
+                  <p className="petit centre">
+                    <Check size={16} aria-hidden /> 14 jours pour changer d'avis après la livraison
+                  </p>
+                </>
+              )}
+            </footer>
+          </>
+        )}
+      </div>
+    </dialog>
+  );
+}
+
+/** Des oreillers sans literie : on les apporte avec une livraison, alors on s'appelle. */
+export function OreillersSeuls() {
+  const { ouvrir } = usePanier();
+  return (
+    <div className="pan-seul">
+      <p>
+        <strong>Les oreillers arrivent avec votre literie</strong>Pour des oreillers seuls, appelez-nous.
+      </p>
+      {SITE.telephone && (
+        <a className="bouton bouton-or large" href={`tel:${SITE.telephoneLien}`}>
+          Appeler le {SITE.telephone.replace(/ /g, "\u00a0")}
+        </a>
+      )}
+      <Link href="/matelas" className="bouton bouton-ligne large" onClick={() => ouvrir(false)}>
+        Voir les matelas
+      </Link>
+    </div>
+  );
+}
