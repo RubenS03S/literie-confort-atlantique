@@ -281,7 +281,9 @@ function Fiche({
 }) {
   const [jour, setJour] = useState(c.livraison?.jour || ""),
     [cr, setCr] = useState(c.livraison?.creneau || CRENEAUX[c.moments[0] === "soir" ? 3 : c.moments[0] === "après-midi" ? 2 : 0]),
-    dates = prochaines(c),
+    possibles = prochaines(c),
+    avant = possibles.filter((d) => d <= auPlusTard(c)), // jamais après les 30 jours promis, sauf si la commande est déjà en retard
+    dates = avant.length ? avant : possibles,
     [sur, setSur] = useState(false),
     clos = c.etat === "livree" || c.etat === "annulee";
   return (
@@ -324,7 +326,7 @@ function Fiche({
             ))}
           </ul>
           <dl className="ges-d">
-            {souhaits(c).map(([t, v]) => (
+            {souhaits(c, true).map(([t, v]) => (
               <div key={t}>
                 <dt>{t}</dt>
                 <dd>{v}</dd>

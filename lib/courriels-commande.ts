@@ -55,6 +55,7 @@ export function aLaMaison(c: Commande, env: Env, pj: Pj, quoi: "attente" | "recu
           articles(c) +
           `<table width="100%" cellpadding="0" cellspacing="0">${ligne("Numéro", c.n, true)}${ligne("Client", `${esc(c.nom)}<br><a href="tel:${esc(tel)}" style="color:${BLEU};">${esc(c.telephone)}</a>${c.email ? "<br>" + esc(c.email) : ""}`)}${ligne("Adresse", `${esc(c.adresse)}<br>${esc(c.cp)} ${esc(c.ville)}<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.adresse}, ${c.cp} ${c.ville}`)}" style="color:${BLEU};">Voir sur la carte</a>`)}${souhaits(
             c,
+            true,
           )
             .map(([a, b]) => ligne(a, esc(b)))
             .join("")}${ligne("À savoir", esc(c.detail || ""))}</table>` +

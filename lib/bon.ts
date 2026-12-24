@@ -100,26 +100,38 @@ export function disponible(c: { jours: string[]; moments: string[] }) {
     m = c.moments.length && c.moments.length < 3 ? liste(c.moments.map((x) => (x === "après-midi" ? "l'après-midi" : `le ${x}`))) : "";
   return m ? `${j}, ${m}` : j;
 }
-/** Les prochaines dates qui tombent un jour où le client est chez lui : la maison en choisit une avec lui, au téléphone. */
+/** Jour férié en France, le dimanche de Pâques calculé pour l'année. */
+export function ferie(iso: string) {
+  const [a, m, j] = iso.split("-").map(Number);
+  if (["1-1", "1-5", "8-5", "14-7", "15-8", "1-11", "11-11", "25-12"].includes(`${j}-${m}`)) return true;
+  const c = a % 19,
+    s = Math.floor(a / 100),
+    r = a % 100,
+    h = (19 * c + s - Math.floor(s / 4) - Math.floor((s - Math.floor((s + 8) / 25) + 1) / 3) + 15) % 30,
+    l = (32 + 2 * (s % 4) + 2 * Math.floor(r / 4) - h - (r % 4)) % 7,
+    n = h + l - 7 * Math.floor((c + 11 * h + 22 * l) / 451) + 114;
+  return [1, 39, 50].includes((Date.UTC(a, m - 1, j) - Date.UTC(a, Math.floor(n / 31) - 1, (n % 31) + 1)) / 864e5); // lundi de Pâques, Ascension, lundi de Pentecôte
+}
+/** Les prochaines dates qui tombent un jour où le client est chez lui, sans les jours fériés : la maison en choisit une avec lui, au téléphone. */
 export function prochaines(c: { jours: string[] }, nb = 6) {
   const r: string[] = [];
   for (let i = 1; r.length < nb && i < 60; i++) {
     const x = new Date(Date.now() + i * 864e5).toISOString().slice(0, 10),
       j = JOURS[paris(x).getUTCDay()];
-    if (SEMAINE.includes(j) && (!c.jours.length || c.jours.includes(j))) r.push(x);
+    if (SEMAINE.includes(j) && (!c.jours.length || c.jours.includes(j)) && !ferie(x)) r.push(x);
   }
   return r;
 }
 /** Au plus tard 30 jours après la commande (conditions de vente). */
 export const auPlusTard = (c: { le: string }) => new Date(Date.parse(c.le) + 30 * 864e5).toISOString().slice(0, 10);
-/** Ce que le client a dit pour la livraison, en phrases courtes. */
-export function souhaits(c: Commande): [string, string][] {
+/** Ce que le client a dit pour la livraison, en phrases courtes. `maison` : c'est la boutique qui lit, pas le client. */
+export function souhaits(c: Commande, maison = false): [string, string][] {
   const r: [string, string][] = [];
   if (c.livraison) r.push(["Date fixée", `${dateJour(c.livraison.jour)}, ${c.livraison.creneau}`]);
   else r.push(["Disponible", disponible(c)], ["Date", "à fixer ensemble"]);
   if (c.etage)
     r.push(["Étage", c.etage + (c.etage !== "Rez-de-chaussée" && c.ascenseur ? (c.ascenseur === "oui" ? ", avec ascenseur" : ", sans ascenseur") : "")]);
-  r.push(["Ancienne literie", c.reprise ? "on la reprend" : "vous la gardez"]);
+  r.push(["Ancienne literie", c.reprise ? (maison ? "à reprendre" : "on la reprend") : maison ? "le client la garde" : "vous la gardez"]);
   return r;
 }
 export const nomFichier = (c: Commande) => `Bon de commande ${c.n} - ${SITE.nom}.pdf`;
