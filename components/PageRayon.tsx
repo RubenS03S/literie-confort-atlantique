@@ -8,6 +8,7 @@ import { fr } from "@/lib/typo";
 import LesMatelas from "./Affiche";
 import Avantages from "./Avantages";
 import FauteuilPositions from "./FauteuilPositions";
+import Fauteuils from "./Fauteuils";
 import Grille from "./Grille";
 import Questions from "./Questions";
 import Rappel from "./Rappel";
@@ -19,7 +20,6 @@ const TITRES: Record<string, string> = {
   sommiers: "Notre sommier",
   "oreillers-couettes": "Notre oreiller",
   "accessoires-literie": "Notre surmatelas",
-  "fauteuils-releveurs": "Nos deux fauteuils",
 };
 
 export default function PageRayon({ slug }: { slug: string }) {
@@ -40,6 +40,8 @@ export default function PageRayon({ slug }: { slug: string }) {
           </h2>
           <LesMatelas vite />
         </section>
+      ) : slug === "fauteuils-releveurs" ? (
+        <Fauteuils discret />
       ) : (
         <Grille titre={TITRES[slug] || r.nom} produits={produits} sansTailles={produits.length === 1} titreDiscret vite />
       )}

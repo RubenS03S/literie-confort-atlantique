@@ -15,17 +15,20 @@ type Props = {
   taille?: string;
   /** visible dès l'ouverture de la page : la photo se charge tout de suite */
   vite?: boolean;
+  /** l'article montré dans la chambre bleue, plutôt que sur son affiche */
+  chambre?: boolean;
 };
 
-export default function Carte({ p, large, taille, vite }: Props) {
+export default function Carte({ p, large, taille, vite, chambre }: Props) {
   const o = useOffre(p, taille);
-  const vue = VUES[p.slug]?.[0];
+  const affiche = !chambre && !!AFFICHES[p.slug];
+  const vue = chambre ? VUES[p.slug]?.find((v) => !v.scene && !v.fond) : VUES[p.slug]?.[0];
   const fauteuil = p.rayon === "fauteuils-releveurs"; // une photo de salon : sur ordinateur, elle prend deux cases
   const sizes = large || fauteuil ? `(max-width: 899px) ${large ? 94 : 46}vw, 620px` : "(max-width: 899px) 46vw, 300px";
   return (
     <article className={"carte" + (large ? " carte-large" : fauteuil ? " carte-fauteuil" : "")}>
       <Link href={o.adresse} className="carte-photo" tabIndex={-1} aria-hidden="true" data-photo>
-        {AFFICHES[p.slug] ? (
+        {affiche ? (
           <Scene slug={p.slug} sizes={sizes} vite={vite} />
         ) : vue ? (
           <img

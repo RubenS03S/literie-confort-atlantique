@@ -1,0 +1,117 @@
+/* Qui sommes-nous : « 2001 » en matelas, contre le mur de la chambre. L'image est posée en bas, le mur continue au-dessus du texte. */
+/* depuis le menu, la section arrive juste sous l'en-tête */
+.qui {
+  scroll-margin-top: -17px;
+}
+.qui-mur {
+  position: relative;
+  padding: 44px 0 60vw;
+  background: #1c55a8;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+.qui-mur img {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%);
+}
+.qui h2 {
+  margin-bottom: 8px;
+  color: #fff;
+}
+.qui-fort {
+  max-width: 15em;
+  margin-bottom: 12px;
+  font: 800 1.375rem/1.2 var(--titre);
+  letter-spacing: -0.02em;
+}
+.qui-histoire {
+  max-width: 34em;
+  margin: 0;
+  color: #dbe6f8;
+}
+.qui-bas {
+  padding-block: 28px 44px;
+}
+.qui-bas ul {
+  display: grid;
+  gap: 20px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.qui-bas h3 {
+  margin-bottom: 3px;
+}
+.qui-bas li p {
+  margin: 0;
+  color: var(--gris);
+}
+.qui-tel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 0;
+  color: var(--gris);
+}
+@media (min-width: 900px) {
+  .qui {
+    scroll-margin-top: 0;
+  }
+  .qui-mur {
+    min-height: min(46.2vw, 780px);
+    padding: clamp(48px, 5vw, 84px) 0 60px;
+  }
+  .qui-mur img {
+    -webkit-mask-image: none;
+    mask-image: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: 100% 100%;
+  }
+  .qui h2 {
+    font-size: 2.5rem;
+  }
+  /* le texte reste à gauche du premier chiffre, à toutes les largeurs */
+  .qui-mur {
+    --place: calc(38.5vw - max(36px, 50vw - 600px) - 30px);
+  }
+  .qui-fort {
+    max-width: min(13em, var(--place));
+    font-size: clamp(1.375rem, 2.05vw, 1.75rem);
+  }
+  .qui-histoire {
+    max-width: min(25em, var(--place));
+    font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
+  }
+  .qui-bas {
+    padding-block: 56px 88px;
+  }
+  .qui-bas ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 36px;
+  }
+  .qui-bas h3 {
+    font-size: 1.25rem;
+  }
+}
+/* écran géant : l'image s'agrandit, le texte va dans la place libre à gauche */
+@media (min-width: 2100px) {
+  .qui-mur {
+    --place: 26em;
+  }
+  .qui-mur .in {
+    width: 40vw;
+    max-width: none;
+    margin-left: 9vw;
+  }
+}

@@ -39,7 +39,7 @@ await build({
             ? null
             : { path: D(a.path.split("/").pop() + ".ts") },
         );
-        b.onResolve({ filter: /^\/bon\// }, (a) => ({ path: a.path.slice(1), external: true }));
+        b.onResolve({ filter: /^\/(bon|pile|vitrine)\// }, (a) => ({ path: a.path.slice(1), external: true }));
         b.onResolve({ filter: /^@\// }, (a) => {
           const p = path.join(R, a.path.slice(2));
           return { path: [".ts", ".tsx", ""].map((x) => p + x).find((x) => fs.existsSync(x)) };
@@ -50,7 +50,7 @@ await build({
             : {
                 contents: fs
                   .readFileSync(a.path, "utf8")
-                  .replace(/(["`]|, )\/(affiches\/|produits\/|photos\/|rayons\/|accueil\/|guides\/|villes\/|legal\/|bon\/|logo-)/g, "$1$2"),
+                  .replace(/(["`]|, )\/(vitrine\/|fauteuils\/|pile\/|qui\/|affiches\/|produits\/|photos\/|rayons\/|accueil\/|guides\/|villes\/|legal\/|bon\/|logo-)/g, "$1$2"),
                 loader: a.path.endsWith("x") ? "tsx" : "ts",
               },
         );
@@ -62,7 +62,7 @@ fs.writeFileSync(
   path.join(O, "index.html"),
   `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Boutique literie, simple et élégante</title><meta name="claude:search" content="Maquette complète d'une boutique en ligne de literie, simple à utiliser et élégante. Menu à gauche, catégories, affiches des matelas, choix de la taille, lit en direct, panier, commande, suivi, pages légales et cookies."><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#15305f"><link rel="stylesheet" href="app.css"></head><body><div id="app"><p style="padding:40px;text-align:center">Ouverture de la boutique…</p></div><script type="module" src="app.js"></script></body></html>`,
 );
-for (const d of ["affiches", "produits", "photos", "rayons", "accueil", "guides", "villes", "legal", "bon", "lit-net"])
+for (const d of ["vitrine", "fauteuils", "pile", "qui", "affiches", "produits", "photos", "rayons", "accueil", "guides", "villes", "legal", "bon", "lit-net"])
   fs.cpSync(path.join(R, "public", d), path.join(O, d), { recursive: true });
 fs.rmSync(path.join(O, "bon/bon.bin"), { force: true });
 for (const f of ["logo-320.webp", "logo-640.webp"]) fs.copyFileSync(path.join(R, "public", f), path.join(O, f));

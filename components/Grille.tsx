@@ -23,12 +23,14 @@ type Props = {
   /** sur téléphone, cache ce titre quand le grand titre de la page dit déjà la même chose */
   titreDiscret?: boolean;
   vite?: boolean;
+  /** toutes les cases de la même taille, chaque article montré dans la chambre bleue */
+  chambre?: boolean;
 };
 
-export default function Grille({ titre, niveau: H = "h2", produits, taille, litComplet, sansTailles, titreDiscret, grand, vite }: Props) {
+export default function Grille({ titre, niveau: H = "h2", produits, taille, litComplet, sansTailles, titreDiscret, grand, vite, chambre }: Props) {
   const liste = (produits ? produits.map(trouver) : PRODUITS).filter((p): p is Produit => !!p);
   const tailles = !sansTailles && !taille && liste.some((p) => p.tailles.some((t) => TAILLES_LIT.some((x) => x.dim === t.dimensions)));
-  const large = (p: Produit) => p.rayon === "matelas" || p.slug === grand || liste.length === 1;
+  const large = (p: Produit) => !chambre && (p.rayon === "matelas" || p.slug === grand || liste.length === 1);
   // les fauteuils passent après la case « Le lit complet »
   const avant = liste.filter((p) => p.rayon !== "fauteuils-releveurs");
   const apres = liste.filter((p) => p.rayon === "fauteuils-releveurs");
@@ -39,9 +41,9 @@ export default function Grille({ titre, niveau: H = "h2", produits, taille, litC
           <H>{titre}</H>
           {tailles && <ChoixMaTaille />}
         </div>
-        <div className={"grille" + (liste.length === 1 && !litComplet ? " grille-une" : "")}>
+        <div className={"grille" + (chambre ? " grille-chambre" : liste.length === 1 && !litComplet ? " grille-une" : "")}>
           {avant.map((p, i) => (
-            <Carte key={p.slug} p={p} large={large(p)} taille={taille} vite={vite && i < 2} />
+            <Carte key={p.slug} p={p} large={large(p)} taille={taille} vite={vite && i < 2} chambre={chambre} />
           ))}
           {litComplet && (
             <Link href="/composer-mon-lit" className="carte-lit">

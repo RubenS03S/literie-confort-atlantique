@@ -1,11 +1,10 @@
 // Les cinq catégories, toujours visibles sans ouvrir le menu.
-// Sur l'accueil (`accueil`), elles sont posées sur le bas de la grande photo.
 import Link from "next/link";
 import { CATEGORIES } from "@/data/images";
 
-export default function Rayons({ actif, accueil }: { actif?: string; accueil?: boolean }) {
+export default function Rayons({ actif }: { actif?: string }) {
   return (
-    <nav className={"rayons" + (actif ? " rayons-page" : "") + (accueil ? " rayons-accueil" : "")} aria-label="Les catégories de la boutique">
+    <nav className={"rayons" + (actif ? " rayons-page" : "")} aria-label="Les catégories de la boutique">
       <ul className="in">
         {CATEGORIES.map((c) => (
           <li key={c.slug}>

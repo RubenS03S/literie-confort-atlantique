@@ -16,6 +16,7 @@ import Prix from "./boutique/Prix";
 import LitEnDirect from "./LitEnDirect";
 import { useMaTaille } from "./MaTaille";
 import Scene from "./Scene";
+import Volets from "./Volets";
 
 export default function Fiche({ p }: { p: Produit }) {
   const { ajouter } = usePanier();
@@ -199,45 +200,53 @@ export default function Fiche({ p }: { p: Produit }) {
             </li>
           </ul>
 
-          <div className="fiche-details">
+          <Volets className="fiche-details">
             <details open>
               <summary>Description</summary>
-              <p>
-                <strong>{fr(p.accroche)}</strong>
-              </p>
-              {p.description.map((d) => (
-                <p key={d.slice(0, 30)}>{fr(d)}</p>
-              ))}
+              <div className="reponse">
+                <p>
+                  <strong>{fr(p.accroche)}</strong>
+                </p>
+                {p.description.map((d) => (
+                  <p key={d.slice(0, 30)}>{fr(d)}</p>
+                ))}
+              </div>
             </details>
             <details>
               <summary>Caractéristiques</summary>
-              <ul>
-                {p.caracteristiques.map((c) => (
-                  <li key={c}>{fr(c)}</li>
-                ))}
-                {p.garantieAns && p.garantieAns > 2 && <li>Garantie {p.garantieAns} ans</li>}
-                {SITE.tvaNonApplicable && <li>TVA non applicable, article 293 B du CGI</li>}
-              </ul>
+              <div className="reponse">
+                <ul>
+                  {p.caracteristiques.map((c) => (
+                    <li key={c}>{fr(c)}</li>
+                  ))}
+                  {p.garantieAns && p.garantieAns > 2 && <li>Garantie {p.garantieAns} ans</li>}
+                  {SITE.tvaNonApplicable && <li>TVA non applicable, article 293 B du CGI</li>}
+                </ul>
+              </div>
             </details>
             <details>
               <summary>Livraison et installation</summary>
-              <p>
-                Gratuites à 100 km autour de Nantes. On vous appelle pour fixer la date ensemble, on monte tout chez vous et on repart avec les cartons
-                {fauteuil ? "" : " et l'ancienne literie"}.
-              </p>
-              <p>
-                <Link href="/livraison-installation-gratuite">Comment se passe la livraison</Link>
-              </p>
+              <div className="reponse">
+                <p>
+                  Gratuites à 100 km autour de Nantes. On vous appelle pour fixer la date ensemble, on monte tout chez vous et on repart avec les cartons
+                  {fauteuil ? "" : " et l'ancienne literie"}.
+                </p>
+                <p>
+                  <Link href="/livraison-installation-gratuite">Comment se passe la livraison</Link>
+                </p>
+              </div>
             </details>
             <details>
               <summary>Retours et garantie</summary>
-              {p.essaiGratuit && <p>Vous avez 15 jours pour l'essayer. S'il ne vous convient pas, on vous rembourse.</p>}
-              <p>Vous avez 14 jours après la livraison pour changer d'avis, même si le produit est déballé.</p>
-              <p>
-                Il est couvert par la garantie légale de conformité pendant 2 ans. <Link href="/garantie-legale">Lire la notice officielle</Link>
-              </p>
+              <div className="reponse">
+                {p.essaiGratuit && <p>Vous avez 15 jours pour l'essayer. S'il ne vous convient pas, on vous rembourse.</p>}
+                <p>Vous avez 14 jours après la livraison pour changer d'avis, même si le produit est déballé.</p>
+                <p>
+                  Il est couvert par la garantie légale de conformité pendant 2 ans. <Link href="/garantie-legale">Lire la notice officielle</Link>
+                </p>
+              </div>
             </details>
-          </div>
+          </Volets>
         </div>
       </div>
 

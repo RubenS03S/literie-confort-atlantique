@@ -1,10 +1,13 @@
 // Le bas de toutes les pages : boutique, aide, villes livrées, pages légales.
-import Link from "next/link";
+import Lien from "next/link";
 import { CATEGORIES } from "@/data/images";
 import { SITE } from "@/data/site";
 import { fr } from "@/lib/typo";
 import { VILLES, VILLES_PIED } from "@/data/villes";
 import GererCookies from "./GererCookies";
+
+// Une trentaine de liens : on ne charge pas ces pages d'avance, le téléphone du client a mieux à faire.
+const Link = (p: { href: string; className?: string; children: React.ReactNode }) => <Lien prefetch={false} {...p} />;
 
 const AIDE = [
   ["Livraison et installation", "/livraison-installation-gratuite"],
@@ -12,6 +15,7 @@ const AIDE = [
   ["Essai et garanties", "/garanties-satisfait-ou-rembourse"],
   ["Choisir son matelas", "/comment-choisir-son-matelas"],
   ["Suivre ma commande", "/suivi"],
+  ["Qui sommes-nous", "/#qui-sommes-nous"],
   ["Nous contacter", "/contact"],
 ];
 

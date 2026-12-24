@@ -1,0 +1,90 @@
+// La vitrine de l'accueil : tout ce qui se vend, un article à la fois, dans l'ordre où on les fait glisser.
+// Une couleur, un mot géant et une image sans fond par article. Les couleurs (.monde-…) sont dans app/globals.css.
+// Pour changer une image : public/vitrine/<nom>.webp et la même en petit dans public/vitrine/m/.
+
+export type Article = {
+  slug: string; // le produit, dans data/catalogue.ts
+  nom: string; // le nom court, écrit sous l'article
+  mot: string; // le mot géant
+  monde: string; // sa couleur
+  img: string; // le nom de l'image
+  l: number; // taille de l'image, en pixels
+  h: number;
+  dit: string; // une seule phrase
+  debout?: boolean; // un article plus haut que large : les fauteuils
+};
+
+export const ARTICLES: Article[] = [
+  {
+    slug: "matelas-mousse-21-cm",
+    nom: "Matelas mousse 21 cm",
+    mot: "MOUSSE",
+    monde: "monde-mousse",
+    img: "mousse",
+    l: 1798,
+    h: 904,
+    dit: "Ferme, fabriqué en France. 15 jours pour l'essayer.",
+  },
+  {
+    slug: "matelas-latex-mal-de-dos",
+    nom: "Matelas latex mal de dos",
+    mot: "LATEX",
+    monde: "monde-latex",
+    img: "latex",
+    l: 1799,
+    h: 812,
+    dit: "Il soutient le dos et reste souple aux épaules.",
+  },
+  {
+    slug: "sommier",
+    nom: "Sommier",
+    mot: "SOMMIER",
+    monde: "monde-sommier",
+    img: "sommier",
+    l: 1560,
+    h: 835,
+    dit: "Fabriqué en France. On le monte dans votre chambre.",
+  },
+  {
+    slug: "surmatelas-royal-palace",
+    nom: "Surmatelas Royal Palace",
+    mot: "ROYAL",
+    monde: "monde-royal",
+    img: "royal",
+    l: 1560,
+    h: 855,
+    dit: "7 cm de mémoire de forme, à poser sur votre matelas.",
+  },
+  {
+    slug: "oreiller-confort",
+    nom: "Oreiller confort",
+    mot: "OREILLER",
+    monde: "monde-oreiller",
+    img: "oreiller",
+    l: 1314,
+    h: 616,
+    dit: "La nuque bien soutenue, la tête bien posée.",
+  },
+  {
+    slug: "fauteuil-relax-paris",
+    nom: "Fauteuil releveur Paris",
+    mot: "PARIS",
+    monde: "monde-paris",
+    img: "paris",
+    l: 1380,
+    h: 1408,
+    dit: "Il s'allonge et vous aide à vous lever.",
+    debout: true,
+  },
+  {
+    slug: "fauteuil-relax-bordeaux",
+    nom: "Fauteuil releveur Bordeaux",
+    mot: "BORDEAUX",
+    monde: "monde-bordeaux",
+    img: "bordeaux",
+    l: 1380,
+    h: 1365,
+    dit: "Deux moteurs : le dos et les jambes se règlent séparément.",
+    debout: true,
+  },
+];

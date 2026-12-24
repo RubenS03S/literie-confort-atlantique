@@ -2,11 +2,12 @@
 // « Composez votre lit » : le lit change sous les yeux à chaque choix. Une question à la fois, le prix toujours visible.
 // Tout est fait d'images préparées (public/lit-net) : aussi net sur un téléphone que sur un grand écran, et rien à calculer.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Bed, Check, MagnifyingGlassPlus } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, Bed, Check, MagnifyingGlassPlus, X } from "@phosphor-icons/react/dist/ssr";
 import { euros } from "@/data/catalogue";
 import { TAILLES_LIT, taille } from "@/lib/boutique";
 import { DEPART, MATELAS, OREILLER, SOMMIER, SUR, lignesDe, normaliser, ticketDe, type Config } from "@/lib/lits";
 import { volerPhoto } from "@/lib/voler";
+import { FormulaireRappel } from "../Rappel";
 import { usePanier } from "./Panier";
 import LitStudio from "./net/LitStudio";
 import { IMG, PRES, ZOOM, type EtatLit, type Studio } from "./net/studio";
@@ -22,6 +23,8 @@ const AIDE = [
   "7 cm de mémoire de forme par-dessus.",
   "Livrés avec le lit, le même jour.",
 ];
+// ce que dit le bouton jaune : la question d'après, jamais autre chose
+const SUITE = ["le matelas", "le sommier", "le surmatelas", "les oreillers"];
 const etatDe = (c: Config, fait: boolean): EtatLit => ({
   T: +c.dim.split(" ")[0] as EtatLit["T"],
   mat: c.mat.includes("latex") ? "lat" : "mou",
@@ -42,7 +45,8 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
     [part, setPart] = useState(false);
   const boite = useRef<HTMLElement>(null),
     cadre = useRef<HTMLDivElement>(null),
-    st = useRef<Studio | null>(null);
+    st = useRef<Studio | null>(null),
+    feuille = useRef<HTMLDialogElement>(null);
   const t = TAILLES_LIT.find((x) => x.dim === cf.dim)!,
     surOk = !!taille(SUR, cf.dim),
     lignes = useMemo(() => lignesDe(cf), [cf]),
@@ -128,6 +132,15 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
     z = (ZOOM as unknown as Record<string, number>)[macro];
   const nomLit = `${tk.lignes.map((l) => l.nom).join(", ")}, en ${cf.dim} cm`,
     exemple = tk.lignes.some((l) => l.exemple);
+  const resume = [
+    `lit ${cf.dim}`,
+    cf.mat.includes("latex") ? "matelas latex" : "matelas mousse 21 cm",
+    cf.som && "sommier",
+    cf.sur && "surmatelas Royal Palace",
+    cf.ore > 0 && `${cf.ore} oreiller${cf.ore > 1 ? "s" : ""}`,
+  ]
+    .filter(Boolean)
+    .join(", ");
   const vig = (n: string) => `${IMG}v/${n}.webp`;
   return (
     <>
@@ -187,7 +200,7 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
                 </li>
               ))}
             </ol>
-            <div className="cn-q" key={et}>
+            <div className={"cn-q" + (et === 4 ? " cn-fin" : "")} key={et}>
               <h2>{QUESTION[et]}</h2>
               <p>{et === 3 && !surOk ? "Il existe en 140 × 190 et en 160 × 200." : AIDE[et]}</p>
               <div className="cn-os" role="group" aria-label={ETAPES[et]}>
@@ -239,44 +252,48 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
                         on={cf.ore === n}
                         clic={() => change({ ore: n })}
                         titre={n === 0 ? "Aucun" : n === 1 ? "1 oreiller" : "2 oreillers"}
-                        detail={n ? prixDe(OREILLER, OREILLER.tailles[0].dimensions, n) : undefined}
+                        detail={n && OREILLER.tailles[0].prix !== null ? prixDe(OREILLER, OREILLER.tailles[0].dimensions, n) : undefined}
                         img={vig(`o-${n}`)}
                       />
                     ))}
               </div>
             </div>
-            <div className="cn-bas">
-              <div className="cn-prix">
-                <span>
-                  Livré et installé{exemple && <small>Prix d'exemple</small>}
-                  <Eco n={tk.eco} />
-                </span>
-                <strong className={tk.complet ? "" : "sd"}>{tk.complet ? <Prix n={tk.total} /> : "Prix sur demande"}</strong>
-              </div>
-              {et < 4 && (
+            {et === 4 && (
+              <p className="cn-resume">
+                Votre lit : <strong>{resume}</strong>.
+              </p>
+            )}
+            <div className={"cn-bas" + (tk.complet ? "" : " sans-prix")}>
+              {tk.complet && (
+                <div className="cn-prix">
+                  <span>
+                    Livré et installé{exemple && <small>Prix d'exemple</small>}
+                    <Eco n={tk.eco} />
+                  </span>
+                  <strong>
+                    <Prix n={tk.total} />
+                  </strong>
+                </div>
+              )}
+              {et < 4 ? (
                 <button
                   type="button"
-                  className="bouton bouton-clair"
+                  className="bouton bouton-or"
                   onClick={() => {
                     setPres(false);
                     setEt(et + 1);
                   }}
                 >
-                  Suivant
+                  Suivant : {SUITE[et]}
                 </button>
-              )}
-              {tk.complet ? (
+              ) : tk.complet ? (
                 <button type="button" className="bouton bouton-or" onClick={acheter} disabled={part}>
-                  Ajouter ce lit
+                  Ajouter ce lit au panier
                 </button>
               ) : (
-                <a
-                  className="bouton bouton-or"
-                  href="#rappel"
-                  data-sujet={`lit ${cf.dim}, ${[cf.mat.includes("latex") ? "matelas latex" : "matelas mousse 21 cm", cf.som && "sommier", cf.sur && "surmatelas Royal Palace", cf.ore > 0 && `${cf.ore} oreiller${cf.ore > 1 ? "s" : ""}`].filter(Boolean).join(", ")}`}
-                >
-                  Demander le prix
-                </a>
+                <button type="button" className="bouton bouton-or" onClick={() => feuille.current?.showModal()} aria-haspopup="dialog">
+                  Recevoir le prix de ce lit
+                </button>
               )}
             </div>
             {fait && (
@@ -289,6 +306,31 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
           </div>
         </div>
       </section>
+      <dialog
+        ref={feuille}
+        className="feuille feuille-lit"
+        aria-labelledby="feuille-lit"
+        onClick={(e) => e.target === feuille.current && feuille.current?.close()}
+      >
+        <div className="feuille-in">
+          <header>
+            <div>
+              <h2 id="feuille-lit">Le prix de votre lit</h2>
+              <p>{resume}</p>
+            </div>
+            <button type="button" className="rond" onClick={() => feuille.current?.close()} aria-label="Fermer">
+              <X size={22} aria-hidden />
+            </button>
+          </header>
+          <FormulaireRappel
+            id="lit"
+            message={`Demande de prix depuis « Composez votre lit » : ${resume}`}
+            bouton="Recevoir le prix"
+            merci="C'est noté, on vous rappelle avec le prix."
+          />
+          <p className="feuille-aide">On vous rappelle avec le prix. La livraison, le montage et la reprise de l'ancien lit sont compris.</p>
+        </div>
+      </dialog>
     </>
   );
 }

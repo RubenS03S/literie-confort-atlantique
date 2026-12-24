@@ -15,6 +15,7 @@ const AIDE = [
   ["Reprise de l'ancienne literie", "/reprise-ancienne-literie"],
   ["Essai et garanties", "/garanties-satisfait-ou-rembourse"],
   ["Suivre ma commande", "/suivi"],
+  ["Qui sommes-nous", "/#qui-sommes-nous"],
   ["Nous contacter", "/contact"],
 ];
 const LEGAL = [

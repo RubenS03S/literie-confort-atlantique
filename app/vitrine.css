@@ -1,0 +1,717 @@
+/* Le haut de l'accueil : la vitrine. Un article à la fois, sur sa couleur, devant son mot géant.
+   Toutes les tailles partent de --u, un centième de la largeur de l'écran. Les couleurs (.monde-…) sont au début de globals.css.
+   Ordre des couches : la couleur, le mot, la lumière de la fenêtre, l'article, les textes. */
+.vi {
+  --u: 1vw;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 14px;
+  background: var(--fond);
+  color: var(--e);
+  overflow: hidden;
+  isolation: isolate;
+}
+.vi-fonds,
+.vi-fonds i,
+.vi-lumiere {
+  position: absolute;
+  inset: 0;
+}
+.vi-fonds {
+  z-index: 0;
+  isolation: isolate;
+}
+.vi-fonds i {
+  background: linear-gradient(to bottom, transparent 34%, color-mix(in srgb, var(--fond) 62%, var(--clair)) 74%) var(--fond);
+}
+/* le soleil par la fenêtre : une image transparente dit où est l'ombre, la couleur de l'article la teinte */
+.vi-lumiere,
+.fa-lumiere {
+  background: var(--ombre);
+  -webkit-mask: url("/vitrine/lumiere-t.webp") center top / cover no-repeat;
+  mask: url("/vitrine/lumiere-t.webp") center top / cover no-repeat;
+  pointer-events: none;
+}
+.vi-lumiere {
+  z-index: 2;
+  transition: background-color 0.4s;
+}
+.vi-titre {
+  position: relative;
+  z-index: 30;
+  max-width: 21em;
+  margin: 14px 16px 0;
+  font-size: clamp(1.0625rem, 4.7vw, 1.375rem);
+  line-height: 1.2;
+  color: inherit;
+  transition: color 0.35s;
+}
+
+/* la scène */
+.vi-scene {
+  position: relative;
+  height: calc(var(--u) * 71);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.vi.tire,
+.vi.tire .vi-scene,
+.vi.tire .vi-article a {
+  cursor: grabbing;
+}
+.vi-mots span {
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--u) * 11) 0 auto;
+  font: 900 calc(var(--u) * var(--lettres)) / 0.74 var(--titre);
+  letter-spacing: -0.055em;
+  text-indent: -0.055em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--mot);
+  pointer-events: none;
+}
+.vi-mots span.debout {
+  top: calc(var(--u) * 15);
+}
+.vi-article {
+  position: absolute;
+  bottom: calc(var(--u) * var(--b, 0));
+  left: 50%;
+  width: calc(var(--u) * var(--l));
+  margin-left: calc(var(--u) * (var(--dx, 0) - var(--l) / 2));
+  transform-origin: 50% 86%;
+}
+.vi-article a {
+  display: block;
+  -webkit-user-drag: none;
+}
+.vi-article img {
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+/* la largeur de chaque image (l), sa hauteur au-dessus du sol (b), et un petit décalage (dx) : l'ombre déborde à droite */
+.vi-mousse {
+  --l: 112;
+  --b: -3;
+  --dx: 3;
+}
+.vi-latex {
+  --l: 111;
+  --b: -2;
+  --dx: 3;
+}
+.vi-sommier {
+  --l: 113;
+  --b: -4.5;
+  --dx: -1;
+}
+.vi-royal {
+  --l: 108;
+  --b: -1.5;
+  --dx: -0.5;
+}
+.vi-oreiller {
+  --l: 103;
+  --b: -1;
+  --dx: 2.5;
+}
+.vi-paris {
+  --l: 71;
+  --b: -3.5;
+  --dx: 2;
+}
+.vi-bordeaux {
+  --l: 72;
+  --b: -3.5;
+  --dx: 2;
+}
+
+/* les textes de l'article */
+.vi-bas {
+  position: relative;
+  z-index: 30;
+  padding: 0 16px;
+}
+.vi-infos {
+  display: grid;
+}
+.vi-info {
+  grid-area: 1 / 1;
+  align-self: end;
+  color: var(--e);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.16s,
+    visibility 0s 0.16s;
+}
+.vi-info.actif {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.32s 0.1s;
+}
+.vi-info h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: inherit;
+}
+.vi-info h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.vi-info h2 a:hover {
+  text-decoration: underline;
+}
+.vi-dit {
+  margin: 2px 0 10px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.vi-achat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.vi-prix {
+  margin: 0;
+  line-height: 1.15;
+}
+.vi-prix strong {
+  display: block;
+  font: 800 1.875rem/1.05 var(--titre);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.vi-prix strong > span {
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+.vi-prix strong.sans-prix {
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+.vi-prix small {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.vi .bouton {
+  flex: none;
+  min-height: 48px;
+  border-color: var(--e);
+  background: var(--e);
+  color: var(--sur);
+}
+.vi .bouton:hover {
+  background: color-mix(in srgb, var(--e) 86%, var(--fond));
+}
+
+/* les petites images : tout ce qui se vend, d'un coup d'œil */
+.vi-nav {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+}
+.vi-fleche {
+  display: none;
+}
+.vi-petite {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--clair) 46%, transparent);
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s;
+}
+.vi-petite img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.vi-petite[aria-current="true"] {
+  border-color: var(--e);
+  background: var(--clair);
+}
+
+@media (min-width: 620px) and (max-width: 899px) {
+  .vi-scene {
+    height: calc(var(--u) * 62);
+  }
+  .vi-article {
+    width: calc(var(--u) * var(--l) * 0.78);
+    margin-left: calc(var(--u) * (var(--dx, 0) - var(--l) * 0.39));
+  }
+  .vi-titre,
+  .vi-bas {
+    margin-inline: 28px;
+    padding-inline: 0;
+  }
+}
+
+/* ordinateur : le mot traverse l'écran, l'article devant, le prix à gauche, les petites images à droite */
+@media (min-width: 900px) {
+  .vi {
+    --h: clamp(540px, calc(100vh - 150px), 800px);
+    --u: min(1vw, calc(var(--h) / 45));
+    --cote: max(36px, calc((100% - 1200px) / 2));
+    display: block;
+    height: var(--h);
+    padding: 0;
+  }
+  .vi-lumiere {
+    -webkit-mask-image: url("/vitrine/lumiere-o.webp");
+    mask-image: url("/vitrine/lumiere-o.webp");
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+  .vi-titre {
+    position: absolute;
+    top: clamp(22px, 4vh, 36px);
+    left: var(--cote);
+    max-width: 17em;
+    margin: 0;
+    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  }
+  .vi-scene {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .vi-mots span,
+  .vi-mots span.debout {
+    --taille: min(var(--lettres), 29);
+    top: calc(var(--h) * 0.41 - var(--u) * var(--taille) * 0.37);
+    font-size: calc(var(--u) * var(--taille));
+  }
+  .vi-article {
+    left: 54%;
+  }
+  .vi-mousse {
+    --l: 68;
+    --b: 0.6;
+  }
+  .vi-latex {
+    --l: 70;
+    --b: 1.6;
+  }
+  .vi-sommier {
+    --l: 68;
+    --b: 0;
+  }
+  .vi-royal {
+    --l: 62;
+    --b: 4;
+  }
+  .vi-oreiller {
+    --l: 60;
+    --b: 1.5;
+  }
+  .vi-paris {
+    --l: 37;
+    --b: 4;
+  }
+  .vi-bordeaux {
+    --l: 37.5;
+    --b: 4;
+  }
+  .vi-bas {
+    position: static;
+    padding: 0;
+  }
+  .vi-infos {
+    position: absolute;
+    z-index: 30;
+    left: var(--cote);
+    bottom: clamp(22px, 4.6vh, 44px);
+    width: min(330px, 27vw);
+  }
+  .vi-info h2 {
+    font-size: clamp(1.5rem, 2vw, 1.875rem);
+  }
+  .vi-dit {
+    margin: 6px 0 14px;
+    font-size: 1rem;
+  }
+  .vi-achat {
+    justify-content: flex-start;
+    gap: 20px;
+  }
+  .vi-prix strong {
+    font-size: 2.25rem;
+  }
+  .vi-prix strong.sans-prix {
+    font-size: 1.1875rem;
+  }
+  .vi-nav {
+    position: absolute;
+    z-index: 30;
+    right: var(--cote);
+    bottom: clamp(22px, 4.6vh, 44px);
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+  .vi-petite {
+    width: clamp(48px, 4.6vw, 62px);
+    height: clamp(44px, 4vw, 52px);
+  }
+  .vi-petite:hover {
+    background: color-mix(in srgb, var(--clair) 72%, transparent);
+  }
+  .vi-petite[aria-current="true"]:hover {
+    background: var(--clair);
+  }
+  .vi-fleche {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--e);
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .vi-fleche:hover {
+    background: color-mix(in srgb, var(--clair) 40%, transparent);
+  }
+}
+
+/* ---------- La même vitrine, avec les voisins ---------- */
+/* On voit aussi l'article d'avant et celui d'après, plus petits et plus loin sur le même sol. Le mot est ton sur ton, pour laisser la place aux trois. */
+.vi-voisins .vi-mots span {
+  color: color-mix(in srgb, var(--mot) 42%, var(--fond));
+}
+.vi-voisins .vi-scene {
+  height: calc(var(--u) * 74);
+}
+.vi-voisins .vi-article {
+  width: calc(var(--u) * var(--l) * 0.77);
+  margin-left: calc(var(--u) * (var(--dx, 0) - var(--l) * 0.385));
+  bottom: calc(var(--u) * (var(--b, 0) + 3));
+}
+.vi-voisins .vi-article.debout {
+  width: calc(var(--u) * var(--l) * 0.86);
+  margin-left: calc(var(--u) * (var(--dx, 0) - var(--l) * 0.43));
+}
+.vi-voisins .vi-oreiller {
+  --l: 88;
+}
+.vi-voisins .vi-info {
+  text-align: center;
+}
+.vi-voisins .vi-achat {
+  text-align: left;
+}
+@media (min-width: 900px) {
+  .vi-voisins .vi-scene {
+    height: auto;
+  }
+  .vi-voisins .vi-mots span,
+  .vi-voisins .vi-mots span.debout {
+    --taille: min(var(--lettres), 26);
+    top: calc(var(--h) * 0.4 - var(--u) * var(--taille) * 0.37);
+  }
+  .vi-voisins .vi-article {
+    left: 50%;
+    width: calc(var(--u) * var(--l) * 0.74);
+    margin-left: calc(var(--u) * (var(--dx, 0) * 0.5 - var(--l) * 0.37));
+    bottom: calc(var(--u) * (var(--b, 0) + 9.5));
+  }
+  .vi-voisins .vi-article.debout {
+    width: calc(var(--u) * var(--l) * 0.82);
+    margin-left: calc(var(--u) * (var(--dx, 0) * 0.5 - var(--l) * 0.41));
+    bottom: calc(var(--u) * 7.5);
+  }
+  .vi-voisins .vi-oreiller {
+    --l: 50;
+  }
+  /* tout sur une seule ligne, sous les articles : le nom, les petites images, le prix */
+  .vi-voisins {
+    --pt: clamp(40px, 3.6vw, 60px);
+  }
+  .vi-voisins .vi-infos {
+    right: var(--cote);
+    width: auto;
+    pointer-events: none;
+  }
+  .vi-voisins .vi-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    column-gap: 24px;
+    text-align: left;
+  }
+  .vi-voisins .vi-info.actif > * {
+    pointer-events: auto;
+  }
+  .vi-voisins .vi-info h2,
+  .vi-voisins .vi-dit {
+    grid-column: 1;
+    max-width: min(21rem, calc(50vw - max(36px, 50vw - 600px) - var(--pt) * 3.5 - 78px));
+  }
+  .vi-voisins .vi-dit {
+    margin: 4px 0 0;
+  }
+  .vi-voisins .vi-achat {
+    grid-area: 1 / 2 / 3 / 3;
+    gap: 16px;
+  }
+  .vi-voisins .vi-prix strong {
+    font-size: 1.875rem;
+  }
+  .vi-voisins .vi-prix strong.sans-prix {
+    font-size: 1.0625rem;
+  }
+  .vi-voisins .vi-nav {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .vi-voisins .vi-petite {
+    width: var(--pt);
+    height: calc(var(--pt) * 0.86);
+  }
+}
+@media (min-width: 900px) and (max-width: 1219px) {
+  .vi-voisins .vi-achat {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+}
+
+/* ---------- Les deux fauteuils, en grand ---------- */
+.fauteuils-tete {
+  padding-block: 44px 18px;
+}
+.fauteuils-tete h2 {
+  margin-bottom: 6px;
+}
+.fauteuils-tete p {
+  max-width: 34em;
+  margin: 0;
+  color: var(--gris);
+}
+.fa-deux {
+  display: grid;
+}
+.fa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to bottom, transparent 40%, color-mix(in srgb, var(--fond) 70%, var(--clair)) 78%) var(--fond);
+  color: var(--e);
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.fa-lumiere {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+.fa-mot {
+  position: absolute;
+  z-index: 0;
+  inset: calc(var(--cent) * 11) 0 auto;
+  font: 900 calc(var(--cent) * var(--lettres)) / 0.74 var(--titre);
+  letter-spacing: -0.055em;
+  text-indent: -0.055em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--mot);
+  user-select: none;
+}
+.fa-photos {
+  position: relative;
+  z-index: 2;
+  height: calc(var(--cent) * 81);
+}
+.fa-photos img {
+  position: absolute;
+  bottom: calc(var(--cent) * -4);
+  left: 50%;
+  width: calc(var(--cent) * var(--large));
+  max-width: none;
+  height: auto;
+  transform: translateX(var(--milieu));
+  opacity: 0;
+  transition: opacity 0.3s ease 0.06s;
+}
+.fa-photos img.vu {
+  opacity: 1;
+  transition-delay: 0s;
+}
+.fa-bas {
+  position: relative;
+  z-index: 3;
+  padding: 0 16px 26px;
+}
+.fa-choix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 4px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--e) 14%, transparent);
+}
+.fa-choix button {
+  min-height: 40px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--e);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.fa-choix button:hover {
+  background: color-mix(in srgb, var(--e) 12%, transparent);
+}
+.fa-choix button[aria-pressed="true"] {
+  background: var(--e);
+  color: var(--sur);
+}
+.fa-nom {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fa h3 {
+  margin: 0;
+  font-size: 1.3125rem;
+}
+.fa h3 a {
+  color: var(--e);
+  text-decoration: none;
+}
+.fa h3 a:hover {
+  text-decoration: underline;
+}
+.fa-nom p {
+  margin: 0;
+  font: 800 1.625rem/1.05 var(--titre);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.fa-dit {
+  margin: 4px 0 14px;
+  line-height: 1.4;
+}
+.fa-couleurs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.fa-couleurs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 14px 4px 6px;
+  border: 1.5px solid color-mix(in srgb, var(--e) 34%, transparent);
+  border-radius: 99px;
+  background: none;
+  color: var(--e);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.fa-couleurs button:hover,
+.fa-couleurs button[aria-pressed="true"] {
+  border-color: var(--e);
+}
+.fa-couleurs button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--e);
+}
+.fa-couleurs i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #cfc8bd center / 180px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.fa-couleurs .tissu-gris {
+  background-color: #6d6664;
+}
+.fa-achat {
+  display: grid;
+  gap: 8px;
+}
+.fa-achat small {
+  font-size: 0.875rem;
+  text-align: center;
+}
+.fa .bouton {
+  flex: none;
+  min-height: 48px;
+  border-color: var(--e);
+  background: var(--e);
+  color: var(--sur);
+}
+.fa .bouton:hover {
+  background: color-mix(in srgb, var(--e) 86%, var(--fond));
+}
+@media (min-width: 620px) {
+  .fa-bas {
+    padding-inline: 28px;
+  }
+}
+@media (min-width: 900px) {
+  .fauteuils-tete {
+    padding-block: 88px 28px;
+  }
+  .fa-deux {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fa-photos {
+    height: calc(var(--cent) * 76);
+  }
+  .fa-photos img {
+    width: calc(var(--cent) * var(--large) * 0.9);
+  }
+  .fa-mot {
+    top: calc(var(--cent) * 12);
+  }
+  .fa-bas {
+    padding: 4px max(36px, calc((200cqw - 1200px) / 2)) 40px 44px;
+  }
+  .fa:first-child .fa-bas {
+    padding-inline: max(36px, calc((200cqw - 1200px) / 2)) 44px;
+  }
+  .fa h3 {
+    font-size: 1.75rem;
+  }
+  .fa-nom p {
+    font-size: 2.125rem;
+  }
+  .fa-achat {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .fa-achat .bouton {
+    min-width: 220px;
+  }
+}

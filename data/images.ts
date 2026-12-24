@@ -1,5 +1,6 @@
 // Les images de la boutique, produit par produit. Pour changer une photo : remplacer le fichier, garder le même nom.
 // public/affiches/ et public/produits/ : les images de la chambre bleue. public/photos/ : les vraies photos.
+// Le haut de l'accueil a sa propre liste, data/vitrine.ts. Les fauteuils en grand sont dans components/Fauteuils.tsx.
 
 export type Vue = {
   src: string;
@@ -19,19 +20,19 @@ export const AFFICHES: Record<string, { mot: string; monde: string; img: string;
   "matelas-mousse-21-cm": {
     mot: "MOUSSE",
     monde: "monde-mousse",
-    img: "/photos/detoure/matelas-mousse-21-cm.webp",
-    petite: "/photos/detoure/m/matelas-mousse-21-cm.webp",
-    l: 1500,
-    h: 668,
+    img: "/vitrine/mousse.webp",
+    petite: "/vitrine/m/mousse.webp",
+    l: 1798,
+    h: 904,
     dit: "Ferme, 21 cm d'épaisseur. 15 jours pour l'essayer.",
   },
   "matelas-latex-mal-de-dos": {
     mot: "LATEX",
     monde: "monde-latex",
-    img: "/photos/detoure/matelas-latex-mal-de-dos.webp",
-    petite: "/photos/detoure/m/matelas-latex-mal-de-dos.webp",
-    l: 1499,
-    h: 573,
+    img: "/vitrine/latex.webp",
+    petite: "/vitrine/m/latex.webp",
+    l: 1799,
+    h: 812,
     dit: "Il soutient le dos et reste souple aux épaules.",
   },
 };

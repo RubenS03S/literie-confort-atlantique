@@ -51,7 +51,7 @@ export const allerDoux = (href: string) =>
     aller(href);
     return new Promise((r) => setTimeout(r, 60));
   });
-export default function Link({ href, onClick, ...r }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+export default function Link({ href, onClick, prefetch: _, ...r }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; prefetch?: boolean }) {
   return (
     <a
       {...r}

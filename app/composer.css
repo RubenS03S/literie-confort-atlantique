@@ -45,7 +45,8 @@
   padding: 0;
   min-height: var(--hh);
   display: grid;
-  grid-template-rows: 1fr auto auto 1.15fr;
+  /* le titre garde sa place d'une étape à l'autre */
+  grid-template-rows: clamp(56px, calc(var(--hh) * 0.2 - 44px), 124px) auto auto 1fr;
   background: #0b2352;
   color: #eaf0fb;
   overflow: hidden;
@@ -306,6 +307,21 @@
   letter-spacing: -0.03em;
   color: #fff;
 }
+/* un seul gros bouton par question : « Suivant », puis l'achat à la dernière */
+.cn-bas .bouton {
+  min-height: 48px;
+}
+.cn-bas.sans-prix .bouton {
+  flex: 1;
+}
+.cn-resume {
+  margin: 14px 0 0;
+  color: #c3d1ea;
+}
+.cn-resume strong {
+  color: #fff;
+  font-weight: 600;
+}
 .cn-note {
   margin: 14px 0 0;
   color: #c3d1ea;
@@ -483,6 +499,18 @@
   .cn-q p {
     margin-bottom: 7px;
     font-size: 0.93rem;
+    line-height: 1.35;
+  }
+  /* dernière étape : le résumé du lit prend la place de la petite phrase, pour que le bouton reste à l'écran */
+  .cn-fin > p {
+    display: none;
+  }
+  .cn-fin h2 {
+    padding-bottom: 7px;
+  }
+  .cn-resume {
+    margin-top: 8px;
+    font-size: 0.88rem;
     line-height: 1.35;
   }
   .cn-os {

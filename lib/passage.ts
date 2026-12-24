@@ -7,7 +7,7 @@ let enCours = false;
 export function passer(depuis: Element | null, changer: () => void | Promise<void>) {
   const d = document as Navigateur;
   if (!d.startViewTransition || enCours || matchMedia("(prefers-reduced-motion: reduce)").matches) return void changer();
-  const case_ = depuis?.closest("article"),
+  const case_ = depuis?.closest("article, .vi"),
     photo = depuis?.closest<HTMLElement>("[data-photo]") || case_?.querySelector<HTMLElement>("[data-photo]");
   // une photo coupée par le haut ou le bas de l'écran ne grandit pas : elle surgirait de nulle part
   const b = photo?.getBoundingClientRect(),

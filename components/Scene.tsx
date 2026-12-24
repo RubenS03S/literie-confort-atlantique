@@ -10,9 +10,10 @@ export default function Scene({ slug, sizes, vite }: { slug: string; sizes: stri
         <span className="scene-mot" aria-hidden="true">
           {a.mot}
         </span>
+        <i className="scene-lumiere" aria-hidden="true" />
         <img
           src={a.img}
-          srcSet={`${a.petite} 900w, ${a.img} ${a.l}w`}
+          srcSet={`${a.petite} 900w, ${a.img.replace("/vitrine/", "/vitrine/g/")} 1300w, ${a.img} ${a.l}w`}
           sizes={sizes}
           alt=""
           width={a.l}

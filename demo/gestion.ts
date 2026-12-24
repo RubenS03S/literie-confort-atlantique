@@ -87,7 +87,7 @@ const L: Commande[] = [
     adresse: "2 quai Ceineray",
     cp: "44000",
     ville: "Nantes",
-    lignes: [P.mou, { ...P.som, dim: "140 × 190", prix: 199 }],
+    lignes: [P.mou, { ...P.som, dim: "140 × 190", prix: 229 }],
     livraison: { jour: dans(-3), creneau: S },
   }),
 ];

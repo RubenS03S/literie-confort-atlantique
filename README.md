@@ -1,6 +1,6 @@
 # Literie Confort Atlantique, la boutique
 
-Vente de literie à Nantes, livrée et installée à 100 km. Elle marche comme une boutique de vêtements (un menu à gauche, des catégories, une taille, un panier), et tout se passe dans la même chambre bleue, au soleil.
+Vente de literie à Nantes, livrée et installée à 100 km. Elle marche comme une boutique de vêtements (un menu à gauche, des catégories, une taille, un panier). Chaque article a sa couleur et son mot géant, et le reste se passe dans une chambre bleue, au soleil.
 
 Next.js 15 en export statique (dossier `out`), prévu pour Cloudflare Pages. Pas de base de données, pas de compte client.
 
@@ -21,7 +21,10 @@ npm run controle   # vérifier les liens, les images, les titres, et la liste de
 | Produits, tailles, prix, textes des catégories | `data/catalogue.ts` |
 | Photos de chaque produit, affiches des matelas, vignettes du menu, « Pour aller avec » | `data/images.ts` |
 | Textes des guides et des villes | `data/guides.ts`, `data/villes.ts` |
-| Couleurs, polices, arrondis, couleurs des deux affiches | `app/globals.css` (tout en haut) |
+| Couleurs, polices, arrondis, couleur de chaque article | `app/globals.css` (tout en haut) |
+| Les articles du haut de l'accueil : ordre, mot géant, phrase, image | `data/vitrine.ts` |
+| Le haut de l'accueil et les deux fauteuils | `app/vitrine.css` |
+| La pile de questions, « Qui sommes-nous » | `app/pile.css`, `app/qui.css` |
 | Panier et commande | `app/achat.css` |
 | « Composez votre lit » | `app/composer.css` |
 | Le lit en direct et les chiffres qui roulent | `app/lit.css` |
@@ -31,7 +34,10 @@ npm run controle   # vérifier les liens, les images, les titres, et la liste de
 - L'accueil : `components/Accueil.tsx`
 - Une catégorie : `components/PageRayon.tsx`
 - Un produit : `components/Fiche.tsx`
-- Les deux grandes affiches MOUSSE et LATEX : `components/Affiche.tsx` (l'image seule : `Scene.tsx`)
+- Le haut de l'accueil, où on glisse d'un article à l'autre : `components/Vitrine.tsx`
+- Les deux fauteuils en grand : `components/Fauteuils.tsx`
+- « Qui sommes-nous » : `components/QuiSommesNous.tsx`. Les questions : `components/Questions.tsx`, dépliées par `Volets.tsx`
+- Les deux grandes affiches MOUSSE et LATEX de la page des matelas : `components/Affiche.tsx` (l'image seule : `Scene.tsx`)
 - Une case de la boutique : `components/Carte.tsx`, rangée par `components/Grille.tsx`. Prix et bouton d'achat : `components/Achat.tsx`
 - Le lit en direct de la page produit : `components/LitEnDirect.tsx`
 - La carte de livraison : `components/Zone.tsx`. Les trois étapes : `components/CommentCaSePasse.tsx`
