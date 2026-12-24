@@ -1,12 +1,12 @@
-// L'accueil, dans l'ordre : la vitrine (tout ce qui se vend, un article à la fois), ce qui est compris, tout pour le lit,
+// L'accueil, dans l'ordre : la vitrine (tout ce qui se vend, un article à la fois), les quatre promesses, tout pour le lit,
 // « Composez votre lit », les deux fauteuils en grand, la livraison, qui sommes-nous, les questions.
 import { SITE } from "@/data/site";
 import { CARTE_VILLES } from "@/lib/carte";
-import Avantages from "./Avantages";
 import CommentCaSePasse from "./CommentCaSePasse";
 import Fauteuils from "./Fauteuils";
 import Grille from "./Grille";
 import QuiSommesNous from "./QuiSommesNous";
+import Promesses from "./Promesses";
 import Questions from "./Questions";
 import Rappel from "./Rappel";
 import Vitrine from "./Vitrine";
@@ -48,8 +48,8 @@ export default function Accueil() {
   return (
     <>
       <Vitrine />
-      <Avantages codePostal={false} />
-      <Grille titre="Tout pour votre lit" produits={POUR_LE_LIT} litComplet chambre />
+      <Promesses />
+      <Grille titre="Tout pour votre lit" produits={POUR_LE_LIT} litComplet chambre vague />
       <ComposeLit />
       <Fauteuils />
       <Zone villes={CARTE_VILLES} />

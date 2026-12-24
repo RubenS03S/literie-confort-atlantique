@@ -1,6 +1,6 @@
 /* Le haut de l'accueil : la vitrine. Un article à la fois, sur sa couleur, devant son mot géant.
    Toutes les tailles partent de --u, un centième de la largeur de l'écran. Les couleurs (.monde-…) sont au début de globals.css.
-   Ordre des couches : la couleur, le mot, la lumière de la fenêtre, l'article, les textes. */
+   Ordre des couches : la couleur, le mot, la lumière de la fenêtre, la vague, l'article, les textes. */
 .vi {
   --u: 1vw;
   position: relative;
@@ -41,7 +41,7 @@
   position: relative;
   z-index: 30;
   max-width: 21em;
-  margin: 14px 16px 0;
+  margin: 26px 16px 0;
   font-size: clamp(1.0625rem, 4.7vw, 1.375rem);
   line-height: 1.2;
   color: inherit;
@@ -79,6 +79,7 @@
 }
 .vi-article {
   position: absolute;
+  z-index: 10;
   bottom: calc(var(--u) * var(--b, 0));
   left: 50%;
   width: calc(var(--u) * var(--l));
@@ -131,19 +132,94 @@
   --dx: 2;
 }
 
-/* les textes de l'article */
+/* la vague du logo : l'article est posé dessus, et le bleu porte le nom, le prix et le bouton, toujours les mêmes.
+   Le dessin est dans lib/vague.ts. Quatre vagues de la largeur de l'écran, l'une après l'autre : il en reste toujours une devant. */
 .vi-bas {
   position: relative;
-  z-index: 30;
-  padding: 0 16px;
+  padding: 2px 16px 0;
+  color: #fff;
 }
+.vi-bas::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 -14px;
+  background: var(--mer);
+}
+.vi-vague {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 400%;
+  max-width: none;
+  height: calc(var(--u) * 24);
+  will-change: transform;
+}
+.v-or {
+  fill: var(--or);
+}
+.v-filet {
+  fill: #fff;
+}
+.v-corps {
+  fill: var(--mer);
+}
+/* le geste : une flèche de chaque côté, le mot « Glissez » tant qu'on n'a pas essayé, et un doigt qui montre */
+.vi-cote {
+  position: absolute;
+  z-index: 30;
+  bottom: calc(100% + 2px);
+  left: 4px;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 600 1rem/1 var(--corps);
+  cursor: pointer;
+}
+.vi-cote.apres {
+  left: auto;
+  right: 4px;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.vi-cote span {
+  transition: opacity 0.4s;
+}
+.compris .vi-cote span {
+  opacity: 0;
+}
+.vi-doigt {
+  position: absolute;
+  z-index: 25;
+  top: 50%;
+  left: 60%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: -32px;
+  border-radius: 50%;
+  background: rgba(13, 33, 70, 0.86);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* les textes de l'article */
 .vi-infos {
+  position: relative;
+  z-index: 30;
   display: grid;
 }
 .vi-info {
   grid-area: 1 / 1;
   align-self: end;
-  color: var(--e);
   opacity: 0;
   visibility: hidden;
   transition:
@@ -204,16 +280,19 @@
 .vi .bouton {
   flex: none;
   min-height: 48px;
-  border-color: var(--e);
-  background: var(--e);
-  color: var(--sur);
+  border-color: var(--or);
+  background: var(--or);
+  color: var(--nuit-2);
 }
 .vi .bouton:hover {
-  background: color-mix(in srgb, var(--e) 86%, var(--fond));
+  border-color: var(--or-2);
+  background: var(--or-2);
 }
 
 /* les petites images : tout ce qui se vend, d'un coup d'œil */
 .vi-nav {
+  position: relative;
+  z-index: 30;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
@@ -229,7 +308,7 @@
   padding: 3px;
   border: 2px solid transparent;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--clair) 46%, transparent);
+  background: rgba(214, 228, 252, 0.3);
   cursor: pointer;
   transition:
     background-color 0.25s,
@@ -242,8 +321,8 @@
   object-fit: contain;
 }
 .vi-petite[aria-current="true"] {
-  border-color: var(--e);
-  background: var(--clair);
+  border-color: var(--or);
+  background: #fff;
 }
 
 @media (min-width: 620px) and (max-width: 899px) {
@@ -254,10 +333,11 @@
     width: calc(var(--u) * var(--l) * 0.78);
     margin-left: calc(var(--u) * (var(--dx, 0) - var(--l) * 0.39));
   }
-  .vi-titre,
-  .vi-bas {
+  .vi-titre {
     margin-inline: 28px;
-    padding-inline: 0;
+  }
+  .vi-bas {
+    padding-inline: 28px;
   }
 }
 
@@ -327,15 +407,30 @@
     --l: 37.5;
     --b: 4;
   }
+  /* la vague est haute à gauche, sous le nom et le prix, et descend vers la droite */
   .vi-bas {
+    --bord: clamp(22px, 4.6vh, 44px);
+    --crete: clamp(130px, 12vw, 215px);
+    --sol: calc(var(--bord) + 200px - var(--crete) * 0.675); /* le bleu monte juste au-dessus du nom, même écrit sur deux lignes */
     position: static;
     padding: 0;
   }
+  .vi-bas::before {
+    inset: auto 0 0;
+    height: calc(var(--sol) + 1px);
+  }
+  .vi-vague {
+    bottom: var(--sol);
+    left: -86%;
+    height: var(--crete);
+  }
+  .vi-cote {
+    display: none;
+  }
   .vi-infos {
     position: absolute;
-    z-index: 30;
     left: var(--cote);
-    bottom: clamp(22px, 4.6vh, 44px);
+    bottom: var(--bord);
     width: min(330px, 27vw);
   }
   .vi-info h2 {
@@ -357,9 +452,8 @@
   }
   .vi-nav {
     position: absolute;
-    z-index: 30;
     right: var(--cote);
-    bottom: clamp(22px, 4.6vh, 44px);
+    bottom: var(--bord);
     display: flex;
     align-items: center;
     margin: 0;
@@ -369,10 +463,10 @@
     height: clamp(44px, 4vw, 52px);
   }
   .vi-petite:hover {
-    background: color-mix(in srgb, var(--clair) 72%, transparent);
+    background: rgba(230, 239, 255, 0.55);
   }
   .vi-petite[aria-current="true"]:hover {
-    background: var(--clair);
+    background: #fff;
   }
   .vi-fleche {
     display: grid;
@@ -382,116 +476,12 @@
     border: 0;
     border-radius: 50%;
     background: none;
-    color: var(--e);
+    color: #fff;
     cursor: pointer;
     transition: background-color 0.2s;
   }
   .vi-fleche:hover {
-    background: color-mix(in srgb, var(--clair) 40%, transparent);
-  }
-}
-
-/* ---------- La même vitrine, avec les voisins ---------- */
-/* On voit aussi l'article d'avant et celui d'après, plus petits et plus loin sur le même sol. Le mot est ton sur ton, pour laisser la place aux trois. */
-.vi-voisins .vi-mots span {
-  color: color-mix(in srgb, var(--mot) 42%, var(--fond));
-}
-.vi-voisins .vi-scene {
-  height: calc(var(--u) * 74);
-}
-.vi-voisins .vi-article {
-  width: calc(var(--u) * var(--l) * 0.77);
-  margin-left: calc(var(--u) * (var(--dx, 0) - var(--l) * 0.385));
-  bottom: calc(var(--u) * (var(--b, 0) + 3));
-}
-.vi-voisins .vi-article.debout {
-  width: calc(var(--u) * var(--l) * 0.86);
-  margin-left: calc(var(--u) * (var(--dx, 0) - var(--l) * 0.43));
-}
-.vi-voisins .vi-oreiller {
-  --l: 88;
-}
-.vi-voisins .vi-info {
-  text-align: center;
-}
-.vi-voisins .vi-achat {
-  text-align: left;
-}
-@media (min-width: 900px) {
-  .vi-voisins .vi-scene {
-    height: auto;
-  }
-  .vi-voisins .vi-mots span,
-  .vi-voisins .vi-mots span.debout {
-    --taille: min(var(--lettres), 26);
-    top: calc(var(--h) * 0.4 - var(--u) * var(--taille) * 0.37);
-  }
-  .vi-voisins .vi-article {
-    left: 50%;
-    width: calc(var(--u) * var(--l) * 0.74);
-    margin-left: calc(var(--u) * (var(--dx, 0) * 0.5 - var(--l) * 0.37));
-    bottom: calc(var(--u) * (var(--b, 0) + 9.5));
-  }
-  .vi-voisins .vi-article.debout {
-    width: calc(var(--u) * var(--l) * 0.82);
-    margin-left: calc(var(--u) * (var(--dx, 0) * 0.5 - var(--l) * 0.41));
-    bottom: calc(var(--u) * 7.5);
-  }
-  .vi-voisins .vi-oreiller {
-    --l: 50;
-  }
-  /* tout sur une seule ligne, sous les articles : le nom, les petites images, le prix */
-  .vi-voisins {
-    --pt: clamp(40px, 3.6vw, 60px);
-  }
-  .vi-voisins .vi-infos {
-    right: var(--cote);
-    width: auto;
-    pointer-events: none;
-  }
-  .vi-voisins .vi-info {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    column-gap: 24px;
-    text-align: left;
-  }
-  .vi-voisins .vi-info.actif > * {
-    pointer-events: auto;
-  }
-  .vi-voisins .vi-info h2,
-  .vi-voisins .vi-dit {
-    grid-column: 1;
-    max-width: min(21rem, calc(50vw - max(36px, 50vw - 600px) - var(--pt) * 3.5 - 78px));
-  }
-  .vi-voisins .vi-dit {
-    margin: 4px 0 0;
-  }
-  .vi-voisins .vi-achat {
-    grid-area: 1 / 2 / 3 / 3;
-    gap: 16px;
-  }
-  .vi-voisins .vi-prix strong {
-    font-size: 1.875rem;
-  }
-  .vi-voisins .vi-prix strong.sans-prix {
-    font-size: 1.0625rem;
-  }
-  .vi-voisins .vi-nav {
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  .vi-voisins .vi-petite {
-    width: var(--pt);
-    height: calc(var(--pt) * 0.86);
-  }
-}
-@media (min-width: 900px) and (max-width: 1219px) {
-  .vi-voisins .vi-achat {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
+    background: rgba(230, 239, 255, 0.24);
   }
 }
 
@@ -514,7 +504,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(to bottom, transparent 40%, color-mix(in srgb, var(--fond) 70%, var(--clair)) 78%) var(--fond);
+  background: linear-gradient(to bottom, transparent 24%, color-mix(in srgb, var(--fond) 70%, var(--clair)) 52%) var(--fond);
   color: var(--e);
   overflow: hidden;
   isolation: isolate;
@@ -557,10 +547,33 @@
   opacity: 1;
   transition-delay: 0s;
 }
+/* la vague du logo passe derrière le fauteuil ; le bleu porte tout ce qui se touche */
 .fa-bas {
+  --e: #fff;
+  --sur: var(--nuit-2);
+  position: relative;
+  flex: 1;
+  padding: 6px 16px 26px;
+  color: #fff;
+}
+.fa-bas::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--mer);
+}
+.fa-bas > * {
   position: relative;
   z-index: 3;
-  padding: 0 16px 26px;
+}
+.fa-bas > .fa-vague {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: calc(var(--cent) * 24);
 }
 .fa-choix {
   display: grid;
@@ -666,12 +679,6 @@
 .fa .bouton {
   flex: none;
   min-height: 48px;
-  border-color: var(--e);
-  background: var(--e);
-  color: var(--sur);
-}
-.fa .bouton:hover {
-  background: color-mix(in srgb, var(--e) 86%, var(--fond));
 }
 @media (min-width: 620px) {
   .fa-bas {

@@ -1,24 +1,31 @@
-// Ce qui est compris dans le prix. Sert sur l'accueil, les catégories et les villes.
-import { ArrowUUpLeft, Recycle, Truck, Wrench } from "@phosphor-icons/react/dist/ssr";
+// Les quatre promesses en petit : sur les catégories, les villes, les guides et « Le lit complet ». En grand, sur l'accueil : Promesses.tsx.
+import { PROMESSES } from "@/data/promesses";
+import { fr } from "@/lib/typo";
+import { MER } from "@/lib/vague";
 import CodePostal from "./CodePostal";
 
-const LISTE = [
-  { Icone: Truck, titre: "Livraison gratuite", texte: "À 100 km autour de Nantes" },
-  { Icone: Wrench, titre: "Installé chez vous", texte: "Dans la chambre, cartons emportés" },
-  { Icone: Recycle, titre: "Ancien lit repris", texte: "Gratuit, le jour même" },
-  { Icone: ArrowUUpLeft, titre: "14 jours pour changer d'avis", texte: "Même si le matelas est déballé" },
-];
+/** les images ont chacune leur forme : la part de la case qu'elles occupent */
+const LARGEUR = { livre: 92, installe: 84, repris: 45, essai: 90 };
 
 export default function Avantages({ codePostal = true }: { codePostal?: boolean }) {
   return (
     <section className="bloc avantages" aria-label="Compris dans le prix">
       <div className="in">
         <ul>
-          {LISTE.map(({ Icone, titre, texte }) => (
-            <li key={titre}>
-              <Icone size={26} weight="light" aria-hidden />
-              <strong>{titre}</strong>
-              <span>{texte}</span>
+          {PROMESSES.map((p, i) => (
+            <li key={p.cle}>
+              <span className="av-case">
+                <svg viewBox={`${i * 100} 0 100 24`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path className="v-or" d={MER.or} />
+                  <path className="v-filet" d={MER.filet} />
+                  <path className="v-corps" d={MER.corps} />
+                </svg>
+                {(p.cle === "installe" ? ["lit-1", "lit-2", "lit-3"] : [p.img]).map((c) => (
+                  <img key={c} src={`/promesses/m/${c}.webp`} alt="" width={p.l} height={p.h} loading="lazy" style={{ width: `${LARGEUR[p.cle]}%` }} />
+                ))}
+              </span>
+              <strong>{fr(p.titre)}</strong>
+              <span>{fr(p.texte)}</span>
             </li>
           ))}
         </ul>

@@ -52,7 +52,7 @@ export function BoutonAchat({ p, o }: { p: Produit; o: Offre }) {
     return (
       <button
         type="button"
-        className="bouton"
+        className="bouton bouton-or"
         onClick={() => ajouter([{ slug: p.slug, dim: choisie.dimensions, qte: 1 }])}
         aria-label={`Ajouter au panier : ${p.nom}, ${enCm(choisie.dimensions)}`}
       >
@@ -62,7 +62,7 @@ export function BoutonAchat({ p, o }: { p: Produit; o: Offre }) {
   return (
     <button
       type="button"
-      className="bouton"
+      className="bouton bouton-or"
       onClick={() => ouvrirTailles(p)}
       aria-label={`Ajouter au panier : ${p.nom}, choisir ${lit ? "la taille" : "la couleur"}`}
       aria-haspopup="dialog"

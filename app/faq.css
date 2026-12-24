@@ -1,0 +1,165 @@
+/* Les questions : une pile de matelas, à plat et en couleur. Blancs à liseré d'or sur l'or du logo ; celui qui est ouvert devient bleu. */
+.faq {
+  --corps-vague: var(--or);
+  --ruban: var(--mer);
+  padding-block: 26px 48px;
+  color: var(--nuit-2);
+}
+.faq h2 {
+  max-width: 5em;
+  margin: 0;
+  font-size: clamp(2.5rem, 11.8vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  color: inherit;
+}
+.faq-pile {
+  position: relative;
+  margin-top: 30px;
+}
+/* un titre long (les pages des villes) : plus petit, et l'oreiller passe en dessous */
+.faq.longue h2 {
+  max-width: 12em;
+  font-size: clamp(2.125rem, 9.2vw, 3rem);
+}
+.faq.longue .faq-pile {
+  margin-top: 112px;
+}
+/* l'oreiller est posé sur la pile : le premier matelas cache son bas */
+.faq-oreiller {
+  position: absolute;
+  right: -16px;
+  bottom: calc(100% - 22px);
+  width: min(47%, 230px);
+}
+.faq details {
+  position: relative;
+  border-radius: 27px;
+  background: #fff;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.faq details + details {
+  margin-top: 3px;
+}
+/* le passepoil, en haut et en bas, comme sur un vrai matelas */
+.faq details::before {
+  content: "";
+  position: absolute;
+  inset: 7px 5px;
+  border: 2px solid;
+  border-color: var(--or) transparent;
+  border-radius: 21px;
+  pointer-events: none;
+}
+.faq summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+  padding: 16px 16px 16px 22px;
+  font: 800 1.3125rem/1.14 var(--titre);
+  letter-spacing: -0.025em;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary span {
+  flex: 1;
+  text-wrap: balance;
+}
+.faq summary:focus-visible {
+  outline: 3px solid var(--mer);
+  outline-offset: 2px;
+  border-radius: 27px;
+}
+.faq summary i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--mer);
+  color: #fff;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.faq summary svg {
+  transition: transform 0.34s var(--doux);
+}
+.faq details p {
+  margin: 0;
+  padding: 0 24px 28px 22px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.faq details[open]:not([data-ferme]) {
+  background: var(--mer);
+  color: #fff;
+}
+.faq details[open]:not([data-ferme]) i {
+  background: var(--or);
+  color: var(--nuit-2);
+}
+.faq details[open]:not([data-ferme]) svg {
+  transform: rotate(135deg);
+}
+.faq details::details-content {
+  transition-duration: 0.34s;
+}
+
+@media (min-width: 900px) {
+  .faq {
+    padding-block: 34px 72px;
+  }
+  .faq-in {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 56px;
+  }
+  .faq h2,
+  .faq.longue h2 {
+    position: sticky;
+    top: 118px;
+    align-self: start;
+    font-size: clamp(3.5rem, 6.4vw, 5.75rem);
+  }
+  .faq.longue h2 {
+    font-size: clamp(2.5rem, 4.2vw, 3.75rem);
+  }
+  .faq-pile,
+  .faq.longue .faq-pile {
+    margin-top: 118px;
+  }
+  .faq-oreiller {
+    right: 5%;
+    bottom: calc(100% - 34px);
+    width: 330px;
+  }
+  .faq details,
+  .faq summary:focus-visible {
+    border-radius: 32px;
+  }
+  .faq details::before {
+    border-radius: 26px;
+  }
+  .faq summary {
+    min-height: 88px;
+    padding: 18px 22px 18px 34px;
+    font-size: 1.6875rem;
+  }
+  .faq summary i {
+    width: 44px;
+    height: 44px;
+  }
+  .faq details p {
+    max-width: 38em;
+    padding: 0 34px 32px;
+  }
+}

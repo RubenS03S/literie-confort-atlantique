@@ -8,7 +8,9 @@ import { CaretRight, List, Phone, X } from "@phosphor-icons/react/dist/ssr";
 import { CATEGORIES } from "@/data/images";
 import { SITE } from "@/data/site";
 import { TAILLES_LIT } from "@/lib/boutique";
+import { CREUX } from "@/lib/vague";
 import { BoutonPanier } from "./boutique/Panier";
+import Vague from "./Vague";
 
 const AIDE = [
   ["Livraison et installation", "/livraison-installation-gratuite"],
@@ -41,7 +43,11 @@ export default function Entete() {
             Menu
           </button>
           <Link href="/" className="marque">
-            <img src="/logo-320.webp" srcSet="/logo-320.webp 320w, /logo-640.webp 640w" sizes="130px" alt={SITE.nom} width={320} height={156} />
+            <svg className="entete-vague" viewBox="0 0 320 22" aria-hidden="true" focusable="false">
+              <path className="v-or" d={CREUX.or} />
+              <path className="v-corps" d={CREUX.corps} />
+            </svg>
+            <img src="/logo-320.webp" srcSet="/logo-320.webp 320w, /logo-640.webp 640w" sizes="150px" alt={SITE.nom} width={320} height={156} />
           </Link>
           <nav className="entete-liens" aria-label="Catégories">
             {CATEGORIES.map((c) => (
@@ -67,6 +73,7 @@ export default function Entete() {
               <X size={24} aria-hidden />
             </button>
           </header>
+          <Vague haut sens={-1} />
           <ul className="menu-rayons">
             {CATEGORIES.map((c) => (
               <li key={c.slug}>

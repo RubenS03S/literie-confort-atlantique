@@ -3,6 +3,7 @@
 import { Phone } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
 import { fr } from "@/lib/typo";
+import Vague from "./Vague";
 
 const FAITS = [
   {
@@ -23,6 +24,7 @@ export default function QuiSommesNous() {
   return (
     <section className="qui" id="qui-sommes-nous" aria-labelledby="qui-titre">
       <div className="qui-mur">
+        <Vague haut sens={-1} />
         <picture>
           <source media="(min-width: 900px)" srcSet="/qui/2001-m.webp 1500w, /qui/2001.webp 2600w" sizes="100vw" width={2600} height={1200} />
           <img

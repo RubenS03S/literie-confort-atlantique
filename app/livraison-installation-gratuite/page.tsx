@@ -32,7 +32,7 @@ export default function Livraison() {
       etapes={[
         {
           img: "camion",
-          alt: "Le camion Literie Confort Atlantique, portes ouvertes, avec des matelas dedans",
+          alt: "Le camion blanc aux couleurs de Literie Confort Atlantique",
           titre: "On fixe la date ensemble",
           texte:
             "À la commande, vous dites les jours où vous êtes chez vous en général. On vous appelle pour choisir la date avec vous. Le jour J, on vous prévient avant d'arriver.",

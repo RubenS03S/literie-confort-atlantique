@@ -1,0 +1,415 @@
+/* La vague jaune et bleue du logo : le fil conducteur du site.
+   1. Le bord en vague entre deux parties (Vague.tsx)   2. Les quatre grosses promesses (Promesses.tsx)
+   Les tracés sont calculés dans lib/vague.ts. */
+
+/* ---------- 1. Le bord en vague ---------- */
+:root {
+  --hv: clamp(56px, 8.6vw, 122px);
+}
+/* --corps-vague : la couleur de la partie. --fond-vague : celle du dessus. --ruban : la couleur du ruban. */
+:where(.avec-vague) {
+  --corps-vague: #fff;
+  --fond-vague: transparent;
+  position: relative;
+  margin-top: var(--hv);
+  background: var(--corps-vague);
+}
+.vague {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: calc(var(--hv) + 2px);
+  background: var(--fond-vague);
+  pointer-events: none;
+}
+.vague.retour {
+  transform: scaleX(-1);
+}
+/* posée sur une grande image : elle la recouvre un peu, sans la couper */
+.avec-vague.dessus {
+  margin-top: 0;
+}
+.zone:not(.zone-page) .zone-in {
+  padding-bottom: calc(var(--hv) * 0.92);
+}
+.vague.haut {
+  --corps-vague: #fff;
+  bottom: auto;
+  top: -1px;
+  transform: rotate(180deg);
+}
+.vague.haut.retour {
+  transform: scaleY(-1);
+}
+.vague .v-corps {
+  fill: var(--corps-vague);
+}
+.vague .v-or {
+  fill: var(--ruban, var(--or));
+}
+.vague .v-filet {
+  fill: #fff;
+}
+.prom + .avec-vague {
+  --fond-vague: #1b56b8;
+}
+.faq + .avec-vague {
+  --fond-vague: var(--or);
+  --ruban: #5aa7ee;
+}
+.v-bleu {
+  fill: #5aa7ee;
+}
+
+/* l'en-tête : le blanc se creuse sous le logo, l'or suit le bord */
+.entete-vague {
+  position: absolute;
+  z-index: -1;
+  top: 100%;
+  left: 50%;
+  width: 320px;
+  height: 22px;
+  margin-left: -160px;
+  pointer-events: none;
+}
+.entete-vague .v-corps {
+  fill: #fff;
+}
+
+/* ---------- 2. Les quatre grosses promesses ---------- */
+.prom {
+  --u: 1vw;
+  position: relative;
+  background: linear-gradient(to bottom, var(--mer), #1b56b8 70%);
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+.prom h2 {
+  margin: 0;
+  color: inherit;
+}
+.prom ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prom h3 {
+  margin: 0;
+  color: inherit;
+  text-wrap: balance;
+}
+.prom p {
+  margin: 0;
+  color: #d5e4fd;
+}
+.prom-objet {
+  position: relative;
+}
+.prom-objet img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.prom-ruban {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* téléphone : le ruban descend, les objets sont posés tantôt à droite, tantôt à gauche */
+@media (max-width: 699px) {
+  .prom {
+    padding-bottom: calc(var(--u) * 5);
+  }
+  .prom-ruban.ordi {
+    display: none;
+  }
+  .prom-ruban.tel {
+    top: 0;
+    height: calc(var(--u) * 236);
+  }
+  .prom h2 {
+    padding: calc(var(--u) * 5) 16px 0;
+    font-size: calc(var(--u) * 9.2);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .prom li {
+    position: relative;
+    height: calc(var(--u) * 49.5);
+  }
+  .prom li:first-child {
+    margin-top: calc(var(--u) * 8);
+  }
+  .prom-objet {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .prom-txt {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    width: calc(var(--u) * 42);
+    translate: 0 -50%;
+  }
+  .prom h3 {
+    font-size: calc(var(--u) * 7.2);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .prom p {
+    margin-top: 6px;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .prom-livre .prom-objet {
+    right: calc(var(--u) * -4.5);
+    width: calc(var(--u) * 68);
+  }
+  .prom-installe .prom-objet {
+    left: calc(var(--u) * -8);
+    width: calc(var(--u) * 63);
+  }
+  .prom-repris .prom-objet {
+    right: calc(var(--u) * 3);
+    width: calc(var(--u) * 41);
+  }
+  .prom-essai .prom-objet {
+    left: calc(var(--u) * -12);
+    width: calc(var(--u) * 68);
+  }
+  .prom-installe .prom-txt,
+  .prom-essai .prom-txt {
+    left: auto;
+    right: 8px;
+    width: calc(var(--u) * 38);
+  }
+  .prom-essai h3 {
+    font-size: calc(var(--u) * 5.6);
+  }
+  .prom-essai b {
+    display: block;
+    margin-bottom: 2px;
+    font: 900 calc(var(--u) * 10) / 0.95 var(--titre);
+    letter-spacing: -0.05em;
+    color: var(--or);
+  }
+}
+
+/* à partir de la tablette : les quatre sur une ligne, le ruban les traverse */
+@media (min-width: 700px) {
+  .prom {
+    --u: min(1vw, 14.4px);
+    padding: calc(var(--u) * 4.6) 0 calc(var(--u) * 5);
+  }
+  .prom-ruban.tel {
+    display: none;
+  }
+  .prom-ruban.ordi {
+    top: calc(var(--u) * 8.5);
+    height: calc(var(--u) * 25);
+  }
+  .prom-in {
+    max-width: 1256px;
+    margin-inline: auto;
+    padding-inline: 28px;
+  }
+  .prom h2 {
+    font-size: clamp(2.25rem, calc(var(--u) * 3.7), 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .prom ul {
+    display: grid;
+    grid-template-columns: 1.42fr 1.12fr 0.86fr 1.18fr;
+    gap: calc(var(--u) * 2.4);
+    margin-top: calc(var(--u) * 1.6);
+  }
+  .prom li {
+    display: grid;
+    grid-template-rows: calc(var(--u) * 20) auto;
+  }
+  .prom-objet {
+    align-self: end;
+  }
+  .prom-livre .prom-objet {
+    width: 126%;
+    margin-left: -16%;
+  }
+  .prom-installe .prom-objet {
+    width: 116%;
+    margin-left: -8%;
+  }
+  .prom-repris .prom-objet {
+    width: 112%;
+    margin-left: -14%;
+  }
+  .prom-essai .prom-objet {
+    width: 118%;
+    margin-left: -10%;
+  }
+  .prom-txt {
+    padding-top: calc(var(--u) * 1.5);
+  }
+  .prom h3 {
+    font-size: clamp(1.125rem, calc(var(--u) * 1.95), 1.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .prom p {
+    margin-top: 6px;
+    font-size: clamp(0.9375rem, calc(var(--u) * 1.15), 1.0625rem);
+    line-height: 1.35;
+  }
+  .prom-essai b {
+    font-weight: 900;
+    color: var(--or);
+  }
+}
+
+/* chaque objet joue sa scène une fois, quand il arrive à l'écran (Promesses.tsx pose « pret », puis « vu ») */
+@media (prefers-reduced-motion: no-preference) {
+  .prom.pret li:not(.vu) .prom-objet {
+    visibility: hidden;
+  }
+  .prom.pret .prom-ruban {
+    clip-path: inset(0 0 calc(100% - var(--fin)) 0);
+    transition: clip-path 1.1s cubic-bezier(0.4, 0.1, 0.3, 1);
+  }
+  .prom {
+    --fin: 7%;
+  }
+  /* il s'arrête toujours derrière un objet, jamais dans le vide */
+  .prom[data-vu="1"] {
+    --fin: 21%;
+  }
+  .prom[data-vu="2"] {
+    --fin: 41.5%;
+  }
+  .prom[data-vu="3"] {
+    --fin: 56%;
+  }
+  .prom[data-vu="4"] {
+    --fin: 100%;
+  }
+  .pret .prom-livre.vu .prom-objet {
+    transform-origin: 78% 90%;
+    animation: roule 1.35s cubic-bezier(0.16, 0.72, 0.28, 1) backwards;
+  }
+  .pret .prom-installe.vu img {
+    animation: pose 0.5s cubic-bezier(0.3, 0, 0.5, 1) backwards;
+  }
+  .pret .prom-installe.vu img:nth-child(1) {
+    --d: 14%;
+    animation-timing-function: var(--doux);
+  }
+  .pret .prom-installe.vu img:nth-child(2) {
+    --d: -34%;
+    animation-delay: 0.34s;
+  }
+  .pret .prom-installe.vu img:nth-child(3) {
+    --d: -30%;
+    animation-delay: 0.78s;
+  }
+  .pret .prom-repris.vu .prom-objet {
+    transform-origin: 62% 96%;
+    animation: pousse 1.3s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  }
+  .pret .prom-essai.vu .prom-objet {
+    animation: glisse 1s cubic-bezier(0.16, 0.72, 0.28, 1) backwards;
+  }
+}
+@keyframes roule {
+  from {
+    transform: translateX(110%);
+  }
+  80% {
+    transform: translateX(0.4%) rotate(-0.8deg);
+  }
+}
+@keyframes pose {
+  from {
+    transform: translateY(var(--d));
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+@keyframes pousse {
+  from {
+    transform: translateX(-56%) rotate(4deg);
+    opacity: 0;
+  }
+  26% {
+    opacity: 1;
+  }
+  78% {
+    transform: translateX(0.6%) rotate(1.4deg);
+  }
+}
+@keyframes glisse {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@media (min-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .prom:not([data-vu]) {
+    --fin: 0%;
+  }
+  .prom.pret .prom-ruban {
+    clip-path: inset(0 calc(100% - var(--fin)) 0 0);
+    transition: clip-path 2.1s cubic-bezier(0.4, 0.1, 0.4, 1);
+  }
+  .pret .prom-installe.vu img:nth-child(1) {
+    animation-delay: 0.4s;
+  }
+  .pret .prom-installe.vu img:nth-child(2) {
+    animation-delay: 0.74s;
+  }
+  .pret .prom-installe.vu img:nth-child(3) {
+    animation-delay: 1.18s;
+  }
+  .pret .prom-repris.vu .prom-objet {
+    animation: pose 0.7s var(--doux) 0.95s backwards;
+    --d: 12%;
+  }
+  .pret .prom-essai.vu .prom-objet {
+    animation: pose 0.7s var(--doux) 1.3s backwards;
+    --d: 14%;
+  }
+}
+
+/* ---------- 3. Les mêmes promesses, en petit ---------- */
+.av-case {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 4;
+  border-radius: var(--r);
+  background: #bcd3f8;
+  overflow: hidden;
+  isolation: isolate;
+}
+.av-case svg {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 58%;
+}
+.av-case img {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  height: auto;
+  max-width: none;
+  translate: -50% 0;
+}

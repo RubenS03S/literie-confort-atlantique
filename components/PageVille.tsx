@@ -23,7 +23,7 @@ export default function PageVille({ slug }: { slug: string }) {
               { nom: `Literie ${v.nom}`, url: `/literie-${v.slug}` },
             ]}
           />
-          <h1>Literie {ou} : matelas et sommiers livrés et installés</h1>
+          <h1>{fr(`Literie ${ou} : matelas et sommiers livrés et installés`)}</h1>
           <p>{fr(v.accroche)}</p>
         </div>
         <img src={`/villes/${v.slug}.webp`} alt={`Un matelas découpé à la forme de ${v.nom}`} width={1183} height={845} fetchPriority="high" />

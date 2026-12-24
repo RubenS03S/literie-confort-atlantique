@@ -7,6 +7,7 @@ import Link from "next/link";
 import { euros } from "@/data/catalogue";
 import { trouver } from "@/lib/boutique";
 import { fr } from "@/lib/typo";
+import { MER } from "@/lib/vague";
 import { usePanier } from "./boutique/Panier";
 
 const POSITIONS = [
@@ -100,6 +101,11 @@ function Affiche({ m }: { m: Modele }) {
         )}
       </div>
       <div className="fa-bas">
+        <svg className="fa-vague" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path className="v-or" d={MER.or} />
+          <path className="v-filet" d={MER.filet} />
+          <path className="v-corps" d={MER.corps} />
+        </svg>
         <div className="fa-choix" role="group" aria-label="Voir le fauteuil">
           {POSITIONS.map((x) => (
             <button key={x.k} type="button" aria-pressed={position === x.k} onClick={() => setPosition(x.k)}>
@@ -124,11 +130,11 @@ function Affiche({ m }: { m: Modele }) {
         </div>
         <div className="fa-achat">
           {t.prix !== null ? (
-            <button type="button" className="bouton" onClick={() => ajouter([{ slug: p.slug, dim: couleur, qte: 1 }])}>
+            <button type="button" className="bouton bouton-or" onClick={() => ajouter([{ slug: p.slug, dim: couleur, qte: 1 }])}>
               Ajouter au panier
             </button>
           ) : (
-            <Link className="bouton" href={`/commander?produit=${p.slug}&taille=${encodeURIComponent(couleur)}`}>
+            <Link className="bouton bouton-or" href={`/commander?produit=${p.slug}&taille=${encodeURIComponent(couleur)}`}>
               Demander le prix
             </Link>
           )}

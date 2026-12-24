@@ -4,7 +4,7 @@
 | --- | --- |
 | `public/vitrine/` | Les sept articles sans fond, pour le haut de l'accueil et les affiches. Les deux matelas et les deux fauteuils sont de vraies photos du fournisseur, détourées. Le sommier, le surmatelas et l'oreiller sont des images calculées. `m/` et `g/` : les mêmes, en petit et en moyen, pour les téléphones. `p/` : les petites images à toucher. `lumiere-t.webp` et `lumiere-o.webp` : l'ombre de la fenêtre (téléphone, ordinateur). |
 | `public/fauteuils/` | Les deux fauteuils sans fond : deux couleurs, trois positions. Vraies photos du fournisseur, détourées. `m/` : les mêmes en petit. |
-| `public/pile/` | La pile de matelas des questions : le matelas vu de face (blanc et crème), sa poignée, le sommier, et le mur derrière. Images calculées. |
+| `public/promesses/` | Les objets des quatre promesses, sans fond : le camion aux couleurs de la maison, le lit en trois couches (sommier, matelas, couette), l'ancien matelas rayé sur son diable, le matelas à moitié sorti de son film. Images calculées. `m/` : les mêmes en petit. Le camion n'est pas une photo du vrai camion : à remplacer par une vraie photo détourée si la maison en a une. |
 | `public/qui/` | « 2001 » écrit avec quatre matelas, pour « Qui sommes-nous ». Image calculée. |
 | `public/affiches/` | Le sommier, le surmatelas et l'oreiller dans la chambre bleue : images calculées. Une grande, et la même en petit (`-m`) pour les téléphones. |
 | `public/produits/` | Les autres photos des fiches : de près, sur le lit, sans fond. |
@@ -19,4 +19,4 @@
 
 Pour changer une photo de produit : remplacer les deux fichiers (grand et petit) en gardant le même nom. La liste est dans `data/images.ts`.
 
-Le matelas de la pile (`public/pile/matelas.webp`) et le sommier sont découpés en neuf morceaux par le CSS (`app/pile.css`) : les bouts restent nets et le milieu se répète. Une nouvelle image doit garder la même taille.
+Pour changer un objet des promesses : garder le même nom, un fond transparent, et corriger sa taille dans `data/promesses.ts`. Les trois couches du lit ont toutes le même cadre.

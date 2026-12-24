@@ -5,6 +5,7 @@ import { PRODUITS, type Produit } from "@/data/catalogue";
 import { TAILLES_LIT, trouver } from "@/lib/boutique";
 import Carte from "./Carte";
 import { ChoixMaTaille } from "./MaTaille";
+import Vague from "./Vague";
 
 type Props = {
   titre: string;
@@ -25,9 +26,11 @@ type Props = {
   vite?: boolean;
   /** toutes les cases de la même taille, chaque article montré dans la chambre bleue */
   chambre?: boolean;
+  /** la vague du logo passe de la partie du dessus à celle-ci */
+  vague?: boolean;
 };
 
-export default function Grille({ titre, niveau: H = "h2", produits, taille, litComplet, sansTailles, titreDiscret, grand, vite, chambre }: Props) {
+export default function Grille({ titre, niveau: H = "h2", produits, taille, litComplet, sansTailles, titreDiscret, grand, vite, chambre, vague }: Props) {
   const liste = (produits ? produits.map(trouver) : PRODUITS).filter((p): p is Produit => !!p);
   const tailles = !sansTailles && !taille && liste.some((p) => p.tailles.some((t) => TAILLES_LIT.some((x) => x.dim === t.dimensions)));
   const large = (p: Produit) => !chambre && (p.rayon === "matelas" || p.slug === grand || liste.length === 1);
@@ -35,7 +38,8 @@ export default function Grille({ titre, niveau: H = "h2", produits, taille, litC
   const avant = liste.filter((p) => p.rayon !== "fauteuils-releveurs");
   const apres = liste.filter((p) => p.rayon === "fauteuils-releveurs");
   return (
-    <section className="bloc" id="produits">
+    <section className={"bloc" + (vague ? " avec-vague" : "")} id="produits">
+      {vague && <Vague />}
       <div className="in">
         <div className={"grille-tete" + (titreDiscret ? " discret" : "")}>
           <H>{titre}</H>

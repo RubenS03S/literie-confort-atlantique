@@ -442,6 +442,10 @@
     font-size: 1.55rem;
     max-width: none;
   }
+  /* sur sa propre page, le titre passe sous le logo */
+  .cn-h h1 {
+    top: 24px;
+  }
   .cn-vues button {
     position: relative;
     min-height: 36px;

@@ -1,5 +1,6 @@
 // La livraison en trois images : ce que le client veut savoir avant d'acheter un matelas en ligne.
 import Link from "next/link";
+import Vague from "./Vague";
 
 const ETAPES = [
   {
@@ -24,7 +25,8 @@ const ETAPES = [
 
 export default function CommentCaSePasse() {
   return (
-    <section className="bloc passe" aria-labelledby="passe-titre">
+    <section className="bloc passe avec-vague dessus" aria-labelledby="passe-titre">
+      <Vague sens={-1} />
       <div className="in">
         <h2 id="passe-titre">Comment ça se passe</h2>
         <ol>

@@ -1,9 +1,10 @@
 "use client";
-// La grande affiche d'un matelas : on touche sa taille, le prix suit, on ajoute au panier.
+// La grande affiche d'un matelas, posé sur la vague du logo : on touche sa taille, le prix suit, on ajoute au panier.
 import Link from "next/link";
 import { PRODUITS, type Produit } from "@/data/catalogue";
 import { AFFICHES } from "@/data/images";
 import { fr } from "@/lib/typo";
+import { MER } from "@/lib/vague";
 import { BoutonAchat, useOffre } from "./Achat";
 import Eco from "./boutique/Eco";
 import Prix from "./boutique/Prix";
@@ -21,6 +22,11 @@ export function Affiche({ p, vite }: { p: Produit; vite?: boolean }) {
         <Scene slug={p.slug} sizes="(max-width: 899px) 100vw, 50vw" vite={vite} />
       </Link>
       <div className="affiche-bas">
+        <svg className="affiche-vague" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path className="v-or" d={MER.or} />
+          <path className="v-filet" d={MER.filet} />
+          <path className="v-corps" d={MER.corps} />
+        </svg>
         <h3>
           <Link href={o.adresse}>{p.nom}</Link>
         </h3>
