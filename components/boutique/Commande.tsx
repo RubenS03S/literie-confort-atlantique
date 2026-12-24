@@ -2,6 +2,7 @@
 // La commande : trois écrans sur téléphone (un à la fois, sans rien faire défiler), une seule page sur ordinateur.
 // Ce que le client écrit est gardé dans l'onglet : un retour en arrière ou un paiement annulé ne lui fait rien retaper.
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { CaretDown, Check, CheckCircle, CreditCard, Lock, MapPin, Phone, WarningCircle } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
@@ -9,6 +10,7 @@ import { disponible, MOMENTS, SEMAINE } from "@/lib/bon";
 import { oreillersSeuls, payer } from "@/lib/boutique";
 import { chercherAdresse, commander, coordGardees, garder, garderCoord, VIDE, type Adresse, type Coord } from "@/lib/commander";
 import { aller, requete } from "@/lib/nav";
+import { passer } from "@/lib/passage";
 import { phraseZone, verifierCp } from "@/lib/zone";
 import { euros } from "@/data/catalogue";
 import FormulaireCommande from "@/components/FormulaireCommande";
@@ -61,9 +63,19 @@ export default function Commande() {
       if (g) setEt(2);
     }
   }, []);
+  // d'un écran à l'autre, le même fondu qu'entre deux pages
+  const etape = useRef(0);
+  etape.current = et;
+  const montre = (k: number, enHaut = false) => {
+    if (k === etape.current) return;
+    passer(null, () => {
+      flushSync(() => setEt(k));
+      if (enHaut) haut.current?.scrollIntoView({ block: "start" });
+    });
+  };
   // la touche Retour du téléphone revient à l'écran d'avant, pas à la page d'avant
   useEffect(() => {
-    const f = (e: PopStateEvent) => setEt(Math.min(2, Number(e.state?.etape) || 0));
+    const f = (e: PopStateEvent) => montre(Math.min(2, Number(e.state?.etape) || 0));
     window.addEventListener("popstate", f);
     return () => window.removeEventListener("popstate", f);
   }, []);
@@ -100,8 +112,7 @@ export default function Commande() {
       return;
     }
     if (!sauter && k > et) history.pushState({ ...history.state, etape: k }, "");
-    setEt(k);
-    haut.current?.scrollIntoView({ block: "start" });
+    montre(k, true);
   }
   // les adresses se proposent pendant qu'on tape, pas quand le téléphone remplit tout seul
   function ecrit(e: React.ChangeEvent<HTMLInputElement>) {

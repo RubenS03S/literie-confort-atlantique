@@ -1,6 +1,6 @@
 // Les pages s'enchaînent sans coupure : la photo touchée grandit jusqu'à sa place dans la page suivante.
 // Le navigateur fait tout (document.startViewTransition). S'il ne sait pas le faire, la page change normalement.
-type Navigateur = Document & { startViewTransition?: (changer: () => Promise<void>) => { finished: Promise<void> } };
+type Navigateur = Document & { startViewTransition?: (changer: () => Promise<void>) => { finished: Promise<void>; ready: Promise<void> } };
 let enCours = false;
 
 /** @param depuis le lien touché  @param changer change la page, et rend la main quand la nouvelle est affichée */
@@ -22,6 +22,7 @@ export function passer(depuis: Element | null, changer: () => void | Promise<voi
     arrivee = vue ? document.querySelector<HTMLElement>("[data-arrivee]") : null;
     if (arrivee) arrivee.style.viewTransitionName = "photo";
   });
+  t.ready.catch(() => {}); // l'écran a tourné ou le clavier s'est fermé pendant le passage : la page change sans fondu
   t.finished.finally(() => {
     enCours = false;
     if (arrivee) arrivee.style.viewTransitionName = "";

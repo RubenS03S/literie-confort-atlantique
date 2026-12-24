@@ -105,9 +105,6 @@
   color: var(--encre);
   overscroll-behavior: contain;
 }
-.tiroir::backdrop {
-  background: rgba(13, 33, 70, 0.55);
-}
 .tiroir-in {
   display: flex;
   flex-direction: column;

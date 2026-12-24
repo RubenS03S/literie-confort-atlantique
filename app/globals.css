@@ -122,6 +122,22 @@ summary {
   touch-action: manipulation;
   -webkit-tap-highlight-color: rgba(21, 48, 95, 0.1);
 }
+/* les volets (questions, description, résumé) s'ouvrent et se ferment en douceur, là où le navigateur sait le faire */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    overflow-y: clip;
+    transition:
+      height 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+      content-visibility 0.26s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+}
 :focus-visible {
   outline: 3px solid #2f6fe0;
   outline-offset: 2px;
@@ -431,10 +447,28 @@ textarea::placeholder {
     transform: translateX(-100%);
   }
 }
+/* le voile derrière un tiroir : il arrive et repart en douceur, avec lui */
 .menu::backdrop,
 .tiroir::backdrop,
 .feuille::backdrop {
   background: rgba(13, 33, 70, 0.5);
+  opacity: 0;
+  transition:
+    opacity 0.26s,
+    overlay 0.26s allow-discrete,
+    display 0.26s allow-discrete;
+}
+.menu[open]::backdrop,
+.tiroir[open]::backdrop,
+.feuille[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .menu[open]::backdrop,
+  .tiroir[open]::backdrop,
+  .feuille[open]::backdrop {
+    opacity: 0;
+  }
 }
 .menu-in {
   padding: 0 16px 28px;
