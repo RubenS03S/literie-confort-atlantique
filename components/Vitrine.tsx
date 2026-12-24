@@ -216,8 +216,11 @@ export default function Vitrine({ voisins = false }: { voisins?: boolean }) {
       pris = false;
       const [t1, a] = xs[0],
         vite = v.timeStamp - t1 > 4 && v.timeStamp - xs[xs.length - 1][0] < 90 ? -(v.clientX - a) / course() / ((v.timeStamp - t1) / 1000) : 0;
-      const depart = Math.round(p0);
-      let c = Math.round(e.pos + borne(vite * 0.27, -0.8, 0.8));
+      // un cinquième de l'écran, ou un petit coup rapide, suffit pour passer au suivant ; un très long glissement s'arrête sur l'article qui est sous le doigt
+      const depart = Math.round(p0),
+        tire = e.pos - p0,
+        elan = tire + vite * 0.32;
+      let c = Math.abs(tire) >= 1 ? Math.round(e.pos) : elan * tire > 0 && Math.abs(elan) >= 0.2 ? depart + Math.sign(tire) : depart;
       if (!voisins) c = borne(c, depart - 1, depart + 1);
       e.vit = borne(vite, -5, 5);
       e.cible = c;
