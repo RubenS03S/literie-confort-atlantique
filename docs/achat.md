@@ -26,7 +26,7 @@ Pages > le projet > Settings.
 | `RESEND_API_KEY` | Variables, secret | Envoyer les e-mails. Sert aussi à signer les liens de suivi. |
 | `CONTACT_TO` | Variables | L'adresse qui reçoit les commandes. |
 | `CONTACT_FROM` | Variables | L'expéditeur, sur le domaine vérifié chez Resend. |
-| `COMMANDES` | Bindings > KV namespace | La mémoire des commandes (2 ans), pour le suivi et la page `/gestion`. **Se branche toute seule** à la mise en ligne (`outils/memoire.mjs`). Sans elle, tout part quand même par e-mail, mais `/suivi` et `/gestion` restent fermés. |
+| `COMMANDES` | Bindings > KV namespace | La mémoire des commandes (2 ans), pour le suivi et la page `/gestion`. À créer une fois : Storage & databases > KV > Create, nom `literie-commandes`, puis la relier ici sous le nom `COMMANDES` et relancer une mise en ligne. Sans elle, tout part quand même par e-mail, mais `/suivi` et `/gestion` restent fermés. |
 | `GESTION_MDP` | Variables, secret | Facultatif : un mot de passe pour `/gestion`, en plus du lien envoyé par e-mail. |
 | `MYPOS_CONFIG` | Variables, secret | La clé donnée par myPOS (Checkout > Integration > Configuration Pack). |
 | `MYPOS_TEST` | Variables | `1` pour essayer avec les cartes de test de myPOS. À enlever le jour de l'ouverture. |
@@ -43,5 +43,4 @@ La liste est dans `docs/avant-ouverture.md`.
 
 - `components/boutique/Commande.tsx`, `Merci.tsx`, `BonDeCommande.tsx`, `Suivi.tsx`, `Gestion.tsx` : les pages.
 - `lib/bon.ts` : ce que contient une commande, et le PDF. `lib/pdf.ts` : le petit moteur PDF. `public/bon/` et `data/bon-pdf.json` : le début du PDF, déjà préparé.
-- `outils/memoire.mjs` : branche la mémoire des commandes à la mise en ligne, sans toucher aux autres réglages.
 - `functions/api/` : `commande.ts` (reçoit), `paiement.ts` (réponse de myPOS), `suivi.ts`, `gestion.ts`. Les prix sont toujours relus dans le catalogue, jamais pris dans le navigateur.

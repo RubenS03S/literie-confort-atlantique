@@ -22,5 +22,4 @@ jobs:
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         run: |
           npx -y wrangler@3 pages project create literie-confort-atlantique --production-branch main || true
-          node outils/memoire.mjs
           npx -y wrangler@3 pages deploy out --project-name literie-confort-atlantique --branch main --commit-dirty=true

@@ -9,6 +9,8 @@ Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles s
 - [ ] Le prix de chaque produit, par taille (`data/catalogue.ts`). Sans prix, la case dit « Prix sur demande » et le bouton « Demander le prix ».
 - [ ] L'éco-participation de chaque produit : champ `eco` à côté du prix, elle s'affiche alors toute seule.
 - [ ] Le paiement par carte : clé myPOS dans Cloudflare, puis `paiementEnLigne: true` (`docs/achat.md`).
+- [ ] La mémoire des commandes branchée dans Cloudflare (`COMMANDES`, voir `docs/achat.md`). Sans elle, « Suivre ma commande » et `/gestion` restent fermés.
+- [ ] Le nom de domaine validé dans Resend. **Tant qu'il ne l'est pas, les e-mails n'arrivent que dans la boîte du compte Resend** : le client reçoit son bon à l'écran, mais pas par e-mail.
 - [ ] La boîte qui reçoit les commandes : `CONTACT_TO` dans Cloudflare. C'est aussi là que part le lien de la page `/gestion`, donc la vraie boîte de la boutique, et personne d'autre dedans.
 - [ ] Google Analytics et Google Ads : variables `NEXT_PUBLIC_GA_ID` et `NEXT_PUBLIC_ADS_ID`. Dès qu'elles sont remplies, le bandeau des cookies apparaît. Sans elles, il n'y a rien à demander : il reste caché.
 - [ ] Les conditions de vente relues par un professionnel du droit. Le texte est complet, mais ce n'est pas un avis d'avocat.
