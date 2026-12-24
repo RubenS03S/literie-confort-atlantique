@@ -25,12 +25,12 @@ export async function piece(c: Commande, env: Env, url: string) {
     return [];
   }
 }
-export const lienSuivi = async (c: Commande, env: Env) => `${SITE}/suivi?n=${c.n}&c=${await signer(env.RESEND_API_KEY, c.n)}`;
+export const lienSuivi = async (c: Commande, env: Env, site = SITE) => `${site}/suivi?n=${c.n}&c=${await signer(env.RESEND_API_KEY, c.n)}`;
 const ok = (x: Promise<Response>) => x.then((r) => r.ok).catch(() => false);
 type Pj = { filename: string; content: string }[];
 
 /** À la maison : tout ce qu'il faut pour appeler et livrer. */
-export function aLaMaison(c: Commande, env: Env, pj: Pj, quoi: "attente" | "recue" | "payee") {
+export function aLaMaison(c: Commande, env: Env, pj: Pj, quoi: "attente" | "recue" | "payee", site = SITE) {
   const t = {
       attente: ["🕒 Paiement en cours", "Commande en cours de paiement"],
       recue: ["🛏️ Nouvelle commande", "Nouvelle commande"],
@@ -58,15 +58,15 @@ export function aLaMaison(c: Commande, env: Env, pj: Pj, quoi: "attente" | "recu
           )
             .map(([a, b]) => ligne(a, esc(b)))
             .join("")}${ligne("À savoir", esc(c.detail || ""))}</table>` +
-          (env.COMMANDES ? `<p style="text-align:center;margin:22px 0 0;">${bouton(`${SITE}/gestion?n=${c.n}`, "Ouvrir la commande", true)}</p>` : ""),
+          (env.COMMANDES ? `<p style="text-align:center;margin:22px 0 0;">${bouton(`${site}/gestion?n=${c.n}`, "Ouvrir la commande", true)}</p>` : ""),
       ),
     }),
   );
 }
 /** Au client : c'est noté, voilà la suite, voilà le bon. */
-export async function auClient(c: Commande, env: Env, pj: Pj, quoi: "recue" | "payee" | "jour" | "annulee") {
+export async function auClient(c: Commande, env: Env, pj: Pj, quoi: "recue" | "payee" | "jour" | "annulee", site = SITE) {
   if (!c.email) return false;
-  const l = env.COMMANDES ? await lienSuivi(c, env) : "",
+  const l = env.COMMANDES ? await lienSuivi(c, env, site) : "",
     q = c.livraison;
   const t = {
     recue: [
@@ -95,7 +95,7 @@ export async function auClient(c: Commande, env: Env, pj: Pj, quoi: "recue" | "p
   const droits =
     quoi === "recue" || quoi === "payee"
       ? p(
-          `Vous avez 14 jours après la livraison pour changer d'avis, même si le matelas est déballé : <a href="${SITE}/retractation" style="color:${BLEU};">renoncer à la commande</a>. Le formulaire est aussi en page 2 du bon de commande.`,
+          `Vous avez 14 jours après la livraison pour changer d'avis, même si le matelas est déballé : <a href="${site}/retractation" style="color:${BLEU};">renoncer à la commande</a>. Le formulaire est aussi en page 2 du bon de commande.`,
         )
       : "";
   return ok(

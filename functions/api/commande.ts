@@ -6,13 +6,13 @@ import "../../lib/serveur";
 import { PRODUITS } from "../../data/catalogue";
 import { type Commande, dateLongue, type LigneBon, MOMENTS, numeroNeuf, paris, SEMAINE } from "../../lib/bon";
 import { ranger } from "../../lib/commandes";
-import { bouton, cadre, envoyer, esc, ligne, NOM, type Env } from "../../lib/courriel";
+import { bouton, cadre, envoyer, esc, ligne, NOM, siteDe, type Env } from "../../lib/courriel";
 import { aLaMaison, auClient, piece } from "../../lib/courriels-commande";
 import { achat, cleDe, jeton, montant } from "../../lib/mypos";
 import { verifierCp } from "../../lib/zone";
 
 const MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-export const onRequestPost = async ({ request, env, waitUntil }: { request: Request; env: Env; waitUntil?: (p: Promise<unknown>) => void }) => {
+export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
   const f = await request.formData(),
     json = (request.headers.get("accept") || "").includes("application/json");
   const va = (p: string) => Response.redirect(new URL(p, request.url).toString(), 303),
@@ -139,7 +139,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
   };
   await ranger(env.COMMANDES, c);
   const pj = await piece(c, env, request.url);
-  if (!(await aLaMaison(c, env, pj, cle ? "attente" : "recue"))) return rep({ erreur: "reseau" }, 502, "/commander?erreur=1");
+  if (!(await aLaMaison(c, env, pj, cle ? "attente" : "recue", siteDe(request.url)))) return rep({ erreur: "reseau" }, 502, "/commander?erreur=1");
   if (cle) {
     // le navigateur part sur la page myPOS avec ces champs signés
     const j = await jeton({ n: c.n, m: montant(total), e: mail, q: c.nom.slice(0, 60), t: tel }, cle),
@@ -150,8 +150,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
       { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } },
     );
   }
-  const conf = auClient(c, env, pj, "recue");
-  if (waitUntil) waitUntil(conf);
-  else await conf;
-  return rep({ commande: c }, 200, "/merci");
+  // on attend la réponse : la page Merci ne promet l'e-mail que s'il est vraiment parti
+  const confirme = await auClient(c, env, pj, "recue", siteDe(request.url));
+  return rep({ commande: c, confirme }, 200, "/merci");
 };

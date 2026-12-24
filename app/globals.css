@@ -2845,6 +2845,15 @@ input[role="switch"]:checked::after {
     white-space: nowrap;
   }
 }
+/* petits ordinateurs et tablettes couchées : on resserre les liens, jamais le logo */
+@media (min-width: 1040px) and (max-width: 1139px) {
+  .entete-in {
+    gap: 16px;
+  }
+  .entete-liens a {
+    padding-inline: 8px;
+  }
+}
 /* sur téléphone, le nom du produit est déjà en grand sous les photos */
 @media (max-width: 619px) {
   .ariane li:nth-child(3) {

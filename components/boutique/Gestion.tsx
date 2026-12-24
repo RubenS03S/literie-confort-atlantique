@@ -1,15 +1,15 @@
 "use client";
-// La page de la maison (/gestion, jamais dans Google, fermée par un mot de passe) : qui appeler, où livrer, et le bon à imprimer.
+// La page de la maison (/gestion, jamais dans Google, ouverte par un lien envoyé à la boîte de la boutique) : qui appeler, où livrer, et le bon à imprimer.
 // Pensée pour le téléphone : on voit qui est disponible le mardi, on appelle, on fixe la date ensemble, le client est prévenu tout seul.
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Check, MapTrifold, Phone } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, Check, EnvelopeSimple, MapTrifold, Phone } from "@phosphor-icons/react/dist/ssr";
 import { auPlusTard, dateCourte, dateJour, dateLongue, disponible, enCm, ETATS, eur, prochaines, SEMAINE, souhaits, type Commande } from "@/lib/bon";
 import type { Resume } from "@/lib/commandes";
 import { DEMO, preparerBon } from "@/lib/commander";
 import { requete } from "@/lib/nav";
 import BonDeCommande, { BoutonBon } from "./BonDeCommande";
 
-type Rep = { commandes?: Resume[]; commande?: Commande; ok?: boolean; envoye?: boolean; erreur?: string };
+type Rep = { commandes?: Resume[]; commande?: Commande; ok?: boolean; envoye?: boolean; erreur?: string; mdp?: boolean };
 async function api(corps?: Record<string, unknown>, q = ""): Promise<Rep> {
   if (DEMO) return (window as unknown as { __gestion: (c?: Record<string, unknown>, q?: string) => Rep }).__gestion(corps, q);
   try {
@@ -25,7 +25,9 @@ async function api(corps?: Record<string, unknown>, q = ""): Promise<Rep> {
 const ERR: Record<string, string> = {
   mdp: "Ce n'est pas le bon mot de passe.",
   attendre: "Trop d'essais. Attendez un quart d'heure.",
-  ferme: "La page n'est pas encore branchée : il manque le stockage des commandes ou le mot de passe dans Cloudflare.",
+  lien: "Ce lien ne marche plus. Demandez-en un nouveau.",
+  mail: "L'e-mail n'est pas parti. Réessayez dans une minute.",
+  ferme: "La page n'est pas encore branchée : il manque la mémoire des commandes dans Cloudflare.",
   reseau: "Pas de connexion. Réessayez.",
 };
 const CRENEAUX = ["entre 9\u00a0h et 12\u00a0h", "entre 12\u00a0h et 15\u00a0h", "entre 15\u00a0h et 18\u00a0h", "entre 18\u00a0h et 21\u00a0h"];
@@ -45,6 +47,8 @@ export default function Gestion() {
   const [l, setL] = useState<Resume[] | null>(null),
     [c, setC] = useState<Commande | null>(null),
     [mdp, setMdp] = useState(""),
+    [avecMdp, setAvecMdp] = useState(false),
+    [parti, setParti] = useState(false), // le lien est parti par e-mail
     [err, setErr] = useState(""),
     [att, setAtt] = useState(false),
     [fini, setFini] = useState(false),
@@ -55,7 +59,11 @@ export default function Gestion() {
     if (r.commandes) {
       setL(r.commandes);
       setErr("");
-    } else setErr(r.erreur === "connexion" ? "" : r.erreur || "reseau");
+    } else {
+      setAvecMdp(!!r.mdp);
+      setErr(r.erreur === "connexion" ? "" : r.erreur || "reseau");
+    }
+    return !!r.commandes;
   }, []);
   const ouvre = useCallback(async (n: string) => {
     setAtt(true);
@@ -69,10 +77,15 @@ export default function Gestion() {
     }
   }, []);
   useEffect(() => {
-    charge().then(() => {
+    (async () => {
+      // on arrive par le lien de l'e-mail : il ouvre la page, puis disparaît de l'adresse
+      const code = DEMO ? undefined : location.hash.match(/^#(\d+\.[0-9a-f]+)$/)?.[1];
+      const r = code ? await api({ code }) : null;
+      if (code) history.replaceState(history.state, "", location.pathname + location.search);
       const n = requete().get("n");
-      if (n) ouvre(n);
-    });
+      if ((await charge()) && n) ouvre(n);
+      else if (r?.erreur) setErr(r.erreur);
+    })();
   }, [charge, ouvre]);
   const agir = async (corps: Record<string, unknown>, texte: string) => {
     if (!c) return;
@@ -81,7 +94,14 @@ export default function Gestion() {
     setAtt(false);
     if (r.commande) {
       setC(r.commande);
-      setDit(texte + (r.envoye ? " Le client est prévenu par e-mail." : ""));
+      setDit(
+        texte +
+          (r.envoye
+            ? " Le client est prévenu par e-mail."
+            : ["livree", "rouvrir"].includes(String(corps.action))
+              ? ""
+              : " L'e-mail au client n'est pas parti : prévenez-le au téléphone."),
+      );
       charge();
     } else setDit(ERR[r.erreur || ""] || "Ça n'a pas marché. Réessayez.");
   };
@@ -104,29 +124,58 @@ export default function Gestion() {
       <section className="pl ges">
         <div className="in sui-f">
           <h1>Vos commandes</h1>
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              setAtt(true);
-              const r = await api({ mdp });
-              setAtt(false);
-              if (r.ok) {
-                setMdp("");
-                charge();
-              } else setErr(r.erreur || "reseau");
-            }}
-          >
-            <label className="ch" htmlFor="g-mdp">
-              Mot de passe
-              <input id="g-mdp" type="password" autoComplete="current-password" value={mdp} onChange={(e) => setMdp(e.target.value)} />
-            </label>
-            <button className="bouton large" disabled={att || !mdp}>
-              {att ? "Un instant…" : "Entrer"}
-            </button>
-            <p className="err" role="alert">
-              {ERR[err] || ""}
+          {parti ? (
+            <p className="ges-lien" role="status">
+              <EnvelopeSimple size={26} aria-hidden />
+              <span>
+                <strong>Le lien est parti à l'adresse de la boutique.</strong> Ouvrez l'e-mail sur cet appareil et touchez « Ouvrir mes commandes ». Il marche
+                un quart d'heure.
+              </span>
             </p>
-          </form>
+          ) : (
+            <>
+              <p>Rien à retenir : on envoie un lien à l'adresse e-mail de la boutique. Touchez-le, et la page reste ouverte sur cet appareil.</p>
+              <button
+                type="button"
+                className="bouton bouton-or large"
+                disabled={att}
+                onClick={async () => {
+                  setAtt(true);
+                  const r = await api({ lien: true, n: requete().get("n") || "" });
+                  setAtt(false);
+                  setParti(!!r.ok);
+                  setErr(r.ok ? "" : r.erreur || "reseau");
+                }}
+              >
+                {att ? "Un instant…" : "Recevoir mon lien"}
+              </button>
+            </>
+          )}
+          {avecMdp && (
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                setAtt(true);
+                const r = await api({ mdp });
+                setAtt(false);
+                if (r.ok) {
+                  setMdp("");
+                  charge();
+                } else setErr(r.erreur || "reseau");
+              }}
+            >
+              <label className="ch" htmlFor="g-mdp">
+                Ou le mot de passe
+                <input id="g-mdp" type="password" autoComplete="current-password" value={mdp} onChange={(e) => setMdp(e.target.value)} />
+              </label>
+              <button className="bouton large" disabled={att || !mdp}>
+                Entrer
+              </button>
+            </form>
+          )}
+          <p className="err" role="alert">
+            {ERR[err] || ""}
+          </p>
         </div>
       </section>
     );

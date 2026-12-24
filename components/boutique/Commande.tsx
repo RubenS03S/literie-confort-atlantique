@@ -145,7 +145,7 @@ export default function Commande() {
       setEtat(r.erreur);
       return;
     }
-    garder(r.commande);
+    garder(r.confirme === false ? { ...r.commande, sansMail: true } : r.commande);
     if (r.paiement) {
       if (r.paiement.champs.length) payer(r.paiement);
       else aller(r.paiement.url);
@@ -416,7 +416,7 @@ export default function Commande() {
                   <dt>Vos jours</dt>
                   <dd>
                     {disponible(c).replace(/^./, (x) => x.toUpperCase())}
-                    <span>Date fixée ensemble au téléphone, sous 30 jours au plus.</span>
+                    <span>Date fixée ensemble, sous 30 jours.</span>
                     <button type="button" className="lien-bouton" onClick={() => va(1)} aria-label="Modifier la livraison">
                       Modifier
                     </button>

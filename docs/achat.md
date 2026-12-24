@@ -14,7 +14,7 @@ Des oreillers sans literie : le panier demande d'appeler (règle écrite sur le 
 ## Ce que voit la maison
 
 - Un e-mail à chaque commande, avec le bon en PDF, l'adresse, l'étage, et les jours où le client est chez lui.
-- `/gestion` (mot de passe) : la liste des commandes. Pour préparer une tournée, on touche « mardi » : seuls les clients disponibles le mardi restent. On ouvre une commande, on appelle, et on touche la date choisie ensemble : les prochaines dates qui tombent sur un jour du client sont déjà proposées. Le client reçoit alors la vraie date par e-mail. On marque « livrée », on annule.
+- `/gestion` : la liste des commandes. Rien à retenir pour entrer : on touche « Recevoir mon lien », le lien part à la boîte de la boutique, et la page reste ouverte sur l'appareil (30 jours, prolongés à chaque visite). Pour préparer une tournée, on touche « mardi » : seuls les clients disponibles le mardi restent. On ouvre une commande, on appelle, et on touche la date choisie ensemble : les prochaines dates qui tombent sur un jour du client sont déjà proposées. Le client reçoit alors la vraie date par e-mail. On marque « livrée », on annule.
 - La date limite est écrite sur chaque commande : 30 jours après l'achat, comme dans les conditions de vente.
 
 ## Réglages à faire dans Cloudflare (une seule fois)
@@ -26,8 +26,8 @@ Pages > le projet > Settings.
 | `RESEND_API_KEY` | Variables, secret | Envoyer les e-mails. Sert aussi à signer les liens de suivi. |
 | `CONTACT_TO` | Variables | L'adresse qui reçoit les commandes. |
 | `CONTACT_FROM` | Variables | L'expéditeur, sur le domaine vérifié chez Resend. |
-| `COMMANDES` | Bindings > KV namespace | Garder les commandes 2 ans, pour le suivi et la page de gestion. Sans lui, tout part quand même par e-mail, mais `/suivi` et `/gestion` restent fermés. |
-| `GESTION_MDP` | Variables, secret | Le mot de passe de `/gestion`. Long, et jamais écrit dans le code. |
+| `COMMANDES` | Bindings > KV namespace | La mémoire des commandes (2 ans), pour le suivi et la page `/gestion`. **Se branche toute seule** à la mise en ligne (`outils/memoire.mjs`). Sans elle, tout part quand même par e-mail, mais `/suivi` et `/gestion` restent fermés. |
+| `GESTION_MDP` | Variables, secret | Facultatif : un mot de passe pour `/gestion`, en plus du lien envoyé par e-mail. |
 | `MYPOS_CONFIG` | Variables, secret | La clé donnée par myPOS (Checkout > Integration > Configuration Pack). |
 | `MYPOS_TEST` | Variables | `1` pour essayer avec les cartes de test de myPOS. À enlever le jour de l'ouverture. |
 
@@ -43,4 +43,5 @@ La liste est dans `docs/avant-ouverture.md`.
 
 - `components/boutique/Commande.tsx`, `Merci.tsx`, `BonDeCommande.tsx`, `Suivi.tsx`, `Gestion.tsx` : les pages.
 - `lib/bon.ts` : ce que contient une commande, et le PDF. `lib/pdf.ts` : le petit moteur PDF. `public/bon/` et `data/bon-pdf.json` : le début du PDF, déjà préparé.
+- `outils/memoire.mjs` : branche la mémoire des commandes à la mise en ligne, sans toucher aux autres réglages.
 - `functions/api/` : `commande.ts` (reçoit), `paiement.ts` (réponse de myPOS), `suivi.ts`, `gestion.ts`. Les prix sont toujours relus dans le catalogue, jamais pris dans le navigateur.

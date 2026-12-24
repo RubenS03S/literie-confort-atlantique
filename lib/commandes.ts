@@ -77,3 +77,10 @@ export async function trop(k: Magasin, ip: string) {
 export async function rate(k: Magasin, ip: string) {
   await k.put("e:" + ip, String(Number(await k.get("e:" + ip).catch(() => 0)) + 1), { expirationTtl: 900 }).catch(() => {});
 }
+/** Au plus `max` fois pour cette clé avant que le compteur s'efface (après `s` secondes). Dit si c'est permis, et compte. */
+export async function permis(k: Magasin, cle: string, max: number, s: number) {
+  const n = Number(await k.get(cle).catch(() => 0)) || 0;
+  if (n >= max) return false;
+  await k.put(cle, String(n + 1), { expirationTtl: s }).catch(() => {});
+  return true;
+}

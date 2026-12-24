@@ -879,6 +879,24 @@
   gap: 14px;
   margin: 20px 0;
 }
+.sui-f > .bouton {
+  margin-top: 18px;
+}
+.sui-f > .err {
+  margin-top: 12px;
+}
+.ges-lien {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: var(--r);
+  background: var(--drap);
+}
+.ges-lien svg {
+  color: var(--nuit);
+}
 @media (max-width: 1100px) {
   .fin-g {
     grid-template: "t" auto "b" auto "s" auto / minmax(0, 1fr);

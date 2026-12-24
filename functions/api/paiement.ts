@@ -5,7 +5,7 @@
 import "../../lib/serveur";
 import { eur, type Commande } from "../../lib/bon";
 import { lire, ranger } from "../../lib/commandes";
-import { cadre, envoyer, esc, ligne, NOM, type Env } from "../../lib/courriel";
+import { cadre, envoyer, esc, ligne, NOM, siteDe, type Env } from "../../lib/courriel";
 import { aLaMaison, auClient, piece } from "../../lib/courriels-commande";
 import { cleDe, lisJeton, verifie, type Champs } from "../../lib/mypos";
 
@@ -33,9 +33,10 @@ export const onRequest = async ({ request, env }: { request: Request; env: Env }
     if (o.paye) return OK(); // myPOS peut prévenir deux fois
     const p: Commande = { ...o, etat: o.livraison ? "jour" : "payee", paye: new Date().toISOString() };
     await ranger(env.COMMANDES, p);
-    const pj = await piece(p, env, request.url);
-    if (!(await aLaMaison(p, env, pj, "payee"))) await aLaMaison(p, env, [], "payee");
-    await auClient(p, env, pj, "payee");
+    const pj = await piece(p, env, request.url),
+      site = siteDe(request.url);
+    if (!(await aLaMaison(p, env, pj, "payee", site))) await aLaMaison(p, env, [], "payee", site);
+    await auClient(p, env, pj, "payee", site);
     return OK();
   }
   if (o && annule) await ranger(env.COMMANDES, { ...o, etat: "recue", paye: undefined });

@@ -7,13 +7,18 @@ export interface Env {
   MYPOS_CONFIG?: string;
   MYPOS_TEST?: string;
   /** les commandes gardées (KV), pour le suivi et la gestion */ COMMANDES?: Magasin;
-  /** mot de passe de la page /gestion */ GESTION_MDP?: string;
+  /** facultatif : un mot de passe pour /gestion, en plus du lien par e-mail */ GESTION_MDP?: string;
   /** les fichiers du site, fourni par Cloudflare */ ASSETS?: { fetch(u: string): Promise<Response> };
   /** pour les essais seulement */ RESEND_URL?: string;
 }
 
 export const NOM = "Literie Confort Atlantique";
 export const SITE = "https://literie-confort-atlantique.fr";
+/** L'adresse mise dans les boutons des e-mails : le vrai domaine, ou l'adresse de test quand la commande y a été faite. */
+export const siteDe = (url: string) => {
+  const u = new URL(url);
+  return /(^|\.)pages\.dev$|^localhost$/.test(u.hostname) ? u.origin : SITE;
+};
 export const BLEU = "#1d3a6b";
 export const OR = "#b8902f";
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);

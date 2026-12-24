@@ -97,12 +97,12 @@ export default function Merci() {
           <CheckCircle size={46} weight="fill" aria-hidden />
           <h1>{c.paye ? `C'est payé, merci ${p} !` : `C'est commandé, merci ${p} !`}</h1>
           <p className="chapo">
-            {c.email ? (
+            {c.email && !c.sansMail ? (
               <>
                 Votre bon de commande est là, et il part aussi à <b>{c.email}</b>.
               </>
             ) : (
-              "Votre bon de commande est là : gardez-le."
+              "Votre bon de commande est là : téléchargez-le et gardez-le."
             )}
           </p>
           <div className="fin-b">

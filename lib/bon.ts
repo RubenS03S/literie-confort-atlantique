@@ -35,6 +35,7 @@ export type Commande = {
   /** date du paiement par carte */ paye?: string;
   /** la vraie date, fixée au téléphone par la maison */ livraison?: { jour: string; creneau: string };
   livree?: string;
+  /** sur l'appareil du client seulement : l'e-mail de confirmation n'est pas parti */ sansMail?: boolean;
 };
 export const ETATS: Record<Etat, string> = {
   attente: "Paiement en cours",
