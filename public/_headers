@@ -8,3 +8,32 @@ https://:version.:project.pages.dev/*
   Cache-Control: public, max-age=31536000, immutable
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+/villes/*
+  Cache-Control: public, max-age=604800
+/guides/*
+  Cache-Control: public, max-age=604800
+/chiffres/*
+  Cache-Control: public, max-age=604800
+/lit-net/*
+  Cache-Control: public, max-age=604800
+/chambre/*
+  Cache-Control: public, max-age=604800
+/couette/*
+  Cache-Control: public, max-age=604800
+/main/*
+  Cache-Control: public, max-age=604800
+/nuits/*
+  Cache-Control: public, max-age=604800
+/age/*
+  Cache-Control: public, max-age=604800
+/pieces/*
+  Cache-Control: public, max-age=604800
+/maison/*
+  Cache-Control: public, max-age=604800
+/bon/*
+  Cache-Control: public, max-age=604800
+/gestion
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/suivi
+  Cache-Control: no-store

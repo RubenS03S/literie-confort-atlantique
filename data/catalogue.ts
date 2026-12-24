@@ -1,7 +1,7 @@
 // Catalogue : rayons et produits.
 // Produits réels de William (liste du 21/12/2026). Tailles, prix et photos à compléter.
 
-export type Taille = { dimensions: string; prix: number | null }; // prix TTC en euros, null = prix à venir
+export type Taille = { dimensions: string; prix: number | null; /** éco-participation comprise dans le prix, en euros (à demander au fournisseur, obligatoire à afficher) */ eco?: number; exemple?: boolean }; // prix TTC en euros, null = prix à venir
 export type Produit = {
   slug: string;
   rayon: string; // slug du rayon
@@ -241,7 +241,7 @@ export const PRODUITS: Produit[] = [
     nom: "Oreiller confort",
     accroche: "La nuque bien soutenue, la tête bien posée.",
     description: [
-      "Un oreiller confortable qui garde la tête et la nuque dans l'axe du dos. À ajouter à votre commande de matelas ou à commander seul.",
+      "Un oreiller confortable qui garde la tête et la nuque dans l'axe du dos. À ajouter à votre commande de matelas. Pour des oreillers seuls, appelez-nous.",
     ],
     caracteristiques: ["Soutien de la nuque", "Confort moelleux"],
     tailles: [{ dimensions: "60 × 60", prix: null }],
@@ -266,7 +266,7 @@ export const PRODUITS: Produit[] = [
       "Norme européenne",
       "Garantie 2 ans",
     ],
-    tailles: [{ dimensions: "Beige ou gris", prix: 1590 }],
+    tailles: [{ dimensions: "Beige", prix: 1590 }, { dimensions: "Gris", prix: 1590 }],
     garantieAns: 2,
     photo: "/photos/fauteuil-releveur-electrique-paris-01.webp",
     galerie: [
@@ -301,7 +301,7 @@ export const PRODUITS: Produit[] = [
       "Norme européenne",
       "Garantie 2 ans",
     ],
-    tailles: [{ dimensions: "Beige ou gris", prix: 1990 }],
+    tailles: [{ dimensions: "Gris", prix: 1990 }, { dimensions: "Beige", prix: 1990 }],
     garantieAns: 2,
     photo: "/photos/fauteuil-releveur-electrique-bordeaux-01.webp",
     galerie: [

@@ -5,7 +5,7 @@ import { FilAriane } from "@/components/ui";
 export const metadata = meta({ title: "Conditions générales de vente | Literie Confort Atlantique", description: "Conditions générales de vente de Literie Confort Atlantique : commande, paiement, livraison, rétractation, garanties.", path: "/conditions-generales-de-vente" });
 
 // ⚠️ À FAIRE VALIDER : texte de base pour la vente à distance aux particuliers.
-// Points à confirmer avec William : délais de livraison, médiateur, exception hygiène (produits descellés).
+// Points à confirmer avec William : délais de livraison, médiateur, frais de retour en cas de rétractation.
 export default function Cgv() {
   return (
     <>
@@ -21,7 +21,7 @@ export default function Cgv() {
         <h2>4. Livraison et installation</h2>
         <p>La livraison, l'installation et la reprise de l'ancienne literie sont gratuites dans un rayon de {SITE.rayonKm} km autour de Nantes. La date est fixée d'un commun accord avec le client. Le client vérifie l'état des produits à la livraison et signale toute anomalie au livreur.</p>
         <h2>5. Droit de rétractation</h2>
-        <p>Le client particulier dispose de 14 jours à compter de la livraison pour se rétracter, sans avoir à se justifier, en informant le vendeur par écrit. Les produits sont alors repris dans leur état d'origine et le remboursement intervient dans les 14 jours. Ce droit ne s'applique pas aux biens descellés par le client après la livraison et qui ne peuvent être renvoyés pour des raisons d'hygiène (article L221-28 du Code de la consommation).</p>
+        <p>Le client particulier dispose de 14 jours à compter de la livraison pour se rétracter, sans avoir à se justifier, en informant le vendeur par écrit. Il peut le faire en ligne depuis la page « Renoncer à une commande ». Ce droit s'applique aussi à un matelas dont le film de protection a été retiré (CJUE, 27 mars 2019, C-681/17). Le remboursement intervient dans les 14 jours, et peut être différé jusqu'à la récupération du produit.</p>
         <h2>6. Garanties</h2>
         <p>Les produits bénéficient de la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation) et de la garantie des vices cachés (articles 1641 et suivants du Code civil).</p>
         <p>En plus de ces garanties légales, les matelas bénéficient d'une garantie commerciale de 2 à 5 ans selon la gamme, indiquée sur la fiche du produit. Un certificat de garantie est remis au client à la livraison ; il précise la durée et l'étendue de la garantie.</p>

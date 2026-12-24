@@ -1,0 +1,14 @@
+.demo { display: flex; gap: 4px; align-items: center; overflow-x: auto; background: #fdf0cf; color: #17223a; padding: 5px 14px; font-size: .92rem; scrollbar-width: none; } .demo b { flex: none; margin-right: 8px; }
+.demo button { flex: none; min-height: 40px; padding: 4px 12px; border: 0; background: none; border-radius: 9px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; } .demo button:hover { background: #f7dc98; } .demo button[aria-current] { background: #15305f; color: #fff; text-decoration: none; }
+.sec-g { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 12px 48px; border-top: 2px solid #15305f; padding: 24px 0 36px; } .sec-g h2 { font-size: 1.6rem; } .sec-g ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px 32px; }
+.sec-g button.v { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 9px; padding: 10px 12px; margin: 0 -12px; cursor: pointer; } .sec-g button.v:hover { background: #f3f5f9; } .sec-g button.v strong { display: block; font: 800 1.12rem/1.3 var(--titre); color: #15305f; text-decoration: underline; text-underline-offset: 3px; } .sec-g button.v span { color: #536079; }
+.sec-n { background: #f3f5f9; border-radius: 14px; padding: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 40px; margin-bottom: 20px; } .sec-n h2 { font-size: 1.3rem; } .sec-n ul { margin: 0; padding-left: 20px; }
+@media (max-width: 800px) { .sec-g { grid-template-columns: minmax(0, 1fr); } }
+.demo span { flex: none; margin-left: auto; padding: 0 8px; }
+/* sur téléphone, la barre de la maquette passe tout en bas : en haut, c'est exactement le vrai site */
+@media (max-width: 760px) { #app > div { display: flex; flex-direction: column; } #app > div > main { min-width: 0; } .demo { order: 9; flex-wrap: wrap; overflow: visible; padding: 14px 16px 22px; } .demo b { flex-basis: 100%; } .demo span { flex: 1 1 100%; margin: 6px 0 0; padding: 0; } .demo button { min-height: 38px; } }
+/* la barre jaune de la maquette prend 50 px de plus que le vrai site */
+@media (min-width: 901px) { .lits { height: clamp(560px, min(calc(100svh - 163px), 78vw), 860px); } }
+
+.demo-note { padding: 10px 14px; border-radius: 9px; background: #fdf0cf; font-weight: 600; } .sui-f h1 svg { vertical-align: -5px; }
+.demo-g { max-width: 1200px; margin: 14px auto 0; width: calc(100% - 32px) !important; }

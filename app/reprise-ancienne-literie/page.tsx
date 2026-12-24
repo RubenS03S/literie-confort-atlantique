@@ -1,5 +1,10 @@
 import { meta } from "@/lib/seo";
-import { FilAriane, Faq, Appel } from "@/components/ui";
+import { FilAriane, Appel } from "@/components/ui";
+import Affiche from "@/components/boutique/Affiche";
+import AvantApres from "@/components/boutique/AvantApres";
+import Services from "@/components/boutique/Services";
+import Questions from "@/components/boutique/Questions";
+import Rappel from "@/components/boutique/Rappel";
 
 export const metadata = meta({
   title: "Reprise de votre ancien matelas à Nantes | Literie Confort Atlantique",
@@ -16,17 +21,16 @@ const FAQ = [
 export default function Reprise() {
   return (
     <>
-      <FilAriane items={[{ nom: "Reprise de l'ancienne literie", url: "/reprise-ancienne-literie" }]} />
-      <header className="entete-page">
-        <h1>Reprise de votre ancien matelas et sommier, gratuite</h1>
-        <p className="intro">Se débarrasser d'un vieux matelas, c'est souvent la vraie corvée. On s'en occupe le jour de la livraison.</p>
-      </header>
-      <section className="texte">
-        <h2>Comment ça marche ?</h2>
-        <p>Au moment de commander, dites-nous ce qu'il faut reprendre. Le jour de la livraison, on installe votre nouvelle literie et on repart avec l'ancienne. Pas de déchetterie, pas de voiture à charger.</p>
-      </section>
-      <Faq faq={FAQ} />
-      <Appel />
+      <Affiche fil={<FilAriane items={[{ nom: "Reprise de l'ancienne literie", url: "/reprise-ancienne-literie" }]} />} titre="Reprise de votre ancien matelas et sommier, gratuite" photo={<AvantApres />} className="af-aa">
+        <p>Se débarrasser d'un vieux matelas, c'est souvent la vraie corvée. On s'en occupe le jour de la livraison.</p>
+        <Appel />
+      </Affiche>
+      <Services />
+      <section className="pl gd-s"><div className="in">
+        <div><h2>Comment ça marche{"\u00a0"}?</h2><div><p>Au moment de commander, dites-nous ce qu'il faut reprendre. Le jour de la livraison, on installe votre nouvelle literie et on repart avec l'ancienne. Pas de déchetterie, pas de voiture à charger.</p></div></div>
+      </div></section>
+      <Questions faq={FAQ} titre="Questions fréquentes" />
+      <Rappel />
     </>
   );
 }

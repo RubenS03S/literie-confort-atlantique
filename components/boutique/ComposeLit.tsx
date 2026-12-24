@@ -1,0 +1,90 @@
+"use client";
+// « Composez votre lit » : le lit change sous les yeux à chaque choix. Une question à la fois, le prix toujours visible.
+// Tout est fait d'images préparées (public/lit-net) : aussi net sur un téléphone que sur un grand écran, et rien à calculer.
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, Bed, Check, MagnifyingGlassPlus } from "@phosphor-icons/react/dist/ssr";
+import { euros } from "@/data/catalogue";
+import { TAILLES_LIT, taille } from "@/lib/boutique";
+import { DEPART, MATELAS, OREILLER, SOMMIER, SUR, lignesDe, normaliser, ticketDe, type Config } from "@/lib/lits";
+import { volerPhoto } from "@/lib/voler";
+import { usePanier } from "./Panier";
+import LitStudio from "./net/LitStudio";
+import { IMG, PRES, ZOOM, type EtatLit, type Studio } from "./net/studio";
+import Prix from "./Prix";
+import Eco from "./Eco";
+import TailleChambre from "./TailleChambre";
+
+const ETAPES = ["Taille", "Matelas", "Sommier", "Surmatelas", "Oreillers"] as const;
+const QUESTION = ["Quelle taille ?", "Quel matelas ?", "Avec un sommier ?", "Encore plus moelleux ?", "Combien d'oreillers ?"];
+const AIDE = ["À deux, prenez au moins 140 de large.", "Les deux sont fabriqués en France.", "Livré monté, pieds vissés.", "7 cm de mémoire de forme par-dessus.", "Livrés avec le lit, le même jour."];
+const etatDe = (c: Config, fait: boolean): EtatLit => ({ T: +c.dim.split(" ")[0] as EtatLit["T"], mat: c.mat.includes("latex") ? "lat" : "mou", som: c.som, sur: c.sur, ore: c.ore, fait });
+
+export default function ComposeLit({ depart, titre: H = "h2", tailles }: { depart?: string; titre?: "h1" | "h2"; /** suivi des mesures de la chambre (#tailles) */ tailles?: boolean }) {
+  const { ajouter } = usePanier();
+  const debut = useMemo(() => normaliser({ ...DEPART, mat: depart || DEPART.mat, ore: depart ? 0 : DEPART.ore }), [depart]);
+  const [cf, setCf] = useState<Config>(debut), [et, setEt] = useState(0), [fait, setFait] = useState(false), [pres, setPres] = useState(false), [vu, setVu] = useState(false), [part, setPart] = useState(false);
+  const boite = useRef<HTMLElement>(null), cadre = useRef<HTMLDivElement>(null), st = useRef<Studio | null>(null);
+  const t = TAILLES_LIT.find((x) => x.dim === cf.dim)!, surOk = !!taille(SUR, cf.dim), lignes = useMemo(() => lignesDe(cf), [cf]), tk = useMemo(() => ticketDe(lignes), [lignes]);
+  const change = useCallback((x: Partial<Config>) => { setPres(false); setCf((c) => normaliser({ ...c, ...x })); }, []);
+  const prixDe = (p: typeof SUR, d = cf.dim, q = 1) => { const x = taille(p, d)?.prix; return x == null ? "Prix sur demande" : euros(x * q); };
+
+  // les autres tailles se préparent quand la section approche
+  useEffect(() => {
+    const b = boite.current; if (!b) return;
+    const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect(); st.current?.prevoir(TAILLES_LIT.map((x) => etatDe(normaliser({ ...debut, dim: x.dim }), false))); }, { rootMargin: "500px" }); o.observe(b);
+    // le tissu de près ne se charge que quand le lit est à l'écran
+    const v = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.disconnect(); setVu(true); } }, { threshold: .25 }); v.observe(cadre.current!); return () => { o.disconnect(); v.disconnect(); };
+  }, [debut]);
+  // les images des choix de la question en cours sont prêtes avant qu'on appuie
+  useEffect(() => { const s = st.current; if (!s || !et) return; const c = (x: Partial<Config>) => etatDe(normaliser({ ...cf, ...x }), fait); s.prevoir(et === 1 ? MATELAS.map((p) => c({ mat: p.slug })) : et === 2 ? [c({ som: !cf.som })] : et === 3 ? [c({ sur: !cf.sur })] : ([0, 1, 2] as const).map((n) => c({ ore: n }))); }, [et, cf, fait]);
+  useEffect(() => { const f = (e: Event) => { setEt(0); change((e as CustomEvent<Config>).detail); }; window.addEventListener("lca-lit", f); return () => window.removeEventListener("lca-lit", f); }, [change]);
+
+  async function acheter() {
+    if (part) return; setPart(true); let ph: string | undefined; try { ph = st.current?.photo(); } catch { /* sans photo */ }
+    await volerPhoto(ph, cadre.current?.getBoundingClientRect()); ajouter(lignes, ph); setPart(false); setEt(0);
+  }
+  const macro = et === 2 && cf.som ? "som" : et === 4 && cf.ore ? "ore" : cf.sur ? "sur" : cf.mat.includes("latex") ? "lat" : "mou", [px, py] = PRES[`${macro}-${t.l}`], z = (ZOOM as unknown as Record<string, number>)[macro];
+  const nomLit = `${tk.lignes.map((l) => l.nom).join(", ")}, en ${cf.dim} cm`, exemple = tk.lignes.some((l) => l.exemple);
+  const vig = (n: string) => `${IMG}v/${n}.webp`;
+  return (<>
+    <section className={"pl cn" + (pres ? " pres" : "")} id="lit-complet" ref={boite}>
+      <div className="in cn-h"><H>{H === "h1" ? "Composez votre lit, livré et monté à Nantes" : "Composez votre lit"}</H></div>
+      <div className="cn-scene">
+        <div className="cn-cadre" ref={cadre} style={{ "--px": px, "--py": py, "--z": z } as React.CSSProperties}>
+          <div className="cn-large" aria-hidden="true" style={{ backgroundImage: `url(${IMG}piece.webp)` }} />
+          <LitStudio etat={etatDe(cf, fait)} nom={`Votre lit : ${nomLit}`} cotes={et === 0 && !fait && !pres} entree studio={st} />
+        </div>
+        {(vu || pres) && <img className="cn-macro" src={`${IMG}pres-${macro}.webp`} alt={pres ? "Le tissu et les coutures, de près" : ""} aria-hidden={!pres} draggable={false} />}
+        <div className="cn-vues">
+          <button type="button" aria-pressed={fait} onClick={() => { setPres(false); setFait(!fait); }}><Bed size={20} aria-hidden />{fait ? "Défaire le lit" : "Faire le lit"}</button>
+          <button type="button" aria-pressed={pres} onClick={() => setPres(!pres)}>{pres ? <ArrowLeft size={20} aria-hidden /> : <MagnifyingGlassPlus size={20} aria-hidden />}{pres ? "Tout le lit" : "Voir de près"}</button>
+        </div>
+      </div>
+      <div className="in cn-in">
+        <div className="cn-p">
+          <ol className="cn-et">{ETAPES.map((e, k) => <li key={e}><button type="button" aria-current={et === k ? "step" : undefined} className={k < et ? "fait" : ""} onClick={() => { setPres(false); setEt(k); }}><b aria-hidden="true">{k < et ? <Check size={15} weight="bold" /> : k + 1}</b><span>{e}</span></button></li>)}</ol>
+          <div className="cn-q" key={et}>
+            <h3>{QUESTION[et]}</h3><p>{et === 3 && !surOk ? "Il existe en 140 × 190 et en 160 × 200." : AIDE[et]}</p>
+            <div className="cn-os" role="group" aria-label={ETAPES[et]}>
+              {et === 0 && TAILLES_LIT.map((x) => <Opt key={x.dim} on={cf.dim === x.dim} clic={() => change({ dim: x.dim })} titre={x.dim} detail={x.places === 2 ? `${x.l / 2} cm chacun` : "Une personne"} img={vig(`t-${x.l}`)} />)}
+              {et === 1 && MATELAS.map((p) => { const d = taille(p, cf.dim), l = p.slug.includes("latex"); return <Opt key={p.slug} on={cf.mat === p.slug} off={!d} clic={() => change({ mat: p.slug })} titre={l ? "Latex, mal de dos" : "Mousse 21 cm"} detail={d ? prixDe(p) : "À partir de 140"} img={vig(l ? "m-lat" : "m-mou")} />; })}
+              {et === 2 && <><Opt on={cf.som} clic={() => change({ som: true })} titre="Avec sommier" detail={prixDe(SOMMIER)} img={vig("s-1")} /><Opt on={!cf.som} clic={() => change({ som: false })} titre="J'ai le mien" detail="Matelas seul" img={vig("s-0")} /></>}
+              {et === 3 && <><Opt on={!cf.sur} clic={() => change({ sur: false })} titre="Non merci" detail="Le matelas suffit" img={vig("u-0")} />{surOk && <Opt on={cf.sur} clic={() => change({ sur: true })} titre="Royal Palace" detail={prixDe(SUR)} img={vig("u-1")} />}</>}
+              {et === 4 && ([0, 1, 2] as const).filter((n) => n <= t.places).map((n) => <Opt key={n} on={cf.ore === n} clic={() => change({ ore: n })} titre={n === 0 ? "Aucun" : n === 1 ? "1 oreiller" : "2 oreillers"} detail={n ? prixDe(OREILLER, OREILLER.tailles[0].dimensions, n) : undefined} img={vig(`o-${n}`)} />)}
+            </div>
+          </div>
+          <div className="cn-bas">
+            <div className="cn-prix"><span>Livré et installé{exemple && <small>Prix d'exemple</small>}<Eco n={tk.eco} /></span><strong className={tk.complet ? "" : "sd"}>{tk.complet ? <Prix n={tk.total} /> : "Prix sur demande"}</strong></div>
+            {et < 4 && <button type="button" className="bouton bouton-clair" onClick={() => { setPres(false); setEt(et + 1); }}>Suivant</button>}
+            {tk.complet ? <button type="button" className="bouton bouton-or" onClick={acheter} disabled={part}>Ajouter ce lit</button> : <a className="bouton bouton-or" href="#rappel" data-sujet={`lit ${cf.dim}, ${[cf.mat.includes("latex") ? "matelas latex" : "matelas mousse 21 cm", cf.som && "sommier", cf.sur && "surmatelas Royal Palace", cf.ore > 0 && `${cf.ore} oreiller${cf.ore > 1 ? "s" : ""}`].filter(Boolean).join(", ")}`}>Demander le prix</a>}
+          </div>
+          {fait && <p className="cn-note">{cf.ore < t.places ? "La couette et les oreillers sont là pour l'image, ils ne sont pas comptés." : "La couette est là pour l'image, elle n'est pas vendue avec."}</p>}
+        </div>
+      </div>
+    </section>
+    {tailles && <TailleChambre />}
+  </>);
+}
+function Opt({ on, off, clic, titre, detail, img }: { on: boolean; off?: boolean; clic: () => void; titre: string; detail?: string; img: string }) {
+  return <button type="button" className="cn-o" aria-pressed={on} disabled={off} onClick={clic}><img src={img} alt="" width={336} height={252} /><strong>{titre}</strong>{detail && <span>{detail}</span>}{on && <Check size={16} weight="bold" aria-hidden />}</button>;
+}

@@ -7,3 +7,6 @@
 5. **Aucune trace d'Emergent** visible sur le site livré.
 6. **Aucune fausse photo** : seulement les vraies photos fournies. Les illustrations et décors sont acceptés.
 7. `npm run build` doit passer avant chaque envoi sur `main`.
+8. **Le téléphone d'abord** : chaque section tient dans un écran. Pas de `position: sticky` ni de hauteur en `vh` ou `svh` dans les sections, c'est ce qui faisait trembler le lit. Boutons de 44 px, contours fins.
+9. **Ne pas toucher au mécanisme** : `components/boutique/net/` (le lit qui se compose), `lib/`, `functions/`, `public/bon/`, `public/lit-net/`, `public/chambre/`, `public/couette/`, `public/main/`, `public/nuits/`, `public/age/`, `public/pieces/`, `public/maison/`, `data/lit-net.json`, `data/lit-pieces.json`, `data/main-zone.json`. Leur habillage se change dans les fichiers CSS.
+10. **La commande** : le texte du bouton (« Commander et payer X € »), la case des conditions de vente et la page de rétractation sont demandés par la loi.
