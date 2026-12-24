@@ -5,7 +5,7 @@ import { CheckCircle, Phone } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
 import { envoyer } from "@/lib/boutique";
 
-export default function Rappel({ titre = "Un doute ? On vous rappelle." }: { titre?: string }) {
+export default function Rappel({ titre = "Un doute ? On vous rappelle.", fauteuil = false }: { titre?: string; fauteuil?: boolean }) {
   const [etat, setEtat] = useState<"" | "envoi" | "ok" | "erreur" | "tel">("");
   const [sujet, setSujet] = useState("");
   useEffect(() => {
@@ -35,7 +35,11 @@ export default function Rappel({ titre = "Un doute ? On vous rappelle." }: { tit
       <div className="in">
         <div>
           <h2>{titre}</h2>
-          <p>Dites-nous comment vous dormez, on vous dit quel matelas prendre et à quel prix.</p>
+          <p>
+            {fauteuil
+              ? "Dites-nous pour qui il est, on vous dit quel fauteuil prendre."
+              : "Dites-nous comment vous dormez, on vous dit quel matelas prendre et à quel prix."}
+          </p>
           {SITE.telephone && (
             <a className="bouton bouton-ligne" href={`tel:${SITE.telephoneLien}`}>
               <Phone size={20} aria-hidden /> {SITE.telephone}

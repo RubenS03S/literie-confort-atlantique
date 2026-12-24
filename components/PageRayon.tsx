@@ -75,7 +75,7 @@ export default function PageRayon({ slug }: { slug: string }) {
         </div>
       </section>
       <Questions faq={r.faq} />
-      <Rappel />
+      <Rappel fauteuil={r.slug === "fauteuils-releveurs"} />
     </>
   );
 }

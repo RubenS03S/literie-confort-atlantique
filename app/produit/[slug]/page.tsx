@@ -71,7 +71,7 @@ export default async function PageProduit({ params }: { params: Promise<{ slug: 
         litComplet={p.rayon !== "fauteuils-releveurs"}
         sansTailles
       />
-      <Rappel />
+      <Rappel fauteuil={p.rayon === "fauteuils-releveurs"} />
     </>
   );
 }
