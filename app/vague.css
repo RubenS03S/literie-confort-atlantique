@@ -173,6 +173,10 @@
     right: calc(var(--u) * -4.5);
     width: calc(var(--u) * 68);
   }
+  /* le texte passe à la ligne avant le pare-chocs, sur tous les téléphones */
+  .prom-livre p {
+    max-width: 8.1em;
+  }
   .prom-installe .prom-objet {
     left: calc(var(--u) * -8);
     width: calc(var(--u) * 63);
@@ -200,6 +204,16 @@
     font: 900 calc(var(--u) * 10) / 0.95 var(--titre);
     letter-spacing: -0.05em;
     color: var(--or);
+  }
+}
+
+/* les tout petits téléphones */
+@media (max-width: 340px) {
+  .prom p {
+    font-size: 0.875rem;
+  }
+  .prom-livre .prom-objet {
+    width: calc(var(--u) * 64);
   }
 }
 
@@ -280,7 +294,8 @@
     visibility: hidden;
   }
   .prom.pret .prom-ruban {
-    clip-path: inset(0 0 calc(100% - var(--fin)) 0);
+    /* la coupe est en biais, contre la pente du ruban : elle reste cachée derrière l'objet sur tous les téléphones */
+    clip-path: polygon(0 0, 100% 0, 100% var(--droite, var(--fin)), 0 var(--fin));
     transition: clip-path 1.1s cubic-bezier(0.4, 0.1, 0.3, 1);
   }
   .prom {
@@ -294,7 +309,8 @@
     --fin: 41.5%;
   }
   .prom[data-vu="3"] {
-    --fin: 56%;
+    --fin: 59%;
+    --droite: 54.5%;
   }
   .prom[data-vu="4"] {
     --fin: 100%;
