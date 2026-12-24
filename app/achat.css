@@ -462,9 +462,21 @@
 }
 .case {
   display: flex;
-  gap: 12px;
-  align-items: flex-start;
+  align-items: center;
+  gap: 10px;
   line-height: 1.4;
+}
+.case label {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  padding-block: 4px;
+  cursor: pointer;
+}
+.case a {
+  flex: none;
+  padding: 12px 0 12px 6px;
+  font-weight: 600;
 }
 .case input {
   width: 24px;

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle, Phone } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
+import { fr } from "@/lib/typo";
 import { dateJour, dateLongue, type Commande } from "@/lib/bon";
 import { derniere, garder, garderCoord, preparerBon } from "@/lib/commander";
 import { requete } from "@/lib/nav";
@@ -98,7 +99,7 @@ export default function Merci() {
           <p className="chapo">
             {c.email ? (
               <>
-                Votre bon de commande est là, et il part aussi par e-mail à <b>{c.email}</b>.
+                Votre bon de commande est là, et il part aussi à <b>{c.email}</b>.
               </>
             ) : (
               "Votre bon de commande est là : gardez-le."
@@ -117,7 +118,7 @@ export default function Merci() {
           <Suite c={c} />
           {SITE.telephone && (
             <p className="petit">
-              <Phone size={17} aria-hidden /> Une question : <a href={`tel:${SITE.telephoneLien}`}>{SITE.telephone}</a>, {SITE.horaires.toLowerCase()}
+              <Phone size={17} aria-hidden /> Une question : <a href={`tel:${SITE.telephoneLien}`}>{SITE.telephone}</a>, {fr(SITE.horaires.toLowerCase())}
             </p>
           )}
         </div>

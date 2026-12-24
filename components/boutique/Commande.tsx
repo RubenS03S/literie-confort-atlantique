@@ -426,24 +426,28 @@ export default function Commande() {
                       : "Rien à payer maintenant : on vous appelle pour confirmer, puis vous réglez par carte."}
                 </span>
               </p>
-              <label className="case" htmlFor="c-cgv">
-                <input
-                  id="c-cgv"
-                  type="checkbox"
-                  name="cgv"
-                  value="oui"
-                  checked={cgv}
-                  onChange={(e) => {
-                    setCgv(e.target.checked);
-                    setErr({});
-                  }}
-                  aria-invalid={!!err.cgv}
-                  aria-describedby="e-cgv"
-                />
-                <span>
-                  J'ai lu et j'accepte les <Link href="/conditions-generales-de-vente">conditions générales de vente</Link>.
-                </span>
-              </label>
+              {/* le lien est à côté de la case : en la cochant, personne ne quitte sa commande par erreur */}
+              <div className="case">
+                <label htmlFor="c-cgv">
+                  <input
+                    id="c-cgv"
+                    type="checkbox"
+                    name="cgv"
+                    value="oui"
+                    checked={cgv}
+                    onChange={(e) => {
+                      setCgv(e.target.checked);
+                      setErr({});
+                    }}
+                    aria-invalid={!!err.cgv}
+                    aria-describedby="e-cgv"
+                  />
+                  <span>J'ai lu et j'accepte les conditions générales de vente.</span>
+                </label>
+                <Link href="/conditions-generales-de-vente" target="_blank">
+                  Les lire<span className="visually-hidden"> : conditions générales de vente, dans un nouvel onglet</span>
+                </Link>
+              </div>
               <span className="err" id="e-cgv">
                 {err.cgv}
               </span>
@@ -468,7 +472,10 @@ export default function Commande() {
                       : ""}
               </p>
               <p className="petit centre">
-                <Check size={16} aria-hidden /> 14 jours pour changer d'avis. <Link href="/garantie-legale">Garantie légale de 2 ans</Link>
+                <Check size={16} aria-hidden /> 14 jours pour changer d'avis.{" "}
+                <Link href="/garantie-legale" target="_blank">
+                  Garantie légale de 2 ans
+                </Link>
               </p>
             </div>
           </div>

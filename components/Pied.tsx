@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/data/images";
 import { SITE } from "@/data/site";
+import { fr } from "@/lib/typo";
 import { VILLES, VILLES_PIED } from "@/data/villes";
 import GererCookies from "./GererCookies";
 
@@ -31,7 +32,7 @@ export default function Pied() {
               {SITE.telephone}
             </a>
           )}
-          <p>{SITE.horaires}</p>
+          <p>{fr(SITE.horaires)}</p>
         </div>
         <nav aria-label="La boutique">
           <h2>Boutique</h2>
