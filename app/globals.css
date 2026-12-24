@@ -2320,6 +2320,12 @@ input[role="switch"]:checked::after {
 ::view-transition {
   pointer-events: none;
 }
+/* le même fondu quand la page se charge en entier : la page Merci, le retour de la page de paiement */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
 ::view-transition-group(*) {
   animation-duration: 0.42s;
   animation-timing-function: cubic-bezier(0.3, 0.75, 0.15, 1);

@@ -45,6 +45,12 @@ export function aller(href: string) {
   if (location.hash === h) window.dispatchEvent(new Event("hashchange"));
   else location.hash = h;
 }
+/** Le même changement de page, en fondu, quand ce n'est pas un lien qui le demande. */
+export const allerDoux = (href: string) =>
+  passer(null, () => {
+    aller(href);
+    return new Promise((r) => setTimeout(r, 60));
+  });
 export default function Link({ href, onClick, ...r }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   return (
     <a

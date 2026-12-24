@@ -44,7 +44,7 @@ import { GUIDES } from "../data/guides";
 import { AVEC } from "../data/images";
 import { VILLES } from "../data/villes";
 import Paiement from "./Paiement";
-import { aller } from "./link";
+import { allerDoux as aller } from "./link";
 
 const PageVille = lazy(() => import("../components/PageVille"));
 const GestionDemo = () => (

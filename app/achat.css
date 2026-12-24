@@ -774,6 +774,17 @@
     margin-top: 8px;
   }
 }
+.fin-att {
+  min-height: 640px;
+}
+.fin-doux {
+  animation: parait 0.3s backwards;
+}
+@keyframes parait {
+  from {
+    opacity: 0;
+  }
+}
 .fin {
   background: var(--drap);
   padding-block: clamp(26px, 3.6vw, 54px) clamp(36px, 6vw, 84px);

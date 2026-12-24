@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { CreditCard } from "@phosphor-icons/react/dist/ssr";
 import { eur, type Commande } from "../lib/bon";
 import { derniere } from "../lib/commander";
-import { aller } from "./link";
+import { allerDoux as aller } from "./link";
 export default function PaiementExemple() {
   const [c, setC] = useState<Commande | null>(null);
   useEffect(() => setC(derniere()), []);

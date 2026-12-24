@@ -20,7 +20,7 @@ type Ctx = {
   ajouter: (l: Ligne[], photo?: string) => void;
   photo: string | null; // la photo du lit composé
   changer: (slug: string, dim: string, qte: number) => void;
-  vider: () => void;
+  /** `ecran: false` vide le panier gardé sans toucher à l'écran : la page change juste après */ vider: (ecran?: boolean) => void;
 };
 const PanierCtx = createContext<Ctx | null>(null);
 export const usePanier = () => {
@@ -47,13 +47,20 @@ export function PanierFournisseur({ children }: { children: React.ReactNode }) {
     }
   }, []);
   useEffect(() => {
-    try {
-      const v = JSON.parse(localStorage.getItem(CLE) || "[]");
-      if (Array.isArray(v)) setLignes(v.filter((l) => l && l.qte > 0 && prixLigne(l) > 0));
-    } catch {
-      /* navigation privée : panier en mémoire seulement */
-    }
+    const lire = () => {
+      try {
+        const v = JSON.parse(localStorage.getItem(CLE) || "[]");
+        if (Array.isArray(v)) setLignes(v.filter((l) => l && l.qte > 0 && prixLigne(l) > 0));
+      } catch {
+        /* navigation privée : panier en mémoire seulement */
+      }
+    };
+    lire();
     setPret(true);
+    // la touche Retour peut ressortir la page telle qu'elle était : on relit le panier, il a pu être vidé par la commande
+    const revient = (e: PageTransitionEvent) => e.persisted && lire();
+    window.addEventListener("pageshow", revient);
+    return () => window.removeEventListener("pageshow", revient);
   }, []);
   useEffect(() => {
     if (pret)
@@ -105,13 +112,14 @@ export function PanierFournisseur({ children }: { children: React.ReactNode }) {
       },
       changer: (slug, dim, qte) =>
         setLignes((av) => av.map((l) => (l.slug === slug && l.dim === dim ? { ...l, qte: Math.min(9, qte) } : l)).filter((l) => l.qte > 0)),
-      vider: () => {
+      vider: (ecran = true) => {
         try {
           localStorage.setItem(CLE, "[]"); // tout de suite : la page change juste après
+          sessionStorage.removeItem("lca-photo");
         } catch {
           /* navigation privée */
         }
-        setLignes([]);
+        if (ecran) setLignes([]);
       },
     }),
     [lignes, ouvert, photo],

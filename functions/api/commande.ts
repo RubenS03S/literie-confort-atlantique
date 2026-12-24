@@ -46,7 +46,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
         `<p style="font-size:16px;">Gardez cet e-mail : il prouve la date de votre demande. On vous appelle pour organiser le retour.</p>${detail}`,
       ),
     });
-    return va(a.ok && b.ok ? "/merci" : "/retractation?erreur=1");
+    return va(a.ok && b.ok ? "/merci?message=1" : "/retractation?erreur=1");
   }
 
   const tel = v("telephone", 30),
@@ -102,7 +102,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
           `<p style="font-size:16px;">Bonjour ${esc(v("nom").split(" ")[0])},</p><p style="font-size:16px;line-height:1.7;">Merci ! On vous rappelle rapidement.</p><p style="font-size:16px;">À bientôt,<br><b>${NOM}</b></p>`,
         ),
       }).catch(() => null); // la confirmation n'empêche jamais le message d'arriver
-    return va(r?.ok ? "/merci" : (cmd ? "/commander" : "/contact") + "?erreur=1");
+    return va(r?.ok ? "/merci?message=1" : (cmd ? "/commander" : "/contact") + "?erreur=1");
   }
 
   // Une vraie commande. Des oreillers sans literie : on en parle d'abord au téléphone (le site ne propose pas de les commander).

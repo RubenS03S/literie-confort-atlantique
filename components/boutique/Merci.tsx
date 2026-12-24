@@ -46,7 +46,7 @@ export const Suite = ({ c }: { c: Commande }) => (
 
 export default function Merci() {
   const { vider } = usePanier(),
-    [c, setC] = useState<Commande | null>(null),
+    [c, setC] = useState<Commande | null | undefined>(undefined), // undefined : on ne sait pas encore, null : ce n'est pas une commande
     [n, setN] = useState("");
   useEffect(() => {
     const paye = requete().get("paye") || "",
@@ -56,17 +56,27 @@ export default function Merci() {
       vider();
       garderCoord(null);
     }
-    if (d && (!paye || paye === d.n)) {
+    if (d && !requete().get("message") && (!paye || paye === d.n)) {
       const x: Commande = paye && !d.paye ? { ...d, etat: "payee", paye: new Date().toISOString() } : d;
       if (x !== d) garder(x);
       setC(x);
       preparerBon().catch(() => {});
-    }
+    } else setC(null);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  if (c === undefined)
+    return (
+      // le temps de retrouver la commande : rien, plutôt qu'un message remplacé par un autre
+      <section className="pl fin-att">
+        <h1 className="visually-hidden">Merci</h1>
+        <noscript>
+          <p className="in">Merci, c'est bien reçu ! On vous rappelle rapidement pour tout confirmer avec vous.</p>
+        </noscript>
+      </section>
+    );
   if (!c)
     return (
       // un message envoyé depuis la page contact, ou un paiement terminé sur un autre appareil
-      <header className="entete-page">
+      <header className="entete-page fin-doux">
         <h1>{n ? "C'est payé, merci !" : "Merci, c'est bien reçu !"}</h1>
         <p className="intro">
           {n ? (
@@ -91,7 +101,7 @@ export default function Merci() {
     );
   const p = c.nom.split(" ")[0];
   return (
-    <section className="pl fin">
+    <section className="pl fin fin-doux">
       <div className="in fin-g">
         <div className="fin-t">
           <CheckCircle size={46} weight="fill" aria-hidden />

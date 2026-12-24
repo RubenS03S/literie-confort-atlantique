@@ -8,7 +8,7 @@ import { CaretDown, Check, CheckCircle, CreditCard, Lock, MapPin, Phone, Warning
 import { SITE } from "@/data/site";
 import { disponible, MOMENTS, SEMAINE } from "@/lib/bon";
 import { oreillersSeuls, payer } from "@/lib/boutique";
-import { chercherAdresse, commander, coordGardees, garder, garderCoord, VIDE, type Adresse, type Coord } from "@/lib/commander";
+import { chercherAdresse, commander, coordGardees, DEMO, garder, garderCoord, VIDE, type Adresse, type Coord } from "@/lib/commander";
 import { aller, requete } from "@/lib/nav";
 import { passer } from "@/lib/passage";
 import { phraseZone, verifierCp } from "@/lib/zone";
@@ -62,6 +62,12 @@ export default function Commande() {
       setAnnule(true);
       if (g) setEt(2);
     }
+  }, []);
+  // la touche Retour depuis la page de paiement : le bouton doit remarcher
+  useEffect(() => {
+    const f = (e: PageTransitionEvent) => e.persisted && setEtat("");
+    window.addEventListener("pageshow", f);
+    return () => window.removeEventListener("pageshow", f);
   }, []);
   // d'un écran à l'autre, le même fondu qu'entre deux pages
   const etape = useRef(0);
@@ -162,9 +168,11 @@ export default function Commande() {
       else aller(r.paiement.url);
       return;
     } // le panier reste gardé jusqu'au retour de la page de paiement
-    vider();
+    // l'écran reste comme il est jusqu'à la page Merci : sinon le client lirait « Votre panier est vide » juste après avoir commandé
+    vider(false);
     garderCoord(null);
     aller("/merci");
+    if (DEMO) setTimeout(vider, 300);
   }
   if (demande || !lignes.length)
     return (
