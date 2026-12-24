@@ -2,25 +2,28 @@
 // La grande affiche d'un matelas, posé sur la vague du logo : on touche sa taille, le prix suit, on ajoute au panier.
 import Link from "next/link";
 import { PRODUITS, type Produit } from "@/data/catalogue";
-import { AFFICHES } from "@/data/images";
+import { articleDe } from "@/data/vitrine";
 import { fr } from "@/lib/typo";
 import { MER } from "@/lib/vague";
 import { BoutonAchat, useOffre } from "./Achat";
 import Eco from "./boutique/Eco";
 import Prix from "./boutique/Prix";
 import { useMaTaille } from "./MaTaille";
-import Scene from "./Scene";
+import Poster from "./Poster";
+import Vague from "./Vague";
 
-export function Affiche({ p, vite }: { p: Produit; vite?: boolean }) {
+/** `suite` : au téléphone, elle vient sous une autre affiche, et la vague du dessus descend sur elle */
+export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?: boolean }) {
   const o = useOffre(p);
   const { choisir } = useMaTaille();
-  const a = AFFICHES[p.slug];
+  const a = articleDe(p.slug);
   const prise = o.choisie?.dimensions;
   return (
     <article className={`affiche ${a.monde}`}>
       <Link href={o.adresse} className="affiche-scene" tabIndex={-1} aria-hidden="true" data-photo>
-        <Scene slug={p.slug} sizes="(max-width: 899px) 100vw, 50vw" vite={vite} />
+        <Poster slug={p.slug} sizes="(max-width: 899px) 100vw, 50vw" vite={vite} />
       </Link>
+      {suite && <Vague haut />}
       <div className="affiche-bas">
         <svg className="affiche-vague" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path className="v-or" d={MER.or} />
@@ -28,10 +31,10 @@ export function Affiche({ p, vite }: { p: Produit; vite?: boolean }) {
           <path className="v-corps" d={MER.corps} />
         </svg>
         <h3>
-          <Link href={o.adresse}>{p.nom}</Link>
+          <Link href={o.adresse}>{a.nom}</Link>
         </h3>
         <p className="affiche-dit">{fr(a.dit)}</p>
-        <div className="affiche-tailles" role="group" aria-label={`La taille du ${p.nom.toLowerCase()}`}>
+        <div className="affiche-tailles" role="group" aria-label={`La taille : ${a.nom}`}>
           {p.tailles.map((t) => (
             <button key={t.dimensions} type="button" aria-pressed={prise === t.dimensions} onClick={() => choisir(prise === t.dimensions ? "" : t.dimensions)}>
               {t.dimensions}
@@ -53,6 +56,9 @@ export function Affiche({ p, vite }: { p: Produit; vite?: boolean }) {
           </p>
           <BoutonAchat p={p} o={o} />
         </div>
+        <p className="voir-page">
+          <Link href={o.adresse}>Voir toutes les photos et les détails</Link>
+        </p>
       </div>
     </article>
   );
@@ -62,8 +68,8 @@ export function Affiche({ p, vite }: { p: Produit; vite?: boolean }) {
 export default function LesMatelas({ vite }: { vite?: boolean }) {
   return (
     <div className="affiches">
-      {PRODUITS.filter((p) => AFFICHES[p.slug]).map((p) => (
-        <Affiche key={p.slug} p={p} vite={vite} />
+      {PRODUITS.filter((p) => p.rayon === "matelas").map((p, i) => (
+        <Affiche key={p.slug} p={p} vite={vite} suite={i > 0} />
       ))}
     </div>
   );

@@ -17,6 +17,7 @@ export default function Passage() {
     const clic = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
+      if (a?.closest(".menu")) return; // le menu découvre lui-même la nouvelle page en se retirant
       if (!a || a.target || a.hasAttribute("download") || a.origin !== location.origin || a.pathname === location.pathname || a.hash) return;
       if (!("startViewTransition" in document)) return; // vieux navigateur : le lien fait son travail habituel
       e.preventDefault();

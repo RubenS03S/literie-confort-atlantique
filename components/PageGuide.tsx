@@ -9,6 +9,8 @@ import Grille from "./Grille";
 import Questions from "./Questions";
 import Rappel from "./Rappel";
 import { FilAriane } from "./ui";
+import Titre from "./Titre";
+import Vague from "./Vague";
 
 export default function PageGuide({ slug }: { slug: string }) {
   const g = GUIDES.find((x) => x.slug === slug)!;
@@ -33,12 +35,7 @@ export default function PageGuide({ slug }: { slug: string }) {
           fetchPriority="high"
         />
       </div>
-      <Grille
-        titre={v.titre}
-        produits={v.produits}
-        taille={v.dim?.[0]}
-        litComplet={v.produits.length % 2 === 1 && !v.produits.every((x) => x.startsWith("matelas"))}
-      />
+      <Grille titre={v.titre} produits={v.produits} taille={v.dim?.[0]} litComplet={!v.produits.every((x) => x.startsWith("fauteuil"))} />
       <section className="bloc texte-bas">
         <div className="in texte deux-colonnes">
           {g.sections.map((s) => (
@@ -53,9 +50,10 @@ export default function PageGuide({ slug }: { slug: string }) {
       </section>
       <Avantages />
       <Questions faq={g.faq} />
-      <nav className="bloc guides-liens" aria-labelledby="guides-titre">
+      <nav className="bloc guides-liens avec-vague" aria-labelledby="guides-titre">
+        <Vague />
         <div className="in">
-          <h2 id="guides-titre">Voir aussi</h2>
+          <Titre id="guides-titre">Voir aussi</Titre>
           <ul>
             {parent && (
               <li>

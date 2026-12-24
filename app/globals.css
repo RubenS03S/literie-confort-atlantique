@@ -1,9 +1,10 @@
 /* Literie Confort Atlantique : la boutique, simple à utiliser et belle à regarder.
    Le thème est la vague jaune et bleue du logo (vague.css) ; le reste se passe dans la même chambre bleue, au soleil.
-   1. Réglages   2. Base   3. Boutons   4. En-tête et menu   5. Accueil   6. Affiches des matelas   7. Cases
-   8. Feuille des tailles   9. Page produit   10. Fauteuil et sa télécommande   11. Livraison : carte et étapes
-   12. Blocs communs   13. Pages de texte   14. Pied de page   15. Cookies   16. Passages entre les pages
-   Le lit en direct est dans lit.css, « Composez votre lit » dans composer.css, le panier et la commande dans achat.css. */
+   1. Réglages   2. Base   3. Boutons   4. En-tête   5. Les trois tailles de lit   6. Page d'une catégorie   7. Feuille du bas
+   8. Lit en direct et barre d'achat   9. Fauteuil et sa télécommande   10. Livraison : carte et étapes   11. Blocs communs
+   12. Pages de texte   13. Interrupteurs   14. Passages entre les pages
+   Le reste a son fichier : vitrine.css (le haut de l'accueil, les fauteuils), article.css (le catalogue, les pages des articles),
+   menu.css, pied.css (le pied de page, les cookies), faq.css, qui.css, lit.css (le lit en direct), composer.css, achat.css (le panier, la commande). */
 
 /* ---------- 1. Réglages : tout le style part d'ici ---------- */
 :root {
@@ -100,6 +101,8 @@
 }
 html {
   scroll-padding-top: 76px;
+  /* sans ça, Chrome ouvre parfois la page suivante un peu trop bas. Toutes les images ont leur taille : rien ne saute. */
+  overflow-anchor: none;
   -webkit-text-size-adjust: 100%;
 }
 body {
@@ -194,6 +197,10 @@ summary {
   outline-offset: 2px;
   border-radius: 4px;
 }
+/* une fenêtre qui s'ouvre prend le focus : rien à entourer */
+dialog:focus {
+  outline: none;
+}
 fieldset {
   min-width: 0;
   margin: 0;
@@ -271,40 +278,11 @@ textarea::placeholder {
 .err:empty {
   display: none;
 }
-.cadre-vide {
-  display: grid;
-  place-content: center;
-  width: 100%;
-  height: 100%;
-  min-height: 160px;
-  padding: 16px;
-  border: 2px dashed #9aa6bb;
-  border-radius: var(--r);
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--gris);
-}
 .a-completer {
   padding: 1px 6px;
   border-radius: 4px;
   background: #ffe48a;
   color: #4a3600;
-}
-.vignette {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--rb);
-  background: var(--case);
-  overflow: hidden;
-}
-.vignette img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 /* ---------- 3. Boutons ---------- */
@@ -356,15 +334,6 @@ textarea::placeholder {
   background: var(--drap);
   color: var(--nuit);
 }
-.bouton-blanc {
-  border-color: #fff;
-  background: #fff;
-  color: var(--nuit);
-}
-.bouton-blanc:hover {
-  border-color: #fff;
-  background: #e9eef7;
-}
 .large {
   width: 100%;
   min-height: 48px;
@@ -397,7 +366,7 @@ textarea::placeholder {
   cursor: pointer;
 }
 
-/* ---------- 4. En-tête et menu ---------- */
+/* ---------- 4. En-tête ---------- */
 .annonce {
   margin: 0;
   padding: 6px 12px;
@@ -419,20 +388,6 @@ textarea::placeholder {
   grid-template: 100% / 1fr auto 1fr;
   align-items: center;
   height: 58px;
-}
-.bouton-menu {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 10px 0 0;
-  border: 0;
-  background: none;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--nuit);
-  cursor: pointer;
 }
 .marque {
   position: relative;
@@ -476,36 +431,7 @@ textarea::placeholder {
   font-size: 0.8125rem;
 }
 
-/* le tiroir du menu, à gauche */
-.menu {
-  position: fixed;
-  inset: 0 auto 0 0;
-  width: min(88vw, 380px);
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: #fff;
-  color: var(--encre);
-  overscroll-behavior: contain;
-  transform: translateX(-100%);
-  transition:
-    transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
-    overlay 0.26s allow-discrete,
-    display 0.26s allow-discrete;
-}
-.menu[open] {
-  transform: none;
-}
-@starting-style {
-  .menu[open] {
-    transform: translateX(-100%);
-  }
-}
 /* le voile derrière un tiroir : il arrive et repart en douceur, avec lui */
-.menu::backdrop,
 .tiroir::backdrop,
 .feuille::backdrop {
   background: rgba(13, 33, 70, 0.5);
@@ -515,159 +441,18 @@ textarea::placeholder {
     overlay 0.26s allow-discrete,
     display 0.26s allow-discrete;
 }
-.menu[open]::backdrop,
 .tiroir[open]::backdrop,
 .feuille[open]::backdrop {
   opacity: 1;
 }
 @starting-style {
-  .menu[open]::backdrop,
   .tiroir[open]::backdrop,
   .feuille[open]::backdrop {
     opacity: 0;
   }
 }
-.menu-in {
-  padding: 0 16px 28px;
-}
-.menu header {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 58px;
-  margin-inline: -16px;
-  padding: 0 6px 0 16px;
-  background: var(--mer);
-  color: #fff;
-}
-.menu header .rond {
-  color: inherit;
-}
-.menu header .rond:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-/* la vague du logo, sous le titre du menu */
-.menu .vague.haut {
-  --corps-vague: var(--mer);
-  position: relative;
-  top: -1px;
-  left: -16px;
-  display: block;
-  width: calc(100% + 32px);
-  height: 34px;
-  margin-bottom: 2px;
-}
-.menu h2 {
-  margin: 0;
-  font-size: 1.5rem;
-  color: inherit;
-}
-.menu h3 {
-  margin: 22px 0 8px;
-  font-size: 0.9375rem;
-}
-.menu ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.menu-rayons a {
-  display: grid;
-  grid-template-columns: 76px 1fr auto;
-  align-items: center;
-  gap: 14px;
-  min-height: 73px;
-  border-top: 1px solid var(--trait);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--encre);
-  text-decoration: none;
-}
-.menu-rayons li:first-child a {
-  border-top: 0;
-}
-.menu-rayons svg {
-  color: var(--gris);
-}
-.menu-rayons a[aria-current] {
-  color: var(--nuit);
-  text-decoration: underline;
-}
-.menu-tailles {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-.menu-tailles a {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  border: 1.5px solid var(--trait);
-  border-radius: var(--rb);
-  font-weight: 600;
-  text-decoration: none;
-}
-.menu-aide a {
-  display: block;
-  padding: 10px 0;
-  color: var(--encre);
-  text-decoration: none;
-}
-.menu-aide a:hover {
-  text-decoration: underline;
-}
-.menu-tel {
-  width: 100%;
-  margin: 14px 0 18px;
-}
-.menu-legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  font-size: 0.875rem;
-}
-.menu-legal a {
-  display: inline-block;
-  padding: 5px 0;
-  color: var(--gris);
-}
 
-/* ---------- 5. Accueil ---------- */
-/* les catégories */
-.rayons {
-  border-bottom: 1px solid var(--trait);
-}
-.rayons ul {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0 auto;
-  padding-block: 12px;
-  list-style: none;
-}
-.rayons a {
-  display: grid;
-  gap: 6px;
-  font-size: clamp(0.6875rem, 3.1vw, 0.875rem);
-  font-weight: 600;
-  text-align: center;
-  color: var(--encre);
-  text-decoration: none;
-}
-.rayons .vignette {
-  border-radius: var(--rb);
-}
-.rayons a[aria-current] {
-  color: var(--nuit);
-}
-.rayons a[aria-current] .vignette {
-  outline: 2.5px solid var(--nuit);
-  outline-offset: 2px;
-}
-/* les trois tailles de lit */
+/* ---------- 5. Les trois tailles de lit ---------- */
 .tailles ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -694,406 +479,27 @@ textarea::placeholder {
   color: var(--encre);
 }
 
-/* ---------- 6. Affiches des matelas ---------- */
-/* la scène : la couleur, le mot géant, le soleil par la fenêtre, le matelas devant. Le même décor que le haut de l'accueil. */
-.scene {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  container-type: inline-size;
-  background: linear-gradient(to bottom, transparent 40%, color-mix(in srgb, var(--fond) 62%, var(--clair)) 86%) var(--fond);
-  overflow: hidden;
-}
-.scene-in {
-  display: block;
-  width: 100%;
-  aspect-ratio: 390 / 222;
-}
-.scene-mot {
-  position: absolute;
-  inset: calc(50% - var(--cent) * 27) 0 auto;
-  display: block;
-  font: 900 calc(var(--lettres) * var(--cent)) / 0.74 var(--titre);
-  letter-spacing: -0.055em;
-  text-indent: -0.055em;
-  text-align: center;
-  white-space: nowrap;
-  color: var(--mot);
-  user-select: none;
-}
-.scene-lumiere {
-  position: absolute;
-  inset: 0;
-  background: var(--ombre);
-  -webkit-mask: url("/vitrine/lumiere-t.webp") center top / cover no-repeat;
-  mask: url("/vitrine/lumiere-t.webp") center top / cover no-repeat;
-}
-.scene img {
-  position: absolute;
-  z-index: 1;
-  left: -2.4%;
-  bottom: calc(50% - var(--cent) * 32);
-  width: 112%;
-  max-width: none;
-  height: auto;
-}
-/* l'affiche entière */
-.nos-matelas {
-  padding-top: 36px;
-}
-.nos-matelas > h2 {
-  margin-bottom: 16px;
-}
-.affiches {
-  display: grid;
-}
-/* de bas en haut : la couleur, la vague du logo, le mot, la lumière, le matelas */
-.affiche {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: var(--fond);
-  color: #fff;
-  overflow: hidden;
-  isolation: isolate;
-}
-.affiche-scene {
-  position: relative;
-  z-index: 2;
-  display: block;
-}
-.affiche-scene .scene {
-  background: none;
-}
-.affiche-vague {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% - 1px);
-  width: 100%;
-  height: 24vw;
-}
-.affiche-scene .scene-lumiere {
-  -webkit-mask:
-    url("/vitrine/lumiere-t.webp") center top / cover no-repeat,
-    linear-gradient(#000 45%, transparent 98%);
-  -webkit-mask-composite: source-in;
-  mask:
-    url("/vitrine/lumiere-t.webp") center top / cover no-repeat,
-    linear-gradient(#000 45%, transparent 98%);
-  mask-composite: intersect;
-}
-.affiche-scene .scene {
-  height: auto;
-  aspect-ratio: 390 / 236;
-}
-.affiche-scene .scene img {
-  left: 1%;
-  bottom: calc(50% - var(--cent) * 33);
-  width: 105%;
-}
-.affiche-bas {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  padding: 4px 16px 26px;
-  background: var(--mer);
-}
-.affiche h3 {
-  color: inherit;
-  margin: 0 0 2px;
-  font-size: 1.5rem;
-  font-weight: 800;
-}
-.affiche h3 a {
-  color: inherit;
-  text-decoration: none;
-}
-.affiche h3 a:hover {
-  text-decoration: underline;
-}
-.affiche-dit {
-  margin: 0 0 12px;
-}
-.affiche-tailles {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.affiche-tailles button {
-  flex: 1;
-  min-height: 42px;
-  padding: 4px 8px;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  border-radius: var(--rb);
-  background: none;
-  color: inherit;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 0.2s,
-    color 0.2s,
-    border-color 0.2s;
-}
-.affiche-tailles button:hover {
-  border-color: #fff;
-}
-.affiche-tailles button[aria-pressed="true"] {
-  border-color: #fff;
-  background: #fff;
-  color: var(--nuit-2);
-}
-.affiche-achat {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-.affiche-prix {
-  margin: 0;
-  line-height: 1.2;
-}
-.affiche-prix strong {
-  display: block;
-  font: 800 2rem/1.05 var(--titre);
-  letter-spacing: -0.03em;
-}
-.affiche-prix strong > span:first-child:not(:last-child) {
-  font-size: 1.0625rem;
-  letter-spacing: 0;
-}
-.affiche-prix strong.sans-prix {
-  font-size: 1.125rem;
-  letter-spacing: 0;
-}
-.affiche-prix small {
-  display: block;
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-.affiche .bouton {
-  flex: none;
-  min-height: 46px;
-}
-
-/* ---------- 7. Les cases ---------- */
-.grille-tete {
-  margin-bottom: 16px;
-}
-.grille-tete h2 {
-  margin-bottom: 6px;
-}
-/* page d'une catégorie, sur téléphone : le prix et le bouton de la première case remontent à l'écran */
+/* ---------- 6. La page d'une catégorie ---------- */
+/* au téléphone, le titre reste petit : l'article, son prix et le bouton tiennent sur le premier écran */
 @media (max-width: 899px) {
   .rayon-tete {
     padding-top: 14px;
   }
-  /* la catégorie est déjà entourée juste au-dessus */
+  /* la ligne des catégories, juste au-dessus, dit déjà où l'on est */
   .rayon-tete .ariane {
     display: none;
   }
   .rayon-tete h1 {
-    font-size: 1.375rem;
+    font-size: 1.1875rem;
   }
 }
-/* page d'une catégorie : le grand titre suffit, celui des cases ne sert qu'aux lecteurs d'écran */
-.grille-tete.discret h2 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-.ma-taille {
-  display: grid;
-  grid-template-columns: auto repeat(3, 1fr);
-  gap: 6px;
-}
-.ma-taille p {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--gris);
-}
-.ma-taille button {
-  min-height: 40px;
-  padding: 4px 8px;
-  border: 1.5px solid var(--trait);
-  border-radius: var(--rb);
-  background: #fff;
-  font-size: 0.875rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.ma-taille button:hover {
-  border-color: var(--nuit);
-}
-.ma-taille button[aria-pressed="true"] {
-  border-color: var(--nuit);
-  background: var(--nuit);
-  color: #fff;
-}
-.grille {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 12px;
-}
-.carte {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.carte-photo {
-  display: block;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--r);
-  background: var(--case);
-  overflow: hidden;
-}
-.carte-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.carte-photo .scene img {
-  width: 112%;
-  height: auto;
-}
-.grille-chambre .carte-photo {
-  aspect-ratio: 1;
-}
-.carte-texte {
-  flex: 1;
-  padding-top: 10px;
-}
-.carte h3 {
-  margin: 0;
-  font: 600 0.9375rem/1.3 var(--corps);
-  letter-spacing: 0;
-}
-.carte h3 a {
-  color: var(--encre);
-  text-decoration: none;
-}
-.carte h3 a:hover {
-  text-decoration: underline;
-}
-.carte-court {
-  margin: 2px 0 0;
-  font-size: 0.8438rem;
-  line-height: 1.35;
-  color: var(--gris);
-}
-.carte-prix {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 6px;
-  margin: 6px 0 10px;
-  font-size: 0.8438rem;
-  color: var(--gris);
-}
-.carte-prix strong {
-  font-size: 1.125rem;
-  color: var(--encre);
-  font-variant-numeric: tabular-nums;
-}
-.carte-prix strong span {
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-.carte-prix strong.sans-prix {
-  font-size: 0.9375rem;
-}
-.carte-prix small,
-.fiche-prix small,
+
+/* ---------- 7. La feuille du bas : la taille, puis la confirmation ---------- */
 .feuille-prix small {
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--or-txt);
 }
-.carte .bouton {
-  min-height: 42px;
-  padding: 6px 8px;
-  font-size: 0.9063rem;
-}
-.carte-large {
-  grid-column: 1 / -1;
-}
-.carte-large .carte-photo {
-  aspect-ratio: 3 / 2;
-}
-.carte-lit {
-  position: relative;
-  min-height: 290px;
-  border-radius: var(--r);
-  background: var(--mur);
-  color: #fff;
-  text-decoration: none;
-  overflow: hidden;
-}
-.carte-lit img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 100%;
-}
-.carte-lit > span {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 14px 12px 12px;
-}
-.carte-lit strong {
-  font: 700 1.1875rem/1.15 var(--titre);
-}
-.carte-lit small {
-  margin-top: 5px;
-  font-size: 0.8438rem;
-  line-height: 1.35;
-}
-.carte-lit em {
-  margin-top: auto;
-  padding-inline: 8px;
-  font-size: 0.9063rem;
-  font-style: normal;
-}
-@media (max-width: 899px) {
-  /* le nom prend toute la ligne, le bouton se range à droite du prix */
-  .carte-large {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 12px;
-  }
-  .carte-large .carte-photo,
-  .carte-large h3 {
-    grid-column: 1 / -1;
-  }
-  .carte-large .carte-texte {
-    display: contents;
-  }
-  .carte-large h3 {
-    margin-top: 10px;
-    font-size: 1.0625rem;
-  }
-  .carte-large .carte-prix {
-    margin-bottom: 0;
-  }
-  .carte-large .bouton {
-    grid-area: 3 / 2 / span 2;
-    align-self: end;
-    padding-inline: 16px;
-  }
-}
-
-/* ---------- 8. La feuille des tailles ---------- */
 .feuille {
   width: 100%;
   max-width: none;
@@ -1188,39 +594,7 @@ textarea::placeholder {
   color: var(--gris);
 }
 
-/* ---------- 9. La page d'un produit ---------- */
-.fiche-in {
-  display: grid;
-  gap: 10px;
-}
-.galerie {
-  min-width: 0;
-  margin-inline: -16px;
-}
-.galerie > ul {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.galerie > ul::-webkit-scrollbar {
-  display: none;
-}
-.galerie li {
-  flex: 0 0 100%;
-  aspect-ratio: 390 / 242;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-  background: var(--case);
-}
-.galerie li img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+/* ---------- 8. Le lit en direct, et la barre d'achat ---------- */
 /* le lit en direct : la chambre remplit la photo, le lit prend la taille choisie */
 .direct {
   position: relative;
@@ -1236,20 +610,6 @@ textarea::placeholder {
   width: 84%;
   aspect-ratio: 1 / 0.92;
 }
-.galerie .direct .cq img {
-  width: auto;
-  height: auto;
-  object-fit: fill;
-}
-.galerie .direct .cn-large {
-  display: block;
-  width: 184.62%;
-  max-width: none;
-  height: 113.71%;
-  object-fit: fill;
-  -webkit-mask: none;
-  mask: none;
-}
 /* le sol du lit se fond dans la grande pièce, sans bord visible */
 .direct .cq[data-k="0"] img {
   -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent);
@@ -1262,183 +622,6 @@ textarea::placeholder {
   border-radius: 7px;
   font-size: 0.875rem;
   font-weight: 700;
-}
-.galerie .scene img {
-  width: 112%;
-  height: auto;
-}
-.galerie-vignettes {
-  display: flex;
-  gap: 6px;
-  padding: 8px 16px 2px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.galerie-vignettes button {
-  flex: none;
-  width: 56px;
-  height: 42px;
-  padding: 0;
-  border: 1.5px solid transparent;
-  border-radius: 6px;
-  background: var(--case);
-  overflow: hidden;
-  cursor: pointer;
-}
-.galerie-vignettes img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.galerie-vignettes .fond img {
-  object-fit: contain;
-}
-.galerie-vignettes [class*="monde-"] {
-  background: var(--fond);
-}
-.galerie-vignettes [aria-current] {
-  border-color: var(--nuit);
-}
-.fiche h1 {
-  margin-bottom: 4px;
-  font-size: 1.4375rem;
-}
-.fiche-prix {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 10px;
-  margin: 2px 0 8px;
-  color: var(--gris);
-}
-.fiche-prix strong {
-  font: 800 1.75rem/1.15 var(--titre);
-  letter-spacing: -0.03em;
-  color: var(--encre);
-}
-.fiche-une {
-  margin: 0 0 12px;
-}
-.choix p {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin: 0 0 6px;
-  font-size: 0.9375rem;
-}
-.choix > div {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-  gap: 8px;
-}
-.choix label {
-  position: relative;
-  cursor: pointer;
-}
-.choix input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.choix label > span {
-  display: grid;
-  place-content: center;
-  min-height: 54px;
-  padding: 6px 4px;
-  border: 1.5px solid var(--trait);
-  border-radius: var(--rb);
-  text-align: center;
-  line-height: 1.25;
-}
-.choix label strong {
-  font-weight: 600;
-}
-.choix small {
-  font-size: 0.875rem;
-  color: var(--gris);
-}
-.choix small:empty {
-  display: none;
-}
-.choix label:hover > span {
-  border-color: var(--nuit);
-}
-.choix input:checked + span {
-  border-color: var(--nuit);
-  background: var(--nuit);
-  color: #fff;
-}
-.choix input:checked + span small {
-  color: #d8e1f0;
-}
-.choix input:focus-visible + span {
-  outline: 3px solid #2f6fe0;
-  outline-offset: 2px;
-}
-.fiche-bouton {
-  margin-top: 10px;
-}
-.fiche-bouton .bouton {
-  width: 100%;
-  min-height: 50px;
-  font-size: 1.0625rem;
-}
-.fiche-compris {
-  display: grid;
-  gap: 8px;
-  margin: 18px 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.9375rem;
-}
-.fiche-compris li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.fiche-compris svg {
-  flex: none;
-  color: var(--nuit);
-}
-.fiche-details ul {
-  margin: 0 0 16px;
-  padding-left: 20px;
-}
-.fiche-details details {
-  border-top: 1px solid var(--trait);
-}
-.fiche-details details:last-child {
-  border-bottom: 1px solid var(--trait);
-}
-.fiche-details summary {
-  position: relative;
-  padding: 14px 32px 14px 0;
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
-}
-.fiche-details summary::-webkit-details-marker {
-  display: none;
-}
-.fiche-details summary::after {
-  content: "";
-  position: absolute;
-  right: 6px;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  margin-top: -7px;
-  border: solid var(--nuit);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-.fiche-details [open] > summary::after {
-  margin-top: -2px;
-  transform: rotate(225deg);
 }
 .barre-achat {
   position: fixed;
@@ -1478,9 +661,16 @@ textarea::placeholder {
   color: var(--gris);
 }
 
-/* ---------- 10. Le fauteuil et sa télécommande ---------- */
+/* ---------- 9. Le fauteuil et sa télécommande ---------- */
+/* au téléphone : le titre, la photo, et la télécommande posée sur le bas de la photo */
 .fau {
-  background: var(--drap);
+  padding: 40px 0 8px;
+}
+.fau-tete {
+  padding: 0 16px;
+}
+.fau-tete .puces {
+  margin: -4px 0 16px;
 }
 .fau-img {
   position: relative;
@@ -1506,10 +696,8 @@ textarea::placeholder {
   will-change: transform, opacity;
 }
 .fau-txt {
-  padding: 24px 16px 32px;
-}
-.fau-txt h2 {
-  margin-bottom: 12px;
+  position: relative;
+  padding: 0 16px 24px;
 }
 .puces {
   display: flex;
@@ -1533,7 +721,7 @@ textarea::placeholder {
   color: #fff;
 }
 .telec {
-  margin: 14px 0;
+  margin: -30px 0 14px;
   padding: 14px;
   border-radius: var(--r);
   background: var(--nuit-2);
@@ -1613,7 +801,7 @@ textarea::placeholder {
   color: var(--encre);
 }
 
-/* ---------- 11. Livraison : la carte et les étapes ---------- */
+/* ---------- 10. Livraison : la carte et les étapes ---------- */
 .zone {
   position: relative;
   isolation: isolate;
@@ -1634,10 +822,6 @@ textarea::placeholder {
   padding-block: 44px 0;
 }
 .zone h1,
-.zone h2 {
-  margin-bottom: 10px;
-  color: #fff;
-}
 .zone-texte > p:not(.zone-r) {
   margin-bottom: 16px;
 }
@@ -1801,9 +985,6 @@ textarea::placeholder {
 .passe ol::-webkit-scrollbar {
   display: none;
 }
-.passe h2 {
-  margin: 0;
-}
 .passe li {
   flex: 0 0 min(300px, 76vw);
   scroll-snap-align: start;
@@ -1829,7 +1010,7 @@ textarea::placeholder {
   color: var(--gris);
 }
 
-/* ---------- 12. Blocs communs ---------- */
+/* ---------- 11. Blocs communs ---------- */
 .ariane {
   font-size: 0.8125rem;
 }
@@ -1853,9 +1034,6 @@ textarea::placeholder {
 .ariane a:hover {
   text-decoration: underline;
 }
-.rayons + .page-tete {
-  padding-top: 14px;
-}
 .page-tete h1 {
   margin-bottom: 8px;
 }
@@ -1864,6 +1042,9 @@ textarea::placeholder {
 }
 .page-tete + .bloc {
   padding-top: 10px;
+}
+.avec-image + .bloc {
+  padding-top: 32px;
 }
 .avec-image {
   display: grid;
@@ -1955,9 +1136,6 @@ textarea::placeholder {
 .rappel {
   --corps-vague: var(--nuit);
   color: #dfe7f5;
-}
-.rappel h2 {
-  color: #fff;
 }
 .rappel form {
   display: grid;
@@ -2071,7 +1249,7 @@ textarea::placeholder {
   color: var(--gris);
 }
 
-/* ---------- 13. Pages de texte, contact ---------- */
+/* ---------- 12. Pages de texte, contact ---------- */
 .texte {
   max-width: 72ch;
 }
@@ -2203,165 +1381,7 @@ textarea::placeholder {
   color: var(--gris);
 }
 
-/* ---------- 14. Pied de page ---------- */
-.pied {
-  background: var(--nuit-2);
-  font-size: 0.9063rem;
-  color: #c9d5ea;
-}
-.pied-in {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 16px;
-  padding-block: 36px 24px;
-}
-.pied-marque,
-.pied-villes {
-  grid-column: 1 / -1;
-}
-.pied-marque {
-  display: grid;
-  grid-template-columns: 124px 1fr;
-  align-items: center;
-  gap: 0 18px;
-}
-.pied-marque img {
-  grid-row: 1 / 4;
-  padding: 10px 12px;
-  border-radius: var(--rb);
-  background: #fff;
-}
-.pied address {
-  font-style: normal;
-}
-.pied-marque p {
-  margin: 0;
-}
-.pied a,
-.pied button {
-  color: #fff;
-}
-.pied-tel {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-.pied h2 {
-  margin: 0 0 8px;
-  font-size: 1rem;
-  letter-spacing: 0;
-  color: #fff;
-}
-.pied ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pied li a,
-.pied li button {
-  display: inline-block;
-  padding: 5px 0;
-  color: #c9d5ea;
-  text-decoration: none;
-}
-.pied li a:hover,
-.pied li button:hover {
-  color: #fff;
-  text-decoration: underline;
-}
-.pied :focus-visible {
-  outline-color: var(--or);
-}
-.pied-villes ul {
-  columns: 2;
-  column-gap: 16px;
-}
-.pied-legal {
-  padding-block: 18px 26px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-.pied-legal ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 18px;
-}
-.pied-legal p {
-  margin: 10px 0 0;
-}
-.pied-garantie {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.pied-garantie:hover {
-  text-decoration: underline;
-}
-.pied-garantie img {
-  width: 46px;
-}
-
-/* ---------- 15. Cookies ---------- */
-.cookies {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 30;
-  padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--trait);
-  background: #fff;
-  box-shadow: 0 -8px 30px rgba(13, 33, 70, 0.16);
-}
-.cookies h2 {
-  margin-bottom: 4px;
-  font-size: 1.0625rem;
-}
-.cookies p {
-  margin: 0 0 10px;
-  font-size: 0.9063rem;
-  line-height: 1.4;
-}
-.cookies-boutons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.cookies-boutons .lien {
-  grid-column: 1 / -1;
-  min-height: 32px;
-  text-align: center;
-  font-weight: 600;
-}
-.cookies-choix li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 0;
-  border-top: 1px solid var(--trait);
-}
-.cookies-choix li > :first-child {
-  display: grid;
-}
-.cookies-choix li span {
-  font-size: 0.9063rem;
-  color: var(--gris);
-}
-.cookies-choix em {
-  flex: none;
-  font-size: 0.875rem;
-  font-style: normal;
-  color: var(--vert);
-}
-.cookies-choix .cookies-boutons {
-  margin-top: 14px;
-}
-.cookies-choix .cookies-boutons .bouton:first-child {
-  grid-column: 1 / -1;
-}
+/* ---------- 13. Les interrupteurs (choix des cookies) ---------- */
 input[role="switch"] {
   position: relative;
   flex: none;
@@ -2392,7 +1412,7 @@ input[role="switch"]:checked::after {
   transform: translateX(22px);
 }
 
-/* ---------- 16. Passages entre les pages ---------- */
+/* ---------- 14. Passages entre les pages ---------- */
 /* La photo touchée grandit jusqu'à sa place dans la page suivante, le reste se fond. Voir lib/passage.ts. */
 ::view-transition {
   pointer-events: none;
@@ -2426,9 +1446,6 @@ input[role="switch"]:checked::after {
   .in {
     padding-inline: 28px;
   }
-  .affiche-bas {
-    padding-inline: 28px;
-  }
   .feuille {
     width: 460px;
     margin: auto;
@@ -2452,24 +1469,6 @@ input[role="switch"]:checked::after {
   }
   .feuille-in {
     padding: 22px;
-  }
-  .cookies {
-    left: 20px;
-    right: auto;
-    bottom: 20px;
-    width: 440px;
-    padding: 18px 20px;
-    border: 1px solid var(--trait);
-    border-radius: 12px;
-  }
-  .galerie {
-    margin-inline: 0;
-  }
-  .galerie > ul {
-    border-radius: var(--r);
-  }
-  .galerie-vignettes {
-    padding-inline: 0;
   }
   .legal nav:not(.ariane) ul {
     margin-inline: 0;
@@ -2498,184 +1497,6 @@ input[role="switch"]:checked::after {
   .annonce {
     font-size: 0.875rem;
   }
-  .rayons ul {
-    gap: 20px;
-    padding-block: 26px;
-  }
-  .rayons a {
-    gap: 10px;
-    font-size: 1rem;
-  }
-  .rayons .vignette {
-    aspect-ratio: 16 / 10;
-  }
-  .rayons .vignette img {
-    transition: transform 0.5s var(--doux);
-  }
-  .nos-matelas {
-    padding-top: 80px;
-  }
-  .nos-matelas > h2 {
-    margin-bottom: 32px;
-  }
-  /* les deux affiches côte à côte, d'un bord à l'autre ; le texte reste aligné sur le reste de la page */
-  .affiches {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .affiche-scene .scene {
-    aspect-ratio: 720 / 436;
-  }
-  .affiche-scene .scene-in,
-  .galerie .scene-in {
-    width: 91%;
-    container-type: inline-size;
-  }
-  .affiche-bas {
-    padding: 0 36px 48px;
-  }
-  .affiche:nth-child(odd) .affiche-bas {
-    padding-left: max(36px, calc(100% - 600px));
-  }
-  .affiche:nth-child(even) .affiche-bas {
-    padding-right: max(36px, calc(100% - 600px));
-  }
-  .affiche-vague {
-    height: 11vw;
-  }
-  .affiche h3 {
-    font-size: 1.875rem;
-  }
-  .affiche-dit {
-    margin-bottom: 18px;
-  }
-  .affiche-tailles {
-    margin-bottom: 22px;
-  }
-  .affiche-tailles button {
-    min-height: 46px;
-  }
-  .affiche-prix strong {
-    font-size: 2.5rem;
-  }
-  .affiche .bouton {
-    min-height: 50px;
-    padding-inline: 28px;
-  }
-  .grille-tete {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 32px;
-  }
-  .grille-tete h2 {
-    margin: 0;
-  }
-  .ma-taille {
-    display: flex;
-    align-items: center;
-  }
-  .ma-taille p {
-    margin-right: 10px;
-    font-size: 0.9375rem;
-  }
-  .ma-taille button {
-    min-height: 44px;
-    padding-inline: 18px;
-    font-size: 0.9375rem;
-  }
-  .grille {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 44px 20px;
-  }
-  .grille-chambre {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 52px 28px;
-  }
-  .carte-large,
-  .carte-fauteuil {
-    grid-column: span 2;
-  }
-  .carte-photo,
-  .carte-large .carte-photo,
-  .carte-fauteuil .carte-photo {
-    aspect-ratio: auto;
-    height: 400px;
-  }
-  .grille-chambre .carte-photo {
-    height: auto;
-    aspect-ratio: 4 / 3;
-  }
-  .carte-fauteuil .carte-photo img {
-    object-position: 50% 60%;
-  }
-  .carte-photo img {
-    transition: transform 0.6s var(--doux);
-  }
-  .carte-texte {
-    padding-top: 14px;
-  }
-  .carte h3 {
-    font-size: 1.125rem;
-  }
-  .carte-court,
-  .carte-prix {
-    font-size: 0.9375rem;
-  }
-  .carte-prix strong {
-    font-size: 1.25rem;
-  }
-  .carte .bouton {
-    align-self: flex-start;
-    min-width: 190px;
-    min-height: 44px;
-    padding-inline: 18px;
-    font-size: 1rem;
-  }
-  .carte-lit > span {
-    padding: 20px;
-  }
-  .carte-lit strong {
-    font-size: 1.5rem;
-  }
-  .carte-lit small {
-    font-size: 0.9375rem;
-  }
-  .carte-lit em {
-    font-size: 1rem;
-  }
-  /* une seule case : la photo à gauche, le prix et le bouton à droite */
-  .grille-une .carte {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-rows: 1fr auto 1fr;
-    column-gap: 48px;
-  }
-  .grille-une .carte .carte-photo {
-    grid-row: 1 / 4;
-    height: auto;
-    aspect-ratio: 16 / 10;
-  }
-  .grille-une .carte-texte {
-    align-self: end;
-    padding: 0;
-  }
-  .grille-une .carte h3 {
-    font: 800 2rem/1.1 var(--titre);
-  }
-  .grille-une .carte-prix {
-    margin: 14px 0 18px;
-  }
-  .grille-une .carte .bouton {
-    justify-self: start;
-  }
-  .grille-une .carte-prix strong {
-    font-size: 1.75rem;
-  }
-  .tailles h2 {
-    margin-bottom: 28px;
-  }
   .tailles ul {
     gap: 20px;
   }
@@ -2689,38 +1510,9 @@ input[role="switch"]:checked::after {
   .tailles strong {
     font-size: 1.25rem;
   }
-  .fiche-in {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 56px;
-    align-items: start;
-    padding-bottom: 40px;
-  }
-  .galerie {
-    position: sticky;
-    top: 84px;
-  }
-  .galerie-vignettes button {
-    width: 84px;
-    height: 63px;
-  }
-  .galerie li {
-    aspect-ratio: 4 / 3;
-  }
   .direct .cn-rep > span {
     padding: 6px 12px;
     font-size: 1rem;
-  }
-  .fiche h1 {
-    font-size: 2.375rem;
-  }
-  .fiche-prix {
-    margin: 16px 0 20px;
-  }
-  .fiche-prix strong {
-    font-size: 2.5rem;
-  }
-  .fiche-compris {
-    margin: 24px 0;
   }
   .avec-image {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -2730,16 +1522,31 @@ input[role="switch"]:checked::after {
   }
   .fau {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr auto auto 1fr;
+    padding: 0;
+    background: var(--drap);
   }
   .fau-img {
+    grid-area: 1 / 1 / 5;
     min-height: 600px;
     aspect-ratio: auto;
   }
+  .fau-tete,
   .fau-txt {
-    align-self: center;
+    grid-column: 2;
     max-width: 560px;
-    padding: 48px 48px 48px 56px;
+    padding: 0 48px 0 56px;
+  }
+  .fau-tete {
+    grid-row: 2;
+  }
+  .fau-txt {
+    grid-row: 3;
+  }
+  .fau-tete .puces,
+  .telec {
+    margin: 0 0 18px;
   }
   .avantages ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2868,32 +1675,8 @@ input[role="switch"]:checked::after {
   .contact .formulaire > :is(h2, .large, .bouton) {
     grid-column: 1 / -1;
   }
-  .pied-in {
-    grid-template-columns: 1.3fr 1fr 1fr 1.6fr;
-    gap: 40px;
-    padding-block: 48px 36px;
-  }
-  .pied-marque,
-  .pied-villes {
-    grid-column: auto;
-  }
-  .pied-marque {
-    display: block;
-  }
-  .pied-marque img {
-    width: 150px;
-    margin-bottom: 14px;
-  }
-  .pied-tel {
-    display: block;
-    margin: 8px 0;
-  }
 }
 @media (min-width: 1040px) {
-  /* l'en-tête montre déjà les catégories */
-  .rayons-page {
-    display: none;
-  }
   .entete-in {
     grid-template-columns: auto auto 1fr auto auto;
     gap: 26px;
@@ -2955,24 +1738,11 @@ input[role="switch"]:checked::after {
     clip-path: inset(50%);
   }
 }
-@media (max-width: 349px) {
-  .ma-taille button {
-    padding-inline: 2px;
-    font-size: 0.8125rem;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-}
-@media (hover: hover) and (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .rayons a:hover .vignette img,
-  .carte-photo:hover img,
-  .carte-lit:hover img {
-    transform: scale(1.035);
   }
 }

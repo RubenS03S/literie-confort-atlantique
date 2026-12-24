@@ -1,8 +1,10 @@
 "use client";
 // « Ma taille » : le client choisit la taille de son lit une seule fois, toute la boutique la garde.
-// Les prix des cases, l'ajout au panier et les fiches produit la suivent.
-import { createContext, useContext, useEffect, useState } from "react";
+// Le haut de l'accueil, les affiches, l'ajout au panier et les pages des articles la suivent.
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import type { Produit } from "@/data/catalogue";
 import { TAILLES_LIT } from "@/lib/boutique";
+import { requete } from "@/lib/nav";
 
 const CLE = "lca-taille";
 const Contexte = createContext<{ taille: string; choisir: (t: string) => void }>({ taille: "", choisir: () => {} });
@@ -30,20 +32,25 @@ export function MaTailleFournisseur({ children }: { children: React.ReactNode })
   return <Contexte.Provider value={{ taille, choisir }}>{children}</Contexte.Provider>;
 }
 
-/** Les boutons de taille au-dessus des cases. */
-export function ChoixMaTaille() {
+/** La taille (ou la couleur) choisie sur la page d'un article : celle de l'adresse, sinon celle déjà donnée ailleurs, sinon la première. */
+export function useDimension(p: Produit) {
   const { taille, choisir } = useMaTaille();
-  return (
-    <div className="ma-taille" role="group" aria-labelledby="ma-taille-titre">
-      <p id="ma-taille-titre">La taille de votre lit</p>
-      <button type="button" aria-pressed={!taille} onClick={() => choisir("")}>
-        Toutes
-      </button>
-      {TAILLES_LIT.map((t) => (
-        <button key={t.dim} type="button" aria-pressed={taille === t.dim} onClick={() => choisir(t.dim)}>
-          {t.dim}
-        </button>
-      ))}
-    </div>
-  );
+  const [dim, setDim] = useState(p.tailles[0].dimensions);
+  const decide = useRef(false); // elle vient de l'adresse ou d'un appui : on ne la change plus tout seul
+  useEffect(() => {
+    if (decide.current) return;
+    const existe = (x: string | null) => !!x && p.tailles.some((y) => y.dimensions === x);
+    const demandee = requete().get("taille");
+    if (existe(demandee)) {
+      decide.current = true;
+      setDim(demandee!);
+    } else if (existe(taille)) setDim(taille);
+  }, [p, taille]);
+  const prendre = (d: string) => {
+    decide.current = true;
+    setDim(d);
+    if (TAILLES_LIT.some((x) => x.dim === d)) choisir(d);
+  };
+  return { dim, prendre };
 }
+export type Dimension = ReturnType<typeof useDimension>;

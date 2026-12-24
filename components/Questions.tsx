@@ -5,19 +5,20 @@ import { Plus } from "@phosphor-icons/react/dist/ssr";
 import { schemaFaq } from "@/lib/seo";
 import { fr } from "@/lib/typo";
 import { JsonLd } from "./ui";
+import Titre from "./Titre";
 import Vague from "./Vague";
 import Volets from "./Volets";
 
 export default function Questions({ faq, titre = "Vos questions" }: { faq: { q: string; a: string }[]; titre?: string }) {
   if (!faq.length) return null;
   return (
-    <section className={"faq avec-vague" + (titre.length > 16 ? " longue" : "")} aria-labelledby="questions">
+    <section className={"faq avec-vague sur-or" + (titre.length > 16 ? " longue" : "")} aria-labelledby="questions">
       <JsonLd data={schemaFaq(faq)} />
       <Vague />
       <div className="in faq-in">
-        <h2 id="questions">{fr(titre)}</h2>
+        <Titre id="questions">{fr(titre)}</Titre>
         <div className="faq-pile">
-          <img className="faq-oreiller" src="/vitrine/m/oreiller.webp" alt="" width={900} height={472} loading="lazy" />
+          <img className="faq-oreiller" src="/vitrine/m/oreiller.webp" alt="" width={900} height={601} loading="lazy" />
           <Volets>
             {faq.map((x, i) => (
               <details key={x.q} open={i === 0}>

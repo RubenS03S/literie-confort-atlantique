@@ -1,53 +1,53 @@
 "use client";
-// La page d'un produit : les photos qu'on fait glisser, la taille, le prix, le bouton. Les détails se déplient en dessous.
-// Quand on touche une taille, la photo glisse jusqu'au lit en direct, et il prend cette taille.
+// Le haut de la page d'un article : son affiche et ses vraies photos qu'on fait glisser, posées sur la vague ;
+// dans le bleu, son nom, sa taille, son prix et le bouton. Au téléphone, tout tient sur le premier écran.
+// Sert aussi sur les catégories qui n'ont qu'un article : sommiers, surmatelas, oreillers.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUUpLeft, Recycle, Truck, Wrench } from "@phosphor-icons/react/dist/ssr";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
 import { euros, type Produit } from "@/data/catalogue";
-import { AFFICHES, VUES } from "@/data/images";
-import { SITE } from "@/data/site";
-import { TAILLES_LIT, enCm } from "@/lib/boutique";
-import { requete } from "@/lib/nav";
+import { FAUTEUILS, VUES } from "@/data/images";
+import { articleDe } from "@/data/vitrine";
+import { enCm } from "@/lib/boutique";
 import { fr } from "@/lib/typo";
+import { DEBOUT, MER } from "@/lib/vague";
 import Eco from "./boutique/Eco";
 import { usePanier } from "./boutique/Panier";
 import Prix from "./boutique/Prix";
-import LitEnDirect from "./LitEnDirect";
-import { useMaTaille } from "./MaTaille";
-import Scene from "./Scene";
-import Volets from "./Volets";
+import { useDimension, type Dimension } from "./MaTaille";
+import Poster, { type PhotoPoster } from "./Poster";
 
-export default function Fiche({ p }: { p: Produit }) {
+type Props = {
+  p: Produit;
+  d: Dimension;
+  niveau?: "h1" | "h2";
+  fil?: React.ReactNode;
+  /** sur la page d'une catégorie : plus court, avec un lien vers la page de l'article */ seule?: boolean;
+};
+
+export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
   const { ajouter } = usePanier();
-  const { taille: maTaille, choisir } = useMaTaille();
-  // la taille déjà donnée ailleurs sur le site, sinon la première
-  const [dim, setDim] = useState(() => (p.tailles.find((x) => x.dimensions === maTaille) || p.tailles[0]).dimensions);
+  const { dim, prendre } = d;
   const [vue, setVue] = useState(0);
+  const [pretes, setPretes] = useState(1); // les photos se préparent une d'avance, pas toutes à l'ouverture
   const [barre, setBarre] = useState(false);
-  const decide = useRef(false); // la taille vient de l'adresse ou d'un appui : on ne la change plus tout seul
   const photos = useRef<HTMLUListElement>(null);
   const achat = useRef<HTMLDivElement>(null);
 
+  const a = articleDe(p.slug);
   const vues = VUES[p.slug] || [];
-  const fauteuil = p.rayon === "fauteuils-releveurs";
+  const fauteuil = FAUTEUILS[p.slug];
   const unique = p.tailles.length === 1;
   const t = p.tailles.find((x) => x.dimensions === dim) || p.tailles[0];
+  const n = vues.length + 1;
+  // le fauteuil de l'affiche prend la couleur choisie
+  const c = fauteuil?.vues[dim];
+  const nomPhoto = fauteuil && `${fauteuil.modele}-${dim.toLowerCase()}-assis.webp`;
+  const photo: PhotoPoster | undefined = c && { ...c, src: `/fauteuils/${nomPhoto}`, petite: `/fauteuils/m/${nomPhoto}` };
 
+  // la photo au milieu de l'écran est celle dont la petite image est entourée
   useEffect(() => {
-    const existe = (x: string | null) => !!x && p.tailles.some((y) => y.dimensions === x);
-    const demandee = requete().get("taille");
-    if (decide.current) return;
-    if (existe(demandee)) {
-      decide.current = true;
-      setDim(demandee!);
-    } else if (existe(maTaille)) setDim(maTaille);
-  }, [p, maTaille]);
-
-  // la photo au milieu de l'écran est celle dont la vignette est entourée
-  useEffect(() => {
-    const piste = photos.current;
-    if (!piste) return;
+    const piste = photos.current!;
     const o = new IntersectionObserver((l) => l.forEach((e) => e.isIntersecting && setVue([...piste.children].indexOf(e.target))), {
       root: piste,
       threshold: 0.6,
@@ -56,35 +56,40 @@ export default function Fiche({ p }: { p: Produit }) {
     return () => o.disconnect();
   }, []);
 
+  useEffect(() => setPretes((x) => Math.max(x, vue + 1)), [vue]);
+
   // la petite barre d'achat n'apparaît que quand le grand bouton est passé au-dessus de l'écran, et s'efface au pied de page
   useEffect(() => {
-    const cible = achat.current;
+    const cible = achat.current!;
     const pied = document.querySelector(".pied");
     let passe = false;
     let bas = false;
-    const o = new IntersectionObserver(
-      (l) => {
-        for (const e of l) {
-          if (e.target === cible) passe = !e.isIntersecting && e.boundingClientRect.top < 0;
-          else bas = e.isIntersecting;
-        }
-        setBarre(passe && !bas);
-      },
-      { threshold: 0 },
-    );
-    if (cible) o.observe(cible);
-    if (pied) o.observe(pied);
-    return () => o.disconnect();
+    const suivre = (note: (vu: boolean) => void, marge = "0px") =>
+      new IntersectionObserver(
+        ([e]) => {
+          note(e.isIntersecting);
+          setBarre(passe && !bas);
+        },
+        { rootMargin: marge },
+      );
+    // la zone descend jusqu'au bout de la page : le bouton n'en sort que par le haut, même après un grand saut
+    const haut = suivre((vu) => (passe = !vu), "0px 0px 99999px 0px");
+    const fin = suivre((vu) => (bas = vu));
+    haut.observe(cible);
+    if (pied) fin.observe(pied);
+    return () => {
+      haut.disconnect();
+      fin.disconnect();
+    };
   }, []);
 
-  const montrer = (i: number) =>
-    photos.current?.scrollTo({ left: photos.current.clientWidth * i, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  const prendre = (d: string) => {
-    decide.current = true;
-    setDim(d);
-    if (TAILLES_LIT.some((x) => x.dim === d)) choisir(d);
-    const i = vues.findIndex((v) => (fauteuil ? v.couleur === d : v.direct));
-    if (i >= 0) montrer(i);
+  const montrer = (i: number) => {
+    const k = (i + n) % n;
+    setPretes((x) => Math.max(x, k + 1));
+    photos.current?.scrollTo({
+      left: photos.current.clientWidth * k,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
   };
 
   const bouton =
@@ -99,154 +104,110 @@ export default function Fiche({ p }: { p: Produit }) {
     );
 
   return (
-    <section className="fiche">
-      <div className="in fiche-in">
-        <div className="galerie">
-          <ul ref={photos} tabIndex={0} aria-label={`Photos : ${p.nom}`}>
-            {vues.map((v, i) => (
-              <li key={v.src} className={v.fond ? (v.l === v.h ? "fond carree" : "fond") : ""} data-arrivee={i ? undefined : ""}>
-                {v.scene ? (
-                  <Scene slug={p.slug} sizes="(max-width: 899px) 100vw, 700px" vite />
-                ) : v.direct ? (
-                  <LitEnDirect p={p} dim={dim} alt={v.alt} />
-                ) : (
-                  <img
-                    src={v.src}
-                    srcSet={v.petite && `${v.petite} ${v.src.includes("/affiches/") ? 900 : 800}w, ${v.src} ${v.l}w`}
-                    sizes="(max-width: 899px) 100vw, 700px"
-                    alt={v.alt}
-                    width={v.l}
-                    height={v.h}
-                    loading={i ? "lazy" : "eager"}
-                    fetchPriority={i ? "auto" : "high"}
-                  />
-                )}
-              </li>
+    <section className={`fi ${a.monde}` + (seule ? " seule" : "")} aria-label={a.nom}>
+      <div className="fi-vues">
+        {fil}
+        <ul ref={photos} tabIndex={0} aria-label={`Photos : ${a.nom}`}>
+          <li data-arrivee="">
+            <Poster slug={p.slug} photo={photo} sizes={fauteuil ? "(max-width: 899px) 70vw, 42vw" : "(max-width: 899px) 100vw, 60vw"} vite />
+          </li>
+          {vues.map((v, i) => (
+            <li key={v.src}>
+              {i < pretes && (
+                <img
+                  src={v.petite}
+                  srcSet={`${v.petite} ${v.src.startsWith("/affiches/") ? 900 : 800}w, ${v.src} ${v.l}w`}
+                  sizes="(max-width: 899px) 100vw, 60vw"
+                  alt={v.alt}
+                  width={v.l}
+                  height={v.h}
+                  fetchPriority="low"
+                />
+              )}
+            </li>
+          ))}
+        </ul>
+        <button type="button" className="fi-fleche avant" onClick={() => montrer(vue - 1)} aria-label="Photo précédente">
+          <CaretLeft size={24} aria-hidden />
+        </button>
+        <button type="button" className="fi-fleche apres" onClick={() => montrer(vue + 1)} aria-label="Photo suivante">
+          <CaretRight size={24} aria-hidden />
+        </button>
+      </div>
+
+      <div className="fi-bas">
+        <svg className="fi-vague" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path className="v-or" d={MER.or} />
+          <path className="v-filet" d={MER.filet} />
+          <path className="v-corps" d={MER.corps} />
+        </svg>
+        <svg className="fi-debout" viewBox="340 0 60 1200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path className="v-or" d={DEBOUT.or} />
+          <path className="v-filet" d={DEBOUT.filet} />
+          <path className="v-corps" d={DEBOUT.bleu} />
+        </svg>
+        <div className="fi-in">
+          <div className="fi-vignettes" role="group" aria-label="Les photos">
+            {[null, ...vues].map((v, i) => (
+              <button
+                key={v?.src ?? "affiche"}
+                type="button"
+                onClick={() => montrer(i)}
+                aria-label={`Photo ${i + 1} : ${v?.alt ?? a.nom}`}
+                aria-current={vue === i ? "true" : undefined}
+              >
+                <img
+                  src={v ? v.src.replace(/([^/]+)$/, "p/$1") : (photo?.petite ?? `/vitrine/p/${a.img}.webp`)}
+                  alt=""
+                  width={96}
+                  height={72}
+                  loading="lazy"
+                  className={v ? "" : "entiere"}
+                />
+              </button>
             ))}
-            {!vues.length && (
-              <li>
-                <span className="cadre-vide">Photo à fournir : {p.nom.toLowerCase()}</span>
-              </li>
-            )}
-          </ul>
-          {vues.length > 1 && (
-            <div className="galerie-vignettes">
-              {vues.map((v, i) => (
-                <button
-                  key={v.src}
-                  type="button"
-                  onClick={() => montrer(i)}
-                  aria-label={`Photo ${i + 1} : ${v.alt}`}
-                  aria-current={vue === i ? "true" : undefined}
-                  className={v.scene ? AFFICHES[p.slug].monde + " fond" : v.fond ? "fond" : ""}
-                >
-                  <img src={v.petite || v.src} alt="" width={96} height={72} loading="lazy" />
-                </button>
+          </div>
+          <H>{a.nom}</H>
+          <p className="fi-dit">{fr(a.dit)}</p>
+          {!unique && (
+            <fieldset className={"fi-choix" + (fauteuil ? " couleurs" : "")}>
+              <legend className="visually-hidden">{fauteuil ? "La couleur du tissu" : "La taille"}</legend>
+              {p.tailles.map((x) => (
+                <label key={x.dimensions}>
+                  <input
+                    type="radio"
+                    name={`taille-${p.slug}`}
+                    value={x.dimensions}
+                    checked={dim === x.dimensions}
+                    onChange={() => {
+                      prendre(x.dimensions);
+                      if (fauteuil) montrer(0);
+                    }}
+                  />
+                  <span>
+                    {fauteuil && <i className={x.dimensions === "Gris" ? "tissu-gris" : ""} aria-hidden="true" />}
+                    {x.dimensions}
+                  </span>
+                </label>
               ))}
-            </div>
+            </fieldset>
           )}
-        </div>
-
-        <div className="fiche-achat">
-          <h1>{p.nom}</h1>
-          <p className="fiche-prix" aria-live="polite">
-            <strong>{t.prix !== null ? <Prix n={t.prix} /> : "Prix sur demande"}</strong>
-            {t.prix !== null && <span>{p.rayon === "oreillers-couettes" ? "livré avec votre literie" : "livré et installé"}</span>}
-            {t.exemple && <small>prix d'exemple</small>}
-            <Eco n={t.eco} />
-          </p>
-
-          {unique ? (
-            <p className="fiche-une">Taille : {enCm(dim)}</p>
-          ) : (
-            <div className="choix" role="radiogroup" aria-labelledby="choix-titre">
-              <p>
-                <strong id="choix-titre">{fauteuil ? "Couleur" : "Taille"}</strong>
-                {!fauteuil && <Link href="/matelas#tailles">{"Quelle taille choisir\u00a0?"}</Link>}
-              </p>
-              <div>
-                {p.tailles.map((x) => (
-                  <label key={x.dimensions}>
-                    <input type="radio" name="taille" value={x.dimensions} checked={dim === x.dimensions} onChange={() => prendre(x.dimensions)} />
-                    <span>
-                      <strong>{x.dimensions}</strong>
-                      <small>{fauteuil ? "" : x.prix !== null ? euros(x.prix) : "sur demande"}</small>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div ref={achat} className="fiche-bouton">
+          <div className="fi-achat" ref={achat}>
+            <p className="fi-prix" aria-live="polite">
+              <strong className={t.prix === null ? "sans-prix" : ""}>{t.prix !== null ? <Prix n={t.prix} /> : "Prix sur demande"}</strong>
+              {t.exemple ? <small>prix d'exemple</small> : <small>{unique ? `en ${enCm(dim)}` : fauteuil ? "livré et branché" : "livré et installé"}</small>}
+              <Eco n={t.eco} />
+            </p>
             {bouton}
           </div>
-
-          <ul className="fiche-compris">
-            <li>
-              <Truck size={22} weight="light" aria-hidden /> Livraison gratuite à 100 km de Nantes
-            </li>
-            <li>
-              <Wrench size={22} weight="light" aria-hidden /> {fauteuil ? "Installé et branché chez vous" : "Installé dans la chambre, cartons emportés"}
-            </li>
-            {!fauteuil && (
-              <li>
-                <Recycle size={22} weight="light" aria-hidden /> Ancienne literie reprise le jour même
-              </li>
-            )}
-            <li>
-              <ArrowUUpLeft size={22} weight="light" aria-hidden />{" "}
-              {p.essaiGratuit ? "15 jours pour l'essayer, satisfait ou remboursé" : "14 jours pour changer d'avis"}
-            </li>
-          </ul>
-
-          <Volets className="fiche-details">
-            <details open>
-              <summary>Description</summary>
-              <div className="reponse">
-                <p>
-                  <strong>{fr(p.accroche)}</strong>
-                </p>
-                {p.description.map((d) => (
-                  <p key={d.slice(0, 30)}>{fr(d)}</p>
-                ))}
-              </div>
-            </details>
-            <details>
-              <summary>Caractéristiques</summary>
-              <div className="reponse">
-                <ul>
-                  {p.caracteristiques.map((c) => (
-                    <li key={c}>{fr(c)}</li>
-                  ))}
-                  {p.garantieAns && p.garantieAns > 2 && <li>Garantie {p.garantieAns} ans</li>}
-                  {SITE.tvaNonApplicable && <li>TVA non applicable, article 293 B du CGI</li>}
-                </ul>
-              </div>
-            </details>
-            <details>
-              <summary>Livraison et installation</summary>
-              <div className="reponse">
-                <p>
-                  Gratuites à 100 km autour de Nantes. On vous appelle pour fixer la date ensemble, on monte tout chez vous et on repart avec les cartons
-                  {fauteuil ? "" : " et l'ancienne literie"}.
-                </p>
-                <p>
-                  <Link href="/livraison-installation-gratuite">Comment se passe la livraison</Link>
-                </p>
-              </div>
-            </details>
-            <details>
-              <summary>Retours et garantie</summary>
-              <div className="reponse">
-                {p.essaiGratuit && <p>Vous avez 15 jours pour l'essayer. S'il ne vous convient pas, on vous rembourse.</p>}
-                <p>Vous avez 14 jours après la livraison pour changer d'avis, même si le produit est déballé.</p>
-                <p>
-                  Il est couvert par la garantie légale de conformité pendant 2 ans. <Link href="/garantie-legale">Lire la notice officielle</Link>
-                </p>
-              </div>
-            </details>
-          </Volets>
+          <p className="fi-plus">
+            <span>Livré gratuitement à 100 km de Nantes.</span> <span>{p.essaiGratuit ? "15 jours pour l'essayer." : "14 jours pour changer d'avis."}</span>
+          </p>
+          {seule && (
+            <p className="voir-page">
+              <Link href={`/produit/${p.slug}`}>Voir toutes les photos et les détails</Link>
+            </p>
+          )}
         </div>
       </div>
 
@@ -254,11 +215,16 @@ export default function Fiche({ p }: { p: Produit }) {
         <div className="in">
           <p>
             <strong>{t.prix !== null ? euros(t.prix) : "Prix sur demande"}</strong>
-            <span>{unique ? p.nom : enCm(dim)}</span>
+            <span>{unique ? a.nom : enCm(dim)}</span>
           </p>
           {bouton}
         </div>
       </div>
     </section>
   );
+}
+
+/** Le même bloc, seul, sur la page d'une catégorie. */
+export function FicheSeule({ p }: { p: Produit }) {
+  return <Fiche p={p} d={useDimension(p)} niveau="h2" seule />;
 }

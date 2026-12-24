@@ -52,7 +52,7 @@ export const ARTICLES: Article[] = [
     monde: "monde-royal",
     img: "royal",
     l: 1560,
-    h: 855,
+    h: 888,
     dit: "7 cm de mémoire de forme, à poser sur votre matelas.",
   },
   {
@@ -61,8 +61,8 @@ export const ARTICLES: Article[] = [
     mot: "OREILLER",
     monde: "monde-oreiller",
     img: "oreiller",
-    l: 1314,
-    h: 616,
+    l: 1560,
+    h: 1042,
     dit: "La nuque bien soutenue, la tête bien posée.",
   },
   {
@@ -84,7 +84,12 @@ export const ARTICLES: Article[] = [
     img: "bordeaux",
     l: 1380,
     h: 1365,
-    dit: "Deux moteurs : le dos et les jambes se règlent séparément.",
+    dit: "Le dos et les jambes se règlent séparément.",
     debout: true,
   },
 ];
+
+export const articleDe = (slug: string) => ARTICLES.find((a) => a.slug === slug)!;
+/** trois tailles de chaque image : petite, moyenne (dossier g/, pour les téléphones récents), grande */
+export const imagesDe = (a: Article) =>
+  `/vitrine/m/${a.img}.webp ${a.debout ? 700 : 900}w, /vitrine/g/${a.img}.webp ${a.debout ? 960 : 1300}w, /vitrine/${a.img}.webp ${a.l}w`;

@@ -1,12 +1,11 @@
 import { notFound } from "next/navigation";
-import { PRODUITS, RAYONS } from "@/data/catalogue";
+import { PRODUITS } from "@/data/catalogue";
+import { VUES } from "@/data/images";
 import { SITE } from "@/data/site";
+import { articleDe } from "@/data/vitrine";
 import { meta } from "@/lib/seo";
-import { FilAriane, JsonLd } from "@/components/ui";
-import Fiche from "@/components/Fiche";
-import Grille from "@/components/Grille";
-import Rappel from "@/components/Rappel";
-import { AVEC } from "@/data/images";
+import { JsonLd } from "@/components/ui";
+import PageArticle from "@/components/PageArticle";
 
 export function generateStaticParams() {
   return PRODUITS.map((p) => ({ slug: p.slug }));
@@ -28,18 +27,9 @@ export default async function PageProduit({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = PRODUITS.find((x) => x.slug === slug);
   if (!p) notFound();
-  const r = RAYONS.find((x) => x.slug === p.rayon)!;
   const prix = p.tailles.filter((t) => t.prix !== null);
   return (
     <>
-      <div className="in">
-        <FilAriane
-          items={[
-            { nom: r.nom, url: `/${r.slug}` },
-            { nom: p.nom, url: `/produit/${p.slug}` },
-          ]}
-        />
-      </div>
       {!p.exemple && (
         <JsonLd
           data={{
@@ -47,7 +37,7 @@ export default async function PageProduit({ params }: { params: Promise<{ slug: 
             "@type": "Product",
             name: p.nom,
             description: p.accroche,
-            ...(p.photo ? { image: SITE.url + p.photo } : {}),
+            image: [`/vitrine/${articleDe(slug).img}.webp`, ...(VUES[slug] || []).filter((v) => !v.calculee).map((v) => v.src)].slice(0, 6).map((x) => SITE.url + x),
             brand: { "@type": "Brand", name: SITE.nom },
             ...(prix.length
               ? {
@@ -64,14 +54,7 @@ export default async function PageProduit({ params }: { params: Promise<{ slug: 
           }}
         />
       )}
-      <Fiche p={p} />
-      <Grille
-        titre={p.rayon === "fauteuils-releveurs" ? "L'autre modèle" : "Pour aller avec"}
-        produits={AVEC[p.slug]}
-        litComplet={p.rayon !== "fauteuils-releveurs"}
-        sansTailles
-      />
-      <Rappel fauteuil={p.rayon === "fauteuils-releveurs"} />
+      <PageArticle p={p} />
     </>
   );
 }

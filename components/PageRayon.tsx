@@ -1,5 +1,5 @@
 // La page d'une catégorie : les produits tout de suite, les explications en dessous.
-// Les matelas ont leurs deux affiches et les tailles de lit ; les fauteuils, leur télécommande.
+// Les matelas ont leurs deux affiches et les tailles de lit ; les fauteuils, leur télécommande ; les autres, leur article prêt à acheter.
 import Link from "next/link";
 import { PRODUITS, RAYONS } from "@/data/catalogue";
 import { GUIDES } from "@/data/guides";
@@ -9,18 +9,15 @@ import LesMatelas from "./Affiche";
 import Avantages from "./Avantages";
 import FauteuilPositions from "./FauteuilPositions";
 import Fauteuils from "./Fauteuils";
+import { FicheSeule } from "./Fiche";
 import Grille from "./Grille";
 import Questions from "./Questions";
 import Rappel from "./Rappel";
 import Rayons from "./Rayons";
 import TaillesDeLit from "./TaillesDeLit";
+import Titre from "./Titre";
 import { FilAriane } from "./ui";
-
-const TITRES: Record<string, string> = {
-  sommiers: "Notre sommier",
-  "oreillers-couettes": "Notre oreiller",
-  "accessoires-literie": "Notre surmatelas",
-};
+import Vague from "./Vague";
 
 export default function PageRayon({ slug }: { slug: string }) {
   const r = RAYONS.find((x) => x.slug === slug)!;
@@ -43,16 +40,20 @@ export default function PageRayon({ slug }: { slug: string }) {
       ) : slug === "fauteuils-releveurs" ? (
         <Fauteuils discret />
       ) : (
-        <Grille titre={TITRES[slug] || r.nom} produits={produits} sansTailles={produits.length === 1} titreDiscret vite />
+        <FicheSeule p={PRODUITS.find((p) => p.rayon === slug)!} />
       )}
+      {/* du bleu au blanc : la vague du logo */}
+      <div className="avec-vague fin-bleue">
+        <Vague />
+      </div>
       {slug === "matelas" && <TaillesDeLit />}
       {slug === "fauteuils-releveurs" && <FauteuilPositions />}
-      {produits.length === 1 && <Grille titre="Pour aller avec" produits={AVEC[produits[0]]} litComplet sansTailles />}
+      {produits.length === 1 && <Grille titre="Pour aller avec" produits={AVEC[produits[0]]} litComplet />}
       <Avantages />
       {guides.length > 0 && (
         <nav className="bloc guides-liens" aria-labelledby="guides-titre">
           <div className="in">
-            <h2 id="guides-titre">Pour bien choisir</h2>
+            <Titre id="guides-titre">Pour bien choisir</Titre>
             <ul>
               {guides.map((g) => (
                 <li key={g.slug}>

@@ -11,13 +11,11 @@ export type Produit = {
   slug: string;
   rayon: string; // slug du rayon
   nom: string;
-  court: string; // une ligne sous le nom, dans les cases de la boutique
   accroche: string;
   description: string[];
   caracteristiques: string[];
   tailles: Taille[];
-  photo?: string; // /photos/<fichier>.webp
-  galerie?: string[]; // photos supplémentaires
+  photo?: string; // l'image montrée quand on partage la page. Les photos de la boutique sont dans data/images.ts
   garantieAns?: number; // 2 à 5 ans selon la gamme (certificat de garantie remis à la livraison)
   essaiGratuit?: boolean; // gamme concernée par l'essai satisfait ou remboursé
   exemple?: boolean;
@@ -88,7 +86,7 @@ export const RAYONS: Rayon[] = [
       "Sommiers tapissiers, à lattes ou relevables, et ensembles matelas + sommier à Nantes. Livraison, montage et reprise de l'ancienne literie gratuits à 100 km.",
     h1: "Sommiers et ensembles literie à Nantes",
     intro:
-      "Un bon matelas sur un sommier fatigué, c'est un matelas qui s'abîme deux fois plus vite. Sommier tapissier, à lattes ou relevable : on vous livre, on monte tout et on repart avec l'ancien.",
+      "Un bon matelas sur un sommier fatigué, c'est un matelas qui s'abîme plus vite. Sommier tapissier, à lattes ou relevable : on vous livre, on monte tout et on repart avec l'ancien.",
     sections: [
       {
         h2: "Tapissier, à lattes ou relevable ?",
@@ -202,7 +200,6 @@ export const PRODUITS: Produit[] = [
     slug: "matelas-mousse-21-cm",
     rayon: "matelas",
     nom: "Matelas mousse 21 cm",
-    court: "Ferme. 15 jours pour l'essayer",
     accroche: "Un vrai matelas épais et confortable, au meilleur prix.",
     description: [
       "Notre matelas en mousse de 21 cm d'épaisseur : un soutien ferme et régulier, un bon accueil, et un prix qui reste accessible. Fabriqué en France.",
@@ -221,7 +218,6 @@ export const PRODUITS: Produit[] = [
     slug: "matelas-latex-mal-de-dos",
     rayon: "matelas",
     nom: "Matelas latex spécial mal de dos",
-    court: "Soutient bien le dos",
     accroche: "Pensé pour ceux qui se réveillent avec mal au dos.",
     description: [
       "Un matelas en latex qui soutient le dos sur toute sa longueur et garde la colonne bien droite, tout en restant souple aux épaules et aux hanches. Le latex est aéré et durable. Fabriqué en France.",
@@ -238,7 +234,6 @@ export const PRODUITS: Produit[] = [
     slug: "sommier",
     rayon: "sommiers",
     nom: "Sommier",
-    court: "Livré monté, fabriqué en France",
     accroche: "La base d'un bon lit, livrée et montée chez vous.",
     description: [
       "Un sommier solide qui soutient votre matelas sur toute sa surface et prolonge sa durée de vie. Fabriqué en France.",
@@ -255,7 +250,6 @@ export const PRODUITS: Produit[] = [
     slug: "surmatelas-royal-palace",
     rayon: "accessoires-literie",
     nom: "Surmatelas Royal Palace grand confort",
-    court: "7 cm de mémoire de forme",
     accroche: "7 cm de mémoire de forme pour transformer votre lit.",
     description: [
       "Le surmatelas Royal Palace ajoute 7 cm de mémoire de forme sur votre matelas : il épouse le corps, soulage les épaules et les hanches et redonne un grand confort à un matelas trop ferme.",
@@ -269,30 +263,29 @@ export const PRODUITS: Produit[] = [
       "Déhoussable, lavable en machine à 30 °C (pas de sèche-linge)",
       "4 attaches",
     ],
-    // ⚠️ Prix relevé sur la fiche envoyée par William (890 €) : taille correspondante à confirmer.
+    // 890 € : le prix de la fiche envoyée par William. L'étiquette de la photo du fournisseur porte le même prix, en 140 × 190.
     tailles: [
       { dimensions: "140 × 190", prix: 890 },
       { dimensions: "160 × 200", prix: null },
     ],
-    photo: "/photos/surmatelas-grand-confort-nantes.webp",
+    photo: "/photos/surmatelas-royal-palace-entier.webp",
   },
   {
     slug: "oreiller-confort",
     rayon: "oreillers-couettes",
     nom: "Oreiller confort",
-    court: "La nuque bien soutenue",
     accroche: "La nuque bien soutenue, la tête bien posée.",
     description: [
       "Un oreiller confortable qui garde la tête et la nuque dans l'axe du dos. À ajouter à votre commande de matelas. Pour des oreillers seuls, appelez-nous.",
     ],
     caracteristiques: ["Soutien de la nuque", "Confort moelleux"],
     tailles: [{ dimensions: "60 × 60", prix: null }],
+    photo: "/photos/oreiller-confort-60x60.webp",
   },
   {
     slug: "fauteuil-relax-paris",
     rayon: "fauteuils-releveurs",
     nom: "Fauteuil relax releveur Paris",
-    court: "Vous aide à vous lever, 1 moteur",
     accroche: "Relax électrique, 1 moteur, encombrement réduit.",
     description: [
       "Le fauteuil Paris s'incline d'une simple pression sur la télécommande, avec repose-pieds intégré, pour se détendre ou faire la sieste. Son format compact trouve sa place même dans un petit salon.",
@@ -315,23 +308,11 @@ export const PRODUITS: Produit[] = [
     ],
     garantieAns: 2,
     photo: "/photos/fauteuil-releveur-electrique-paris-01.webp",
-    galerie: [
-      "/photos/fauteuil-releveur-electrique-paris-02.webp",
-      "/photos/fauteuil-releveur-electrique-paris-03.webp",
-      "/photos/fauteuil-releveur-electrique-paris-04.webp",
-      "/photos/fauteuil-releveur-electrique-paris-05.webp",
-      "/photos/fauteuil-releveur-electrique-paris-06.webp",
-      "/photos/fauteuil-releveur-electrique-paris-07.webp",
-      "/photos/fauteuil-releveur-electrique-paris-08.webp",
-      "/photos/fauteuil-releveur-electrique-paris-09.webp",
-      "/photos/fauteuil-releveur-electrique-paris-10.webp",
-    ],
   },
   {
     slug: "fauteuil-relax-bordeaux",
     rayon: "fauteuils-releveurs",
     nom: "Fauteuil relax releveur Bordeaux",
-    court: "Vous aide à vous lever, 2 moteurs",
     accroche: "2 moteurs : dossier et repose-pieds réglés séparément.",
     description: [
       "Le fauteuil Bordeaux a deux moteurs : on règle le dossier et le repose-pieds chacun de son côté, pour trouver exactement la bonne position. La fonction releveur aide à se lever et à s'asseoir sans effort.",
@@ -354,17 +335,6 @@ export const PRODUITS: Produit[] = [
     ],
     garantieAns: 2,
     photo: "/photos/fauteuil-releveur-electrique-bordeaux-01.webp",
-    galerie: [
-      "/photos/fauteuil-releveur-electrique-bordeaux-02.webp",
-      "/photos/fauteuil-releveur-electrique-bordeaux-03.webp",
-      "/photos/fauteuil-releveur-electrique-bordeaux-04.webp",
-      "/photos/fauteuil-releveur-electrique-bordeaux-05.webp",
-      "/photos/fauteuil-releveur-electrique-bordeaux-06.webp",
-      "/photos/fauteuil-releveur-electrique-bordeaux-07.webp",
-      "/photos/fauteuil-releveur-electrique-bordeaux-08.webp",
-      "/photos/fauteuil-releveur-electrique-bordeaux-09.webp",
-      "/photos/fauteuil-releveur-electrique-bordeaux-10.webp",
-    ],
   },
 ];
 

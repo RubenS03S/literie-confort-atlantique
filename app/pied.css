@@ -1,0 +1,322 @@
+/* Le bas des pages.   1. Le pied (Pied.tsx)   2. La petite carte des cookies et son choix détaillé (Cookies.tsx) */
+
+/* ---------- 1. Le pied : le logo dans le blanc, la vague d'or, le bleu ---------- */
+.rappel {
+  padding-bottom: calc(var(--hv) + 34px);
+}
+.pied {
+  background: #fff;
+}
+.pied-logo {
+  display: block;
+  width: 230px;
+  margin: 0 auto;
+  padding: 14px 0 0;
+}
+.pied-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pied-bleu {
+  --corps-vague: var(--mer);
+  margin-top: calc(var(--hv) * 0.72);
+  color: #d5e4fd;
+}
+.pied a,
+.pied button {
+  color: inherit;
+}
+.pied-bleu a:hover,
+.pied-bleu button:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.pied-bleu :focus-visible {
+  outline-color: var(--or);
+}
+.pied-in {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  gap: 32px 18px;
+  padding-block: 20px 30px;
+}
+.pied-joindre,
+.pied-villes {
+  grid-column: 1 / -1;
+}
+.pied-tel {
+  display: inline-block;
+  margin-bottom: 6px;
+  font: 900 clamp(2.25rem, 11.2vw, 3.25rem) / 1 var(--titre);
+  letter-spacing: -0.045em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pied a.pied-tel,
+.pied a.pied-tel:hover {
+  color: var(--or);
+}
+.pied address span {
+  white-space: nowrap;
+}
+.pied-joindre p,
+.pied address {
+  margin: 0;
+  font-style: normal;
+}
+.pied h2 {
+  margin: 0 0 7px;
+  font: 800 1.1875rem/1.2 var(--titre);
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.pied ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pied li :is(a, button) {
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 0.9688rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+/* les villes se suivent, comme dans une phrase */
+.pied-villes ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.pied-villes li:last-child a {
+  color: var(--or);
+  font-weight: 600;
+}
+.pied-legal {
+  padding-bottom: 20px;
+}
+.pied-garantie {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 14px;
+  padding: 7px 18px 7px 7px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+.pied a.pied-garantie {
+  color: #fff;
+}
+.pied-garantie img {
+  width: 40px;
+  height: auto;
+  border-radius: 6px;
+}
+.pied-garantie span {
+  font-weight: 700;
+  line-height: 1.25;
+}
+.pied-garantie small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.pied-legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.pied-legal li :is(a, button) {
+  font-size: 0.875rem;
+}
+.pied-legal p {
+  margin: 10px 0 0;
+  font-size: 0.875rem;
+}
+/* le dernier mot, d'un bord à l'autre, avec le ruban */
+.pied-nuit {
+  overflow: hidden; /* le ruban dépasse un peu à droite */
+  padding: 4px 0 calc(7vw + env(safe-area-inset-bottom, 0px));
+}
+.pied-nuit .titre {
+  margin: 0;
+  font-size: 18.6vw;
+  line-height: 0.98;
+  letter-spacing: -0.058em;
+  text-align: center;
+  white-space: nowrap;
+}
+.pied-nuit .titre-ruban {
+  left: 0;
+  bottom: -0.3em;
+  width: 100%;
+  height: 0.86em;
+}
+
+/* ---------- 2. Les cookies ---------- */
+.cookies {
+  position: fixed;
+  z-index: 30;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  max-width: 420px;
+  padding: 15px 14px 12px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 34px rgba(13, 33, 70, 0.26);
+  overflow: hidden;
+}
+/* la barre d'achat est là : la carte se pose au-dessus */
+body:has(.barre-achat.vue) .cookies {
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+}
+.cookies svg {
+  position: absolute;
+  left: 0;
+  top: -9px;
+  width: 100%;
+  height: 22px;
+  pointer-events: none;
+}
+.cookies .v-bleu {
+  fill: #1b56b8;
+}
+.cookies p {
+  position: relative;
+  margin: 0 0 10px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.cookies strong {
+  color: var(--mer);
+}
+.cookies > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+.cookies button {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1.5px solid var(--mer);
+  border-radius: 99px;
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--mer);
+  cursor: pointer;
+}
+.cookies button:not(.lien):hover {
+  background: var(--drap);
+}
+.cookies .lien {
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cookies {
+    animation: cookies-monte 0.6s cubic-bezier(0.2, 1.1, 0.3, 1) backwards;
+  }
+  .cookies.part {
+    animation: cookies-part 0.26s cubic-bezier(0.5, 0, 0.9, 0.4) forwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cookies.part {
+    display: none;
+  }
+}
+@keyframes cookies-monte {
+  from {
+    transform: translate3d(0, calc(100% + 40px), 0);
+  }
+}
+@keyframes cookies-part {
+  to {
+    transform: translate3d(0, calc(100% + 40px), 0);
+  }
+}
+
+/* le choix détaillé */
+.cookies-choix header {
+  align-items: center;
+}
+.cookies-choix li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--trait);
+}
+.cookies-choix li > :first-child {
+  display: grid;
+}
+.cookies-choix li span {
+  font-size: 0.9063rem;
+  color: var(--gris);
+}
+.cookies-choix em {
+  flex: none;
+  font-size: 0.875rem;
+  font-style: normal;
+  color: var(--vert);
+}
+.cookies-boutons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.cookies-boutons > :is(.bouton:first-child, a) {
+  grid-column: 1 / -1;
+}
+.cookies-boutons > a {
+  justify-self: center;
+  padding: 6px;
+}
+
+/* ---------- Ordinateur ---------- */
+@media (min-width: 900px) {
+  .pied-logo {
+    width: 300px;
+  }
+  .pied-in {
+    grid-template-columns: 1.45fr 0.9fr 1.15fr 1.5fr;
+    gap: 48px;
+    padding-block: 34px 44px;
+  }
+  .pied-joindre,
+  .pied-villes {
+    grid-column: auto;
+  }
+  .pied-tel {
+    font-size: clamp(2rem, 3.1vw, 2.75rem);
+  }
+  .pied-legal {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 36px;
+    padding-bottom: 26px;
+  }
+  .pied-legal > *,
+  .pied-legal p {
+    margin: 0;
+  }
+  .pied-nuit {
+    padding-bottom: 2.6vw;
+  }
+  .pied-nuit .titre {
+    font-size: 12vw;
+  }
+  .cookies {
+    left: 20px;
+    bottom: 20px;
+  }
+}

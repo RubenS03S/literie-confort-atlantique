@@ -12,11 +12,16 @@ Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles s
 - [ ] La mémoire des commandes branchée dans Cloudflare (`COMMANDES`, voir `docs/achat.md`). Sans elle, « Suivre ma commande » et `/gestion` restent fermés.
 - [ ] Le nom de domaine validé dans Resend. **Tant qu'il ne l'est pas, les e-mails n'arrivent que dans la boîte du compte Resend** : le client reçoit son bon à l'écran, mais pas par e-mail.
 - [ ] La boîte qui reçoit les commandes : `CONTACT_TO` dans Cloudflare. C'est aussi là que part le lien de la page `/gestion`, donc la vraie boîte de la boutique, et personne d'autre dedans.
-- [ ] Google Analytics et Google Ads : variables `NEXT_PUBLIC_GA_ID` et `NEXT_PUBLIC_ADS_ID`. Dès qu'elles sont remplies, le bandeau des cookies apparaît. Sans elles, il n'y a rien à demander : il reste caché.
+- [ ] Google Analytics et Google Ads : variables `NEXT_PUBLIC_GA_ID` et `NEXT_PUBLIC_ADS_ID`. Dès qu'elles sont remplies, la petite carte des cookies apparaît, quand on commence à descendre la page. Sans elles, il n'y a rien à demander : elle reste cachée, sauf sur l'adresse de test (`….pages.dev`), pour la voir.
 - [ ] Les conditions de vente relues par un professionnel du droit. Le texte est complet, mais ce n'est pas un avis d'avocat.
 - [ ] La garantie de 2 à 5 ans des matelas : si c'est le fabricant qui la donne, sans supplément et sur tout le matelas, le label européen GARAN doit être affiché à côté du produit depuis le 27 septembre 2026. Demander au fournisseur.
 - [ ] La notice européenne (`public/legal/`) : elle vient de la page officielle de l'Union européenne. La version vectorielle se télécharge sur commission.europa.eu, « EU notice and label product guarantees ».
 - [ ] Une commande d'essai à 1 € avec une vraie carte, puis son remboursement.
 
+## Photos
+- [ ] Vérifier avec la maison que chaque photo montre bien le modèle vendu : matelas mousse, matelas latex, surmatelas, oreiller.
+- [ ] Avoir l'accord du fournisseur pour ses photos.
+- [ ] Une vraie photo du sommier : c'est le seul article sans photo.
+
 ## Images fabriquées par ordinateur, à remplacer dès qu'il y a une vraie photo
-La chambre bleue et tout ce qui est dedans (lit, sommier, surmatelas, oreillers) ; le sommier, le surmatelas et l'oreiller du haut de l'accueil ; les quatre objets des promesses (le camion aux couleurs de la maison, le lit, l'ancien matelas sur son diable, le matelas dans son film) ; « 2001 » en matelas ; la carte en forme de matelas ; le camion, l'escalier et la chambre des étapes de livraison. Les deux matelas et les deux fauteuils sur fond de couleur sont de vraies photos du fournisseur.
+Le sommier ; la chambre bleue et tout ce qui est dedans (lit, sommier, surmatelas, oreillers) ; les quatre objets des promesses (le camion aux couleurs de la maison, le lit, l'ancien matelas sur son diable, le matelas dans son film) ; « 2001 » en matelas ; la carte en forme de matelas ; le camion, l'escalier et la chambre des étapes de livraison. Les matelas, le surmatelas, l'oreiller et les fauteuils sur fond de couleur sont de vraies photos du fournisseur.

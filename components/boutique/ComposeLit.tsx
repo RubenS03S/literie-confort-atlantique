@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Bed, Check, MagnifyingGlassPlus, X } from "@phosphor-icons/react/dist/ssr";
 import { euros } from "@/data/catalogue";
 import { TAILLES_LIT, taille } from "@/lib/boutique";
+import { ouvrirFenetre } from "@/lib/fenetre";
 import { DEPART, MATELAS, OREILLER, SOMMIER, SUR, lignesDe, normaliser, ticketDe, type Config } from "@/lib/lits";
 import { volerPhoto } from "@/lib/voler";
 import { FormulaireRappel } from "../Rappel";
@@ -13,6 +14,8 @@ import LitStudio from "./net/LitStudio";
 import { IMG, PRES, ZOOM, type EtatLit, type Studio } from "./net/studio";
 import Prix from "./Prix";
 import Eco from "./Eco";
+import Titre from "../Titre";
+import Vague from "../Vague";
 
 const ETAPES = ["Taille", "Matelas", "Sommier", "Surmatelas", "Oreillers"] as const;
 const QUESTION = ["Quelle taille ?", "Quel matelas ?", "Avec un sommier ?", "Encore plus moelleux ?", "Combien d'oreillers ?"];
@@ -145,8 +148,8 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
   return (
     <>
       <section className={"pl cn" + (pres ? " pres" : "")} id="lit-complet" ref={boite}>
-        <div className="in cn-h">
-          <H>Composez votre lit{H === "h1" && <span className="visually-hidden">, livré et monté à Nantes</span>}</H>
+        <div className="in cn-h sur-bleu">
+          <Titre niveau={H}>Composez votre lit{H === "h1" && <span className="visually-hidden">, livré et monté à Nantes</span>}</Titre>
         </div>
         <div className="cn-scene">
           <div className="cn-cadre" ref={cadre} style={{ "--px": px, "--py": py, "--z": z } as React.CSSProperties}>
@@ -291,7 +294,7 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
                   Ajouter ce lit au panier
                 </button>
               ) : (
-                <button type="button" className="bouton bouton-or" onClick={() => feuille.current?.showModal()} aria-haspopup="dialog">
+                <button type="button" className="bouton bouton-or" onClick={() => ouvrirFenetre(feuille.current)} aria-haspopup="dialog">
                   Recevoir le prix de ce lit
                 </button>
               )}
@@ -305,6 +308,7 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
             )}
           </div>
         </div>
+        <Vague bas />
       </section>
       <dialog
         ref={feuille}

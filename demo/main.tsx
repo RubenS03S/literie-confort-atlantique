@@ -6,6 +6,9 @@ import "@fontsource-variable/red-hat-text";
 import "../app/globals.css";
 import "../app/vitrine.css";
 import "../app/vague.css";
+import "../app/menu.css";
+import "../app/article.css";
+import "../app/pied.css";
 import "../app/qui.css";
 import "../app/faq.css";
 import "../app/lit.css";
@@ -31,21 +34,17 @@ import Accueil from "../components/Accueil";
 import Cookies from "../components/Cookies";
 import Entete from "../components/Entete";
 import { FeuilleTailleFournisseur } from "../components/FeuilleTaille";
-import Fiche from "../components/Fiche";
-import Grille from "../components/Grille";
 import { MaTailleFournisseur } from "../components/MaTaille";
+import PageArticle from "../components/PageArticle";
 import PageGuide from "../components/PageGuide";
 import PageRayon from "../components/PageRayon";
 import Pied from "../components/Pied";
-import Rappel from "../components/Rappel";
-import { FilAriane } from "../components/ui";
 import Gestion from "../components/boutique/Gestion";
 import Merci from "../components/boutique/Merci";
 import { PanierFournisseur, usePanier } from "../components/boutique/Panier";
 import Suivi from "../components/boutique/Suivi";
 import { PRODUITS, RAYONS } from "../data/catalogue";
 import { GUIDES } from "../data/guides";
-import { AVEC } from "../data/images";
 import { VILLES } from "../data/villes";
 import Paiement from "./Paiement";
 import { allerDoux as aller } from "./link";
@@ -84,25 +83,7 @@ function Page({ h }: { h: string }) {
   if (RAYONS.some((r) => r.slug === h)) return <PageRayon slug={h} />;
   if (GUIDES.some((g) => g.slug === h)) return <PageGuide slug={h} />;
   const p = h.startsWith("produit--") && PRODUITS.find((x) => x.slug === h.slice(9));
-  if (p) {
-    const r = RAYONS.find((x) => x.slug === p.rayon)!;
-    const fauteuil = p.rayon === "fauteuils-releveurs";
-    return (
-      <>
-        <div className="in">
-          <FilAriane
-            items={[
-              { nom: r.nom, url: `/${r.slug}` },
-              { nom: p.nom, url: "#" },
-            ]}
-          />
-        </div>
-        <Fiche p={p} />
-        <Grille titre={fauteuil ? "L'autre modèle" : "Pour aller avec"} produits={AVEC[p.slug]} litComplet={!fauteuil} sansTailles />
-        <Rappel />
-      </>
-    );
-  }
+  if (p) return <PageArticle p={p} key={p.slug} />;
   const v = h.startsWith("literie-") && VILLES.find((x) => x.slug === h.slice(8));
   if (v)
     return (

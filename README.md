@@ -19,11 +19,15 @@ npm run controle   # vérifier les liens, les images, les titres, et la liste de
 | --- | --- |
 | Téléphone, adresse, horaires, mentions, paiement | `data/site.ts` |
 | Produits, tailles, prix, textes des catégories | `data/catalogue.ts` |
-| Photos de chaque produit, affiches des matelas, vignettes du menu, « Pour aller avec » | `data/images.ts` |
+| Photos de chaque article, catégories du menu, « Pour aller avec » | `data/images.ts` |
+| La page de chaque article : ses mesures sur la photo, ses quatre points forts, ses questions | `data/pages-articles.ts` |
 | Textes des guides et des villes | `data/guides.ts`, `data/villes.ts` |
 | Couleurs, polices, arrondis, couleur de chaque article | `app/globals.css` (tout en haut) |
 | Les articles du haut de l'accueil : ordre, mot géant, phrase, image | `data/vitrine.ts` |
-| La vague du logo et les quatre promesses | `app/vague.css` (les tracés : `lib/vague.ts`, les textes : `data/promesses.ts`) |
+| La vague du logo, les titres et leur ruban, les quatre promesses | `app/vague.css` (les tracés : `lib/vague.ts`, les textes : `data/promesses.ts`) |
+| Le catalogue et les pages des articles | `app/article.css` |
+| Le menu | `app/menu.css` |
+| Le pied de page et la carte des cookies | `app/pied.css` |
 | Le haut de l'accueil et les deux fauteuils | `app/vitrine.css` |
 | Les questions, « Qui sommes-nous » | `app/faq.css`, `app/qui.css` |
 | Panier et commande | `app/achat.css` |
@@ -34,20 +38,21 @@ npm run controle   # vérifier les liens, les images, les titres, et la liste de
 
 - L'accueil : `components/Accueil.tsx`
 - Une catégorie : `components/PageRayon.tsx`
-- Un produit : `components/Fiche.tsx`
+- Un article : `components/PageArticle.tsx`. Le haut (photos, taille, prix, bouton) : `components/Fiche.tsx`
 - Le haut de l'accueil, où on glisse d'un article à l'autre : `components/Vitrine.tsx`
-- Les quatre promesses : `components/Promesses.tsx` en grand sur l'accueil, `components/Avantages.tsx` en petit ailleurs. La vague entre deux parties : `components/Vague.tsx`
+- Les quatre promesses : `components/Promesses.tsx` en grand sur l'accueil, `components/Avantages.tsx` en petit ailleurs. La vague entre deux parties : `components/Vague.tsx`. Un titre et son ruban : `components/Titre.tsx`
 - Les deux fauteuils en grand : `components/Fauteuils.tsx`
 - « Qui sommes-nous » : `components/QuiSommesNous.tsx`. Les questions : `components/Questions.tsx`, dépliées par `Volets.tsx`
-- Les deux grandes affiches MOUSSE et LATEX de la page des matelas : `components/Affiche.tsx` (l'image seule : `Scene.tsx`)
-- Une case de la boutique : `components/Carte.tsx`, rangée par `components/Grille.tsx`. Prix et bouton d'achat : `components/Achat.tsx`
-- Le lit en direct de la page produit : `components/LitEnDirect.tsx`
+- Les deux grandes affiches MOUSSE et LATEX de la page des matelas : `components/Affiche.tsx`. L'affiche seule, la même partout : `components/Poster.tsx`
+- Une case de la boutique : `components/Carte.tsx`, rangée par `components/Grille.tsx`. Toute la case mène à la page de l'article. Prix et bouton d'achat : `components/Achat.tsx`
+- Le lit en direct de la page d'un article : `components/LitEnDirect.tsx`
 - La carte de livraison : `components/Zone.tsx`. Les trois étapes : `components/CommentCaSePasse.tsx`
 - Le fauteuil et sa télécommande : `components/FauteuilPositions.tsx`
 - Les passages sans coupure d'une page à l'autre : `components/Passage.tsx` et `lib/passage.ts`
-- L'en-tête et le menu à gauche : `components/Entete.tsx`
+- L'en-tête : `components/Entete.tsx`. Le menu, trois vagues qui arrivent de la gauche : `components/Menu.tsx`. La ligne des catégories : `components/Rayons.tsx`
 - Le pied de page : `components/Pied.tsx`
-- Le choix de la taille qui monte du bas : `components/FeuilleTaille.tsx`
+- La feuille qui monte du bas, pour la taille puis « C'est dans votre panier » : `components/FeuilleTaille.tsx`
+- La carte des cookies : `components/Cookies.tsx`
 - Une ville, un guide, une page de service, une page légale : `PageVille.tsx`, `PageGuide.tsx`, `PageService.tsx`, `Legal.tsx`
 - Le panier, la commande, le suivi, la page du patron : `components/boutique/`
 

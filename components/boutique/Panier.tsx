@@ -4,10 +4,12 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import Link from "next/link";
 import { ShoppingBag, X, Minus, Plus, Check } from "@phosphor-icons/react/dist/ssr";
 import { PRODUITS, euros } from "@/data/catalogue";
-import { AFFICHES, VUES } from "@/data/images";
+import { articleDe } from "@/data/vitrine";
 import { trouver, taille, enCm, oreillersSeuls } from "@/lib/boutique";
+import { ouvrirFenetre } from "@/lib/fenetre";
 import { SITE } from "@/data/site";
 import { fr } from "@/lib/typo";
+import Vignette from "../Vignette";
 import Eco from "./Eco";
 
 export type Ligne = { slug: string; dim: string; qte: number };
@@ -18,6 +20,8 @@ type Ctx = {
   ouvert: boolean;
   ouvrir: (v: boolean) => void;
   ajouter: (l: Ligne[], photo?: string) => void;
+  /** l'article qu'on vient d'ajouter : la feuille du bas le confirme (FeuilleTaille.tsx) */ ajout: Ligne | null;
+  finAjout: () => void;
   photo: string | null; // la photo du lit composé
   changer: (slug: string, dim: string, qte: number) => void;
   /** `ecran: false` vide le panier gardé sans toucher à l'écran : la page change juste après */ vider: (ecran?: boolean) => void;
@@ -39,6 +43,7 @@ export function PanierFournisseur({ children }: { children: React.ReactNode }) {
   const [pret, setPret] = useState(false);
   const [ouvert, ouvrir] = useState(false);
   const [photo, setPhoto] = useState<string | null>(null);
+  const [ajout, setAjout] = useState<Ligne | null>(null);
   useEffect(() => {
     try {
       setPhoto(sessionStorage.getItem("lca-photo"));
@@ -87,6 +92,8 @@ export function PanierFournisseur({ children }: { children: React.ReactNode }) {
       ouvert,
       ouvrir,
       photo,
+      ajout,
+      finAjout: () => setAjout(null),
       nombre: lignes.reduce((n, l) => n + l.qte, 0),
       total: lignes.reduce((n, l) => n + l.qte * prixLigne(l), 0),
       ajouter: (nouv, ph) => {
@@ -108,7 +115,9 @@ export function PanierFournisseur({ children }: { children: React.ReactNode }) {
           }
           return s;
         });
-        ouvrir(true);
+        // un article tout seul : la feuille du bas confirme. Un lit composé : le panier s'ouvre, on voit tout.
+        if (nouv.length === 1 && !ph && !ouvert) setAjout(nouv[0]);
+        else ouvrir(true);
       },
       changer: (slug, dim, qte) =>
         setLignes((av) => av.map((l) => (l.slug === slug && l.dim === dim ? { ...l, qte: Math.min(9, qte) } : l)).filter((l) => l.qte > 0)),
@@ -122,7 +131,7 @@ export function PanierFournisseur({ children }: { children: React.ReactNode }) {
         if (ecran) setLignes([]);
       },
     }),
-    [lignes, ouvert, photo],
+    [lignes, ouvert, photo, ajout],
   );
   return (
     <PanierCtx.Provider value={valeur}>
@@ -153,31 +162,23 @@ export function LignesPanier({ modifiable = true }: { modifiable?: boolean }) {
   return (
     <ul className="pan-lignes">
       {lignes.map((l) => {
-        const p = trouver(l.slug)!,
-          vues = VUES[l.slug] || [],
-          v = vues.find((x) => x.couleur === l.dim) || vues[0];
+        const nom = articleDe(l.slug).nom;
         return (
           <li key={l.slug + l.dim}>
-            <span className={"pan-img" + (v?.scene ? ` fond ${AFFICHES[l.slug].monde}` : v?.fond ? " fond" : "")}>
-              {v && <img src={v.petite || v.src} alt="" width={84} height={64} />}
-            </span>
+            <Vignette slug={l.slug} dim={l.dim} />
             <div>
-              <strong>{p.nom}</strong>
+              <strong>{nom}</strong>
               <span className="petit">
                 {enCm(l.dim)}
                 {!modifiable && ` × ${l.qte}`}
               </span>
               {modifiable && (
                 <div className="qte">
-                  <button
-                    type="button"
-                    onClick={() => changer(l.slug, l.dim, l.qte - 1)}
-                    aria-label={l.qte === 1 ? `Retirer ${p.nom}` : `Un ${p.nom} de moins`}
-                  >
+                  <button type="button" onClick={() => changer(l.slug, l.dim, l.qte - 1)} aria-label={l.qte === 1 ? `Retirer ${nom}` : `Un ${nom} de moins`}>
                     <Minus size={16} aria-hidden />
                   </button>
                   <span aria-live="polite">{l.qte}</span>
-                  <button type="button" onClick={() => changer(l.slug, l.dim, l.qte + 1)} disabled={l.qte >= 9} aria-label={`Un ${p.nom} de plus`}>
+                  <button type="button" onClick={() => changer(l.slug, l.dim, l.qte + 1)} disabled={l.qte >= 9} aria-label={`Un ${nom} de plus`}>
                     <Plus size={16} aria-hidden />
                   </button>
                 </div>
@@ -222,7 +223,7 @@ function TiroirPanier() {
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (ouvert && !d.open) d.showModal();
+    if (ouvert) ouvrirFenetre(d);
     if (!ouvert && d.open) d.close();
   }, [ouvert]);
   // Idée d'ajout : le premier produit vendu à l'unité, pas encore dans le panier, qui va avec un lit.

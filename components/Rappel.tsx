@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CheckCircle, Phone } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
 import { envoyer } from "@/lib/boutique";
+import Titre from "./Titre";
 import Vague from "./Vague";
 
 /** Un prénom, un numéro : le formulaire le plus court possible. Sert en bas des pages et dans « Composez votre lit ». */
@@ -67,11 +68,11 @@ export default function Rappel({ titre = "Un doute ? On vous rappelle.", fauteui
     return () => document.removeEventListener("click", noter);
   }, []);
   return (
-    <section className="bloc rappel avec-vague" id="rappel">
+    <section className="bloc rappel avec-vague sur-bleu" id="rappel">
       <Vague sens={-1} />
       <div className="in">
         <div>
-          <h2>{titre}</h2>
+          <Titre>{titre}</Titre>
           <p>
             {fauteuil
               ? "Dites-nous pour qui il est, on vous dit quel fauteuil prendre."
@@ -85,6 +86,7 @@ export default function Rappel({ titre = "Un doute ? On vous rappelle.", fauteui
         </div>
         <FormulaireRappel sujet={sujet} message={"Demande de rappel depuis le site" + (sujet ? " : " + sujet : "")} />
       </div>
+      <Vague bas />
     </section>
   );
 }

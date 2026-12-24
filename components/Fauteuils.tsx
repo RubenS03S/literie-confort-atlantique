@@ -5,10 +5,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { euros } from "@/data/catalogue";
+import { FAUTEUILS } from "@/data/images";
 import { trouver } from "@/lib/boutique";
 import { fr } from "@/lib/typo";
 import { MER } from "@/lib/vague";
 import { usePanier } from "./boutique/Panier";
+import Titre from "./Titre";
+import Vague from "./Vague";
 
 const POSITIONS = [
   { k: "assis", nom: "Assis" },
@@ -23,9 +26,8 @@ type Modele = {
   mot: string;
   nom: string;
   dit: string;
-  /** les photos de chaque couleur : taille en pixels, largeur à l'écran (en centièmes de l'affiche), et le milieu du fauteuil dans la photo.
-      Une couleur a été photographiée de trois quarts, l'autre de profil. */
-  vues: Record<string, { l: number; h: number; large: number; milieu: number }>;
+  /** les photos de chaque couleur : voir FAUTEUILS dans data/images.ts */
+  vues: (typeof FAUTEUILS)[string]["vues"];
 };
 const MODELES: Modele[] = [
   {
@@ -35,7 +37,7 @@ const MODELES: Modele[] = [
     mot: "PARIS",
     nom: "Fauteuil releveur Paris",
     dit: "Un moteur : le dossier et le repose-pieds bougent ensemble.",
-    vues: { Beige: { l: 1297, h: 1358, large: 80, milieu: 46 }, Gris: { l: 1794, h: 1462, large: 99, milieu: 54 } },
+    vues: FAUTEUILS["fauteuil-relax-paris"].vues,
   },
   {
     slug: "fauteuil-relax-bordeaux",
@@ -44,12 +46,13 @@ const MODELES: Modele[] = [
     mot: "BORDEAUX",
     nom: "Fauteuil releveur Bordeaux",
     dit: "Deux moteurs : le dossier et le repose-pieds se règlent séparément.",
-    vues: { Gris: { l: 1283, h: 1285, large: 83, milieu: 46 }, Beige: { l: 1964, h: 1502, large: 99, milieu: 43 } },
+    vues: FAUTEUILS["fauteuil-relax-bordeaux"].vues,
   },
 ];
 const nomPosition: Record<Position, string> = { assis: "assis", allonge: "allongé, repose-pieds sorti", leve: "relevé, pour aider à se lever" };
 
-function Affiche({ m }: { m: Modele }) {
+/** `suite` : au téléphone, il vient sous l'autre fauteuil, et la vague du dessus descend sur lui */
+function Affiche({ m, suite }: { m: Modele; suite?: boolean }) {
   const p = trouver(m.slug)!;
   const { ajouter } = usePanier();
   const couleurs = p.tailles.map((t) => t.dimensions);
@@ -100,6 +103,7 @@ function Affiche({ m }: { m: Modele }) {
           }),
         )}
       </div>
+      {suite && <Vague haut />}
       <div className="fa-bas">
         <svg className="fa-vague" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path className="v-or" d={MER.or} />
@@ -140,6 +144,9 @@ function Affiche({ m }: { m: Modele }) {
           )}
           <small>Livré, installé et branché chez vous.</small>
         </div>
+        <p className="voir-page">
+          <Link href={`/produit/${m.slug}`}>Voir toutes les photos et les détails</Link>
+        </p>
       </div>
     </article>
   );
@@ -149,12 +156,12 @@ export default function Fauteuils({ titre = "Nos fauteuils releveurs", discret }
   return (
     <section className="fauteuils" id="fauteuils" aria-labelledby="fauteuils-titre">
       <div className={"in fauteuils-tete" + (discret ? " visually-hidden" : "")}>
-        <h2 id="fauteuils-titre">{titre}</h2>
+        <Titre id="fauteuils-titre">{titre}</Titre>
         <p>Une pression sur la télécommande : il s'allonge pour la sieste, puis il vous aide à vous lever.</p>
       </div>
       <div className="fa-deux">
-        {MODELES.map((m) => (
-          <Affiche key={m.slug} m={m} />
+        {MODELES.map((m, i) => (
+          <Affiche key={m.slug} m={m} suite={i > 0} />
         ))}
       </div>
     </section>

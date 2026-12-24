@@ -12,13 +12,17 @@ export function passer(depuis: Element | null, changer: () => void | Promise<voi
   // une photo coupée par le haut ou le bas de l'écran ne grandit pas : elle surgirait de nulle part
   const b = photo?.getBoundingClientRect(),
     vue = b && b.top > 40 && b.bottom < innerHeight + b.height * 0.35;
+  // la vague posée sur la photo passe d'une page à l'autre avec elle, et reste devant
+  const vague = case_?.querySelector<SVGElement>(".affiche-vague, .fa-vague");
   enCours = true;
   if (photo && vue) photo.style.viewTransitionName = "photo";
+  if (vague && vue) vague.style.viewTransitionName = "vague";
   const attente = new Promise<void>((r) => setTimeout(r, 900));
   let arrivee: HTMLElement | null = null;
   const t = d.startViewTransition(async () => {
     await Promise.race([changer(), attente]);
     if (photo) photo.style.viewTransitionName = "";
+    if (vague) vague.style.viewTransitionName = "";
     arrivee = vue ? document.querySelector<HTMLElement>("[data-arrivee]") : null;
     if (arrivee) arrivee.style.viewTransitionName = "photo";
   });

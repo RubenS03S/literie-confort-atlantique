@@ -49,7 +49,7 @@ export default function Accueil() {
     <>
       <Vitrine />
       <Promesses />
-      <Grille titre="Tout pour votre lit" produits={POUR_LE_LIT} litComplet chambre vague />
+      <Grille titre="Tout pour votre lit" produits={POUR_LE_LIT} litComplet vague />
       <ComposeLit />
       <Fauteuils />
       <Zone villes={CARTE_VILLES} />

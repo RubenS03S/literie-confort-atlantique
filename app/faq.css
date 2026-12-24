@@ -13,6 +13,11 @@
   letter-spacing: -0.045em;
   color: inherit;
 }
+/* le ruban traverse tout l'écran et passe derrière l'oreiller */
+.faq .titre-ruban {
+  bottom: -0.42em;
+  width: 100vw;
+}
 .faq-pile {
   position: relative;
   margin-top: 30px;
@@ -30,7 +35,7 @@
   position: absolute;
   right: -16px;
   bottom: calc(100% - 22px);
-  width: min(47%, 230px);
+  width: min(41%, 220px);
 }
 .faq details {
   position: relative;

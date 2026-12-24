@@ -1,0 +1,279 @@
+/* Le menu (Menu.tsx) : trois feuilles au bord en vague, l'or, le bleu, le blanc. La classe « ouvert » lance tout.
+   À l'ouverture elles se suivent, à la fermeture elles repartent dans l'autre sens, plus vite. */
+.bouton-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 10px 0 0;
+  border: 0;
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--nuit);
+  cursor: pointer;
+}
+.barres {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 16px;
+}
+.barres b {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.barres b:nth-child(1) {
+  transform: translateY(-7px);
+}
+.barres b:nth-child(3) {
+  width: 68%;
+  transform: translateY(7px);
+}
+
+.menu {
+  --lm: min(88vw, 400px);
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  overflow: hidden;
+}
+.menu::backdrop {
+  background: none;
+}
+.menu-voile {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 33, 70, 0.56);
+  opacity: 0;
+  transition: opacity 0.34s;
+  touch-action: none;
+}
+.menu.ouvert .menu-voile {
+  opacity: 1;
+  transition-duration: 0.45s;
+}
+/* une feuille est plus haute que l'écran : elle descend un peu en arrivant, et son bord ondule */
+.menu-feuille {
+  position: absolute;
+  left: 0;
+  top: -12%;
+  width: calc(var(--lm) * 1.05);
+  height: 130%;
+  transform: translate3d(-103%, 0, 0);
+  transition: transform 0.36s cubic-bezier(0.55, 0.06, 0.8, 0.45);
+  will-change: transform;
+}
+.menu-feuille.or {
+  fill: var(--or);
+  transition-delay: 0.04s;
+}
+.menu-feuille.bleu {
+  fill: var(--mer);
+  transition-delay: 0.02s;
+}
+.menu-feuille.blanc {
+  fill: #fff;
+}
+.menu.ouvert .menu-feuille {
+  transform: translate3d(0, -8%, 0);
+  transition: transform 0.72s cubic-bezier(0.19, 0.92, 0.25, 1);
+}
+.menu.ouvert .menu-feuille.bleu {
+  transform: translate3d(0, -5%, 0);
+  transition-delay: 0.07s;
+}
+.menu.ouvert .menu-feuille.blanc {
+  transform: translate3d(0, -2%, 0);
+  transition-delay: 0.14s;
+}
+
+/* la croix : les trois barres du bouton, au même endroit */
+.menu .croix {
+  position: absolute;
+  left: var(--bx, 16px);
+  top: var(--by, 8px);
+  z-index: 2;
+}
+.croix .barres b {
+  transition:
+    transform 0.26s cubic-bezier(0.3, 0, 0.2, 1),
+    opacity 0.16s;
+}
+.croix .barres b:nth-child(3) {
+  width: 100%;
+  transform: translateY(7px);
+}
+.ouvert .croix .barres b {
+  transition-duration: 0.5s, 0.2s;
+  transition-timing-function: cubic-bezier(0.3, 1.35, 0.4, 1), ease;
+}
+.ouvert .croix .barres b:nth-child(1) {
+  transform: rotate(45deg);
+}
+.ouvert .croix .barres b:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+.ouvert .croix .barres b:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+.croix span {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.ouvert .croix span {
+  opacity: 1;
+  transition: opacity 0.22s 0.2s;
+}
+
+/* ce qu'il y a dedans */
+.menu-in {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: calc(var(--lm) - 22px);
+  padding: calc(var(--by, 8px) + 54px) 14px calc(26px + env(safe-area-inset-bottom, 0px)) 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* sous la croix, la liste s'efface au lieu d'être coupée net */
+  -webkit-mask-image: linear-gradient(transparent calc(var(--by, 8px) + 34px), #000 calc(var(--by, 8px) + 56px));
+  mask-image: linear-gradient(transparent calc(var(--by, 8px) + 34px), #000 calc(var(--by, 8px) + 56px));
+  scrollbar-width: none;
+}
+.menu-in [style*="--i"] {
+  opacity: 0;
+  transform: translate3d(-34px, 0, 0);
+  transition:
+    opacity 0.14s,
+    transform 0.3s;
+}
+.menu.ouvert .menu-in [style*="--i"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.34s calc(0.2s + var(--i) * 0.045s),
+    transform 0.62s cubic-bezier(0.19, 0.92, 0.25, 1) calc(0.2s + var(--i) * 0.045s);
+}
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu h3 {
+  margin: 24px 0 9px;
+  font-size: 1rem;
+  color: var(--mer);
+}
+.menu-rayons a {
+  display: grid;
+  grid-template-columns: 78px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 70px;
+  padding-right: 6px;
+  font: 800 1.25rem/1.1 var(--titre);
+  letter-spacing: -0.025em;
+  color: var(--mer);
+  text-decoration: none;
+}
+.menu-rayons svg {
+  color: var(--or-2);
+  transition: transform 0.25s;
+}
+.menu-rayons a:hover svg {
+  transform: translateX(4px);
+}
+.menu-rayons .petite-image {
+  width: 78px;
+  height: 58px;
+}
+.menu-rayons a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--or);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.menu-tailles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.menu-tailles a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 1.5px solid var(--trait);
+  border-radius: var(--rb);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.menu-aide a {
+  display: block;
+  padding: 9px 0;
+  color: var(--encre);
+  text-decoration: none;
+}
+.menu-aide a:hover {
+  text-decoration: underline;
+}
+.menu-tel {
+  width: 100%;
+  margin: 18px 0;
+}
+.menu-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.875rem;
+}
+.menu-legal a {
+  display: inline-block;
+  padding: 5px 0;
+  color: var(--gris);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu * {
+    transition: none !important;
+  }
+}
+
+/* la petite image d'un article, sans fond, sur sa couleur (Vignette.tsx) */
+.petite-image {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 84px;
+  height: 64px;
+  border-radius: var(--rb);
+  background: linear-gradient(to bottom, transparent 30%, color-mix(in srgb, var(--fond) 62%, var(--clair)) 90%) var(--fond, var(--case));
+  overflow: hidden;
+}
+.petite-image img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+}
+.petite-image.lit img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

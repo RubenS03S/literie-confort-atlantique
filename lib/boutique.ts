@@ -42,3 +42,30 @@ export function payer(p: Paiement) {
   document.body.append(f);
   f.submit();
 }
+
+/** Le prix, la taille et le lien d'un produit. `voulue` : la taille dont parle la page, ou celle que le client a déjà donnée. */
+export function offre(p: Produit, voulue?: string) {
+  const lit = p.tailles.some((t) => TAILLES_LIT.some((x) => x.dim === t.dimensions)); // un produit qui se vend par taille de lit
+  const choisie = p.tailles.length === 1 ? p.tailles[0] : lit ? p.tailles.find((t) => t.dimensions === voulue) : undefined;
+  const absente = lit && !!voulue && !choisie;
+  const connus = p.tailles.filter((t) => t.prix !== null);
+  const moins = connus.length ? connus.reduce((a, b) => (b.prix! < a.prix! ? b : a)) : null;
+  const montre = choisie || moins; // ce que dit le prix affiché
+  return {
+    lit,
+    choisie,
+    absente,
+    montre,
+    connu: connus.length > 0,
+    varie: !choisie && p.tailles.some((t) => t.prix !== moins?.prix), // « dès » : une autre taille a un autre prix, ou pas encore de prix
+    adresse: `/produit/${p.slug}${choisie && p.tailles.length > 1 ? `?taille=${encodeURIComponent(choisie.dimensions)}` : ""}`,
+    detail: absente
+      ? `en ${p.tailles.map((t) => t.dimensions.split(" ")[0]).join(" et ")} de large`
+      : choisie
+        ? `en ${enCm(choisie.dimensions)}`
+        : p.tailles.length > 1
+          ? `${p.tailles.length} ${lit ? "tailles" : "couleurs"}`
+          : "",
+  };
+}
+export type Offre = ReturnType<typeof offre>;

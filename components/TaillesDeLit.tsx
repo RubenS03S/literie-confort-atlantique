@@ -1,6 +1,7 @@
 // « Quelle taille de lit ? » Le même lit, dans la même chambre, en trois largeurs.
 import Link from "next/link";
 import { fr } from "@/lib/typo";
+import Titre from "./Titre";
 
 const TAILLES = [
   { l: 90, dim: "90 × 190", pour: "Une personne", lien: "/matelas-90x190" },
@@ -12,7 +13,7 @@ export default function TaillesDeLit() {
   return (
     <section className="bloc tailles" id="tailles" aria-labelledby="tailles-titre">
       <div className="in">
-        <h2 id="tailles-titre">{fr("Quelle taille de lit ?")}</h2>
+        <Titre id="tailles-titre">{fr("Quelle taille de lit ?")}</Titre>
         <ul>
           {TAILLES.map((t) => (
             <li key={t.l}>

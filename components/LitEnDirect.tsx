@@ -1,6 +1,6 @@
 "use client";
 // Le lit en direct, sur la page d'un produit : quand le client change de taille, le lit grandit sous ses yeux, dans la même chambre.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Produit } from "@/data/catalogue";
 import LitStudio from "./boutique/net/LitStudio";
 import { IMG, type EtatLit, type Studio } from "./boutique/net/studio";
@@ -19,29 +19,40 @@ const etatDe = (p: Produit, dim: string): EtatLit => {
 
 export default function LitEnDirect({ p, dim, alt }: { p: Produit; dim: string; alt: string }) {
   const studio = useRef<Studio | null>(null);
+  const boite = useRef<HTMLDivElement>(null);
+  // une vingtaine d'images : elles se chargent quand on approche, pas à l'ouverture de la page
+  const [proche, setProche] = useState(false);
+  useEffect(() => {
+    const o = new IntersectionObserver(([e]) => e.isIntersecting && setProche(true), { rootMargin: "900px 0px" });
+    o.observe(boite.current!);
+    return () => o.disconnect();
+  }, []);
   // les autres tailles se préparent d'avance : le lit change dès qu'on appuie
   useEffect(() => {
+    if (!proche) return;
     const t = setTimeout(() => studio.current?.prevoir(p.tailles.map((x) => etatDe(p, x.dimensions))), 900);
     return () => clearTimeout(t);
-  }, [p]);
+  }, [p, proche]);
   return (
-    <div className="direct">
-      <div className="direct-cadre">
-        <img
-          className="cn-large"
-          src={`${IMG}m/piece.webp`}
-          srcSet={`${IMG}m/piece.webp 1160w, ${IMG}piece.webp 2307w`}
-          sizes="(max-width: 899px) 155vw, 1150px"
-          alt=""
-        />
-        <LitStudio
-          etat={etatDe(p, dim)}
-          nom={`${alt} : ${dim} cm`}
-          cotes
-          studio={studio}
-          sizes={(part) => `(max-width: 899px) ${Math.round(88 * part)}vw, ${Math.round(620 * part)}px`}
-        />
-      </div>
+    <div className="direct" ref={boite}>
+      {proche && (
+        <div className="direct-cadre">
+          <img
+            className="cn-large"
+            src={`${IMG}m/piece.webp`}
+            srcSet={`${IMG}m/piece.webp 1160w, ${IMG}piece.webp 2307w`}
+            sizes="(max-width: 899px) 155vw, 1150px"
+            alt=""
+          />
+          <LitStudio
+            etat={etatDe(p, dim)}
+            nom={`${alt} : ${dim} cm`}
+            cotes
+            studio={studio}
+            sizes={(part) => `(max-width: 899px) ${Math.round(88 * part)}vw, ${Math.round(620 * part)}px`}
+          />
+        </div>
+      )}
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { ArrowDown, ArrowUp, Armchair } from "@phosphor-icons/react/dist/ssr";
 import { PRODUITS, prixDepuis } from "@/data/catalogue";
 import { POSES, type Mat, type Poses } from "@/data/fauteuil-poses";
 import Prix from "./boutique/Prix";
+import Titre from "./Titre";
 
 const MOD = {
   paris: { slug: "fauteuil-relax-paris", nom: "Paris", moteur: "1 moteur : le dossier et le repose-pieds bougent ensemble.", dim: "L 86 × P 95 × H 108 cm" },
@@ -75,8 +76,9 @@ function calculer(P: Poses, v: number) {
   return r;
 }
 
-export default function FauteuilPositions({ depart = "paris" }: { depart?: Nom }) {
-  const [mod, setMod] = useState<Nom>(depart),
+/** `modele` : sur la page d'un fauteuil, on ne montre que lui. Sans rien, on peut passer de l'un à l'autre. */
+export default function FauteuilPositions({ modele }: { modele?: Nom }) {
+  const [mod, setMod] = useState<Nom>(modele || "paris"),
     [val, setVal] = useState(0),
     [charge, setCharge] = useState(false);
   const scene = useRef<HTMLDivElement>(null),
@@ -211,6 +213,25 @@ export default function FauteuilPositions({ depart = "paris" }: { depart?: Nom }
             : "Assis, pour lire ou discuter.";
   return (
     <section className="fau" id="fauteuil" aria-labelledby="fau-titre">
+      <div className="fau-tete">
+        <Titre id="fau-titre">Il vous aide à vous lever</Titre>
+        {!modele && (
+          <div className="puces" role="group" aria-label="Modèle">
+            {(Object.keys(MOD) as Nom[]).map((k) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={mod === k}
+                onClick={() => {
+                  setMod(k);
+                }}
+              >
+                {MOD[k].nom}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
       <div className="fau-img" ref={boite} role="img" aria-label={`Fauteuil releveur ${m.nom} : ${dit}`}>
         <div className="fau-scene" ref={scene} style={{ width: P.w, height: P.h }} key={mod}>
           {charge && (
@@ -232,21 +253,6 @@ export default function FauteuilPositions({ depart = "paris" }: { depart?: Nom }
         </div>
       </div>
       <div className="fau-txt">
-        <h2 id="fau-titre">Il vous aide à vous lever</h2>
-        <div className="puces" role="group" aria-label="Modèle">
-          {(Object.keys(MOD) as Nom[]).map((k) => (
-            <button
-              key={k}
-              type="button"
-              aria-pressed={mod === k}
-              onClick={() => {
-                setMod(k);
-              }}
-            >
-              {MOD[k].nom}
-            </button>
-          ))}
-        </div>
         <div className="telec">
           <p>Gardez le doigt appuyé, il bouge comme en vrai.</p>
           <div>
@@ -284,15 +290,23 @@ export default function FauteuilPositions({ depart = "paris" }: { depart?: Nom }
         </p>
         <p>
           {m.moteur}
-          <br />
-          {m.dim.replace(/ /g, "\u00a0").replace(/\u00a0×\u00a0/g, "\u00a0× ")}. Tissu anti-taches, beige ou gris.
+          {!modele && (
+            <>
+              <br />
+              {m.dim.replace(/ /g, "\u00a0").replace(/\u00a0×\u00a0/g, "\u00a0× ")}. Tissu anti-taches, beige ou gris.
+            </>
+          )}
         </p>
-        <p className="fau-prix">
-          <strong>{prix !== null ? <Prix n={prix} /> : "Prix sur demande"}</strong> livré, installé et branché
-        </p>
-        <Link className="bouton" href={`/produit/${m.slug}`}>
-          Voir le fauteuil {m.nom}
-        </Link>
+        {!modele && (
+          <>
+            <p className="fau-prix">
+              <strong>{prix !== null ? <Prix n={prix} /> : "Prix sur demande"}</strong> livré, installé et branché
+            </p>
+            <Link className="bouton" href={`/produit/${m.slug}`}>
+              Voir le fauteuil {m.nom}
+            </Link>
+          </>
+        )}
       </div>
     </section>
   );

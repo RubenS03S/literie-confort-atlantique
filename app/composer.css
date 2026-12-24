@@ -327,14 +327,6 @@
   color: #c3d1ea;
   font-size: 0.95rem;
 }
-.bouton-clair {
-  background: transparent;
-  border-color: #7d99d2;
-}
-.bouton-clair:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: #fff;
-}
 .cn :focus-visible {
   outline-color: var(--or);
 }
@@ -616,9 +608,18 @@
 .cn .eco {
   color: #c5d3ea;
 }
-.cn-prix strong.sd {
-  font-size: 1.05rem !important;
-  line-height: 1.15 !important;
-  letter-spacing: 0 !important;
-  font-weight: 700;
+
+/* le bas : la vague du logo passe au blanc. Au téléphone seulement ; sur ordinateur, la grande photo va jusqu'au bord. */
+.cn > .vague.bas {
+  --ruban: var(--or);
+}
+@media (max-width: 899px) {
+  .cn {
+    padding-bottom: calc(var(--hv) * 0.9);
+  }
+}
+@media (min-width: 900px) {
+  .cn > .vague.bas {
+    display: none;
+  }
 }

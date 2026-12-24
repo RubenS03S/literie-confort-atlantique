@@ -7,6 +7,8 @@ import { CheckCircle, MapPin, WarningCircle } from "@phosphor-icons/react/dist/s
 import POINTS from "@/data/zone-points.json";
 import type { VilleCarte } from "@/lib/carte";
 import { phraseZone, verifierCp } from "@/lib/zone";
+import Titre from "./Titre";
+import Vague from "./Vague";
 
 const CODES = POINTS as Record<string, number[]>; // où tombe chaque code postal sur le matelas, en pourcentages
 const NANTES = [42.67, 42.92];
@@ -26,10 +28,13 @@ export default function Zone({ villes, titre: H = "h2", fil }: Props) {
   return (
     <section className={"zone" + (fil ? " zone-page" : "")} id="zone" aria-labelledby="zone-titre">
       <img className="zone-sol" src="/villes/sol.webp" alt="" width={2400} height={1040} loading={H === "h1" ? "eager" : "lazy"} />
+      {!fil && <Vague haut />}
       <div className="in zone-in">
-        <div className="zone-texte">
+        <div className="zone-texte sur-bleu">
           {fil}
-          <H id="zone-titre">{H === "h1" ? "On livre à 100 km autour de Nantes" : "Est-ce qu'on livre chez vous\u00a0?"}</H>
+          <Titre id="zone-titre" niveau={H}>
+            {H === "h1" ? "On livre à 100 km autour de Nantes" : "Est-ce qu'on livre chez vous\u00a0?"}
+          </Titre>
           <p>La livraison, l'installation et la reprise de l'ancienne literie sont gratuites dans toute la zone.</p>
           <label htmlFor="zone-cp">Votre code postal</label>
           <input

@@ -14,12 +14,6 @@
     transform: translateX(100%);
   }
 }
-.pan-img[class*="monde-"] {
-  background: var(--fond);
-}
-.pan-img.fond img {
-  object-fit: contain;
-}
 .choix-taille {
   display: flex;
   flex-wrap: wrap;
@@ -154,18 +148,6 @@
 }
 .pan-lignes .petit {
   display: block;
-}
-.pan-img {
-  width: 84px;
-  height: 64px;
-  border-radius: 8px;
-  background: var(--drap);
-  overflow: hidden;
-}
-.pan-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 .pan-prix {
   font-weight: 800;
@@ -578,9 +560,6 @@
 .cmd-r h2 {
   margin-bottom: 0;
 }
-.cmd-r .pan-img {
-  background: #fff;
-}
 .cmd-r .recap {
   margin-top: 14px;
 }
@@ -691,7 +670,6 @@
   .cmd-res .pan-lignes {
     padding: 0 12px;
   }
-  .cmd-res .pan-img,
   .cmd-res .qte {
     background: #fff;
   }

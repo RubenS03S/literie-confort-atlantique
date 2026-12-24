@@ -6,8 +6,10 @@ import CodePostal from "./CodePostal";
 
 /** les images ont chacune leur forme : la part de la case qu'elles occupent */
 const LARGEUR = { livre: 92, installe: 84, repris: 45, essai: 90 };
+const FAUTEUIL: Partial<Record<keyof typeof LARGEUR, string>> = { installe: "Branché, cartons emportés", essai: "Même une fois déballé" };
 
-export default function Avantages({ codePostal = true }: { codePostal?: boolean }) {
+/** `fauteuil` : sur la page d'un fauteuil, on ne parle ni de chambre ni de matelas */
+export default function Avantages({ codePostal = true, fauteuil }: { codePostal?: boolean; fauteuil?: boolean }) {
   return (
     <section className="bloc avantages" aria-label="Compris dans le prix">
       <div className="in">
@@ -25,7 +27,7 @@ export default function Avantages({ codePostal = true }: { codePostal?: boolean 
                 ))}
               </span>
               <strong>{fr(p.titre)}</strong>
-              <span>{fr(p.texte)}</span>
+              <span>{fr((fauteuil && FAUTEUIL[p.cle]) || p.texte)}</span>
             </li>
           ))}
         </ul>

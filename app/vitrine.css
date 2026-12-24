@@ -51,7 +51,7 @@
 /* la scène */
 .vi-scene {
   position: relative;
-  height: calc(var(--u) * 71);
+  height: calc(var(--u) * 75);
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
@@ -65,7 +65,7 @@
 .vi-mots span {
   position: absolute;
   z-index: 1;
-  inset: calc(var(--u) * 11) 0 auto;
+  inset: calc(var(--u) * 7) 0 auto;
   font: 900 calc(var(--u) * var(--lettres)) / 0.74 var(--titre);
   letter-spacing: -0.055em;
   text-indent: -0.055em;
@@ -75,12 +75,12 @@
   pointer-events: none;
 }
 .vi-mots span.debout {
-  top: calc(var(--u) * 15);
+  top: calc(var(--u) * 9);
 }
 .vi-article {
   position: absolute;
   z-index: 10;
-  bottom: calc(var(--u) * var(--b, 0));
+  bottom: calc(var(--u) * (var(--b, 0) + var(--monte, 7.4)));
   left: 50%;
   width: calc(var(--u) * var(--l));
   margin-left: calc(var(--u) * (var(--dx, 0) - var(--l) / 2));
@@ -112,22 +112,22 @@
   --dx: -1;
 }
 .vi-royal {
-  --l: 108;
-  --b: -1.5;
-  --dx: -0.5;
+  --l: 96;
+  --b: -1;
+  --dx: 0;
 }
 .vi-oreiller {
-  --l: 103;
-  --b: -1;
-  --dx: 2.5;
+  --l: 78;
+  --b: -3;
+  --dx: 1;
 }
 .vi-paris {
-  --l: 71;
+  --l: 66;
   --b: -3.5;
   --dx: 2;
 }
 .vi-bordeaux {
-  --l: 72;
+  --l: 67;
   --b: -3.5;
   --dx: 2;
 }
@@ -153,7 +153,7 @@
   left: 0;
   width: 400%;
   max-width: none;
-  height: calc(var(--u) * 24);
+  height: calc(var(--u) * 16.5);
   will-change: transform;
 }
 .v-or {
@@ -392,12 +392,12 @@
     --b: 0;
   }
   .vi-royal {
-    --l: 62;
-    --b: 4;
+    --l: 54;
+    --b: 3;
   }
   .vi-oreiller {
-    --l: 60;
-    --b: 1.5;
+    --l: 47;
+    --b: 2;
   }
   .vi-paris {
     --l: 37;
@@ -489,9 +489,6 @@
 .fauteuils-tete {
   padding-block: 44px 18px;
 }
-.fauteuils-tete h2 {
-  margin-bottom: 6px;
-}
 .fauteuils-tete p {
   max-width: 34em;
   margin: 0;
@@ -518,7 +515,7 @@
 .fa-mot {
   position: absolute;
   z-index: 0;
-  inset: calc(var(--cent) * 11) 0 auto;
+  inset: calc(var(--cent) * 9) 0 auto;
   font: 900 calc(var(--cent) * var(--lettres)) / 0.74 var(--titre);
   letter-spacing: -0.055em;
   text-indent: -0.055em;
@@ -530,11 +527,11 @@
 .fa-photos {
   position: relative;
   z-index: 2;
-  height: calc(var(--cent) * 81);
+  height: calc(var(--cent) * 85.5);
 }
 .fa-photos img {
   position: absolute;
-  bottom: calc(var(--cent) * -4);
+  bottom: calc(var(--cent) * 2.2);
   left: 50%;
   width: calc(var(--cent) * var(--large));
   max-width: none;
@@ -573,7 +570,7 @@
   left: 0;
   bottom: calc(100% - 1px);
   width: 100%;
-  height: calc(var(--cent) * 24);
+  height: calc(var(--cent) * 16.5);
 }
 .fa-choix {
   display: grid;

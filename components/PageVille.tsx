@@ -8,6 +8,8 @@ import Grille from "./Grille";
 import Questions from "./Questions";
 import Rappel from "./Rappel";
 import { FilAriane } from "./ui";
+import Titre from "./Titre";
+import Vague from "./Vague";
 
 export default function PageVille({ slug }: { slug: string }) {
   const v = VILLES.find((x) => x.slug === slug)!;
@@ -50,9 +52,10 @@ export default function PageVille({ slug }: { slug: string }) {
       </section>
       <Questions faq={v.faq} titre={`Vos questions ${ou}`} />
       {voisines.length > 0 && (
-        <nav className="bloc guides-liens" aria-labelledby="voisines-titre">
+        <nav className="bloc guides-liens avec-vague" aria-labelledby="voisines-titre">
+          <Vague />
           <div className="in">
-            <h2 id="voisines-titre">On livre aussi dans {ZONES[v.zone]}</h2>
+            <Titre id="voisines-titre">On livre aussi dans {ZONES[v.zone]}</Titre>
             <ul>
               {voisines.map((x) => (
                 <li key={x.slug}>

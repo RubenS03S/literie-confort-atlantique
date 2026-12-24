@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CaretLeft, CaretRight, HandSwipeLeft } from "@phosphor-icons/react/dist/ssr";
 import { euros } from "@/data/catalogue";
-import { ARTICLES, type Article } from "@/data/vitrine";
+import { ARTICLES, imagesDe, type Article } from "@/data/vitrine";
 import { trouver } from "@/lib/boutique";
 import { fr } from "@/lib/typo";
 import { MER } from "@/lib/vague";
@@ -22,12 +22,6 @@ const ecart = (i: number, p: number) => {
 };
 const borne = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const doux = (x: number) => x * x * (3 - 2 * x);
-
-/** trois tailles de chaque image : petite, moyenne (dossier g/, pour les téléphones récents), grande */
-const tailles = (a: Article) =>
-  [`/vitrine/m/${a.img}.webp ${a.debout ? 700 : 900}w`, a.l > 1350 && `/vitrine/g/${a.img}.webp ${a.debout ? 960 : 1300}w`, `/vitrine/${a.img}.webp ${a.l}w`]
-    .filter(Boolean)
-    .join(", ");
 
 /** l'image d'un article quand il est à `d` places du milieu. Unités : centièmes de la largeur de la scène. */
 const styleArticle = (d: number): React.CSSProperties => {
@@ -360,7 +354,7 @@ export default function Vitrine() {
             >
               <img
                 src={`/vitrine/${a.img}.webp`}
-                srcSet={tailles(a)}
+                srcSet={imagesDe(a)}
                 sizes={`(max-width: 899px) ${a.debout ? 72 : 100}vw, ${a.debout ? 44 : 66}vw`}
                 alt=""
                 width={a.l}
