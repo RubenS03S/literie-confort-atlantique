@@ -47,7 +47,7 @@ const FAQ = [
 export default function Accueil() {
   return (
     <>
-      <Vitrine />
+      <Vitrine voisins />
       <Avantages codePostal={false} />
       <Grille titre="Tout pour votre lit" produits={POUR_LE_LIT} litComplet chambre />
       <ComposeLit />
