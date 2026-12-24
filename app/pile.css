@@ -19,6 +19,12 @@
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%);
   mask-image: linear-gradient(to bottom, transparent, #000 45%);
 }
+/* le mur et le sommier descendent quand une réponse s'ouvre : le navigateur ne doit pas s'y accrocher, sinon la page saute sous le doigt */
+.pile-mur,
+.pile-mur img,
+.pile-sommier {
+  overflow-anchor: none;
+}
 .pile-tete h2 {
   margin-bottom: 4px;
   color: #fff;
