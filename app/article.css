@@ -412,7 +412,8 @@
 
 /* ---------- 4. Le haut de la page d'un article ---------- */
 /* une grande image passe sous le creux de l'en-tête */
-main > .fi:first-child {
+main > .fi:first-child,
+main > script:first-child + .fi {
   margin-top: -12px;
 }
 .fi {
