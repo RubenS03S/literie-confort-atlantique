@@ -16,4 +16,4 @@ Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles s
 - [ ] Une commande d'essai à 1 € avec une vraie carte, puis son remboursement.
 
 ## Images fabriquées par ordinateur, à remplacer dès qu'il y a une vraie photo
-Le sommier, le surmatelas et l'oreiller des cases ; les lits dans la chambre bleue ; le camion, l'escalier et la chambre de la page Livraison. Les deux matelas et les deux fauteuils des cases sont de vraies photos.
+La chambre bleue et tout ce qui est dedans (lit, sommier, surmatelas, oreillers) ; la carte en forme de matelas ; le camion, l'escalier et la chambre des étapes de livraison. Les deux matelas des affiches et les deux fauteuils sont de vraies photos.

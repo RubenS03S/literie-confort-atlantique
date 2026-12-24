@@ -1,22 +1,27 @@
 "use client";
 // La page d'un produit : les photos qu'on fait glisser, la taille, le prix, le bouton. Les détails se déplient en dessous.
+// Quand on touche une taille, la photo glisse jusqu'au lit en direct, et il prend cette taille.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUUpLeft, Recycle, Truck, Wrench } from "@phosphor-icons/react/dist/ssr";
 import { euros, type Produit } from "@/data/catalogue";
-import { VUES } from "@/data/images";
+import { AFFICHES, VUES } from "@/data/images";
 import { SITE } from "@/data/site";
 import { TAILLES_LIT, enCm } from "@/lib/boutique";
 import { requete } from "@/lib/nav";
 import { fr } from "@/lib/typo";
 import Eco from "./boutique/Eco";
 import { usePanier } from "./boutique/Panier";
+import Prix from "./boutique/Prix";
+import LitEnDirect from "./LitEnDirect";
 import { useMaTaille } from "./MaTaille";
+import Scene from "./Scene";
 
 export default function Fiche({ p }: { p: Produit }) {
   const { ajouter } = usePanier();
   const { taille: maTaille, choisir } = useMaTaille();
-  const [dim, setDim] = useState(p.tailles[0].dimensions);
+  // la taille déjà donnée ailleurs sur le site, sinon la première
+  const [dim, setDim] = useState(() => (p.tailles.find((x) => x.dimensions === maTaille) || p.tailles[0]).dimensions);
   const [vue, setVue] = useState(0);
   const [barre, setBarre] = useState(false);
   const decide = useRef(false); // la taille vient de l'adresse ou d'un appui : on ne la change plus tout seul
@@ -77,13 +82,8 @@ export default function Fiche({ p }: { p: Produit }) {
     decide.current = true;
     setDim(d);
     if (TAILLES_LIT.some((x) => x.dim === d)) choisir(d);
-    if (fauteuil)
-      montrer(
-        Math.max(
-          0,
-          vues.findIndex((v) => v.couleur === d),
-        ),
-      );
+    const i = vues.findIndex((v) => (fauteuil ? v.couleur === d : v.direct));
+    if (i >= 0) montrer(i);
   };
 
   const bouton =
@@ -103,17 +103,23 @@ export default function Fiche({ p }: { p: Produit }) {
         <div className="galerie">
           <ul ref={photos} tabIndex={0} aria-label={`Photos : ${p.nom}`}>
             {vues.map((v, i) => (
-              <li key={v.src} className={v.fond ? (v.l === v.h ? "fond carree" : "fond") : ""}>
-                <img
-                  src={v.src}
-                  srcSet={v.petite && `${v.petite} ${v.fond && v.l === 1600 ? 900 : 800}w, ${v.src} ${v.l}w`}
-                  sizes="(max-width: 899px) 100vw, 640px"
-                  alt={v.alt}
-                  width={v.l}
-                  height={v.h}
-                  loading={i ? "lazy" : "eager"}
-                  fetchPriority={i ? "auto" : "high"}
-                />
+              <li key={v.src} className={v.fond ? (v.l === v.h ? "fond carree" : "fond") : ""} data-arrivee={i ? undefined : ""}>
+                {v.scene ? (
+                  <Scene slug={p.slug} sizes="(max-width: 899px) 100vw, 700px" vite />
+                ) : v.direct ? (
+                  <LitEnDirect p={p} dim={dim} alt={v.alt} />
+                ) : (
+                  <img
+                    src={v.src}
+                    srcSet={v.petite && `${v.petite} ${v.src.includes("/affiches/") ? 900 : 800}w, ${v.src} ${v.l}w`}
+                    sizes="(max-width: 899px) 100vw, 700px"
+                    alt={v.alt}
+                    width={v.l}
+                    height={v.h}
+                    loading={i ? "lazy" : "eager"}
+                    fetchPriority={i ? "auto" : "high"}
+                  />
+                )}
               </li>
             ))}
             {!vues.length && (
@@ -131,7 +137,7 @@ export default function Fiche({ p }: { p: Produit }) {
                   onClick={() => montrer(i)}
                   aria-label={`Photo ${i + 1} : ${v.alt}`}
                   aria-current={vue === i ? "true" : undefined}
-                  className={v.fond ? "fond" : ""}
+                  className={v.scene ? AFFICHES[p.slug].monde + " fond" : v.fond ? "fond" : ""}
                 >
                   <img src={v.petite || v.src} alt="" width={96} height={72} loading="lazy" />
                 </button>
@@ -143,7 +149,7 @@ export default function Fiche({ p }: { p: Produit }) {
         <div className="fiche-achat">
           <h1>{p.nom}</h1>
           <p className="fiche-prix" aria-live="polite">
-            <strong key={dim}>{t.prix !== null ? euros(t.prix) : "Prix sur demande"}</strong>
+            <strong>{t.prix !== null ? <Prix n={t.prix} /> : "Prix sur demande"}</strong>
             {t.prix !== null && <span>{p.rayon === "oreillers-couettes" ? "livré avec votre literie" : "livré et installé"}</span>}
             {t.exemple && <small>prix d'exemple</small>}
             <Eco n={t.eco} />
@@ -155,7 +161,7 @@ export default function Fiche({ p }: { p: Produit }) {
             <div className="choix" role="radiogroup" aria-labelledby="choix-titre">
               <p>
                 <strong id="choix-titre">{fauteuil ? "Couleur" : "Taille"}</strong>
-                {!fauteuil && <Link href="/#tailles">Quelle taille choisir ?</Link>}
+                {!fauteuil && <Link href="/matelas#tailles">{"Quelle taille choisir\u00a0?"}</Link>}
               </p>
               <div>
                 {p.tailles.map((x) => (
@@ -216,7 +222,7 @@ export default function Fiche({ p }: { p: Produit }) {
             <details>
               <summary>Livraison et installation</summary>
               <p>
-                Gratuites à 100 km autour de Nantes. On vous appelle pour fixer le jour, on monte tout chez vous et on repart avec les cartons
+                Gratuites à 100 km autour de Nantes. On vous appelle pour fixer la date ensemble, on monte tout chez vous et on repart avec les cartons
                 {fauteuil ? "" : " et l'ancienne literie"}.
               </p>
               <p>

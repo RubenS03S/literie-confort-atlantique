@@ -1,5 +1,5 @@
 // Les e-mails d'une commande : à la maison et au client, avec le bon de commande en pièce jointe.
-import { bonPdf, dateJour, dateLongue, enCm, eur, nomFichier, souhaits, type Commande } from "./bon";
+import { bonPdf, dateJour, dateLongue, disponible, enCm, eur, nomFichier, souhaits, type Commande } from "./bon";
 import { signer } from "./commandes";
 import { BLEU, bouton, cadre, envoyer, esc, ligne, NOM, SITE, type Env } from "./courriel";
 import { assembler64 } from "./pdf";
@@ -49,8 +49,8 @@ export function aLaMaison(c: Commande, env: Env, pj: Pj, quoi: "attente" | "recu
         (quoi === "attente"
           ? p("Le client est sur la page de paiement. Vous recevez « Commande payée » dès que c'est fait. Rien dans l'heure ? Appelez-le.")
           : quoi === "payee"
-            ? p("Le paiement est passé. Il reste à appeler le client pour fixer le jour.")
-            : p("Le client attend votre appel pour confirmer la commande, le paiement et le jour.")) +
+            ? p(`Le paiement est passé. Il reste à appeler le client pour fixer la date. Il est disponible <b>${disponible(c)}</b>.`)
+            : p(`Le client attend votre appel pour confirmer la commande, le paiement et la date. Il est disponible <b>${disponible(c)}</b>.`)) +
           `<p style="text-align:center;margin:0 0 20px;">${bouton("tel:" + esc(tel), "Appeler " + prenom(c))}</p>` +
           articles(c) +
           `<table width="100%" cellpadding="0" cellspacing="0">${ligne("Numéro", c.n, true)}${ligne("Client", `${esc(c.nom)}<br><a href="tel:${esc(tel)}" style="color:${BLEU};">${esc(c.telephone)}</a>${c.email ? "<br>" + esc(c.email) : ""}`)}${ligne("Adresse", `${esc(c.adresse)}<br>${esc(c.cp)} ${esc(c.ville)}<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.adresse}, ${c.cp} ${c.ville}`)}" style="color:${BLEU};">Voir sur la carte</a>`)}${souhaits(
@@ -69,8 +69,16 @@ export async function auClient(c: Commande, env: Env, pj: Pj, quoi: "recue" | "p
   const l = env.COMMANDES ? await lienSuivi(c, env) : "",
     q = c.livraison;
   const t = {
-    recue: ["Votre commande est bien reçue", p("Merci ! On vous appelle rapidement pour confirmer la commande, le paiement et le jour de livraison.")],
-    payee: ["C'est payé, merci", p("On a bien reçu votre paiement. On vous appelle pour fixer le jour de livraison qui vous arrange.")],
+    recue: [
+      "Votre commande est bien reçue",
+      p(
+        `Merci ! On vous appelle rapidement pour confirmer la commande, le paiement, et fixer la date de livraison avec vous. C'est noté : vous êtes disponible ${disponible(c)}.`,
+      ),
+    ],
+    payee: [
+      "C'est payé, merci",
+      p(`On a bien reçu votre paiement. On vous appelle pour fixer la date de livraison avec vous. C'est noté : vous êtes disponible ${disponible(c)}.`),
+    ],
     jour: [
       q ? `On vient ${dateJour(q.jour)}` : "",
       q

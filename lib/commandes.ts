@@ -1,6 +1,6 @@
 // Les commandes gardées sur le serveur (Cloudflare KV, gratuit jusqu'à 1 000 écritures par jour). Une commande = une entrée « c:LCA-261223-4821 ».
 // Sans KV branché, le site marche quand même : les commandes arrivent par e-mail, seuls le suivi et la page de gestion sont fermés.
-import type { Commande, Etat } from "./bon";
+import { disponible, type Commande, type Etat } from "./bon";
 
 export interface Magasin {
   get(cle: string, type?: "json"): Promise<unknown>;
@@ -13,7 +13,19 @@ export interface Magasin {
   }): Promise<{ keys: { name: string; metadata?: unknown }[]; list_complete: boolean; cursor?: string }>;
 }
 /** Ce qu'on voit dans la liste sans ouvrir la commande. */
-export type Resume = { n: string; le: string; etat: Etat; nom: string; ville: string; total: number; jour?: string; creneau?: string; tel: string };
+export type Resume = {
+  n: string;
+  le: string;
+  etat: Etat;
+  nom: string;
+  ville: string;
+  total: number;
+  /** la date fixée */ jour?: string;
+  creneau?: string;
+  tel: string;
+  /** les jours où le client est chez lui (vide : tous) */ jours?: string[];
+  dispo?: string;
+};
 const DEUX_ANS = 63072000;
 export const numero = (s: string) => {
   const m = String(s || "")
@@ -29,7 +41,7 @@ export const resume = (c: Commande): Resume => ({
   ville: c.ville,
   total: c.total,
   tel: c.telephone,
-  ...(c.livraison ? { jour: c.livraison.jour, creneau: c.livraison.creneau } : {}),
+  ...(c.livraison ? { jour: c.livraison.jour, creneau: c.livraison.creneau } : { jours: c.jours, dispo: disponible(c) }),
 });
 export const ranger = (k: Magasin | undefined, c: Commande) =>
   k?.put("c:" + c.n, JSON.stringify(c), { expirationTtl: DEUX_ANS, metadata: resume(c) }).catch(() => {}) ?? Promise.resolve();

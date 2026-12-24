@@ -2,8 +2,8 @@
 
 ## Ce que voit le client
 
-1. Il touche « Ajouter au panier » sur une case, choisit sa taille, puis « Commander » dans le panier. La boutique garde sa taille de lit pour la suite.
-2. `/commander` : trois écrans courts sur téléphone (son adresse, la livraison, le paiement), une seule page sur ordinateur. L'adresse se propose toute seule pendant qu'il écrit. Hors de la zone de 100 km, on le lui dit tout de suite.
+1. Il touche sa taille et « Ajouter au panier » sur une affiche ou une case, puis « Commander » dans le panier. La boutique garde sa taille de lit pour la suite.
+2. `/commander` : trois écrans courts sur téléphone (son adresse, la livraison, le paiement), une seule page sur ordinateur. L'adresse se propose toute seule pendant qu'il écrit. Hors de la zone de 100 km, on le lui dit tout de suite. **Il ne choisit jamais de date** : il dit les jours où il est chez lui en général (« le mardi ou le jeudi, le matin »), et on lui écrit noir sur blanc qu'on l'appelle pour fixer la date ensemble.
 3. Le bouton dit « Commander et payer X € » (obligatoire). Avec la clé myPOS, il part sur la page de paiement ; sans la clé, William le rappelle et il paie à la livraison ou par lien.
 4. `/merci` : son **bon de commande** au nom de la maison, à télécharger en PDF, et la suite étape par étape.
 5. Un e-mail de confirmation avec le bon de commande en pièce jointe (la 2e page est le formulaire de rétractation demandé par la loi).
@@ -13,8 +13,9 @@ Des oreillers sans literie : le panier demande d'appeler (règle écrite sur le 
 
 ## Ce que voit la maison
 
-- Un e-mail à chaque commande, avec le bon en PDF, l'adresse, l'étage, les jours possibles.
-- `/gestion` (mot de passe) : la liste des commandes. On fixe le jour de livraison (le client reçoit l'e-mail), on marque « livrée », on annule.
+- Un e-mail à chaque commande, avec le bon en PDF, l'adresse, l'étage, et les jours où le client est chez lui.
+- `/gestion` (mot de passe) : la liste des commandes. Pour préparer une tournée, on touche « mardi » : seuls les clients disponibles le mardi restent. On ouvre une commande, on appelle, et on touche la date choisie ensemble : les prochaines dates qui tombent sur un jour du client sont déjà proposées. Le client reçoit alors la vraie date par e-mail. On marque « livrée », on annule.
+- La date limite est écrite sur chaque commande : 30 jours après l'achat, comme dans les conditions de vente.
 
 ## Réglages à faire dans Cloudflare (une seule fois)
 

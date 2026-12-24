@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import Link from "next/link";
 import { ShoppingBag, X, Minus, Plus, Check } from "@phosphor-icons/react/dist/ssr";
 import { PRODUITS, euros } from "@/data/catalogue";
-import { VUES } from "@/data/images";
+import { AFFICHES, VUES } from "@/data/images";
 import { trouver, taille, enCm, oreillersSeuls } from "@/lib/boutique";
 import { SITE } from "@/data/site";
 import { fr } from "@/lib/typo";
@@ -150,7 +150,9 @@ export function LignesPanier({ modifiable = true }: { modifiable?: boolean }) {
           v = vues.find((x) => x.couleur === l.dim) || vues[0];
         return (
           <li key={l.slug + l.dim}>
-            <span className={"pan-img" + (v?.fond ? " fond" : "")}>{v && <img src={v.petite || v.src} alt="" width={84} height={64} />}</span>
+            <span className={"pan-img" + (v?.scene ? ` fond ${AFFICHES[l.slug].monde}` : v?.fond ? " fond" : "")}>
+              {v && <img src={v.petite || v.src} alt="" width={84} height={64} />}
+            </span>
             <div>
               <strong>{p.nom}</strong>
               <span className="petit">

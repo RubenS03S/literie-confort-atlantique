@@ -72,7 +72,7 @@ export default function Rappel({ titre = "Un doute ? On vous rappelle." }: { tit
                 aria-describedby="rappel-err"
               />
             </label>
-            <button className="bouton" disabled={etat === "envoi"}>
+            <button className="bouton bouton-or" disabled={etat === "envoi"}>
               {etat === "envoi" ? "Envoi…" : "Être rappelé"}
             </button>
             <p id="rappel-err" className="err" aria-live="polite">

@@ -14,6 +14,9 @@
     transform: translateX(100%);
   }
 }
+.pan-img[class*="monde-"] {
+  background: var(--fond);
+}
 .pan-img.fond img {
   object-fit: contain;
 }
@@ -382,21 +385,25 @@
 .sugg small {
   display: block;
 }
+/* des jours de la semaine, jamais une date : « Tous les jours » prend deux places */
 .jours {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
   margin-bottom: 8px;
 }
+.jours .tous {
+  grid-column: span 2;
+}
 .jours button {
-  flex: 1 1 auto;
-  min-width: 46px;
   min-height: 42px;
-  padding: 4px 9px;
+  padding: 4px 2px;
   border: 1.5px solid var(--trait);
   border-radius: var(--rb);
   background: #fff;
+  font-size: clamp(0.8125rem, 3.8vw, 0.9688rem);
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 .jours button:hover {
@@ -407,17 +414,86 @@
   border-color: var(--nuit);
   color: #fff;
 }
+.jours.moments {
+  grid-template-columns: 1.35fr 1fr 1.25fr 0.8fr;
+}
+.jours.dates {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cmd-plus {
+  margin-top: 12px;
+}
+.cmd-plus summary {
+  position: relative;
+  padding: 9px 28px 9px 0;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.cmd-plus summary::-webkit-details-marker {
+  display: none;
+}
+.cmd-plus summary::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -7px;
+  border: solid var(--nuit);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.cmd-plus[open] summary::after {
+  margin-top: -2px;
+  transform: rotate(225deg);
+}
+.cmd-plus summary span {
+  margin-left: 4px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--gris);
+}
+.cmd-tel {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--rb);
+  background: var(--drap);
+  font-size: 0.9063rem;
+  line-height: 1.35;
+}
+.cmd-tel svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--nuit);
+}
 .cmd-v {
   margin: 0 0 14px;
 }
 .cmd-v > div {
   display: grid;
-  grid-template-columns: 88px minmax(0, 1fr) auto;
+  position: relative;
+  grid-template-columns: 74px minmax(0, 1fr);
   gap: 2px 12px;
   align-items: start;
   padding: 10px 0;
   border-bottom: 1px solid var(--trait);
   line-height: 1.35;
+}
+/* « Modifier » se range en haut à droite : le texte passe dessous */
+.cmd-v .lien-bouton {
+  position: absolute;
+  right: 0;
+  top: 10px;
+}
+.cmd-v dd:has(.lien-bouton)::before {
+  content: "";
+  float: right;
+  width: 70px;
+  height: 1.3em;
 }
 .cmd-v dt {
   color: var(--gris);
@@ -924,7 +1000,7 @@
   text-align: right;
 }
 .bdc-h h2 {
-  font-size: clamp(1.3rem, 5cqw, 2.1rem);
+  font-size: clamp(1.05rem, 5.6cqw, 2.1rem);
   white-space: nowrap;
   margin-bottom: 3px;
 }
@@ -1316,6 +1392,20 @@
 }
 .ges h1 {
   font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+.ges-q {
+  margin-top: 18px;
+}
+.ges-q p {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.ges-q .jours {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ges-g .ges-dispo {
+  display: block;
+  font-weight: 600;
 }
 .ges-g h2 {
   margin: 26px 0 10px;

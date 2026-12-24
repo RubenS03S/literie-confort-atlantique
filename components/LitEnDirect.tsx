@@ -1,0 +1,47 @@
+"use client";
+// Le lit en direct, sur la page d'un produit : quand le client change de taille, le lit grandit sous ses yeux, dans la même chambre.
+import { useEffect, useRef } from "react";
+import type { Produit } from "@/data/catalogue";
+import LitStudio from "./boutique/net/LitStudio";
+import { IMG, type EtatLit, type Studio } from "./boutique/net/studio";
+
+const etatDe = (p: Produit, dim: string): EtatLit => {
+  const T = +dim.split(" ")[0] as EtatLit["T"];
+  return {
+    T,
+    mat: p.slug.includes("latex") ? "lat" : "mou",
+    som: true,
+    sur: p.slug.startsWith("surmatelas"),
+    ore: p.rayon === "sommiers" ? 0 : T === 90 ? 1 : 2,
+    fait: false,
+  };
+};
+
+export default function LitEnDirect({ p, dim, alt }: { p: Produit; dim: string; alt: string }) {
+  const studio = useRef<Studio | null>(null);
+  // les autres tailles se préparent d'avance : le lit change dès qu'on appuie
+  useEffect(() => {
+    const t = setTimeout(() => studio.current?.prevoir(p.tailles.map((x) => etatDe(p, x.dimensions))), 900);
+    return () => clearTimeout(t);
+  }, [p]);
+  return (
+    <div className="direct">
+      <div className="direct-cadre">
+        <img
+          className="cn-large"
+          src={`${IMG}m/piece.webp`}
+          srcSet={`${IMG}m/piece.webp 1160w, ${IMG}piece.webp 2307w`}
+          sizes="(max-width: 899px) 155vw, 1150px"
+          alt=""
+        />
+        <LitStudio
+          etat={etatDe(p, dim)}
+          nom={`${alt} : ${dim} cm`}
+          cotes
+          studio={studio}
+          sizes={(part) => `(max-width: 899px) ${Math.round(88 * part)}vw, ${Math.round(620 * part)}px`}
+        />
+      </div>
+    </div>
+  );
+}

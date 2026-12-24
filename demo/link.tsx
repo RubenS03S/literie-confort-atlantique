@@ -1,5 +1,6 @@
 // Démonstration seulement : remplace next/link par une navigation dans la même page.
 import type { AnchorHTMLAttributes } from "react";
+import { passer } from "../lib/passage";
 export const versHash = (h: string) =>
   "#" +
   (h
@@ -53,7 +54,13 @@ export default function Link({ href, onClick, ...r }: AnchorHTMLAttributes<HTMLA
         onClick?.(e);
         if (e.metaKey || e.ctrlKey) return;
         e.preventDefault();
-        aller(href);
+        const h = versHash(href.split("#")[0]);
+        if (href.includes("#") || location.hash === h) aller(href);
+        else
+          passer(e.currentTarget, () => {
+            aller(href);
+            return new Promise((r) => setTimeout(r, 60)); // le temps que la page se dessine
+          });
       }}
     />
   );

@@ -14,6 +14,10 @@ const FAQ = [
     q: "Jusqu'où livrez-vous gratuitement ?",
     a: "Dans un rayon de 100 km autour de Nantes : Loire-Atlantique, Choletais, Angers et Vendée jusqu'à La Roche-sur-Yon.",
   },
+  {
+    q: "Est-ce que je choisis ma date sur le site ?",
+    a: "Non, on la fixe ensemble au téléphone. Sur le site, vous dites seulement vos jours en général, par exemple le mardi ou le samedi. Sauf accord entre nous, on vous livre au plus tard 30 jours après la commande.",
+  },
   { q: "Montez-vous le matelas à l'étage ?", a: "Oui, on porte la literie jusqu'à la chambre, même sans ascenseur. Prévenez-nous si l'escalier est étroit." },
   { q: "Combien de temps dure l'installation ?", a: "En général moins d'une demi-heure pour un matelas et un sommier." },
 ];
@@ -29,8 +33,9 @@ export default function Livraison() {
         {
           img: "camion",
           alt: "Le camion Literie Confort Atlantique, portes ouvertes, avec des matelas dedans",
-          titre: "On fixe le jour ensemble",
-          texte: "Après votre commande, on vous appelle pour choisir le jour et le créneau qui vous arrangent. Le jour J, on vous prévient avant d'arriver.",
+          titre: "On fixe la date ensemble",
+          texte:
+            "À la commande, vous dites les jours où vous êtes chez vous en général. On vous appelle pour choisir la date avec vous. Le jour J, on vous prévient avant d'arriver.",
         },
         {
           img: "escalier",

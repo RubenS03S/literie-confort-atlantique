@@ -51,7 +51,7 @@ export const onRequest = async ({ request, env }: { request: Request; env: Env }
     corps = cadre(
       titre,
       detail +
-        `<p style="font-size:16px;line-height:1.7;">${annule ? "myPOS a annulé ce paiement. Le client n'est pas débité : appelez-le." : "Le détail de la commande est dans l'e-mail reçu juste avant. Appelez le client pour fixer le jour."}</p>`,
+        `<p style="font-size:16px;line-height:1.7;">${annule ? "myPOS a annulé ce paiement. Le client n'est pas débité : appelez-le." : "Le détail de la commande est dans l'e-mail reçu juste avant. Appelez le client pour fixer la date."}</p>`,
     );
   if (!(await envoi(env.CONTACT_TO, `${annule ? "⚠️ Paiement annulé" : "✅ Payée"} : ${j.n}, ${prix}`, corps)))
     await envoi(env.CONTACT_TO, `${titre} : ${j.n}, ${prix}`, corps);
@@ -61,7 +61,7 @@ export const onRequest = async ({ request, env }: { request: Request; env: Env }
       `C'est payé, merci - ${NOM}`,
       cadre(
         "Votre commande est payée",
-        `<p style="font-size:16px;">Bonjour ${esc((j.q || "").split(" ")[0])},</p><p style="font-size:16px;line-height:1.7;">On a bien reçu votre paiement. On vous appelle pour fixer le jour de livraison.</p>${detail}<p style="font-size:16px;line-height:1.7;">Vous avez 14 jours après la livraison pour changer d'avis.</p>`,
+        `<p style="font-size:16px;">Bonjour ${esc((j.q || "").split(" ")[0])},</p><p style="font-size:16px;line-height:1.7;">On a bien reçu votre paiement. On vous appelle pour fixer la date de livraison avec vous.</p>${detail}<p style="font-size:16px;line-height:1.7;">Vous avez 14 jours après la livraison pour changer d'avis.</p>`,
       ),
     );
   return OK();

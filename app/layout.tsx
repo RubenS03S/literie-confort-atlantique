@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import "@fontsource-variable/red-hat-display";
 import "@fontsource-variable/red-hat-text";
 import "./globals.css";
+import "./lit.css";
 import "./achat.css";
 import Cookies from "@/components/Cookies";
 import Entete from "@/components/Entete";
+import Passage from "@/components/Passage";
 import { FeuilleTailleFournisseur } from "@/components/FeuilleTaille";
 import { MaTailleFournisseur } from "@/components/MaTaille";
 import Pied from "@/components/Pied";
@@ -39,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </PanierFournisseur>
         </MaTailleFournisseur>
         <Cookies />
+        <Passage />
       </body>
     </html>
   );

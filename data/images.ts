@@ -1,5 +1,5 @@
 // Les images de la boutique, produit par produit. Pour changer une photo : remplacer le fichier, garder le même nom.
-// public/produits/ : grande image. public/produits/m/ : la même en petit, pour les téléphones.
+// public/affiches/ et public/produits/ : les images de la chambre bleue. public/photos/ : les vraies photos.
 
 export type Vue = {
   src: string;
@@ -7,8 +7,33 @@ export type Vue = {
   alt: string;
   l: number; // largeur de l'image, en pixels
   h: number; // hauteur
-  fond?: boolean; // image sans fond : elle se pose sur le gris clair des cases
+  fond?: boolean; // image sans fond : elle se pose sur le bleu très clair des cases
   couleur?: string; // fauteuils : la couleur montrée
+  scene?: boolean; // l'affiche du matelas : sa couleur et son mot géant (voir AFFICHES)
+  direct?: boolean; // le lit en direct, dans la chambre : il change de taille avec le choix du client
+};
+
+// Les deux matelas ont leur affiche : une couleur, un mot géant, et la vraie photo détourée devant.
+// Les couleurs sont dans app/globals.css (.monde-mousse et .monde-latex).
+export const AFFICHES: Record<string, { mot: string; monde: string; img: string; petite: string; l: number; h: number; dit: string }> = {
+  "matelas-mousse-21-cm": {
+    mot: "MOUSSE",
+    monde: "monde-mousse",
+    img: "/photos/detoure/matelas-mousse-21-cm.webp",
+    petite: "/photos/detoure/m/matelas-mousse-21-cm.webp",
+    l: 1500,
+    h: 668,
+    dit: "Ferme, 21 cm d'épaisseur. 15 jours pour l'essayer.",
+  },
+  "matelas-latex-mal-de-dos": {
+    mot: "LATEX",
+    monde: "monde-latex",
+    img: "/photos/detoure/matelas-latex-mal-de-dos.webp",
+    petite: "/photos/detoure/m/matelas-latex-mal-de-dos.webp",
+    l: 1499,
+    h: 573,
+    dit: "Il soutient le dos et reste souple aux épaules.",
+  },
 };
 
 const produit = (nom: string, alt: string, l: number, h: number, fond = false): Vue => ({
@@ -19,36 +44,48 @@ const produit = (nom: string, alt: string, l: number, h: number, fond = false): 
   h,
   fond,
 });
+const affiche = (nom: string, alt: string, l = 1500, h = 1138): Vue => ({ src: `/affiches/${nom}.webp`, petite: `/affiches/${nom}-m.webp`, alt, l, h });
+const scene = (slug: string, alt: string): Vue => ({
+  src: AFFICHES[slug].img,
+  petite: AFFICHES[slug].petite,
+  alt,
+  l: AFFICHES[slug].l,
+  h: AFFICHES[slug].h,
+  scene: true,
+});
+const direct = (slug: string, alt: string): Vue => ({ ...produit(`${slug}-chambre`, alt, 1250, 938), direct: true });
 const photo = (modele: "paris" | "bordeaux", n: number, alt: string, couleur: string): Vue => ({
   src: `/photos/fauteuil-releveur-electrique-${modele}-${String(n).padStart(2, "0")}.webp`,
   petite: `/photos/m/fauteuil-releveur-electrique-${modele}-${String(n).padStart(2, "0")}.webp`,
   alt,
   l: 1600,
-  h: 1067,
+  h: modele === "paris" && n === 2 ? 976 : 1067,
   couleur,
 });
 
 // La première vue est celle de la case dans la boutique.
 export const VUES: Record<string, Vue[]> = {
   "matelas-mousse-21-cm": [
-    produit("matelas-mousse-21-cm", "Matelas mousse 21 cm", 1600, 800, true),
-    produit("matelas-mousse-21-cm-chambre", "Matelas mousse 21 cm posé sur un sommier, avec deux oreillers", 1250, 938),
+    scene("matelas-mousse-21-cm", "Matelas mousse 21 cm"),
+    direct("matelas-mousse-21-cm", "Le matelas mousse sur un lit, à la taille choisie"),
     produit("matelas-mousse-21-cm-pres", "Le tissu et la poignée du matelas mousse, de près", 1250, 938),
   ],
   "matelas-latex-mal-de-dos": [
-    produit("matelas-latex-mal-de-dos", "Matelas latex spécial mal de dos", 1600, 800, true),
-    produit("matelas-latex-mal-de-dos-chambre", "Matelas latex posé sur un sommier, avec deux oreillers", 1250, 938),
+    scene("matelas-latex-mal-de-dos", "Matelas latex spécial mal de dos"),
+    direct("matelas-latex-mal-de-dos", "Le matelas latex sur un lit, à la taille choisie"),
     produit("matelas-latex-mal-de-dos-pres", "Le tissu et la poignée du matelas latex, de près", 1250, 938),
   ],
   sommier: [
-    produit("sommier", "Sommier tapissier gris sur pieds en bois", 1200, 1200, true),
-    produit("sommier-chambre", "Le sommier avec un matelas posé dessus", 1250, 938),
+    affiche("sommier", "Le sommier tapissier gris, sur ses pieds en bois"),
+    direct("sommier", "Le sommier avec un matelas, à la taille choisie"),
     produit("sommier-pres", "Le tissu et le pied en bois du sommier, de près", 1250, 938),
+    produit("sommier", "Le sommier seul", 1200, 1200, true),
   ],
   "surmatelas-royal-palace": [
-    produit("surmatelas-royal-palace", "Surmatelas Royal Palace, 7 cm de mémoire de forme", 1200, 1200, true),
-    produit("surmatelas-royal-palace-chambre", "Le surmatelas posé sur un matelas", 1250, 938),
+    affiche("surmatelas", "Le surmatelas Royal Palace posé sur un matelas"),
+    direct("surmatelas-royal-palace", "Le surmatelas sur un lit, à la taille choisie"),
     produit("surmatelas-royal-palace-pres", "Le surmatelas de près, sur le matelas", 1250, 938),
+    produit("surmatelas-royal-palace", "Le surmatelas seul, 7 cm de mémoire de forme", 1200, 1200, true),
     {
       src: "/photos/surmatelas-grand-confort-nantes.webp",
       petite: "/photos/m/surmatelas-grand-confort-nantes.webp",
@@ -58,9 +95,9 @@ export const VUES: Record<string, Vue[]> = {
     },
   ],
   "oreiller-confort": [
-    produit("oreiller-confort", "Oreiller confort 60 × 60", 1200, 1200, true),
+    affiche("oreiller", "Deux oreillers confort sur le lit", 1250, 938),
     produit("oreiller-confort-chambre", "Des oreillers sur un lit fait", 772, 578),
-    produit("oreiller-confort-pres", "Deux oreillers confort sur le lit", 1250, 938),
+    produit("oreiller-confort", "L'oreiller seul, 60 × 60", 1200, 1200, true),
   ],
   "fauteuil-relax-paris": [
     photo("paris", 1, "Fauteuil releveur Paris beige, assise relevée", "Beige"),

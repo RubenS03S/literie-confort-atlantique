@@ -1,31 +1,8 @@
-/* « Le lit complet » (page /composer-mon-lit) : le lit change sous les yeux à chaque choix. Ne sert qu'à cette page. */
+/* « Composez votre lit » (accueil et page /composer-mon-lit) : le lit change sous les yeux à chaque choix. Le lit lui-même est dans lit.css. */
 @font-face {
   font-family: "Numero";
   src: url(/bon/numero.woff2) format("woff2");
   font-display: swap;
-}
-.roule {
-  display: inline-flex;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-.roule > span:not(.visually-hidden, .r-col) {
-  display: inline-flex;
-}
-.r-col {
-  display: inline-block;
-  height: 1.1em;
-  line-height: 1.1;
-  overflow: hidden;
-}
-.r-col > span {
-  display: block;
-  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1);
-}
-.r-col i {
-  display: block;
-  font-style: normal;
-  height: 1.1em;
 }
 .vole {
   position: fixed;
@@ -89,46 +66,6 @@
   transform-origin: calc(var(--px) * 100%) calc(var(--py) * 100%);
   transition: transform 0.5s cubic-bezier(0.5, 0, 0.15, 1);
 }
-.cn-large {
-  position: absolute;
-  left: -76.5%;
-  top: -8.03%;
-  width: 184.62%;
-  height: 113.71%;
-  background: 0 0 / 100% 100% no-repeat;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 7%);
-  mask: linear-gradient(90deg, transparent, #000 7%);
-}
-.cn-plan {
-  position: absolute;
-  inset: 0;
-  isolation: isolate;
-}
-.cq {
-  position: absolute;
-  inset: 0;
-  transform-origin: 0 0;
-  pointer-events: none;
-}
-.cq[data-k="4"],
-.cq[data-k="5"],
-.cq[data-k="6"] {
-  transform-origin: 66% 36%;
-}
-.cq img {
-  position: absolute;
-  max-width: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-@media (min-width: 621px) {
-  .cq[data-k="0"] img {
-    -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent);
-    mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
-  }
-}
 .cn-scene::after {
   content: "";
   position: absolute;
@@ -162,33 +99,6 @@
   transition:
     opacity 0.3s 0.16s,
     transform 0.5s cubic-bezier(0.5, 0, 0.15, 1);
-}
-.cn-rep {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.cn-rep.vu {
-  opacity: 1;
-}
-.cn-rep > span {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  transition:
-    left 0.46s cubic-bezier(0.2, 0.7, 0.2, 1),
-    top 0.46s cubic-bezier(0.2, 0.7, 0.2, 1);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 13px;
-  border-radius: var(--rb);
-  background: #fff;
-  color: var(--nuit-2);
-  font-weight: 800;
-  line-height: 1.1;
-  white-space: nowrap;
 }
 .cn-vues {
   position: absolute;

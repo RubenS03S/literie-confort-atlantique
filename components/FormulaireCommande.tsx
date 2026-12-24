@@ -80,14 +80,14 @@ export default function FormulaireCommande() {
         </select>
       </label>
       <label>
-        Précisions (étage, ascenseur, jours qui vous arrangent…)
+        Précisions (étage, ascenseur, jours où vous êtes chez vous…)
         <textarea name="message" rows={4} />
       </label>
       <button type="submit" className="bouton">
         Envoyer ma commande
       </button>
       <p className="mention">
-        On vous rappelle rapidement pour confirmer votre commande, le paiement et le jour de livraison. Livraison gratuite à 100 km autour de Nantes.
+        On vous rappelle rapidement pour confirmer votre commande, le paiement et la date de livraison. Livraison gratuite à 100 km autour de Nantes.
       </p>
     </form>
   );

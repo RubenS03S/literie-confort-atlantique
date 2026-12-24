@@ -1,9 +1,9 @@
 "use client";
 // La page de la maison (/gestion, jamais dans Google, fermée par un mot de passe) : qui appeler, où livrer, et le bon à imprimer.
-// Pensée pour le téléphone : on appelle, on fixe le jour, le client est prévenu tout seul.
+// Pensée pour le téléphone : on voit qui est disponible le mardi, on appelle, on fixe la date ensemble, le client est prévenu tout seul.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Check, MapTrifold, Phone } from "@phosphor-icons/react/dist/ssr";
-import { dateJour, dateLongue, enCm, ETATS, eur, souhaits, type Commande } from "@/lib/bon";
+import { auPlusTard, dateCourte, dateJour, dateLongue, disponible, enCm, ETATS, eur, prochaines, SEMAINE, souhaits, type Commande } from "@/lib/bon";
 import type { Resume } from "@/lib/commandes";
 import { DEMO, preparerBon } from "@/lib/commander";
 import { requete } from "@/lib/nav";
@@ -48,6 +48,7 @@ export default function Gestion() {
     [err, setErr] = useState(""),
     [att, setAtt] = useState(false),
     [fini, setFini] = useState(false),
+    [tournee, setTournee] = useState(""), // « qui est disponible le mardi ? »
     [dit, setDit] = useState("");
   const charge = useCallback(async () => {
     const r = await api();
@@ -90,10 +91,13 @@ export default function Gestion() {
     return fini
       ? [["", a] as const]
       : [
-          ["À appeler", a.filter((x) => x.etat !== "jour")] as const,
+          [
+            tournee ? `Disponibles le ${tournee}` : "À appeler",
+            a.filter((x) => x.etat !== "jour" && (!tournee || !x.jours?.length || x.jours.includes(tournee))),
+          ] as const,
           ...j.map((d) => [dateJour(d), a.filter((x) => x.etat === "jour" && x.jour === d)] as const),
         ];
-  }, [l, fini]);
+  }, [l, fini, tournee]);
 
   if (!l)
     return (
@@ -139,7 +143,8 @@ export default function Gestion() {
         }}
       />
     );
-  const faire = l.filter((x) => !["livree", "annulee"].includes(x.etat)).length;
+  const faire = l.filter((x) => !["livree", "annulee"].includes(x.etat)).length,
+    aAppeler = l.filter((x) => !["livree", "annulee", "jour"].includes(x.etat)).length;
   return (
     <section className="pl ges">
       <div className="in">
@@ -152,14 +157,26 @@ export default function Gestion() {
             Terminées ({l.length - faire})
           </button>
         </div>
+        {!fini && aAppeler > 1 && (
+          <div className="ges-q">
+            <p id="ges-q">Pour préparer une tournée : qui est disponible le…</p>
+            <div className="jours" role="group" aria-labelledby="ges-q">
+              {SEMAINE.map((j) => (
+                <button key={j} type="button" aria-pressed={tournee === j} onClick={() => setTournee(tournee === j ? "" : j)}>
+                  {j}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         {groupes.map(
-          ([t, a]) =>
-            (a.length > 0 || t === "À appeler") && (
+          ([t, a], i) =>
+            (a.length > 0 || (!fini && !i)) && (
               <div key={t} className="ges-g">
                 {t && <h2>{t}</h2>}
                 {a.length === 0 ? (
                   <p className="ges-v">
-                    <Check size={20} aria-hidden /> Personne à appeler, tout est à jour.
+                    <Check size={20} aria-hidden /> {tournee ? "Personne ce jour-là." : "Personne à appeler, tout est à jour."}
                   </p>
                 ) : (
                   <ul>
@@ -174,6 +191,7 @@ export default function Gestion() {
                                 {x.ville}, {eur(x.total)}
                                 {x.creneau ? `, ${x.creneau}` : ""}
                               </span>
+                              {x.dispo && <span className="ges-dispo">Disponible {x.dispo}</span>}
                               <small>
                                 {x.n}, {recue(x.le)}
                               </small>
@@ -213,7 +231,8 @@ function Fiche({
   retour: () => void;
 }) {
   const [jour, setJour] = useState(c.livraison?.jour || ""),
-    [cr, setCr] = useState(c.livraison?.creneau || CRENEAUX[0]),
+    [cr, setCr] = useState(c.livraison?.creneau || CRENEAUX[c.moments[0] === "soir" ? 3 : c.moments[0] === "après-midi" ? 2 : 0]),
+    dates = prochaines(c),
     [sur, setSur] = useState(false),
     clos = c.etat === "livree" || c.etat === "annulee";
   return (
@@ -281,13 +300,24 @@ function Fiche({
               className="ges-j"
               onSubmit={(e) => {
                 e.preventDefault();
-                if (jour) agir({ action: "jour", jour, creneau: cr }, "Le jour est enregistré.");
+                if (jour) agir({ action: "jour", jour, creneau: cr }, "La date est enregistrée.");
               }}
             >
-              <h2>{c.livraison ? "Changer le jour" : "Fixer le jour"}</h2>
+              <h2>{c.livraison ? "Changer la date" : "Fixer la date"}</h2>
+              <p>
+                Disponible <b>{disponible(c)}</b>. Choisissez la date ensemble au téléphone, puis touchez-la ici.
+                {!c.livraison && <> À livrer au plus tard le {dateLongue(auPlusTard(c))}.</>}
+              </p>
+              <div className="jours dates" role="group" aria-label="Les prochaines dates possibles">
+                {dates.map((d) => (
+                  <button key={d} type="button" aria-pressed={jour === d} aria-label={dateJour(d)} onClick={() => setJour(d)}>
+                    {dateCourte(d)}
+                  </button>
+                ))}
+              </div>
               <div className="cmd-2">
                 <label className="ch" htmlFor="g-j">
-                  Jour
+                  Ou une autre date
                   <input id="g-j" type="date" required value={jour} onChange={(e) => setJour(e.target.value)} />
                 </label>
                 <label className="ch" htmlFor="g-c">

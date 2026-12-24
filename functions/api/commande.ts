@@ -4,7 +4,7 @@
 // Réglages dans Cloudflare (Settings > Variables and secrets, et Bindings) : voir docs/achat.md.
 import "../../lib/serveur";
 import { PRODUITS } from "../../data/catalogue";
-import { numeroNeuf, paris, dateLongue, type Commande, type LigneBon } from "../../lib/bon";
+import { type Commande, dateLongue, type LigneBon, MOMENTS, numeroNeuf, paris, SEMAINE } from "../../lib/bon";
 import { ranger } from "../../lib/commandes";
 import { bouton, cadre, envoyer, esc, ligne, NOM, type Env } from "../../lib/courriel";
 import { aLaMaison, auClient, piece } from "../../lib/courriels-commande";
@@ -130,8 +130,8 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
     ville: v("ville", 80),
     etage: v("etage", 40) || undefined,
     ascenseur: v("ascenseur", 3) || undefined,
-    jours: liste("jours", ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]),
-    moments: liste("moments", ["matin", "après-midi", "soir"]),
+    jours: liste("jours", SEMAINE),
+    moments: liste("moments", MOMENTS),
     reprise: v("reprise") !== "non",
     detail: v("detail", 240) || undefined,
     lignes,

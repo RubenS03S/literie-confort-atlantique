@@ -1,0 +1,92 @@
+/* Le lit en direct (images empilées qui changent de taille en douceur) et les chiffres qui roulent.
+   Sert à la page produit et à « Composez votre lit ». Ne pas renommer ces classes : components/boutique/net/ s'en sert. */
+.roule {
+  display: inline-flex;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.roule > span:not(.visually-hidden, .r-col) {
+  display: inline-flex;
+}
+.r-col {
+  display: inline-block;
+  height: 1.1em;
+  line-height: 1.1;
+  overflow: hidden;
+}
+.r-col > span {
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.r-col i {
+  display: block;
+  font-style: normal;
+  height: 1.1em;
+}
+.cn-large {
+  position: absolute;
+  left: -76.5%;
+  top: -8.03%;
+  width: 184.62%;
+  height: 113.71%;
+  background: 0 0 / 100% 100% no-repeat;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 7%);
+  mask: linear-gradient(90deg, transparent, #000 7%);
+}
+.cn-plan {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+.cq {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.cq[data-k="4"],
+.cq[data-k="5"],
+.cq[data-k="6"] {
+  transform-origin: 66% 36%;
+}
+.cq img {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@media (min-width: 621px) {
+  .cq[data-k="0"] img {
+    -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+.cn-rep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cn-rep.vu {
+  opacity: 1;
+}
+.cn-rep > span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.46s cubic-bezier(0.2, 0.7, 0.2, 1),
+    top 0.46s cubic-bezier(0.2, 0.7, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 13px;
+  border-radius: var(--rb);
+  background: #fff;
+  color: var(--nuit-2);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}

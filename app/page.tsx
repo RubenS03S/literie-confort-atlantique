@@ -1,3 +1,4 @@
+import "./composer.css";
 import { meta } from "@/lib/seo";
 import Accueil from "@/components/Accueil";
 

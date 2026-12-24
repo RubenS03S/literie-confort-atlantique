@@ -65,9 +65,10 @@ export default function Cgv() {
         gratuites.
       </p>
       <p>
-        On vous appelle pour fixer ensemble le jour de passage. Sans autre accord entre nous, on vous livre au plus tard 30 jours après votre commande. Si ce
-        délai n'est pas tenu, vous pouvez nous demander de livrer dans un délai supplémentaire raisonnable, puis annuler la commande si ce n'est toujours pas
-        fait. On vous rembourse alors tout, sous 14 jours.
+        Les jours que vous indiquez à la commande disent quand vous êtes chez vous en général : ce n'est pas encore un rendez-vous. On vous appelle pour fixer
+        la date ensemble. Sans autre accord entre nous, on vous livre au plus tard 30 jours après votre commande. Si ce délai n'est pas tenu, vous pouvez nous
+        demander de livrer dans un délai supplémentaire raisonnable, puis annuler la commande si ce n'est toujours pas fait. On vous rembourse alors tout, sous
+        14 jours.
       </p>
       <p>
         Le jour de la livraison, regardez vos produits avec nous et dites-nous tout de suite ce qui ne va pas. Même si vous ne remarquez rien ce jour-là, vous

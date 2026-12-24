@@ -1,18 +1,21 @@
-// La page d'une catégorie : les cases tout de suite, les explications en dessous.
+// La page d'une catégorie : les produits tout de suite, les explications en dessous.
+// Les matelas ont leurs deux affiches et les tailles de lit ; les fauteuils, leur télécommande.
 import Link from "next/link";
 import { PRODUITS, RAYONS } from "@/data/catalogue";
 import { GUIDES } from "@/data/guides";
 import { AVEC } from "@/data/images";
 import { fr } from "@/lib/typo";
+import LesMatelas from "./Affiche";
 import Avantages from "./Avantages";
+import FauteuilPositions from "./FauteuilPositions";
 import Grille from "./Grille";
 import Questions from "./Questions";
 import Rappel from "./Rappel";
 import Rayons from "./Rayons";
+import TaillesDeLit from "./TaillesDeLit";
 import { FilAriane } from "./ui";
 
 const TITRES: Record<string, string> = {
-  matelas: "Nos matelas",
   sommiers: "Notre sommier",
   "oreillers-couettes": "Notre oreiller",
   "accessoires-literie": "Notre surmatelas",
@@ -30,7 +33,18 @@ export default function PageRayon({ slug }: { slug: string }) {
         <FilAriane items={[{ nom: r.nom, url: `/${r.slug}` }]} />
         <h1>{fr(r.h1)}</h1>
       </div>
-      <Grille titre={TITRES[slug] || r.nom} produits={produits} sansTailles={produits.length === 1} titreDiscret vite />
+      {slug === "matelas" ? (
+        <section aria-labelledby="nos-matelas">
+          <h2 id="nos-matelas" className="visually-hidden">
+            Nos matelas
+          </h2>
+          <LesMatelas vite />
+        </section>
+      ) : (
+        <Grille titre={TITRES[slug] || r.nom} produits={produits} sansTailles={produits.length === 1} titreDiscret vite />
+      )}
+      {slug === "matelas" && <TaillesDeLit />}
+      {slug === "fauteuils-releveurs" && <FauteuilPositions />}
       {produits.length === 1 && <Grille titre="Pour aller avec" produits={AVEC[produits[0]]} litComplet sansTailles />}
       <Avantages />
       {guides.length > 0 && (

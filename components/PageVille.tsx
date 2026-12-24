@@ -41,7 +41,7 @@ export default function PageVille({ slug }: { slug: string }) {
           <div>
             <h2>Le jour de la livraison {ou}</h2>
             <ol>
-              <li>On vous appelle avant, pour fixer le jour qui vous arrange.</li>
+              <li>On vous appelle avant, pour fixer la date ensemble.</li>
               <li>On monte tout dans la chambre : sommier, pieds, matelas.</li>
               <li>On repart avec l'ancien lit et tous les cartons.</li>
             </ol>

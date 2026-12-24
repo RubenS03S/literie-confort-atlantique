@@ -1,8 +1,9 @@
 import Link from "next/link";
-import CodePostal from "@/components/CodePostal";
 import Rappel from "@/components/Rappel";
+import Zone from "@/components/Zone";
 import { FilAriane } from "@/components/ui";
 import { VILLES, ZONES } from "@/data/villes";
+import { CARTE_VILLES } from "@/lib/carte";
 import { meta } from "@/lib/seo";
 
 export const metadata = meta({
@@ -16,12 +17,7 @@ export default function PageZone() {
   const zones = Object.keys(ZONES) as (keyof typeof ZONES)[];
   return (
     <>
-      <div className="in page-tete">
-        <FilAriane items={[{ nom: "Zone de livraison", url: "/zone-de-livraison" }]} />
-        <h1>On livre à 100 km autour de Nantes</h1>
-        <p>Livraison, installation et reprise de l'ancienne literie gratuites dans toutes ces communes, et dans toutes celles qui sont dans le rayon.</p>
-        <CodePostal grand />
-      </div>
+      <Zone villes={CARTE_VILLES} titre="h1" fil={<FilAriane items={[{ nom: "Zone de livraison", url: "/zone-de-livraison" }]} />} />
       <section className="bloc zones">
         <div className="in">
           {zones.map((z) => {

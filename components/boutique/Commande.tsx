@@ -3,9 +3,9 @@
 // Ce que le client écrit est gardé dans l'onglet : un retour en arrière ou un paiement annulé ne lui fait rien retaper.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { CaretDown, Check, CheckCircle, CreditCard, Lock, MapPin, WarningCircle } from "@phosphor-icons/react/dist/ssr";
+import { CaretDown, Check, CheckCircle, CreditCard, Lock, MapPin, Phone, WarningCircle } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
-import { liste } from "@/lib/bon";
+import { disponible, MOMENTS, SEMAINE } from "@/lib/bon";
 import { oreillersSeuls, payer } from "@/lib/boutique";
 import { chercherAdresse, commander, coordGardees, garder, garderCoord, VIDE, type Adresse, type Coord } from "@/lib/commander";
 import { aller, requete } from "@/lib/nav";
@@ -15,9 +15,7 @@ import FormulaireCommande from "@/components/FormulaireCommande";
 import { LignesPanier, OreillersSeuls, Recap, usePanier } from "./Panier";
 
 const ETAPES = ["Votre adresse", "La livraison", "Le paiement"];
-const JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
-  MOMENTS = ["matin", "après-midi", "soir"],
-  ETAGES = ["Rez-de-chaussée", "1er étage", "2e étage", "3e étage", "4e étage", "5e étage ou plus"];
+const ETAGES = ["Rez-de-chaussée", "1er étage", "2e étage", "3e étage", "4e étage", "5e étage ou plus"];
 const TEXTE = {
   nom: "Écrivez votre prénom et votre nom.",
   telephone: "Il manque des chiffres dans le numéro.",
@@ -81,8 +79,12 @@ export default function Commande() {
     });
     setErr((e) => Object.fromEntries(Object.entries(e).filter(([k]) => !(k in x) || !bon(k as K, String(x[k as K])))));
   };
-  const bascule = (k: "jours" | "moments", v: string) =>
-    met({ [k]: c[k].includes(v) ? c[k].filter((y) => y !== v) : (k === "jours" ? JOURS : MOMENTS).filter((y) => y === v || c[k].includes(y)) });
+  // des jours de la semaine, jamais une date ; tout coché revient à « tous les jours »
+  const bascule = (k: "jours" | "moments", v: string) => {
+    const tout = k === "jours" ? SEMAINE : MOMENTS,
+      l = tout.filter((y) => (y === v) !== c[k].includes(y));
+    met({ [k]: l.length === tout.length ? [] : l });
+  };
 
   function manque() {
     const e: Record<string, string> = {};
@@ -192,10 +194,6 @@ export default function Commande() {
       </span>
     </label>
   );
-  const quand =
-    [c.jours.length ? liste(c.jours) : "", c.moments.length ? liste(c.moments.map((m) => (m === "après-midi" ? "l'après-midi" : `le ${m}`))) : ""]
-      .filter(Boolean)
-      .join(", ") || "Le jour qui vous arrange";
   return (
     <section className="pl cmd" id="commande">
       <div className="in" ref={haut}>
@@ -254,8 +252,6 @@ export default function Commande() {
                   {champ("adresse", "Adresse", {
                     autoComplete: "street-address",
                     onChange: ecrit,
-                    "aria-expanded": sugg.length > 0,
-                    "aria-controls": "c-sugg",
                     onKeyDown: (e) => {
                       if (e.key === "Escape") setSugg([]);
                     },
@@ -315,47 +311,34 @@ export default function Commande() {
               )}
             </div>
             <div className={"cmd-b" + (et === 1 ? " la" : "")}>
-              <h2>Quand est-ce qu'on passe ?</h2>
-              <p className="cmd-a">Choisissez ce qui vous arrange, on vous appelle pour fixer le jour.</p>
-              <div className="jours" role="group" aria-label="Les jours qui vous arrangent">
-                {JOURS.map((j) => (
-                  <button key={j} type="button" aria-pressed={c.jours.includes(j)} aria-label={j} onClick={() => bascule("jours", j)}>
-                    {j.slice(0, 3)}
+              <h2>{"Quels jours êtes-vous chez vous\u00a0?"}</h2>
+              <p className="cmd-a">Dites-nous vos jours en général, pas une date.</p>
+              <div className="jours" role="group" aria-label="Les jours où vous êtes chez vous, en général">
+                <button type="button" className="tous" aria-pressed={!c.jours.length} onClick={() => met({ jours: [] })}>
+                  Tous les jours
+                </button>
+                {SEMAINE.map((j) => (
+                  <button key={j} type="button" aria-pressed={c.jours.includes(j)} onClick={() => bascule("jours", j)}>
+                    {j}
                   </button>
                 ))}
               </div>
-              <div className="jours" role="group" aria-label="Le moment qui vous arrange">
+              <div className="jours moments" role="group" aria-label="Le moment de la journée">
+                <button type="button" aria-pressed={!c.moments.length} onClick={() => met({ moments: [] })}>
+                  Peu importe
+                </button>
                 {MOMENTS.map((j) => (
                   <button key={j} type="button" aria-pressed={c.moments.includes(j)} onClick={() => bascule("moments", j)}>
                     {j}
                   </button>
                 ))}
               </div>
-              <div className="cmd-2">
-                <label className="ch" htmlFor="c-etage">
-                  Étage
-                  <select id="c-etage" name="etage" value={c.etage} onChange={(e) => met({ etage: e.target.value })}>
-                    <option value="">À préciser</option>
-                    {ETAGES.map((x) => (
-                      <option key={x}>{x}</option>
-                    ))}
-                  </select>
-                </label>
-                <fieldset className="choix-taille" disabled={c.etage === ETAGES[0]}>
-                  <legend>Ascenseur</legend>
-                  {[
-                    ["oui", "Oui"],
-                    ["non", "Non"],
-                  ].map(([v, t]) => (
-                    <label key={v}>
-                      <input type="radio" name="ascenseur" value={v} checked={c.ascenseur === v} onChange={() => met({ ascenseur: v })} />
-                      <span>
-                        <strong>{t}</strong>
-                      </span>
-                    </label>
-                  ))}
-                </fieldset>
-              </div>
+              <p className="cmd-tel">
+                <Phone size={20} aria-hidden />
+                <span>
+                  On vous appelle pour <strong>fixer la date ensemble</strong>, au plus tard 30 jours après la commande.
+                </span>
+              </p>
               <fieldset className="choix-taille">
                 <legend>Votre ancienne literie</legend>
                 {[
@@ -370,17 +353,48 @@ export default function Commande() {
                   </label>
                 ))}
               </fieldset>
-              <label className="ch" htmlFor="c-detail">
-                Quelque chose à savoir ? (facultatif)
-                <input
-                  id="c-detail"
-                  name="detail"
-                  value={c.detail}
-                  maxLength={240}
-                  placeholder="Code du portail, escalier étroit…"
-                  onChange={(e) => met({ detail: e.target.value })}
-                />
-              </label>
+              {/* rien d'obligatoire ici : on vous appelle de toute façon */}
+              <details className="cmd-plus" open={!!(c.etage || c.detail) || undefined}>
+                <summary>
+                  Étage, ascenseur, portail… <span>facultatif</span>
+                </summary>
+                <div className="cmd-2">
+                  <label className="ch" htmlFor="c-etage">
+                    Étage
+                    <select id="c-etage" name="etage" value={c.etage} onChange={(e) => met({ etage: e.target.value })}>
+                      <option value="">À préciser</option>
+                      {ETAGES.map((x) => (
+                        <option key={x}>{x}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <fieldset className="choix-taille" disabled={c.etage === ETAGES[0]}>
+                    <legend>Ascenseur</legend>
+                    {[
+                      ["oui", "Oui"],
+                      ["non", "Non"],
+                    ].map(([v, t]) => (
+                      <label key={v}>
+                        <input type="radio" name="ascenseur" value={v} checked={c.ascenseur === v} onChange={() => met({ ascenseur: v })} />
+                        <span>
+                          <strong>{t}</strong>
+                        </span>
+                      </label>
+                    ))}
+                  </fieldset>
+                </div>
+                <label className="ch" htmlFor="c-detail">
+                  Quelque chose à savoir ? (facultatif)
+                  <input
+                    id="c-detail"
+                    name="detail"
+                    value={c.detail}
+                    maxLength={240}
+                    placeholder="Code du portail, escalier étroit…"
+                    onChange={(e) => met({ detail: e.target.value })}
+                  />
+                </label>
+              </details>
               <button type="button" className="bouton large cmd-s" onClick={() => va(2)}>
                 Continuer
               </button>
@@ -393,26 +407,26 @@ export default function Commande() {
                   <dd>
                     {c.nom || "…"}
                     <span>{[c.adresse, `${c.cp} ${c.ville}`].filter((x) => x.trim()).join(", ")}</span>
+                    <button type="button" className="lien-bouton" onClick={() => va(0)} aria-label="Modifier l'adresse">
+                      Modifier
+                    </button>
                   </dd>
-                  <button type="button" className="lien-bouton" onClick={() => va(0)} aria-label="Modifier l'adresse">
-                    Modifier
-                  </button>
                 </div>
                 <div>
-                  <dt>Quand</dt>
+                  <dt>Vos jours</dt>
                   <dd>
-                    {quand}
-                    <span>{c.reprise === "non" ? "Vous gardez l'ancienne literie" : "On reprend l'ancienne literie"}</span>
+                    {disponible(c).replace(/^./, (x) => x.toUpperCase())}
+                    <span>Date fixée ensemble au téléphone, sous 30 jours au plus.</span>
+                    <button type="button" className="lien-bouton" onClick={() => va(1)} aria-label="Modifier la livraison">
+                      Modifier
+                    </button>
                   </dd>
-                  <button type="button" className="lien-bouton" onClick={() => va(1)} aria-label="Modifier la livraison">
-                    Modifier
-                  </button>
                 </div>
                 <div className="cmd-tt">
                   <dt>À payer</dt>
                   <dd>
                     <strong>{euros(total)}</strong>
-                    <span>TTC, livré et installé, sans supplément</span>
+                    <span>{c.reprise === "non" ? "TTC, livraison comprise" : "TTC, livraison et reprise comprises"}</span>
                   </dd>
                 </div>
               </dl>

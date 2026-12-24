@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CheckCircle, Phone } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
 import { fr } from "@/lib/typo";
-import { dateJour, dateLongue, type Commande } from "@/lib/bon";
+import { dateJour, dateLongue, disponible, type Commande } from "@/lib/bon";
 import { derniere, garder, garderCoord, preparerBon } from "@/lib/commander";
 import { requete } from "@/lib/nav";
 import BonDeCommande, { BoutonBon } from "./BonDeCommande";
@@ -23,8 +23,8 @@ export function etapesDe(c: Commande): [string, string, "ok" | "la" | ""][] {
       ? ["Paiement reçu", `Par carte bancaire, le ${dateLongue(c.paye!)}`, "ok"]
       : ["On confirme ensemble", "On vous appelle pour confirmer la commande et le paiement", jour || fini ? "ok" : "la"],
     jour
-      ? ["Le jour est fixé", `${dateJour(c.livraison!.jour)}, ${c.livraison!.creneau}`, "ok"]
-      : ["On fixe le jour", "On vous appelle pour choisir le jour qui vous arrange", fini ? "ok" : paye ? "la" : ""],
+      ? ["La date est fixée", `${dateJour(c.livraison!.jour)}, ${c.livraison!.creneau}`, "ok"]
+      : ["On fixe la date ensemble", `On vous appelle. Vous êtes disponible ${disponible(c)}`, fini ? "ok" : paye ? "la" : ""],
     [
       "On livre et on installe",
       c.reprise ? "Dans la chambre, et on repart avec l'ancienne literie" : "Dans la chambre, et on repart avec les emballages",

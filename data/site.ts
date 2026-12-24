@@ -49,7 +49,7 @@ export const SITE = {
 export const ENGAGEMENTS = [
   {
     titre: "Livraison gratuite",
-    texte: "Votre literie arrive chez vous sans frais, dans un rayon de 100 km autour de Nantes. On fixe ensemble le jour qui vous arrange.",
+    texte: "Votre literie arrive chez vous sans frais, dans un rayon de 100 km autour de Nantes. On vous appelle pour fixer la date ensemble.",
     lien: "/livraison-installation-gratuite",
   },
   {

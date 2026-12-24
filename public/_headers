@@ -10,6 +10,8 @@ https://:version.:project.pages.dev/*
   Cache-Control: public, max-age=604800
 /produits/*
   Cache-Control: public, max-age=604800
+/affiches/*
+  Cache-Control: public, max-age=604800
 /rayons/*
   Cache-Control: public, max-age=604800
 /accueil/*

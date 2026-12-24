@@ -1,5 +1,5 @@
 // Maquette seulement : des commandes inventées pour montrer la page de la maison, plus celle que le visiteur vient de passer.
-import type { Commande } from "../lib/bon";
+import { prochaines, type Commande } from "../lib/bon";
 import { resume } from "../lib/commandes";
 import { derniere } from "../lib/commander";
 const il = (h: number) => new Date(Date.now() - h * 36e5).toISOString(),
@@ -64,7 +64,7 @@ const L: Commande[] = [
     etage: "3e étage",
     ascenseur: "oui",
     lignes: [P.mou],
-    livraison: { jour: dans(3), creneau: H },
+    livraison: { jour: prochaines({ jours: ["mardi"] }, 1)[0], creneau: H },
   }),
   f({
     n: num(70, 1437),
@@ -75,7 +75,7 @@ const L: Commande[] = [
     cp: "85600",
     ville: "Montaigu-Vendée",
     lignes: [P.lat, P.ore],
-    livraison: { jour: dans(3), creneau: S },
+    livraison: { jour: prochaines({ jours: ["mardi"] }, 1)[0], creneau: S },
   }),
   f({
     n: num(190, 8802),

@@ -26,21 +26,21 @@ export type Commande = {
   ville: string;
   etage?: string;
   ascenseur?: string;
-  jours: string[];
+  /** les jours de la semaine où le client est chez lui, en général (vide : tous). Ce n'est pas une date. */ jours: string[];
   moments: string[];
   reprise: boolean;
   detail?: string;
   lignes: LigneBon[];
   total: number;
   /** date du paiement par carte */ paye?: string;
-  livraison?: { jour: string; creneau: string };
+  /** la vraie date, fixée au téléphone par la maison */ livraison?: { jour: string; creneau: string };
   livree?: string;
 };
 export const ETATS: Record<Etat, string> = {
   attente: "Paiement en cours",
   recue: "Commande reçue",
   payee: "Commande payée",
-  jour: "Jour fixé",
+  jour: "Date fixée",
   livree: "Livrée",
   annulee: "Annulée",
 };
@@ -80,13 +80,42 @@ export const dateTampon = (iso: string) => {
   const d = paris(iso);
   return `${d.getUTCDate()} ${COURT[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 };
+/** mar. 12 janv. : pour les boutons */
+export const dateCourte = (iso: string) => {
+  const d = paris(iso);
+  return `${JOURS[d.getUTCDay()].slice(0, 3)}. ${premier(d)} ${COURT[d.getUTCMonth()].toLowerCase()}`;
+};
 export const liste = (l: string[]) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} ou ${l[l.length - 1]}`);
 export const enCm = (d: string) => (/^\d/.test(d) ? `${d.replace(/ × /, `${NB}×${NB}`)}${NB}cm` : d);
+/** Les jours où l'on livre. */
+export const SEMAINE = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+export const MOMENTS = ["matin", "après-midi", "soir"];
+/** Quand le client est chez lui, en général : « le mardi ou le jeudi, le matin ». */
+export function disponible(c: { jours: string[]; moments: string[] }) {
+  const n = c.jours.length,
+    le = (l: string[]) => l.map((x) => `le ${x}`),
+    autres = SEMAINE.filter((x) => !c.jours.includes(x)),
+    j = !n || n === 6 ? "tous les jours" : n > 3 ? `tous les jours sauf ${le(autres).join(" et ")}` : n === 3 ? liste(c.jours) : le(c.jours).join(" ou "),
+    m = c.moments.length && c.moments.length < 3 ? liste(c.moments.map((x) => (x === "après-midi" ? "l'après-midi" : `le ${x}`))) : "";
+  return m ? `${j}, ${m}` : j;
+}
+/** Les prochaines dates qui tombent un jour où le client est chez lui : la maison en choisit une avec lui, au téléphone. */
+export function prochaines(c: { jours: string[] }, nb = 6) {
+  const r: string[] = [];
+  for (let i = 1; r.length < nb && i < 60; i++) {
+    const x = new Date(Date.now() + i * 864e5).toISOString().slice(0, 10),
+      j = JOURS[paris(x).getUTCDay()];
+    if (SEMAINE.includes(j) && (!c.jours.length || c.jours.includes(j))) r.push(x);
+  }
+  return r;
+}
+/** Au plus tard 30 jours après la commande (conditions de vente). */
+export const auPlusTard = (c: { le: string }) => new Date(Date.parse(c.le) + 30 * 864e5).toISOString().slice(0, 10);
 /** Ce que le client a dit pour la livraison, en phrases courtes. */
 export function souhaits(c: Commande): [string, string][] {
   const r: [string, string][] = [];
-  if (c.livraison) r.push(["Jour fixé", `${dateJour(c.livraison.jour)}, ${c.livraison.creneau}`]);
-  else r.push(["Jours possibles", c.jours.length ? liste(c.jours) : "tous les jours"], ["Moment", c.moments.length ? liste(c.moments) : "au choix"]);
+  if (c.livraison) r.push(["Date fixée", `${dateJour(c.livraison.jour)}, ${c.livraison.creneau}`]);
+  else r.push(["Disponible", disponible(c)], ["Date", "à fixer ensemble"]);
   if (c.etage)
     r.push(["Étage", c.etage + (c.etage !== "Rez-de-chaussée" && c.ascenseur ? (c.ascenseur === "oui" ? ", avec ascenseur" : ", sans ascenseur") : "")]);
   r.push(["Ancienne literie", c.reprise ? "on la reprend" : "vous la gardez"]);
@@ -224,10 +253,10 @@ export function bonPdf(c: Commande): Uint8Array {
   if (!long) {
     bl(
       G,
-      "Le jour de la livraison",
+      c.livraison ? "Le jour de la livraison" : "La date de livraison",
       c.livraison
         ? `Rendez-vous le ${dateJour(c.livraison.jour)}, ${c.livraison.creneau}. On vous appelle avant de partir.`
-        : "On vous appelle pour le fixer avec vous, au plus tard 30 jours après la commande.",
+        : "On vous appelle pour fixer la date avec vous. C'est au plus tard 30 jours après la commande.",
     );
     bl(
       219,

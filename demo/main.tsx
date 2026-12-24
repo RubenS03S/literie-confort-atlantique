@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import "@fontsource-variable/red-hat-display";
 import "@fontsource-variable/red-hat-text";
 import "../app/globals.css";
+import "../app/lit.css";
 import "../app/achat.css";
 import "../app/composer.css";
 import "./demo.css";

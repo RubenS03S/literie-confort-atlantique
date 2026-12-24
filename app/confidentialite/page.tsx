@@ -12,7 +12,7 @@ export const metadata = meta({
 const USAGES = [
   {
     quoi: "Votre commande et sa livraison",
-    donnees: "Nom, téléphone, e-mail, adresse, étage, jours qui vous arrangent, produits commandés.",
+    donnees: "Nom, téléphone, e-mail, adresse, étage, jours où vous êtes disponible, produits commandés.",
     pourquoi: "C'est nécessaire pour vous vendre et vous livrer (le contrat).",
     duree: "2 ans sur la page de suivi. Le bon de commande et la facture : 10 ans, la loi l'impose.",
   },
