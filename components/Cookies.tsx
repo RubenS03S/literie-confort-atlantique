@@ -3,8 +3,10 @@
 // - rien de Google ne se charge avant un « oui » ; refuser est aussi simple qu'accepter ;
 // - le choix est gardé 6 mois, puis redemandé ; « Gérer les cookies » (pied de page, page Cookies) rouvre le choix à tout moment ;
 // - sans numéro Google Analytics ni Google Ads (data/site.ts), la carte ne s'affiche pas : il n'y a rien à demander.
-// Une petite carte, en bas : rien à l'arrivée, elle monte quand on commence à descendre la page. Styles : app/pied.css.
+// Une petite carte, en bas. Elle ne vient jamais sur le premier écran, ni quand une partie qui s'anime, qui sert à acheter ou à nous joindre est à l'écran
+// (SCENES, plus bas) : sur l'accueil, elle attend donc que « Tout est compris » soit passé. Styles : app/pied.css.
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { X } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
@@ -14,6 +16,10 @@ import { TITRE } from "@/lib/vague";
 const CLE = "consentement-cookies";
 const DUREE = 1000 * 60 * 60 * 24 * 182; // 6 mois
 const MAQUETTE = process.env.NEXT_PUBLIC_DEMO === "1";
+/** tant que l'une d'elles est à l'écran, la carte reste cachée. La première est posée ici : c'est le premier écran de la page. */
+const SCENES = ".cookies-haut, .prom, .rappel, #lit-complet, .fauteuils, .jour, .affiche, .fi";
+/** pendant la commande, on ne dérange pas */
+const SANS = /^\/(commander|paiement-exemple)\b/;
 /** la maquette et l'adresse de test (….pages.dev) montrent la carte, pour la juger, mais ne chargent rien */
 const essai = () => MAQUETTE || location.hostname.endsWith(".pages.dev");
 
@@ -62,37 +68,46 @@ function effacer() {
 }
 
 export default function Cookies() {
-  /** la carte : pas là, là, ou en train de repartir */
-  const [carte, setCarte] = useState<"" | "la" | "part">("");
+  const ici = usePathname();
+  /** rien à demander, une réponse à attendre, ou c'est répondu */
+  const [etat, setEtat] = useState<"" | "attend" | "fait">("");
+  /** rien ne s'anime à l'écran : la carte peut venir */
+  const [calme, setCalme] = useState(false);
   const [c, setC] = useState<Choix>({ mesure: false, pub: false });
   /** ce qu'il y a à demander */
   const [demande, setDemande] = useState<Choix>({ mesure: !!SITE.gaId, pub: !!SITE.ads.id });
   const choix = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    let fin = () => {};
     const deja = lire();
     if (essai()) setDemande({ mesure: true, pub: true });
     if (deja) {
       setC(deja);
       charger(deja);
-    } else if (SITE.gaId || SITE.ads.id || essai()) {
-      // rien à l'arrivée : on laisse voir la page. Elle monte une fois qu'on a descendu un demi-écran.
-      const descend = () => {
-        if (scrollY < innerHeight * 0.5) return;
-        removeEventListener("scroll", descend);
-        if (!lire()) setCarte("la");
-      };
-      addEventListener("scroll", descend, { passive: true });
-      fin = () => removeEventListener("scroll", descend);
-    }
+    } else if (SITE.gaId || SITE.ads.id || essai()) setEtat("attend");
     const ouvrir = () => ouvrirFenetre(choix.current);
     window.addEventListener("ouvrir-cookies", ouvrir);
-    return () => {
-      fin();
-      window.removeEventListener("ouvrir-cookies", ouvrir);
-    };
+    return () => window.removeEventListener("ouvrir-cookies", ouvrir);
   }, []);
+
+  useEffect(() => {
+    setCalme(false);
+    if (etat !== "attend" || SANS.test(ici)) return;
+    const vus = new Set<Element>();
+    const o = new IntersectionObserver(
+      (l) => {
+        l.forEach((e) => (e.isIntersecting ? vus.add(e.target) : vus.delete(e.target)));
+        setCalme(!vus.size);
+      },
+      { root: document, rootMargin: "-64px 0px 0px 0px" }, // 64 : l'en-tête
+    );
+    // le temps que la nouvelle page soit dessinée
+    const t = setTimeout(() => document.querySelectorAll(SCENES).forEach((x) => o.observe(x)), 250);
+    return () => {
+      clearTimeout(t);
+      o.disconnect();
+    };
+  }, [ici, etat]);
 
   const repondre = (n: Choix) => {
     const avant = lire();
@@ -102,19 +117,21 @@ export default function Cookies() {
       /* navigation privée : on redemandera */
     }
     setC(n);
-    setCarte((x) => (x ? "part" : ""));
+    setEtat((x) => (x ? "fait" : ""));
     choix.current?.close();
     if (avant && ((avant.mesure && !n.mesure) || (avant.pub && !n.pub))) {
       effacer();
       if (!MAQUETTE) location.reload(); // la seule façon sûre d'arrêter Google tout de suite
     } else charger(n);
   };
-  const rien = { mesure: false, pub: false };
+  const rien = { mesure: false, pub: false },
+    la = etat === "attend" && calme;
 
   return (
     <>
-      {carte && (
-        <section className={"cookies" + (carte === "part" ? " part" : "")} aria-label="Cookies" onAnimationEnd={() => carte === "part" && setCarte("")}>
+      <i className="cookies-haut" aria-hidden="true" />
+      {etat && (
+        <section className={"cookies" + (la ? " la" : "")} inert={!la} aria-label="Cookies">
           <svg viewBox="0 0 390 50" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path className="v-or" d={TITRE.or} />
             <path className="v-bleu" d={TITRE.bleu} />

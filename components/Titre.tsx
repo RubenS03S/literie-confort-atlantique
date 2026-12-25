@@ -29,7 +29,7 @@ function useDeroule(quoi: RefObject<Element | null>) {
 }
 
 /** le trait sous les mots, déjà déroulé */
-export const Trait = () => (
+const Trait = () => (
   <svg className="titre-ruban" viewBox="0 0 390 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path className="v-or" d={TITRE.or} />
     <path className="v-bleu" d={TITRE.bleu} />

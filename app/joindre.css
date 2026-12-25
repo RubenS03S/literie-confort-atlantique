@@ -184,14 +184,8 @@
 .pastille:active {
   background: var(--drap);
 }
-/* la carte des cookies est en bas de l'écran : elle se pose juste au-dessus, et redescend quand la carte s'en va */
-@media (max-width: 639px) {
-  body:has(.cookies) .pastille.la {
-    transform: translateY(-122px);
-  }
-}
-/* la barre d'achat ou le clavier sont là : elle attend */
-body:has(.barre-achat.vue, :is(input, textarea, select):focus) .pastille.pastille {
+/* la carte des cookies, la barre d'achat ou le clavier sont là : elle attend. Une seule chose à la fois en bas de l'écran. */
+body:has(.cookies.la, .barre-achat.vue, :is(input, textarea, select):focus) .pastille.pastille {
   visibility: hidden;
   opacity: 0;
   transform: translateY(24px);

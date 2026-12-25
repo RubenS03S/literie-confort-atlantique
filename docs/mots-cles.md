@@ -50,7 +50,7 @@ Volumes « literie <ville> » + « magasin literie <ville> » + « matelas <vill
 | Vertou, Guérande, Pornichet, Orvault… | 0 à 10 | | | trop petit pour Google, page quand même (longue traîne + pub) |
 
 Hors zone mais forte demande : Vannes (literie 400, magasin 210) ~110 km, La Rochelle (170) ~140 km.
-→ Vannes seulement si William accepte d'aller jusqu'à 110 km.
+→ Vannes seulement si la maison accepte d'aller jusqu'à 110 km.
 
 ## 3. Produits (France entière, pour les pages types)
 
@@ -88,5 +88,5 @@ et servent de pages d'arrivée pour Google Ads.
 | fauteuil releveur | 2 200 | `/fauteuils-releveurs` |
 | fauteuil releveur électrique (2 orthographes) | 1 100 + 1 000 | `/fauteuils-releveurs` |
 | fauteuil releveur électrique 2 moteurs | 800 + 769 | produit Bordeaux |
-| fauteuil releveur électrique remboursé sécurité sociale | 1 455 + 800 | ⚠️ ne pas promettre de remboursement sans info de William |
+| fauteuil releveur électrique remboursé sécurité sociale | 1 455 + 800 | ⚠️ ne pas promettre de remboursement sans info de la maison |
 | fauteuil releveur nantes / fauteuil relax nantes | 10 + 10 | `/fauteuils-releveurs` |

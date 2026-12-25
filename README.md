@@ -49,13 +49,13 @@ npm run controle   # vérifier les liens, les images, les titres, et la liste de
 - Une case de la boutique (la photo dans une chambre, le nom, ce que c'est, les tailles, le prix, le bouton) : `components/Carte.tsx`, rangée par `components/Grille.tsx`. Toute la case mène à la page de l'article. Tailles, prix et bouton d'achat : `components/Achat.tsx`. La ligne sous le nom : `quoi`, dans `data/vitrine.ts`
 - De quoi joindre la boutique, juste sous les articles sur toutes les pages : `components/Rappel.tsx` (le numéro, et le formulaire « On vous rappelle »). Partout ailleurs, `components/Joindre.tsx` : le téléphone de l'en-tête, la pastille avec le numéro en bas de l'écran du téléphone, et la feuille « Une question ? »
 - Le lit en direct de la page d'un article : `components/LitEnDirect.tsx`
-- La carte de livraison : `components/Zone.tsx`. « Comment ça se passe », la même chambre en quatre étapes : `components/CommentCaSePasse.tsx`
+- La carte de livraison : `components/Zone.tsx`. « Comment ça se passe », la même chambre le matin et le soir, séparés par la vague qu'on glisse, et trois étapes à lire : `components/CommentCaSePasse.tsx`
 - Le fauteuil et sa télécommande : `components/FauteuilPositions.tsx`
 - La vague qui passe d'une page à l'autre : `components/Passage.tsx`, `components/Maree.tsx` et `lib/passage.ts`. Les photos chargées un peu d'avance : `components/Avance.tsx`
 - L'en-tête : `components/Entete.tsx`. Le menu, trois vagues qui arrivent de la gauche : `components/Menu.tsx`. La ligne des catégories : `components/Rayons.tsx`
 - Le pied de page : `components/Pied.tsx`
 - La feuille qui monte du bas, pour la taille puis « C'est dans votre panier » : `components/FeuilleTaille.tsx`
-- La carte des cookies : `components/Cookies.tsx`
+- La carte des cookies : `components/Cookies.tsx`. Elle attend que rien ne s'anime à l'écran (liste `SCENES`) : sur l'accueil, elle ne vient qu'après « Tout est compris »
 - Une ville, un guide, une page de service, une page légale : `PageVille.tsx`, `PageGuide.tsx`, `PageService.tsx`, `Legal.tsx`
 - Le panier, la commande, le suivi, la page du patron : `components/boutique/`
 

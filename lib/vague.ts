@@ -154,24 +154,33 @@ const debout = (recul: number, phase: number, ampleur: number) =>
   courbe(suite(22).map((t): Point => [382 - recul + ampleur * Math.sin(t * Math.PI * 4.4 + phase), t * 1200])) + "L-20 1200L-20 0Z";
 export const DEBOUT = { or: debout(4, 0, 9), filet: debout(11, 0.5, 8), bleu: debout(13.5, 0.55, 8), blanc: debout(18, 0.95, 7) };
 
-/* ---------- la vague qui traverse la chambre dans « Comment ça se passe » : debout, l'or devant, le bleu derrière. Dessin de 200 × 1200, son milieu cache la coupure ---------- */
-const milieu = (t: number) => 100 + 15 * Math.sin(t * Math.PI * 3.6 + 0.7) + 4 * Math.sin(t * Math.PI * 7.4);
+/* ---------- « Comment ça se passe » : la vague debout qui sépare le matin du soir. Dessin de 64 × 400, sa ligne est vers le milieu ---------- */
+const flot = (t: number) => 32 + 8.5 * Math.sin(t * Math.PI * 2.5 + 0.7) + 2.2 * Math.sin(t * Math.PI * 5.6 + 0.4);
 const bande = (g: (t: number) => number, d: (t: number) => number) =>
   entre(
-    suite(28).map((t): Point => [milieu(t) + g(t), t * 1240 - 20]),
-    suite(28).map((t): Point => [milieu(t) + d(t), t * 1240 - 20]),
+    suite(20).map((t): Point => [flot(t) + g(t), t * 400]),
+    suite(20).map((t): Point => [flot(t) + d(t), t * 400]),
   );
-export const TRAVERSE = {
+export const SEPARE = {
   bleu: bande(
-    (t) => -58 - 13 * Math.sin(t * Math.PI * 3.1 + 2.2),
-    () => 2,
+    (t) => -7.2 - 2.4 * Math.sin(t * Math.PI * 2.2 + 2.4),
+    () => 0,
   ),
   filet: bande(
-    (t) => -9 - 3 * Math.sin(t * Math.PI * 4 + 1),
-    () => 4,
+    () => -2.6,
+    () => 1.8,
   ),
   or: bande(
     () => 0,
-    (t) => 56 + 17 * Math.sin(t * Math.PI * 3.3 + 0.2),
+    (t) => 7.6 + 3 * Math.sin(t * Math.PI * 2.4 + 0.3),
   ),
 };
+/** le bord gauche du soir suit la même ligne (clip-path) */
+export const BORD_SOIR = `polygon(${suite(24)
+  .map((t) => `${r2(flot(t))}px ${r2(t * 100)}%`)
+  .join(", ")}, 100% 100%, 100% 0)`;
+/** au téléphone, le haut du soir suit le trait bleu du ruban du titre (clip-path) ; --rt : la hauteur du ruban */
+export const SOUS_TITRE = `polygon(${LIGNE.map(([x, y], i) => {
+  const t = i / 26;
+  return `${r2(x / 3.9)}% calc(var(--rt) * ${((y + trOr(t) + 1.5 + trBleu(t)) / 32).toFixed(3)})`;
+}).join(", ")}, 102% 100%, -2% 100%)`;

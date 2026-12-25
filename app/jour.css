@@ -1,17 +1,20 @@
-/* « Comment ça se passe » (CommentCaSePasse.tsx) : la même chambre jaune à chaque étape. La vague la traverse, et derrière elle tout a changé :
-   la chambre, la couleur du mur, celle du titre. En haut des images, le mur a exactement la couleur --mur : il continue derrière le titre.
+/* « Comment ça se passe » (CommentCaSePasse.tsx) : la même chambre jaune, le matin et le soir de la livraison, séparés par la vague qu'on glisse.
+   En haut des images, le mur a exactement la couleur --mur : il continue derrière le titre.
+   --p : la place de la vague (0 à gauche, 1 à droite). Rien que des déplacements : fluide sur tous les téléphones.
    La partie du dessus (Zone.tsx) est coupée en vague et passe devant : la chambre commence plus haut, derrière elle. */
 .zone:not(.zone-page) {
   z-index: 1;
 }
 .jour {
+  --t: clamp(2.125rem, 1.62rem + 2.1vw, 3.25rem); /* la taille du titre */
+  --rt: calc(var(--t) * 0.94); /* la hauteur de son ruban */
   position: relative;
   margin-top: calc(-1 * var(--hv));
   background: #ecb41e;
 }
 .jour > .vague {
   --ruban: #fff;
-  z-index: 2;
+  z-index: 3;
   top: -1px;
   bottom: auto;
 }
@@ -21,63 +24,34 @@
 .jour > .vague .v-corps {
   display: none;
 }
-.jour-scene {
-  /* la largeur en trop de chaque côté : la vague part de plus loin que l'écran et finit plus loin */
-  --e: 70px;
+.jour-chambre {
   position: relative;
-  display: grid;
-  grid-template-columns: 100%;
+  padding-top: calc(var(--hv) + 20px);
   overflow: hidden;
+  overflow: clip; /* rien ne peut la faire défiler de côté, même la touche Tab */
   isolation: isolate;
 }
-.jour-etat {
-  --mur: #ecb41e;
-  position: relative;
-  grid-area: 1 / 1;
-  margin-inline: calc(-1 * var(--e));
-  overflow: hidden;
-  visibility: hidden;
-}
-.jour-etat.soir {
-  --mur: #a26a03;
-}
-.jour-etat.la {
-  z-index: 1;
-  visibility: visible;
-}
-.jour-etat.arrive {
-  z-index: 2;
-  visibility: visible;
-  will-change: transform;
-}
-.jour-etat > div {
-  height: 100%;
-  padding: calc(var(--hv) + 20px) var(--e) 104vw;
-  background: var(--mur);
-}
-.jour-etat img {
+.jour-chambre img {
   position: absolute;
-  left: var(--e);
+  left: 0;
   bottom: 0;
-  width: calc(100% - 2 * var(--e));
+  width: 100%;
   max-width: none;
   height: auto;
 }
 .jour-tete {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  pointer-events: none;
 }
 .jour .titre {
   margin: 0;
   color: var(--nuit-2);
 }
-/* les copies : mêmes lettres et mêmes retours à la ligne que le vrai titre */
-.jour [data-titre] {
-  font-family: var(--titre);
-  text-wrap: balance;
-}
-.jour [data-titre]::before {
-  content: attr(data-titre);
+/* au téléphone, le ruban va d'un bord à l'autre de l'écran, et le soir commence dessous */
+.jour .titre-ruban {
+  left: calc(50% - 50vw);
+  width: 100vw;
 }
 .jour .titre-ruban .v-or {
   fill: #fff;
@@ -85,44 +59,131 @@
 .jour .titre-ruban .v-bleu {
   fill: var(--mer);
 }
-.jour .soir .titre {
-  color: #fff;
+.jour-scene {
+  --p: 0.5;
+  --bout: 0.088; /* elle s'arrête un peu avant le bord : la poignée reste entière à l'écran */
+  --m: 0.2; /* « Le matin » s'efface quand la vague arrive là */
+  --s: 0.8; /* et « Le soir », là */
+  --vite: 12; /* plus ou moins vite */
+  --x: calc(var(--p) * 100vw);
+  position: relative;
+  z-index: 1;
+  height: calc(88vw + var(--rt));
+  margin-top: calc(var(--t) * 0.08);
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.jour .soir .titre-ruban .v-bleu {
-  fill: var(--or);
+.jour-scene.tire {
+  cursor: grabbing;
 }
-.jour-ruban {
+@supports (width: 1cqw) {
+  .jour-scene {
+    container-type: inline-size;
+  }
+  .jour-scene > * {
+    --x: calc(var(--p) * 100cqw);
+  }
+}
+.jour-dessous {
   position: absolute;
-  z-index: 3;
-  inset: 0 calc(-1 * var(--e));
-  visibility: hidden;
-  pointer-events: none;
+  inset: 0;
+  clip-path: var(--sous-titre);
 }
-.jour-ruban.la {
-  visibility: visible;
+/* le soir glisse avec la vague, son image glisse d'autant dans l'autre sens : elle ne bouge pas, elle se découvre */
+.jour-soir {
+  position: absolute;
+  inset: 0 -32px;
+  overflow: hidden;
+  overflow: clip;
+  background: #a66c02;
+  transform: translate3d(var(--x), 0, 0);
   will-change: transform;
 }
-.jour-ruban svg {
+.jour-soir > div {
   position: absolute;
-  left: calc(100% - 65px);
-  top: 0;
-  width: 130px;
-  height: 100%;
+  inset: 0 32px;
+  transform: translate3d(calc(-1 * var(--x)), 0, 0);
+  will-change: transform;
 }
-.jour-ruban .v-mer {
+.jour-ligne {
+  position: absolute;
+  left: -32px;
+  top: 0;
+  width: 64px;
+  height: 100%;
+  transform: translate3d(var(--x), 0, 0);
+  will-change: transform;
+}
+.jour-ligne .v-mer {
   fill: var(--mer);
 }
-.jour-ruban .v-or {
+.jour-ligne .v-or {
   fill: #ffd66b;
 }
-.jour-ruban .v-filet {
+.jour-ligne .v-filet {
   fill: #fff;
 }
+/* le moment de la journée, écrit sur le mur, de chaque côté */
+.jour-quand {
+  position: absolute;
+  left: 16px;
+  top: calc(var(--rt) + 9px);
+  margin: 0;
+  font: 800 1.25rem/1.2 var(--titre);
+  letter-spacing: -0.025em;
+  color: var(--nuit-2);
+  opacity: calc((var(--p) - var(--m)) * var(--vite));
+}
+.jour-soir .jour-quand {
+  left: auto;
+  right: 16px;
+  color: #fff;
+  opacity: calc((var(--s) - var(--p)) * var(--vite));
+}
+/* la poignée, posée sur la vague, au pied du lit. Aux deux bouts, elle reste entière à l'écran. */
+.jour-poignee {
+  position: absolute;
+  left: 0;
+  bottom: 24vw;
+  translate: -50% 0;
+  transform: translate3d(var(--x), 0, 0);
+  will-change: transform;
+}
+.jour-poignee:focus {
+  outline: none;
+}
+.jour-poignee span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 56px;
+  height: 42px;
+  padding: 0 10px;
+  border-radius: 21px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(13, 33, 70, 0.34);
+  color: var(--nuit);
+}
+.jour-poignee:focus-visible span {
+  outline: 3px solid var(--mer);
+  outline-offset: 3px;
+}
+.jour-poignee em {
+  font: 700 1rem/1 var(--corps);
+}
+.jour-poignee.compris em {
+  display: none;
+}
 
-/* dans le bleu, les étapes : toutes visibles, celle qu'on regarde en doré */
+/* dans le bleu, les trois étapes */
 .jour-bas {
   position: relative;
-  padding: 2px 0 calc(var(--hv) * 0.4 + 26px);
+  z-index: 1;
+  padding: 6px 0 calc(var(--hv) * 0.4 + 30px);
   background: var(--mer);
   color: #c9d6ef;
 }
@@ -142,170 +203,153 @@
 }
 .jour-bas ol {
   display: grid;
-  gap: 0;
+  gap: 16px;
   margin-block: 0;
   list-style: none;
 }
 .jour-bas li {
-  position: relative;
-}
-/* le fil d'une étape à l'autre se remplit d'or */
-.jour-bas li + li::before,
-.jour-bas li + li::after {
-  content: "";
-  position: absolute;
-  left: 17px;
-  top: calc(-50% + 21px);
-  width: 2px;
-  height: calc(100% - 42px);
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.2);
-}
-.jour-bas li + li::after {
-  background: var(--or);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.jour-bas .faite + li::after {
-  transform: none;
-}
-.jour-bas button {
   display: grid;
-  grid-template-columns: 36px 1fr;
-  align-items: center;
+  grid-template-columns: 30px 1fr;
+  align-items: start;
   gap: 14px;
-  width: 100%;
-  min-height: 54px;
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font-size: 0.9375rem;
-  line-height: 1.32;
-  text-align: left;
-  cursor: pointer;
 }
 .jour-bas b {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.28);
-  color: #fff;
-  font: 800 1.125rem/1 var(--titre);
-  transition:
-    background-color 0.35s,
-    color 0.35s,
-    box-shadow 0.35s;
-}
-.jour-bas .faite b {
-  box-shadow: inset 0 0 0 2px var(--or);
-}
-.jour-bas [aria-current] b {
-  background: var(--or);
-  box-shadow: inset 0 0 0 2px var(--or);
-  color: var(--nuit-2);
-}
-.jour-bas strong {
-  display: block;
-  margin-bottom: 1px;
-  color: #fff;
-  font: 800 clamp(1.0625rem, 5vw, 1.1875rem) / 1.2 var(--titre);
-  letter-spacing: -0.02em;
-  transition: color 0.35s;
-}
-.jour-bas [aria-current] strong {
+  font: 900 2.75rem/0.9 var(--titre);
+  letter-spacing: -0.05em;
   color: var(--or);
 }
-.jour-bas :focus-visible {
-  outline-color: var(--or);
-  border-radius: 10px;
+.jour-bas h3 {
+  margin: 0 0 2px;
+  font-size: clamp(1.125rem, 5.2vw, 1.3125rem);
+  color: #fff;
+}
+.jour-bas p {
+  margin: 0;
+  line-height: 1.35;
 }
 /* la partie d'après commence dans le même bleu */
 .jour + .qui .vague.haut {
   --corps-vague: var(--mer);
 }
 
+/* sur tablette : l'image large, rapprochée, et les étapes côte à côte */
 @media (min-width: 620px) {
   .jour-vague {
     height: 9vw;
   }
-}
-/* sur tablette : l'image large, rapprochée, et les étapes deux par deux */
-@media (min-width: 620px) and (max-width: 899px) {
-  .jour-etat > div {
-    padding-bottom: calc(50.8vw + 8px);
-  }
-  .jour-etat img {
-    left: calc(var(--e) - 15vw);
+  .jour-chambre img {
+    left: -15vw;
     width: 130vw;
   }
-  .jour-bas ol {
-    grid-template-columns: 1fr 1fr;
-    gap: 14px 28px;
+  .jour-scene {
+    --bout: 0.06;
+    height: calc(46vw + var(--rt));
   }
-  .jour-bas li + li::before,
-  .jour-bas li + li::after {
-    display: none;
+  .jour-quand {
+    left: 28px;
+    font-size: 1.5rem;
+  }
+  .jour-soir .jour-quand {
+    right: 28px;
+  }
+  .jour-poignee {
+    bottom: 11vw;
+  }
+  .jour-bas {
+    padding-top: 0;
+  }
+  .jour-bas ol {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
   }
 }
 @media (min-width: 900px) {
-  .jour-scene {
-    --e: 130px;
-  }
-  .jour-etat > div {
-    /* sur un très grand écran, l'image remonte derrière le titre : tout tient encore à l'écran */
-    padding-block: calc(var(--hv) + 34px) min(39.1vw - 90px, max(560px, 35.1vw - 140px));
-  }
-  /* sur deux lignes, à gauche : le vieux matelas debout ne passe pas derrière */
-  .jour .titre {
-    max-width: 6.4em;
-  }
-  .jour .titre-ruban {
-    width: min(calc(100% + 60px), 440px);
-  }
-  .jour-ruban svg {
-    left: calc(100% - 120px);
-    width: 240px;
+  .jour-poignee span {
+    height: 50px;
+    min-width: 66px;
+    padding: 0 14px;
+    border-radius: 25px;
   }
   .jour-vague {
     height: 5.6vw;
   }
   .jour-bas {
-    padding-block: 0 calc(var(--hv) * 0.3 + 20px);
+    padding-bottom: calc(var(--hv) * 0.3 + 24px);
   }
-  .jour-bas ol {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 28px;
-  }
-  .jour-bas button {
-    grid-template-columns: 1fr;
-    align-content: start;
-    gap: 14px;
-    height: 100%;
-    font-size: 1rem;
-  }
-  .jour-bas strong {
-    margin-bottom: 4px;
-    font-size: clamp(1rem, 1.32vw, 1.25rem);
+  .jour-bas li {
+    grid-template-columns: auto 1fr;
+    gap: 18px;
   }
   .jour-bas b {
-    width: 42px;
-    height: 42px;
-    font-size: 1.3125rem;
+    font-size: 3.75rem;
   }
-  .jour-bas li + li::before,
-  .jour-bas li + li::after {
-    left: calc(-100% + 23px);
-    top: 26px;
-    width: calc(100% - 32px);
-    height: 2px;
+  .jour-bas h3 {
+    font-size: clamp(1.1875rem, 1.55vw, 1.5rem);
   }
-  .jour-bas li + li::after {
-    transform: scaleX(0);
-    transform-origin: left;
+}
+/* petit ordinateur : l'image entière, sous le titre */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .jour-chambre img {
+    left: -5vw;
+    width: 110vw;
+  }
+  .jour-scene {
+    height: calc(38vw + var(--rt));
+  }
+  .jour-quand {
+    left: 36px;
+  }
+  .jour-soir .jour-quand {
+    right: 36px;
+  }
+  .jour-poignee {
+    bottom: 8vw;
+  }
+}
+/* sur ordinateur : la chambre prend toute la place, le titre est écrit sur le mur, à gauche. La vague ne va pas jusqu'à lui. */
+@media (min-width: 1200px) {
+  .jour-chambre {
+    /* sur un très grand écran, l'image remonte derrière le titre : tout tient encore à l'écran */
+    padding-block: calc(var(--hv) + 34px) min(39.1vw - 90px, max(560px, 35.1vw - 140px));
+  }
+  .jour-chambre img {
+    left: 0;
+    width: 100%;
+  }
+  .jour .titre {
+    max-width: 6.4em;
+  }
+  .jour .titre-ruban {
+    left: -42px;
+    width: min(calc(100% + 60px), 440px);
+  }
+  .jour-scene {
+    --bout: 0.3;
+    --m: 0.43;
+    --s: 0.57;
+    --vite: 25;
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+  }
+  .jour-dessous {
+    clip-path: none;
+  }
+  .jour-quand,
+  .jour-soir .jour-quand {
+    left: 41%;
+    right: auto;
+    top: auto;
+    bottom: 30.5vw;
+    translate: -50% 0;
+    font-size: 1.875rem;
+  }
+  .jour-soir .jour-quand {
+    left: 59%;
+  }
+  .jour-poignee {
+    bottom: 6.6vw;
   }
 }
 @media (min-width: 2000px) {

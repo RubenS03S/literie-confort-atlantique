@@ -25,10 +25,11 @@ Simple à utiliser comme un site de vêtements, et belle à regarder.
 2. **Le menu s'ouvre à gauche**, avec les catégories en premier. Tout ce qui se vend se voit aussi sans l'ouvrir : les sept petites images en haut de l'accueil, la ligne des catégories en haut de chaque catégorie.
 3. **Le téléphone d'abord.** Dans le premier écran (390 × 664), sans descendre : la photo, le prix, la taille et le bouton sur la page d'un produit ; la même chose pour le premier article d'une catégorie.
 4. **Le bouton d'achat est toujours doré**, partout. Les autres boutons restent bleus, blancs ou au trait.
-5. **Les animations servent à comprendre** : on glisse d'un article à l'autre, la vague monte et la page suivante est derrière, le lit prend la taille choisie, le fauteuil s'allonge ou se lève, la réponse se déplie dans son matelas, le menu arrive en trois vagues. Quelques-unes partent toutes seules, une fois, quand elles arrivent à l'écran : le doigt qui montre comment glisser, les quatre promesses, le ruban d'un titre, les quatre étapes de « Comment ça se passe », les traits des mesures. Ne pas en ajouter. Aucune ne retient la page quand on descend, aucune ne suit le défilement.
+5. **Les animations servent à comprendre** : on glisse d'un article à l'autre, la vague monte et la page suivante est derrière, le lit prend la taille choisie, le fauteuil s'allonge ou se lève, la réponse se déplie dans son matelas, le menu arrive en trois vagues. Quelques-unes partent toutes seules, une fois, quand elles arrivent à l'écran : le doigt qui montre comment glisser, les quatre promesses, le ruban d'un titre, la vague de « Comment ça se passe », qui vient jusqu'au milieu de la chambre, les traits des mesures. Ne pas en ajouter. Aucune ne retient la page quand on descend, aucune ne suit le défilement.
 6. Pas de hauteur en `vh` ou `svh` sur téléphone : c'est ce qui fait trembler la page sur iPhone.
 7. **Dans « Composez votre lit », le bouton dit toujours l'étape suivante** (« Suivant : le sommier »). On ne parle du prix ou du panier qu'à la dernière étape.
-8. **Jamais de date précise à la commande.** Le client dit ses jours en général (« le mardi ou le jeudi, le matin »), la maison l'appelle et fixe la date avec lui.
+8. **Rien ne se pose sur « Tout est compris »** : ni les cookies, ni la pastille du téléphone. On voit la vague se dessiner en entier.
+9. **Jamais de date précise à la commande.** Le client dit ses jours en général (« le mardi ou le jeudi, le matin »), la maison l'appelle et fixe la date avec lui.
 
 ## Ce qu'on ne touche pas
 - Les textes, les adresses des pages, les H1, les balises title et description, les données pour Google (JSON-LD).

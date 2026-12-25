@@ -13,7 +13,7 @@
 | `public/rayons/` | La petite photo « Le lit complet » du menu. |
 | `public/accueil/` | Les trois tailles de lit. |
 | `public/guides/` | Une image par guide. `vieux-lit`, `lit-neuf` et `vieux-matelas` servent aux pages Livraison et Reprise. |
-| `public/jour/` | « Comment ça se passe » : la même chambre jaune à quatre moments (`avant`, `depart`, `neuf`, `soir`). Images calculées. `g/` : moyennes. `m/` : pour le téléphone. Pour en changer une, garder exactement le même cadrage que les trois autres, et un haut de mur uni : #ecb41e le jour, #a26a03 le soir. |
+| `public/jour/` | « Comment ça se passe » : la même chambre jaune le matin, avec l'ancien lit (`avant`), et le soir, avec le nouveau (`soir`). Images calculées. `g/` : moyennes. `m/` : pour le téléphone. La vague passe de l'une à l'autre : pour en changer une, garder exactement le même cadrage que l'autre, et un haut de mur uni : #ecb41e le matin, #a66c02 le soir. |
 | `public/villes/` | Le matelas en forme de chaque commune, et la grande carte de livraison. |
 | `public/lit-net/` | Les calques du lit en direct (page d'un article et « Composez votre lit »). Ne pas y toucher. |
 

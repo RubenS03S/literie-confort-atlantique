@@ -153,6 +153,15 @@
 }
 
 /* ---------- 2. Les cookies ---------- */
+/* le premier écran de la page : tant qu'on y est, la carte attend (Cookies.tsx) */
+.cookies-haut {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 800px;
+  pointer-events: none;
+}
 .cookies {
   position: fixed;
   z-index: 30;
@@ -165,6 +174,10 @@
   background: #fff;
   box-shadow: 0 10px 34px rgba(13, 33, 70, 0.26);
   overflow: hidden;
+  visibility: hidden;
+}
+.cookies.la {
+  visibility: visible;
 }
 /* la barre d'achat est là : la carte se pose au-dessus */
 body:has(.barre-achat.vue) .cookies {
@@ -215,27 +228,19 @@ body:has(.barre-achat.vue) .cookies {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* elle attend un instant que la page soit calme, monte, et s'en va tout de suite */
 @media (prefers-reduced-motion: no-preference) {
   .cookies {
-    animation: cookies-monte 0.6s cubic-bezier(0.2, 1.1, 0.3, 1) backwards;
+    transform: translate3d(0, calc(100% + 60px), 0);
+    transition:
+      transform 0.26s cubic-bezier(0.5, 0, 0.9, 0.4),
+      visibility 0s 0.26s;
   }
-  .cookies.part {
-    animation: cookies-part 0.26s cubic-bezier(0.5, 0, 0.9, 0.4) forwards;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cookies.part {
-    display: none;
-  }
-}
-@keyframes cookies-monte {
-  from {
-    transform: translate3d(0, calc(100% + 40px), 0);
-  }
-}
-@keyframes cookies-part {
-  to {
-    transform: translate3d(0, calc(100% + 40px), 0);
+  .cookies.la {
+    transform: none;
+    transition:
+      transform 0.6s cubic-bezier(0.2, 1.1, 0.3, 1) 0.5s,
+      visibility 0s 0.5s;
   }
 }
 
