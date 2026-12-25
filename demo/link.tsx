@@ -1,13 +1,14 @@
 // Démonstration seulement : remplace next/link par une navigation dans la même page.
 import type { AnchorHTMLAttributes } from "react";
 import { passer } from "../lib/passage";
-export const versHash = (h: string) =>
-  "#" +
-  (h
+import { derniere, garder } from "../lib/commander";
+import { ouvrir, route } from "./route";
+/** « /produit/sommier » devient « produit--sommier » */
+const nomDe = (h: string) =>
+  h
     .replace(/[?#].*/, "")
     .slice(1)
-    .replace(/\//g, "--") || "accueil");
-import { derniere, garder } from "../lib/commander";
+    .replace(/\//g, "--") || "accueil";
 // « Après l'achat » et « Suivi » ont besoin d'une commande : s'il n'y en a pas, on en montre une d'exemple.
 const EXEMPLE = () => {
   const t = new Date(Date.now() - 6e4).toISOString();
@@ -41,33 +42,35 @@ export function aller(href: string) {
   const [, q] = avant.split("?");
   (window as any).__q = q || "";
   (window as any).__ancre = ancre || "";
-  const h = versHash(avant || "/");
-  if (location.hash === h) window.dispatchEvent(new Event("hashchange"));
-  else location.hash = h;
+  ouvrir(avant ? nomDe(avant) : route());
 }
-/** Le même changement de page, en fondu, quand ce n'est pas un lien qui le demande. */
+const attendre = () => new Promise<void>((r) => setTimeout(r, 60)); // le temps que la page se dessine
+/** Change de page sous la vague, quand ce n'est pas un lien qui le demande. */
 export const allerDoux = (href: string) =>
-  passer(null, () => {
+  passer(() => {
     aller(href);
-    return new Promise((r) => setTimeout(r, 60));
+    return attendre();
   });
+/** Pas de `href` : pour une application qui montre la maquette, ce n'est pas un lien vers une autre page. */
 export default function Link({ href, onClick, prefetch: _, ...r }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; prefetch?: boolean }) {
+  const va = (e: React.MouseEvent<HTMLAnchorElement> | React.KeyboardEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const ici = nomDe(href.split("#")[0]) === route();
+    // depuis le menu, c'est lui qui découvre la nouvelle page en se retirant
+    if (href.includes("#") || ici || e.currentTarget.closest(".menu")) aller(href);
+    else allerDoux(href);
+  };
   return (
     <a
       {...r}
-      href={versHash(href)}
+      role="link"
+      tabIndex={r.tabIndex ?? 0}
+      data-vers={href}
       onClick={(e) => {
         onClick?.(e);
-        if (e.metaKey || e.ctrlKey) return;
-        e.preventDefault();
-        const h = versHash(href.split("#")[0]);
-        if (href.includes("#") || location.hash === h) aller(href);
-        else
-          passer(e.currentTarget, () => {
-            aller(href);
-            return new Promise((r) => setTimeout(r, 60)); // le temps que la page se dessine
-          });
+        va(e);
       }}
+      onKeyDown={(e) => e.key === "Enter" && e.currentTarget.click()}
     />
   );
 }

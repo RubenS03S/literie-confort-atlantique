@@ -19,7 +19,7 @@ export default function Carte({ p, taille, vite }: Props) {
   return (
     <article className={`carte ${a.monde}`}>
       <Link href={o.adresse}>
-        <span className="carte-photo" data-photo>
+        <span className="carte-photo">
           <img
             className={`ca-${a.img}`}
             src={`/vitrine/m/${a.img}.webp`}

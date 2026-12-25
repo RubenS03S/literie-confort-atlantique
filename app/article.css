@@ -485,8 +485,6 @@ main > script:first-child + .fi {
   padding: 0 16px 24px;
 }
 .fi-vague {
-  /* quand la photo grandit d'une page à l'autre, la vague reste devant elle (lib/passage.ts) */
-  view-transition-name: vague;
   position: absolute;
   left: 0;
   bottom: calc(100% - 1px);

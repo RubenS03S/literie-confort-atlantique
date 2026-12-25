@@ -20,7 +20,7 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
   const prise = o.choisie?.dimensions;
   return (
     <article className={`affiche ${a.monde}`}>
-      <Link href={o.adresse} className="affiche-scene" tabIndex={-1} aria-hidden="true" data-photo>
+      <Link href={o.adresse} className="affiche-scene" tabIndex={-1} aria-hidden="true">
         <Poster slug={p.slug} sizes="(max-width: 899px) 100vw, 50vw" vite={vite} />
       </Link>
       {suite && <Vague haut />}

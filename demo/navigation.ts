@@ -1,15 +1,12 @@
 // Démonstration : remplace next/navigation.
 import { useEffect, useState } from "react";
+import { quandLaPageChange, route } from "./route";
 const ici = () => {
-  const h = location.hash.slice(1);
-  return !h || h === "accueil" ? "/" : "/" + h.replace("--", "/");
+  const h = route();
+  return h === "accueil" ? "/" : "/" + h.replace("--", "/");
 };
 export function usePathname() {
   const [p, setP] = useState(ici);
-  useEffect(() => {
-    const f = () => setP(ici());
-    window.addEventListener("hashchange", f);
-    return () => window.removeEventListener("hashchange", f);
-  }, []);
+  useEffect(() => quandLaPageChange(() => setP(ici())), []);
   return p;
 }

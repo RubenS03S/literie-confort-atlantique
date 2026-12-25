@@ -7,6 +7,7 @@ import "../app/globals.css";
 import "../app/vitrine.css";
 import "../app/vague.css";
 import "../app/menu.css";
+import "../app/passage.css";
 import "../app/article.css";
 import "../app/pied.css";
 import "../app/qui.css";
@@ -31,6 +32,7 @@ import Reprise from "../app/reprise-ancienne-literie/page";
 import Retractation from "../app/retractation/page";
 import Zone from "../app/zone-de-livraison/page";
 import Accueil from "../components/Accueil";
+import Avance from "../components/Avance";
 import Cookies from "../components/Cookies";
 import Entete from "../components/Entete";
 import { FeuilleTailleFournisseur } from "../components/FeuilleTaille";
@@ -47,7 +49,9 @@ import { PRODUITS, RAYONS } from "../data/catalogue";
 import { GUIDES } from "../data/guides";
 import { VILLES } from "../data/villes";
 import Paiement from "./Paiement";
+import Maree from "../components/Maree";
 import { allerDoux as aller } from "./link";
+import { quandLaPageChange, route } from "./route";
 
 const PageVille = lazy(() => import("../components/PageVille"));
 const GestionDemo = () => (
@@ -128,14 +132,9 @@ function Barre() {
   );
 }
 
-const hache = () => location.hash.slice(1) || "accueil";
 function App() {
-  const [e, setE] = useState({ h: hache(), n: 0 });
-  useEffect(() => {
-    const f = () => hache() !== "contenu" && setE((x) => ({ h: hache(), n: x.n + 1 }));
-    window.addEventListener("hashchange", f);
-    return () => window.removeEventListener("hashchange", f);
-  }, []);
+  const [e, setE] = useState({ h: route(), n: 0 });
+  useEffect(() => quandLaPageChange(() => setE((x) => ({ h: route(), n: x.n + 1 }))), []);
   useEffect(() => {
     const a = (window as any).__ancre;
     (window as any).__ancre = "";
@@ -156,6 +155,8 @@ function App() {
         </FeuilleTailleFournisseur>
       </PanierFournisseur>
       <Cookies />
+      <Maree />
+      <Avance />
     </MaTailleFournisseur>
   );
 }

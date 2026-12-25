@@ -2,10 +2,11 @@
 // Les deux fauteuils, en grand, chacun sur sa couleur devant son nom.
 // Trois boutons montrent ses positions, deux autres sa couleur. Ce ne sont que de vraies photos, détourées :
 // public/fauteuils/<modele>-<couleur>-<position>.webp, et les mêmes en petit dans m/.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { euros } from "@/data/catalogue";
 import { FAUTEUILS } from "@/data/images";
+import { apresLesPhotos } from "@/lib/avance";
 import { trouver } from "@/lib/boutique";
 import { fr } from "@/lib/typo";
 import { MER } from "@/lib/vague";
@@ -58,23 +59,11 @@ function Affiche({ m, suite }: { m: Modele; suite?: boolean }) {
   const couleurs = p.tailles.map((t) => t.dimensions);
   const [couleur, setCouleur] = useState(couleurs[0]);
   const [position, setPosition] = useState<Position>("assis");
-  const [pret, setPret] = useState(false); // les autres photos se chargent quand le fauteuil arrive à l'écran
-  const boite = useRef<HTMLElement>(null);
+  const [pret, setPret] = useState(false); // ses autres photos se chargent après celles de la page, avant qu'on touche un bouton
   const t = p.tailles.find((x) => x.dimensions === couleur)!;
-  useEffect(() => {
-    const o = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        o.disconnect();
-        setPret(true);
-      },
-      { rootMargin: "120px" },
-    );
-    o.observe(boite.current!);
-    return () => o.disconnect();
-  }, []);
+  useEffect(() => apresLesPhotos(() => setPret(true)), []);
   return (
-    <article ref={boite} className={`fa ${m.monde}`}>
+    <article className={`fa ${m.monde}`}>
       <i className="fa-lumiere" aria-hidden="true" />
       <span className="fa-mot" aria-hidden="true">
         {m.mot}
@@ -97,7 +86,7 @@ function Affiche({ m, suite }: { m: Modele; suite?: boolean }) {
                 alt=""
                 width={v.l}
                 height={v.h}
-                loading="lazy"
+                loading={pret ? "eager" : "lazy"}
               />
             );
           }),

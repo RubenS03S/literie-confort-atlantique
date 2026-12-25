@@ -24,3 +24,8 @@
   background: #fff3cf;
   font-size: 0.9rem;
 }
+/* les liens de la maquette n'ont pas d'adresse (demo/link.tsx) : ils gardent l'allure d'un lien */
+:where(a[data-vers]) {
+  text-decoration: underline;
+  cursor: pointer;
+}

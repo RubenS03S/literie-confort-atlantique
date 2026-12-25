@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Bed, Check, MagnifyingGlassPlus, X } from "@phosphor-icons/react/dist/ssr";
 import { euros } from "@/data/catalogue";
+import { apresLesPhotos } from "@/lib/avance";
 import { TAILLES_LIT, taille } from "@/lib/boutique";
 import { ouvrirFenetre } from "@/lib/fenetre";
 import { DEPART, MATELAS, OREILLER, SOMMIER, SUR, lignesDe, normaliser, ticketDe, type Config } from "@/lib/lits";
@@ -14,7 +15,7 @@ import LitStudio from "./net/LitStudio";
 import { IMG, PRES, ZOOM, type EtatLit, type Studio } from "./net/studio";
 import Prix from "./Prix";
 import Eco from "./Eco";
-import Titre from "../Titre";
+import Titre, { Ruban } from "../Titre";
 import Vague from "../Vague";
 
 const ETAPES = ["Taille", "Matelas", "Sommier", "Surmatelas", "Oreillers"] as const;
@@ -63,15 +64,16 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
     return x == null ? "Prix sur demande" : euros(x * q);
   };
 
-  // les autres tailles se préparent quand la section approche
+  // les autres tailles se préparent quand la section approche, après les photos de la page
   useEffect(() => {
     const b = boite.current;
     if (!b) return;
+    let annuler = () => {};
     const o = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
         o.disconnect();
-        st.current?.prevoir(TAILLES_LIT.map((x) => etatDe(normaliser({ ...debut, dim: x.dim }), false)));
+        annuler = apresLesPhotos(() => st.current?.prevoir(TAILLES_LIT.map((x) => etatDe(normaliser({ ...debut, dim: x.dim }), false))));
       },
       { rootMargin: "500px" },
     );
@@ -88,6 +90,7 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
     );
     v.observe(cadre.current!);
     return () => {
+      annuler();
       o.disconnect();
       v.disconnect();
     };
@@ -154,7 +157,14 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
         <div className="cn-scene">
           <div className="cn-cadre" ref={cadre} style={{ "--px": px, "--py": py, "--z": z } as React.CSSProperties}>
             <div className="cn-large" aria-hidden="true" style={{ backgroundImage: `url(${IMG}piece.webp)` }} />
-            <LitStudio etat={etatDe(cf, fait)} nom={`Votre lit : ${nomLit}`} cotes={et === 0 && !fait && !pres} entree studio={st} />
+            <LitStudio
+              etat={etatDe(cf, fait)}
+              nom={`Votre lit : ${nomLit}`}
+              cotes={et === 0 && !fait && !pres}
+              entree
+              studio={st}
+              mur={<Ruban className="cn-ruban" />}
+            />
           </div>
           {(vu || pres) && (
             <img

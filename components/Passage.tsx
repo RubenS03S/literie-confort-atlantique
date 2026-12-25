@@ -1,8 +1,9 @@
 "use client";
-// Branche les passages sans coupure (lib/passage.ts) sur tous les liens du site.
+// Branche la vague (lib/passage.ts) sur tous les liens du site qui changent de page.
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { passer } from "@/lib/passage";
+import Maree from "./Maree";
 
 export default function Passage() {
   const router = useRouter();
@@ -19,10 +20,8 @@ export default function Passage() {
       const a = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
       if (a?.closest(".menu")) return; // le menu découvre lui-même la nouvelle page en se retirant
       if (!a || a.target || a.hasAttribute("download") || a.origin !== location.origin || a.pathname === location.pathname || a.hash) return;
-      if (!("startViewTransition" in document)) return; // vieux navigateur : le lien fait son travail habituel
       e.preventDefault();
       passer(
-        a,
         () =>
           new Promise<void>((r) => {
             affichee.current = r;
@@ -34,5 +33,5 @@ export default function Passage() {
     document.addEventListener("click", clic, true);
     return () => document.removeEventListener("click", clic, true);
   }, [router]);
-  return null;
+  return <Maree />;
 }

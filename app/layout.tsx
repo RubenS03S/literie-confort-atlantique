@@ -5,12 +5,14 @@ import "./globals.css";
 import "./vitrine.css";
 import "./vague.css";
 import "./menu.css";
+import "./passage.css";
 import "./article.css";
 import "./pied.css";
 import "./qui.css";
 import "./faq.css";
 import "./lit.css";
 import "./achat.css";
+import Avance from "@/components/Avance";
 import Cookies from "@/components/Cookies";
 import Entete from "@/components/Entete";
 import Passage from "@/components/Passage";
@@ -49,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </MaTailleFournisseur>
         <Cookies />
         <Passage />
+        <Avance />
       </body>
     </html>
   );

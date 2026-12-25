@@ -330,6 +330,26 @@
 .cn :focus-visible {
   outline-color: var(--or);
 }
+@media (min-width: 1001px) {
+  .cn-h .titre {
+    margin-bottom: 0.86em;
+  }
+  .cn-h .titre-ruban {
+    top: calc(100% + 0.01em);
+    height: 0.6em;
+  }
+}
+.cn-ruban {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  right: 16px;
+  font-size: 1.7rem;
+}
+.cn-ruban .titre-ruban {
+  top: 0;
+}
 @media (min-width: 1001px) and (max-width: 1260px) {
   .cn-prix strong {
     font-size: 2.05rem;
@@ -416,6 +436,17 @@
   }
   .cn-large {
     display: none;
+  }
+  /* le ruban du titre passe sur le mur, derrière le lit */
+  .cn-h .titre-ruban {
+    display: none;
+  }
+  .cn-ruban {
+    display: block;
+    top: calc(16vw + 41px);
+  }
+  .cn:has(h1) .cn-ruban {
+    top: calc(16vw + 52px);
   }
   .cn-macro {
     width: 100%;

@@ -325,7 +325,7 @@ export default function Vitrine() {
       </div>
       <i className="vi-lumiere" aria-hidden="true" />
       <h1 className="vi-titre">{fr("Literie à Nantes : matelas et sommiers livrés et installés chez vous")}</h1>
-      <div className="vi-scene" data-photo>
+      <div className="vi-scene">
         <div className="vi-mots" aria-hidden="true">
           {ARTICLES.map((a, i) => (
             <span key={a.slug} ref={(x) => void (mots.current[i] = x)} className={a.monde + (a.debout ? " debout" : "")} style={styleMot(ecart(i, 0))}>

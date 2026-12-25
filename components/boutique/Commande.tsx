@@ -10,7 +10,7 @@ import { disponible, MOMENTS, SEMAINE } from "@/lib/bon";
 import { oreillersSeuls, payer } from "@/lib/boutique";
 import { chercherAdresse, commander, coordGardees, DEMO, garder, garderCoord, VIDE, type Adresse, type Coord } from "@/lib/commander";
 import { aller, requete } from "@/lib/nav";
-import { passer } from "@/lib/passage";
+import { fondre } from "@/lib/passage";
 import { phraseZone, verifierCp } from "@/lib/zone";
 import { euros } from "@/data/catalogue";
 import FormulaireCommande from "@/components/FormulaireCommande";
@@ -69,12 +69,12 @@ export default function Commande() {
     window.addEventListener("pageshow", f);
     return () => window.removeEventListener("pageshow", f);
   }, []);
-  // d'un écran à l'autre, le même fondu qu'entre deux pages
+  // d'un écran à l'autre, un fondu
   const etape = useRef(0);
   etape.current = et;
   const montre = (k: number, enHaut = false) => {
     if (k === etape.current) return;
-    passer(null, () => {
+    fondre(haut.current, () => {
       flushSync(() => setEt(k));
       if (enHaut) haut.current?.scrollIntoView({ block: "start" });
     });

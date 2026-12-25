@@ -1,34 +1,55 @@
-// Les pages s'enchaînent sans coupure : la photo touchée grandit jusqu'à sa place dans la page suivante.
-// Le navigateur fait tout (document.startViewTransition). S'il ne sait pas le faire, la page change normalement.
-type Navigateur = Document & { startViewTransition?: (changer: () => Promise<void>) => { finished: Promise<void>; ready: Promise<void> } };
+// D'une page à l'autre, la vague du logo monte et cache l'écran, la page change dessous, puis la vague redescend et la découvre.
+// La vague est dans components/Maree.tsx, ses couleurs et ses tailles dans app/passage.css.
+// Rien que des déplacements : c'est la même chose sur tous les téléphones. Pas de « view transition » du navigateur ici :
+// sur iPhone, dans une page ouverte par une application, l'écran restait noir.
 let enCours = false;
+const attendre = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const auPlus = (p: Promise<unknown>, ms: number) => Promise.race([p.catch(() => {}), attendre(ms)]);
+const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** @param depuis le lien touché  @param changer change la page, et rend la main quand la nouvelle est affichée */
-export function passer(depuis: Element | null, changer: () => void | Promise<void>) {
-  const d = document as Navigateur;
-  if (!d.startViewTransition || enCours || matchMedia("(prefers-reduced-motion: reduce)").matches) return void changer();
-  const case_ = depuis?.closest("article, .vi"),
-    photo = depuis?.closest<HTMLElement>("[data-photo]") || case_?.querySelector<HTMLElement>("[data-photo]");
-  // une photo coupée par le haut ou le bas de l'écran ne grandit pas : elle surgirait de nulle part
-  const b = photo?.getBoundingClientRect(),
-    vue = b && b.top > 40 && b.bottom < innerHeight + b.height * 0.35;
-  // la vague posée sur la photo passe d'une page à l'autre avec elle, et reste devant
-  const vague = case_?.querySelector<SVGElement>(".affiche-vague, .fa-vague");
+/** la grande photo de la nouvelle page : la vague ne redescend que quand elle est prête à être vue */
+const photoPrete = async () => {
+  const i = document.querySelector<HTMLImageElement>("[data-arrivee] img, main img:not([loading='lazy'])");
+  await i?.decode?.();
+};
+
+/** Change de page sous la vague. `changer` rend la main quand la nouvelle page est affichée. */
+export async function passer(changer: () => void | Promise<void>) {
+  const m = document.getElementById("maree");
+  if (!m || !("animate" in m) || enCours || calme()) return void changer();
   enCours = true;
-  if (photo && vue) photo.style.viewTransitionName = "photo";
-  if (vague && vue) vague.style.viewTransitionName = "vague";
-  const attente = new Promise<void>((r) => setTimeout(r, 900));
-  let arrivee: HTMLElement | null = null;
-  const t = d.startViewTransition(async () => {
-    await Promise.race([changer(), attente]);
-    if (photo) photo.style.viewTransitionName = "";
-    if (vague) vague.style.viewTransitionName = "";
-    arrivee = vue ? document.querySelector<HTMLElement>("[data-arrivee]") : null;
-    if (arrivee) arrivee.style.viewTransitionName = "photo";
-  });
-  t.ready.catch(() => {}); // l'écran a tourné ou le clavier s'est fermé pendant le passage : la page change sans fondu
-  t.finished.finally(() => {
+  // trois feuilles l'une derrière l'autre : l'or ouvre la marche, puis le blanc, puis le bleu
+  const feuilles = [...m.children] as HTMLElement[];
+  const bouger = (de: string, a: string, duree: number, courbe: string, retards: number[]) =>
+    feuilles.map((f, i) => f.animate({ transform: [de, a] }, { duration: duree, delay: retards[i], easing: courbe, fill: "both" }));
+  const BAS = "translate3d(0, 100%, 0)",
+    HAUT = "translate3d(0, 0, 0)";
+  let a: Animation[] = [];
+  try {
+    m.classList.add("la");
+    m.showPopover?.(); // au-dessus de tout, même d'un panier ouvert
+    a = bouger(BAS, HAUT, 300, "cubic-bezier(0.4, 0, 0.3, 1)", [0, 26, 40]);
+    await auPlus(Promise.all(a.map((x) => x.finished)), 420);
+    await auPlus(Promise.resolve(changer()), 5000);
+    await auPlus(photoPrete(), 500);
+    const avant = a;
+    a = bouger(HAUT, BAS, 420, "cubic-bezier(0.55, 0, 0.25, 1)", [64, 26, 0]);
+    avant.forEach((x) => x.cancel());
+    await auPlus(Promise.all(a.map((x) => x.finished)), 620);
+  } finally {
+    m.classList.remove("la");
+    m.hidePopover?.();
+    a.forEach((x) => x.cancel());
     enCours = false;
-    if (arrivee) arrivee.style.viewTransitionName = "";
-  });
+  }
+}
+
+/** Le même changement en simple fondu, d'un écran à l'autre d'une même page (les étapes de la commande). */
+export async function fondre(quoi: HTMLElement | null, changer: () => void) {
+  if (!quoi?.animate || calme()) return changer();
+  const s = quoi.animate({ opacity: [1, 0] }, { duration: 110, easing: "ease-in", fill: "forwards" });
+  await auPlus(s.finished, 200);
+  changer();
+  quoi.animate({ opacity: [0, 1] }, { duration: 240, easing: "ease-out" });
+  s.cancel();
 }

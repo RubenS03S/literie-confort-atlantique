@@ -67,7 +67,8 @@ export default function Menu() {
   const suivre = (e: React.MouseEvent) => {
     const a = (e.target as Element).closest("a");
     if (!a) return;
-    if (a.hash || a.protocol === "tel:" || a.pathname === location.pathname) return fermer();
+    const vers = a.dataset.vers || a.getAttribute("href") || "";
+    if (/#|^tel:/.test(vers) || vers === ici) return fermer();
     clearTimeout(depart.current);
     depart.current = window.setTimeout(fermer, 900); // réseau lent : on n'attend pas plus
   };

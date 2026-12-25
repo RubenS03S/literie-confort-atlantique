@@ -39,7 +39,7 @@ export default function Grille({ titre, produits, taille, litComplet, vite, vagu
           {litComplet && (
             <article className="carte carte-lit">
               <Link href="/composer-mon-lit">
-                <span className="carte-photo" data-photo>
+                <span className="carte-photo">
                   <img src="/accueil/lit-complet.webp" alt="" width={900} height={1189} loading="lazy" />
                   <i className="carte-aller" aria-hidden="true">
                     <ArrowRight size={20} weight="bold" />

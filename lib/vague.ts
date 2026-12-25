@@ -139,11 +139,11 @@ export const RUBANS = {
   ordi: { or: ruban(ORDI, plein(4, 0.55, 1.35)), bleu: ruban(ORDI, plein(4, 0.3, 0.75), (t) => 1.35 + 1.15 * Math.pow(Math.sin(Math.PI * t * 4), 2)) },
 };
 
-/* ---------- le ruban qui passe derrière les titres : il part du bord de l'écran, traverse, et s'en va à droite. Dessin de 390 × 50 ---------- */
-const LIGNE: Point[] = suite(26).map((t) => [t * 400 - 4, 26 - 12 * Math.pow(t, 1.4) + 6.5 * Math.sin(t * Math.PI * 2.1 + 0.5)]);
-const trOr = (t: number) => 0.4 + 7.2 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.98 + 0.02)), 1.3);
-const trBleu = (t: number) => 0.3 + 2.4 * Math.pow(Math.sin(Math.PI * t), 1.2);
-export const TITRE = { or: ruban(LIGNE, trOr), bleu: ruban(LIGNE, trBleu, (t) => trOr(t) + trBleu(t) + 1.6) };
+/* ---------- le ruban sous les titres : il part du bord de l'écran, passe sous les mots sans les toucher, et s'en va à droite. Dessin de 390 × 32 ---------- */
+const LIGNE: Point[] = suite(26).map((t) => [t * 400 - 4, 17 - 5 * Math.pow(t, 1.4) + 4.6 * Math.sin(t * Math.PI * 2.1 + 0.5)]);
+const trOr = (t: number) => 0.4 + 5.4 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.98 + 0.02)), 1.3);
+const trBleu = (t: number) => 0.3 + 2 * Math.pow(Math.sin(Math.PI * t), 1.2);
+export const TITRE = { or: ruban(LIGNE, trOr), bleu: ruban(LIGNE, trBleu, (t) => trOr(t) + trBleu(t) + 1.5) };
 
 /* ---------- le bord du menu : la même vague, debout. Trois feuilles l'une devant l'autre : l'or, le bleu, le blanc. Dessin de 400 × 1200 ---------- */
 const debout = (recul: number, phase: number, ampleur: number) =>

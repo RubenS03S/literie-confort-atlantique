@@ -11,6 +11,7 @@ type Props = {
   /** le lit se monte la première fois qu'on le voit */ entree?: boolean;
   /** pour prendre la photo du lit ou préparer les choix suivants */ studio?: MutableRefObject<Studio | null>;
   /** largeur du cadre à l'écran, pour choisir la bonne finesse d'image */ sizes?: (part: number) => string;
+  /** posé sur le mur, derrière le lit */ mur?: React.ReactNode;
 };
 
 export default function LitStudio({
@@ -20,6 +21,7 @@ export default function LitStudio({
   entree,
   studio,
   sizes = (p) => `(max-width: 620px) ${Math.round(100 * p)}vw, ${Math.round(780 * p)}px`,
+  mur,
 }: Props) {
   const [e0] = useState(etat),
     plan = useRef<HTMLDivElement>(null),
@@ -52,6 +54,7 @@ export default function LitStudio({
   return (
     <>
       <div className="cn-plan" ref={plan} role="img" aria-label={nom}>
+        {mur}
         {calques(e0).map(
           (n, k) =>
             n && (
