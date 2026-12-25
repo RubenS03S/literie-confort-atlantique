@@ -21,9 +21,11 @@ export default function Reprise() {
       titre="Reprise de votre ancien matelas et sommier, gratuite"
       intro="Se débarrasser d'un vieux matelas, c'est souvent la vraie corvée. On s'en occupe le jour de la livraison."
       etapes={[
-        { titre: "Vous nous le dites en commandant", texte: "Une case à toucher pendant la commande : « Vous l'emportez »." },
-        { titre: "On installe la nouvelle", texte: "On monte votre literie neuve dans la chambre, à la place de l'ancienne." },
+        { img: "vieux-lit", alt: "Une chambre avec un vieux lit au matelas creusé", titre: "Vous nous le dites en commandant", texte: "Une case à toucher pendant la commande : « Vous l'emportez »." },
+        { img: "lit-neuf", alt: "Le nouveau matelas sur son sommier, dans la même chambre", titre: "On installe la nouvelle", texte: "On monte votre literie neuve dans la chambre, à la place de l'ancienne." },
         {
+          img: "vieux-matelas",
+          alt: "Le vieux matelas, sanglé debout sur un diable",
           titre: "On repart avec l'ancienne",
           texte: "Pas de déchetterie, pas de voiture à charger. Elle part dans la filière de collecte des meubles usagés.",
         },

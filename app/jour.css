@@ -1,0 +1,315 @@
+/* « Comment ça se passe » (CommentCaSePasse.tsx) : la même chambre jaune à chaque étape. La vague la traverse, et derrière elle tout a changé :
+   la chambre, la couleur du mur, celle du titre. En haut des images, le mur a exactement la couleur --mur : il continue derrière le titre.
+   La partie du dessus (Zone.tsx) est coupée en vague et passe devant : la chambre commence plus haut, derrière elle. */
+.zone:not(.zone-page) {
+  z-index: 1;
+}
+.jour {
+  position: relative;
+  margin-top: calc(-1 * var(--hv));
+  background: #ecb41e;
+}
+.jour > .vague {
+  --ruban: #fff;
+  z-index: 2;
+  top: -1px;
+  bottom: auto;
+}
+.jour > .vague .v-filet {
+  fill: var(--mer);
+}
+.jour > .vague .v-corps {
+  display: none;
+}
+.jour-scene {
+  /* la largeur en trop de chaque côté : la vague part de plus loin que l'écran et finit plus loin */
+  --e: 70px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+.jour-etat {
+  --mur: #ecb41e;
+  position: relative;
+  grid-area: 1 / 1;
+  margin-inline: calc(-1 * var(--e));
+  overflow: hidden;
+  visibility: hidden;
+}
+.jour-etat.soir {
+  --mur: #a26a03;
+}
+.jour-etat.la {
+  z-index: 1;
+  visibility: visible;
+}
+.jour-etat.arrive {
+  z-index: 2;
+  visibility: visible;
+  will-change: transform;
+}
+.jour-etat > div {
+  height: 100%;
+  padding: calc(var(--hv) + 20px) var(--e) 104vw;
+  background: var(--mur);
+}
+.jour-etat img {
+  position: absolute;
+  left: var(--e);
+  bottom: 0;
+  width: calc(100% - 2 * var(--e));
+  max-width: none;
+  height: auto;
+}
+.jour-tete {
+  position: relative;
+  z-index: 1;
+}
+.jour .titre {
+  margin: 0;
+  color: var(--nuit-2);
+}
+/* les copies : mêmes lettres et mêmes retours à la ligne que le vrai titre */
+.jour [data-titre] {
+  font-family: var(--titre);
+  text-wrap: balance;
+}
+.jour [data-titre]::before {
+  content: attr(data-titre);
+}
+.jour .titre-ruban .v-or {
+  fill: #fff;
+}
+.jour .titre-ruban .v-bleu {
+  fill: var(--mer);
+}
+.jour .soir .titre {
+  color: #fff;
+}
+.jour .soir .titre-ruban .v-bleu {
+  fill: var(--or);
+}
+.jour-ruban {
+  position: absolute;
+  z-index: 3;
+  inset: 0 calc(-1 * var(--e));
+  visibility: hidden;
+  pointer-events: none;
+}
+.jour-ruban.la {
+  visibility: visible;
+  will-change: transform;
+}
+.jour-ruban svg {
+  position: absolute;
+  left: calc(100% - 65px);
+  top: 0;
+  width: 130px;
+  height: 100%;
+}
+.jour-ruban .v-mer {
+  fill: var(--mer);
+}
+.jour-ruban .v-or {
+  fill: #ffd66b;
+}
+.jour-ruban .v-filet {
+  fill: #fff;
+}
+
+/* dans le bleu, les étapes : toutes visibles, celle qu'on regarde en doré */
+.jour-bas {
+  position: relative;
+  padding: 2px 0 calc(var(--hv) * 0.4 + 26px);
+  background: var(--mer);
+  color: #c9d6ef;
+}
+.jour-vague {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: 16.5vw;
+  pointer-events: none;
+}
+.jour-vague .v-corps {
+  fill: var(--mer);
+}
+.jour-vague .v-filet {
+  fill: #fff;
+}
+.jour-bas ol {
+  display: grid;
+  gap: 0;
+  margin-block: 0;
+  list-style: none;
+}
+.jour-bas li {
+  position: relative;
+}
+/* le fil d'une étape à l'autre se remplit d'or */
+.jour-bas li + li::before,
+.jour-bas li + li::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: calc(-50% + 21px);
+  width: 2px;
+  height: calc(100% - 42px);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.jour-bas li + li::after {
+  background: var(--or);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.jour-bas .faite + li::after {
+  transform: none;
+}
+.jour-bas button {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 54px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.32;
+  text-align: left;
+  cursor: pointer;
+}
+.jour-bas b {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font: 800 1.125rem/1 var(--titre);
+  transition:
+    background-color 0.35s,
+    color 0.35s,
+    box-shadow 0.35s;
+}
+.jour-bas .faite b {
+  box-shadow: inset 0 0 0 2px var(--or);
+}
+.jour-bas [aria-current] b {
+  background: var(--or);
+  box-shadow: inset 0 0 0 2px var(--or);
+  color: var(--nuit-2);
+}
+.jour-bas strong {
+  display: block;
+  margin-bottom: 1px;
+  color: #fff;
+  font: 800 clamp(1.0625rem, 5vw, 1.1875rem) / 1.2 var(--titre);
+  letter-spacing: -0.02em;
+  transition: color 0.35s;
+}
+.jour-bas [aria-current] strong {
+  color: var(--or);
+}
+.jour-bas :focus-visible {
+  outline-color: var(--or);
+  border-radius: 10px;
+}
+/* la partie d'après commence dans le même bleu */
+.jour + .qui .vague.haut {
+  --corps-vague: var(--mer);
+}
+
+@media (min-width: 620px) {
+  .jour-vague {
+    height: 9vw;
+  }
+}
+/* sur tablette : l'image large, rapprochée, et les étapes deux par deux */
+@media (min-width: 620px) and (max-width: 899px) {
+  .jour-etat > div {
+    padding-bottom: calc(50.8vw + 8px);
+  }
+  .jour-etat img {
+    left: calc(var(--e) - 15vw);
+    width: 130vw;
+  }
+  .jour-bas ol {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 28px;
+  }
+  .jour-bas li + li::before,
+  .jour-bas li + li::after {
+    display: none;
+  }
+}
+@media (min-width: 900px) {
+  .jour-scene {
+    --e: 130px;
+  }
+  .jour-etat > div {
+    /* sur un très grand écran, l'image remonte derrière le titre : tout tient encore à l'écran */
+    padding-block: calc(var(--hv) + 34px) min(39.1vw - 90px, max(560px, 35.1vw - 140px));
+  }
+  /* sur deux lignes, à gauche : le vieux matelas debout ne passe pas derrière */
+  .jour .titre {
+    max-width: 6.4em;
+  }
+  .jour .titre-ruban {
+    width: min(calc(100% + 60px), 440px);
+  }
+  .jour-ruban svg {
+    left: calc(100% - 120px);
+    width: 240px;
+  }
+  .jour-vague {
+    height: 5.6vw;
+  }
+  .jour-bas {
+    padding-block: 0 calc(var(--hv) * 0.3 + 20px);
+  }
+  .jour-bas ol {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+  .jour-bas button {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 14px;
+    height: 100%;
+    font-size: 1rem;
+  }
+  .jour-bas strong {
+    margin-bottom: 4px;
+    font-size: clamp(1rem, 1.32vw, 1.25rem);
+  }
+  .jour-bas b {
+    width: 42px;
+    height: 42px;
+    font-size: 1.3125rem;
+  }
+  .jour-bas li + li::before,
+  .jour-bas li + li::after {
+    left: calc(-100% + 23px);
+    top: 26px;
+    width: calc(100% - 32px);
+    height: 2px;
+  }
+  .jour-bas li + li::after {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+@media (min-width: 2000px) {
+  .jour .titre {
+    margin-left: calc((1920px - 100vw) * 0.35);
+  }
+}

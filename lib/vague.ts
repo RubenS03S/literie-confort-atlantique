@@ -57,6 +57,10 @@ export const BORD = {
   ),
   corps: courbe(X.map((t) => [t * 1440, bord(t * 1440)])) + "L1440 121L0 121Z",
 };
+/** la même ligne, retournée, pour couper le bas de la partie du dessus (clip-path) : la partie qui suit passe dessous et commence plus haut, derrière la vague */
+export const DECOUPE = `polygon(0 -2px, 100% -2px, ${suite(44)
+  .map((t) => `${r2(100 - t * 100)}% calc(100% - var(--hv) * ${(1 - bord(t * 1440) / 120).toFixed(3)})`)
+  .join(", ")})`;
 
 /* ---------- le creux de l'en-tête, sous le logo. Dessin de 320 × 22 ---------- */
 const creux = (x: number) => 14.5 * Math.exp(-Math.pow((x - 152) / 60, 2));
@@ -149,3 +153,25 @@ export const TITRE = { or: ruban(LIGNE, trOr), bleu: ruban(LIGNE, trBleu, (t) =>
 const debout = (recul: number, phase: number, ampleur: number) =>
   courbe(suite(22).map((t): Point => [382 - recul + ampleur * Math.sin(t * Math.PI * 4.4 + phase), t * 1200])) + "L-20 1200L-20 0Z";
 export const DEBOUT = { or: debout(4, 0, 9), filet: debout(11, 0.5, 8), bleu: debout(13.5, 0.55, 8), blanc: debout(18, 0.95, 7) };
+
+/* ---------- la vague qui traverse la chambre dans « Comment ça se passe » : debout, l'or devant, le bleu derrière. Dessin de 200 × 1200, son milieu cache la coupure ---------- */
+const milieu = (t: number) => 100 + 15 * Math.sin(t * Math.PI * 3.6 + 0.7) + 4 * Math.sin(t * Math.PI * 7.4);
+const bande = (g: (t: number) => number, d: (t: number) => number) =>
+  entre(
+    suite(28).map((t): Point => [milieu(t) + g(t), t * 1240 - 20]),
+    suite(28).map((t): Point => [milieu(t) + d(t), t * 1240 - 20]),
+  );
+export const TRAVERSE = {
+  bleu: bande(
+    (t) => -58 - 13 * Math.sin(t * Math.PI * 3.1 + 2.2),
+    () => 2,
+  ),
+  filet: bande(
+    (t) => -9 - 3 * Math.sin(t * Math.PI * 4 + 1),
+    () => 4,
+  ),
+  or: bande(
+    () => 0,
+    (t) => 56 + 17 * Math.sin(t * Math.PI * 3.3 + 0.2),
+  ),
+};

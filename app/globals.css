@@ -970,45 +970,6 @@ textarea::placeholder {
     }
   }
 }
-/* les étapes : sur téléphone, on les fait glisser du doigt */
-.passe ol {
-  display: flex;
-  gap: 12px;
-  margin: 18px -16px 0;
-  padding: 0 16px;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 16px;
-  scrollbar-width: none;
-}
-.passe ol::-webkit-scrollbar {
-  display: none;
-}
-.passe li {
-  flex: 0 0 min(300px, 76vw);
-  scroll-snap-align: start;
-}
-.passe a {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-.passe a:hover h3 {
-  text-decoration: underline;
-}
-.passe img {
-  width: 100%;
-  border-radius: var(--r);
-}
-.passe h3 {
-  margin: 12px 0 3px;
-}
-.passe p {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: var(--gris);
-}
 
 /* ---------- 11. Blocs communs ---------- */
 .ariane {
@@ -1576,25 +1537,6 @@ input[role="switch"]:checked::after {
     left: 50%;
     top: 18px;
     transform: translateX(-50%);
-  }
-  .passe ol {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) minmax(0, 5fr);
-    gap: 24px;
-    margin: 32px 0 0;
-    padding: 0;
-    overflow: visible;
-  }
-  .passe img {
-    height: clamp(250px, 23vw, 310px);
-    object-fit: cover;
-  }
-  .passe h3 {
-    margin-top: 16px;
-  }
-  .passe p {
-    max-width: 36ch;
-    font-size: 1rem;
   }
   .code-postal {
     grid-template-columns: auto 180px minmax(0, 1fr);

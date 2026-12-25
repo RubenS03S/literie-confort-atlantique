@@ -18,7 +18,7 @@ Le style voulu :
 - Les couleurs du logo : bleu marine et doré. Le bouton d'achat est doré, partout.
 - Rassurant et facile pour tout le monde, à 30 ans comme à 75 ans : textes bien lisibles, boutons fins mais faciles à toucher (44 px).
 - Le téléphone d'abord. Sur la page d'un produit, la photo, le prix, la taille et le bouton d'achat tiennent dans le premier écran.
-- Garde les animations qui existent (glisser d'un article à l'autre, la photo qui grandit d'une page à l'autre, le lit qui change de taille, le fauteuil qui s'allonge ou se lève, la réponse qui se déplie dans son matelas, le menu qui arrive en trois vagues, le doigt qui montre comment glisser, les promesses, les rubans et les mesures qui se jouent une fois) et n'en ajoute pas. Jamais une qui bloque la page quand on descend.
+- Garde les animations qui existent (glisser d'un article à l'autre, la vague qui passe d'une page à l'autre, le lit qui change de taille, le fauteuil qui s'allonge ou se lève, la réponse qui se déplie dans son matelas, le menu qui arrive en trois vagues, le doigt qui montre comment glisser, les promesses, les rubans et les mesures qui se jouent une fois) et n'en ajoute pas. Jamais une qui bloque la page quand on descend.
 
 Interdit : fausse photo, faux avis, faux prix, trace d'Emergent, grosse bibliothèque.
 

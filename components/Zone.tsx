@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CheckCircle, MapPin, WarningCircle } from "@phosphor-icons/react/dist/ssr";
 import POINTS from "@/data/zone-points.json";
 import type { VilleCarte } from "@/lib/carte";
+import { DECOUPE } from "@/lib/vague";
 import { phraseZone, verifierCp } from "@/lib/zone";
 import Titre from "./Titre";
 import Vague from "./Vague";
@@ -26,7 +27,8 @@ export default function Zone({ villes, titre: H = "h2", fil }: Props) {
   const r = cp.length === 5 ? verifierCp(cp) : null;
   const point = r && (r.km !== undefined && r.km < 3 ? NANTES : CODES[cp]);
   return (
-    <section className={"zone" + (fil ? " zone-page" : "")} id="zone" aria-labelledby="zone-titre">
+    // sur l'accueil, le bas est coupé en vague : la chambre de « Comment ça se passe » continue derrière
+    <section className={"zone" + (fil ? " zone-page" : "")} style={fil ? undefined : { clipPath: DECOUPE }} id="zone" aria-labelledby="zone-titre">
       <img className="zone-sol" src="/villes/sol.webp" alt="" width={2400} height={1040} loading={H === "h1" ? "eager" : "lazy"} />
       {!fil && <Vague haut />}
       <div className="in zone-in">

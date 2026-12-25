@@ -31,21 +31,21 @@ export default function Livraison() {
       intro="On ne vous laisse pas un carton sur le trottoir : on livre, on porte, on installe, et on repart avec l'ancienne literie."
       etapes={[
         {
-          img: "camion",
-          alt: "Le camion blanc aux couleurs de Literie Confort Atlantique",
+          img: "vieux-lit",
+          alt: "Une chambre avec un vieux lit au matelas creusé",
           titre: "On fixe la date ensemble",
           texte:
             "À la commande, vous dites les jours où vous êtes chez vous en général. On vous appelle pour choisir la date avec vous. Le jour J, on vous prévient avant d'arriver.",
         },
         {
-          img: "escalier",
-          alt: "Un matelas monté dans un escalier",
+          img: "lit-neuf",
+          alt: "Le nouveau matelas sur son sommier, dans la même chambre",
           titre: "On installe tout dans la chambre",
           texte: "On monte la literie à l'étage, on assemble le sommier, on pose le matelas et on emporte les emballages.",
         },
         {
-          img: "chambre",
-          alt: "Une chambre avec le lit neuf, prêt à dormir",
+          img: "vieux-matelas",
+          alt: "Le vieux matelas, sanglé debout sur un diable",
           titre: "On repart avec l'ancienne",
           texte: (
             <>

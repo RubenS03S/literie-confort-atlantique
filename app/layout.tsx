@@ -8,6 +8,7 @@ import "./menu.css";
 import "./passage.css";
 import "./article.css";
 import "./pied.css";
+import "./jour.css";
 import "./qui.css";
 import "./faq.css";
 import "./lit.css";

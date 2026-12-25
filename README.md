@@ -29,6 +29,7 @@ npm run controle   # vérifier les liens, les images, les titres, et la liste de
 | Le menu | `app/menu.css` |
 | Le pied de page et la carte des cookies | `app/pied.css` |
 | Le haut de l'accueil et les deux fauteuils | `app/vitrine.css` |
+| « Comment ça se passe » | `app/jour.css` |
 | Les questions, « Qui sommes-nous » | `app/faq.css`, `app/qui.css` |
 | Panier et commande | `app/achat.css` |
 | « Composez votre lit » | `app/composer.css` |
@@ -46,9 +47,9 @@ npm run controle   # vérifier les liens, les images, les titres, et la liste de
 - Les deux grandes affiches MOUSSE et LATEX de la page des matelas : `components/Affiche.tsx`. L'affiche seule, la même partout : `components/Poster.tsx`
 - Une case de la boutique : `components/Carte.tsx`, rangée par `components/Grille.tsx`. Toute la case mène à la page de l'article. Prix et bouton d'achat : `components/Achat.tsx`
 - Le lit en direct de la page d'un article : `components/LitEnDirect.tsx`
-- La carte de livraison : `components/Zone.tsx`. Les trois étapes : `components/CommentCaSePasse.tsx`
+- La carte de livraison : `components/Zone.tsx`. « Comment ça se passe », la même chambre en quatre étapes : `components/CommentCaSePasse.tsx`
 - Le fauteuil et sa télécommande : `components/FauteuilPositions.tsx`
-- Les passages sans coupure d'une page à l'autre : `components/Passage.tsx` et `lib/passage.ts`
+- La vague qui passe d'une page à l'autre : `components/Passage.tsx`, `components/Maree.tsx` et `lib/passage.ts`. Les photos chargées un peu d'avance : `components/Avance.tsx`
 - L'en-tête : `components/Entete.tsx`. Le menu, trois vagues qui arrivent de la gauche : `components/Menu.tsx`. La ligne des catégories : `components/Rayons.tsx`
 - Le pied de page : `components/Pied.tsx`
 - La feuille qui monte du bas, pour la taille puis « C'est dans votre panier » : `components/FeuilleTaille.tsx`

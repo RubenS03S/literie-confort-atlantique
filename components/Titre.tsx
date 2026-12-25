@@ -28,13 +28,13 @@ function useDeroule(quoi: RefObject<Element | null>) {
   }, [quoi]);
 }
 
-const Traits = () => (
-  <>
+/** le trait sous les mots, déjà déroulé */
+export const Trait = () => (
+  <svg className="titre-ruban" viewBox="0 0 390 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path className="v-or" d={TITRE.or} />
     <path className="v-bleu" d={TITRE.bleu} />
-  </>
+  </svg>
 );
-const DESSIN = { viewBox: "0 0 390 32", preserveAspectRatio: "none", "aria-hidden": true, focusable: false } as const;
 
 type Props = { children: React.ReactNode; id?: string; niveau?: "h1" | "h2" | "h3" | "p" };
 
@@ -44,9 +44,7 @@ export default function Titre({ children, id, niveau: H = "h2" }: Props) {
   return (
     <H id={id} className="titre" ref={titre as React.Ref<never>}>
       {children}
-      <svg className="titre-ruban" {...DESSIN}>
-        <Traits />
-      </svg>
+      <Trait />
     </H>
   );
 }
@@ -57,9 +55,7 @@ export function Ruban({ className }: { className: string }) {
   useDeroule(boite);
   return (
     <div className={`${className} ruban-seul sur-bleu`} ref={boite} aria-hidden="true">
-      <svg className="titre-ruban" {...DESSIN}>
-        <Traits />
-      </svg>
+      <Trait />
     </div>
   );
 }

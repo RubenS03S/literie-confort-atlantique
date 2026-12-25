@@ -11,7 +11,8 @@
 | `public/photos/fauteuil-parties/` | Les vraies photos des deux fauteuils, découpées en morceaux, pour la télécommande. Ne pas y toucher. |
 | `public/rayons/` | La petite photo « Le lit complet » du menu. |
 | `public/accueil/` | Les trois tailles de lit et la case « Le lit complet ». |
-| `public/guides/` | Une image par guide. |
+| `public/guides/` | Une image par guide. `vieux-lit`, `lit-neuf` et `vieux-matelas` servent aux pages Livraison et Reprise. |
+| `public/jour/` | « Comment ça se passe » : la même chambre jaune à quatre moments (`avant`, `depart`, `neuf`, `soir`). Images calculées. `g/` : moyennes. `m/` : pour le téléphone. Pour en changer une, garder exactement le même cadrage que les trois autres, et un haut de mur uni : #ecb41e le jour, #a26a03 le soir. |
 | `public/villes/` | Le matelas en forme de chaque commune, et la grande carte de livraison. |
 | `public/lit-net/` | Les calques du lit en direct (page d'un article et « Composez votre lit »). Ne pas y toucher. |
 

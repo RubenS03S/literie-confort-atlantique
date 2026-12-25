@@ -10,6 +10,7 @@ import "../app/menu.css";
 import "../app/passage.css";
 import "../app/article.css";
 import "../app/pied.css";
+import "../app/jour.css";
 import "../app/qui.css";
 import "../app/faq.css";
 import "../app/lit.css";
