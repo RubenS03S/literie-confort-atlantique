@@ -1,9 +1,10 @@
-// Le catalogue : des cases toutes pareilles, bien rangées. La photo, le nom, le prix. On touche, on arrive sur la page de l'article.
+// Le catalogue : des cases toutes pareilles, bien rangées. Juste en dessous, de quoi joindre la boutique : le numéro, ou être rappelé.
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { PRODUITS, type Produit } from "@/data/catalogue";
+import { LIT_COMPLET } from "@/data/images";
 import { trouver } from "@/lib/boutique";
-import Carte from "./Carte";
+import Carte, { CartePhoto } from "./Carte";
+import Rappel from "./Rappel";
 import Titre from "./Titre";
 import Vague from "./Vague";
 
@@ -19,9 +20,11 @@ type Props = {
   vite?: boolean;
   /** la vague du logo passe de la partie du dessus à celle-ci */
   vague?: boolean;
+  /** pas de quoi nous joindre ici : la page le montre déjà ailleurs */
+  sansRappel?: boolean;
 };
 
-export default function Grille({ titre, produits, taille, litComplet, vite, vague }: Props) {
+export default function Grille({ titre, produits, taille, litComplet, vite, vague, sansRappel }: Props) {
   const liste = (produits ? produits.map(trouver) : PRODUITS).filter((p): p is Produit => !!p);
   // la case « Le lit complet » passe avant les fauteuils
   const lits = liste.filter((p) => p.rayon !== "fauteuils-releveurs");
@@ -37,18 +40,20 @@ export default function Grille({ titre, produits, taille, litComplet, vite, vagu
             <Carte key={p.slug} p={p} taille={taille} vite={vite && i < 2} />
           ))}
           {litComplet && (
-            <article className="carte carte-lit">
-              <Link href="/composer-mon-lit">
-                <span className="carte-photo">
-                  <img src="/accueil/lit-complet.webp" alt="" width={900} height={1189} loading="lazy" />
-                  <i className="carte-aller" aria-hidden="true">
-                    <ArrowRight size={20} weight="bold" />
-                  </i>
-                </span>
-                <h3>Le lit complet</h3>
-                <span className="carte-prix">
-                  <small>Tout arrive ensemble</small>
-                </span>
+            <article className="carte">
+              <div>
+                <CartePhoto nom="lit" v={LIT_COMPLET} />
+                <h3>
+                  <Link href="/composer-mon-lit">Le lit complet</Link>
+                </h3>
+                <p>Matelas, sommier et oreillers</p>
+                <p className="carte-tailles">90, 140 ou 160 de large</p>
+              </div>
+              <p className="carte-prix">
+                <strong className="sans-prix">Prix selon vos choix</strong>
+              </p>
+              <Link className="bouton bouton-or" href="/composer-mon-lit">
+                Composer mon lit
               </Link>
             </article>
           )}
@@ -56,6 +61,7 @@ export default function Grille({ titre, produits, taille, litComplet, vite, vagu
             <Carte key={p.slug} p={p} />
           ))}
         </div>
+        {!sansRappel && <Rappel fauteuil={!lits.length} />}
       </div>
     </section>
   );

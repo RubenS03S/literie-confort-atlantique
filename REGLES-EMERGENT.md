@@ -3,7 +3,7 @@
 Le site est complet : pages, textes, référencement, panier, commande, pages légales, cookies. Il reste **le design**.
 
 ## Ce qu'on peut changer
-- Les fichiers CSS de `app/` : `globals.css` (les réglages, tout en haut), `vague.css` (la vague du logo, les titres et les quatre promesses), `vitrine.css` (le haut de l'accueil et les fauteuils), `article.css` (le catalogue et les pages des articles), `menu.css` (le menu), `pied.css` (le pied de page et les cookies), `faq.css` (les questions), `qui.css` (« Qui sommes-nous »), `achat.css`, `composer.css`. Couleurs, polices, tailles, espaces, arrondis, ombres. La couleur de chaque article est au début de `globals.css` (`.monde-mousse`, `.monde-latex`, `.monde-sommier`, `.monde-royal`, `.monde-oreiller`, `.monde-paris`, `.monde-bordeaux`).
+- Les fichiers CSS de `app/` : `globals.css` (les réglages, tout en haut), `vague.css` (la vague du logo, les titres et les quatre promesses), `vitrine.css` (le haut de l'accueil et les fauteuils), `article.css` (le catalogue et les pages des articles), `joindre.css` (le numéro et « Être rappelé »), `menu.css` (le menu), `pied.css` (le pied de page et les cookies), `faq.css` (les questions), `qui.css` (« Qui sommes-nous »), `achat.css`, `composer.css`. Couleurs, polices, tailles, espaces, arrondis, ombres. La couleur de chaque article est au début de `globals.css` (`.monde-mousse`, `.monde-latex`, `.monde-sommier`, `.monde-royal`, `.monde-oreiller`, `.monde-paris`, `.monde-bordeaux`).
 - La mise en page dans `components/` : l'ordre des blocs, la forme des cases, l'en-tête, le menu, le pied de page.
 - Les images de `public/` : garder les mêmes noms de fichiers et les mêmes tailles. La liste est dans `docs/photos.md`.
 
@@ -14,8 +14,9 @@ Simple à utiliser comme un site de vêtements, et belle à regarder.
 - **Chaque article a sa couleur et son mot géant**, écrit derrière lui : MOUSSE bleu ciel, LATEX terre cuite, SOMMIER vert, ROYAL bleu roi, OREILLER lilas, PARIS or, BORDEAUX rouge vin. Le soleil passe par la même fenêtre sur toutes les couleurs.
 - **Le haut de l'accueil** montre un article à la fois, posé sur la vague. On glisse avec le doigt et la vague avance avec lui ; on peut aussi toucher une flèche ou une petite image. À l'arrivée, un doigt montre le geste.
 - **Les quatre promesses** (« Tout est compris ») suivent le ruban : le camion arrive, le lit se monte, l'ancien matelas s'en va sur son diable, le neuf se déballe.
-- **Chaque article a sa page, dans sa couleur** : l'affiche posée sur la vague, la photo avec ses vraies mesures, ses vraies photos de près, ce qui n'appartient qu'à lui, ses questions, et ce qui va avec.
-- **Le catalogue, ce sont des cases toutes pareilles** : l'article détouré sur sa couleur, son nom, son prix. Toute la case se touche et ouvre la page de l'article.
+- **Chaque article a sa page, dans sa couleur** : l'article dans une chambre, posé sur la vague, la photo avec ses vraies mesures, ses vraies photos de près, ce qui n'appartient qu'à lui, ses questions, et ce qui va avec.
+- **Le catalogue, ce sont des cases toutes pareilles, comme dans toutes les boutiques** : l'article chez soi, dans une chambre claire, son nom, ce que c'est en trois mots, ses tailles, son prix, « Ajouter au panier ». On doit comprendre ce qu'on achète sans ouvrir la page. Un mur bleu, un mur jaune, en alternance.
+- **Joindre la boutique est toujours à portée de pouce** : le téléphone sur un rond d'or dans l'en-tête, la pastille avec le numéro en bas de l'écran, et la case d'or et de bleu « Une question ? » juste sous les articles, avec le formulaire. Ne pas redescendre cette case en bas de page.
 - **Le reste se passe dans une seule chambre bleue, au soleil** : le lit à composer, la carte, « 2001 » écrit en matelas. Les questions sont une pile de matelas, à plat : blancs à liseré d'or, celui qu'on ouvre devient bleu.
 - Le blanc fait le calme entre les couleurs.
 
@@ -32,7 +33,7 @@ Simple à utiliser comme un site de vêtements, et belle à regarder.
 ## Ce qu'on ne touche pas
 - Les textes, les adresses des pages, les H1, les balises title et description, les données pour Google (JSON-LD).
 - `data/`, `lib/`, `functions/`, `.github/`, `outils/`, `app/sitemap.ts`, `app/robots.ts`, `public/_headers`, `public/_redirects`, `public/bon/`, `public/lit-net/`, `public/legal/`, `app/lit.css`.
-- Le mécanisme : `components/boutique/` (panier, commande, bon, suivi, gestion, lit complet), `Vitrine.tsx` (le geste de glisser), `Promesses.tsx`, `lib/vague.ts`, `Volets.tsx`, `Achat.tsx`, `MaTaille.tsx`, `FeuilleTaille.tsx`, `LitEnDirect.tsx`, `FauteuilPositions.tsx`, `Passage.tsx`, `Maree.tsx`, `Avance.tsx`, `CommentCaSePasse.tsx`, `Menu.tsx`, `Cookies.tsx`. On change leur habillage dans les fichiers CSS.
+- Le mécanisme : `components/boutique/` (panier, commande, bon, suivi, gestion, lit complet), `Vitrine.tsx` (le geste de glisser), `Promesses.tsx`, `lib/vague.ts`, `Volets.tsx`, `Achat.tsx`, `MaTaille.tsx`, `FeuilleTaille.tsx`, `Photos.tsx`, `Joindre.tsx`, `LitEnDirect.tsx`, `FauteuilPositions.tsx`, `Passage.tsx`, `Maree.tsx`, `Avance.tsx`, `CommentCaSePasse.tsx`, `Menu.tsx`, `Cookies.tsx`. On change leur habillage dans les fichiers CSS.
 - `output: "export"` dans `next.config.mjs`. Pas de serveur, pas de base de données, pas de `backend/`.
 
 ## Demandé par la loi, à garder tel quel

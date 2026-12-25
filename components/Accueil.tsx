@@ -1,5 +1,5 @@
-// L'accueil, dans l'ordre : la vitrine (tout ce qui se vend, un article à la fois), les quatre promesses, tout pour le lit,
-// « Composez votre lit », les deux fauteuils en grand, la livraison, qui sommes-nous, les questions.
+// L'accueil, dans l'ordre : la vitrine (tout ce qui se vend, un article à la fois), les quatre promesses, le catalogue du lit
+// et de quoi nous joindre, « Composez votre lit », les deux fauteuils en grand, la livraison, qui sommes-nous, les questions.
 import { SITE } from "@/data/site";
 import { CARTE_VILLES } from "@/lib/carte";
 import CommentCaSePasse from "./CommentCaSePasse";
@@ -8,7 +8,6 @@ import Grille from "./Grille";
 import QuiSommesNous from "./QuiSommesNous";
 import Promesses from "./Promesses";
 import Questions from "./Questions";
-import Rappel from "./Rappel";
 import Vitrine from "./Vitrine";
 import Zone from "./Zone";
 import ComposeLit from "./boutique/ComposeLit";
@@ -55,8 +54,7 @@ export default function Accueil() {
       <Zone villes={CARTE_VILLES} />
       <CommentCaSePasse />
       <QuiSommesNous />
-      <Questions faq={FAQ} />
-      <Rappel />
+      <Questions faq={FAQ} fin />
     </>
   );
 }

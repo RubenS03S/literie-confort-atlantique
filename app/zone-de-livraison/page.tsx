@@ -41,7 +41,9 @@ export default function PageZone() {
           })}
         </div>
       </section>
-      <Rappel titre="Votre commune n'est pas dans la liste ?" />
+      <div className="bloc in">
+        <Rappel titre="Votre commune n'est pas dans la liste ?" texte="Demandez-nous, on vous dit tout de suite si on livre chez vous." />
+      </div>
     </>
   );
 }

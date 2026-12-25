@@ -234,10 +234,6 @@
 .menu-aide a:hover {
   text-decoration: underline;
 }
-.menu-tel {
-  width: 100%;
-  margin: 18px 0;
-}
 .menu-legal {
   display: flex;
   flex-wrap: wrap;

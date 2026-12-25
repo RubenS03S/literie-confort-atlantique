@@ -1,9 +1,6 @@
 /* Le bas des pages.   1. Le pied (Pied.tsx)   2. La petite carte des cookies et son choix détaillé (Cookies.tsx) */
 
 /* ---------- 1. Le pied : le logo dans le blanc, la vague d'or, le bleu ---------- */
-.rappel {
-  padding-bottom: calc(var(--hv) + 34px);
-}
 .pied {
   background: #fff;
 }

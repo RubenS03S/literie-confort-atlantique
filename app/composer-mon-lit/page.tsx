@@ -15,8 +15,10 @@ export default function ComposerMonLit() {
   return (
     <>
       <ComposeLit titre="h1" />
+      <div className="bloc in">
+        <Rappel />
+      </div>
       <Avantages />
-      <Rappel />
     </>
   );
 }

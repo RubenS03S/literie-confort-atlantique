@@ -46,8 +46,10 @@ export default function PageService({ nom, lien, titre, intro, etapes, faq, chil
           {children}
         </div>
       </section>
-      <Questions faq={faq} />
-      <Rappel />
+      <div className="bloc in">
+        <Rappel />
+      </div>
+      <Questions faq={faq} fin />
     </>
   );
 }

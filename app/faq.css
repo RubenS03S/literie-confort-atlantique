@@ -5,6 +5,10 @@
   padding-block: 26px 48px;
   color: var(--nuit-2);
 }
+/* dernière partie de la page : la place de la vague blanche qui remonte */
+.faq.derniere {
+  padding-bottom: calc(var(--hv) + 52px);
+}
 .faq h2 {
   max-width: 5em;
   margin: 0;

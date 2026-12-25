@@ -138,11 +138,6 @@ export default function Menu() {
             </ul>
           </div>
           <div style={rang(8)}>
-            {SITE.telephone && (
-              <a className="bouton menu-tel" href={`tel:${SITE.telephoneLien}`}>
-                <Phone size={20} aria-hidden /> {SITE.telephone}
-              </a>
-            )}
             <ul className="menu-legal">
               {LEGAL.map(([nom, lien]) => (
                 <li key={lien}>
@@ -152,6 +147,11 @@ export default function Menu() {
             </ul>
           </div>
         </div>
+        {SITE.telephone && (
+          <a className="menu-tel" href={`tel:${SITE.telephoneLien}`} aria-label={`Appeler le ${SITE.telephone}`}>
+            <Phone size={18} weight="fill" aria-hidden /> {SITE.telephone}
+          </a>
+        )}
         <button type="button" className="bouton-menu croix" onClick={fermer}>
           <Barres />
           <span>Fermer</span>

@@ -12,6 +12,15 @@ export const TAILLES_LIT = [
   { dim: "160 × 200", l: 160, L: 200, places: 2, nom: "2 personnes, au large" },
 ];
 
+/** « 90, 140 ou 160 de large » pour un lit, « Beige ou gris » pour un fauteuil, « 60 × 60 cm » quand il n'y a pas le choix */
+export function taillesDites(p: Produit) {
+  const T = p.tailles.map((t) => t.dimensions);
+  if (T.length === 1) return enCm(T[0]);
+  const lit = /^\d/.test(T[0]);
+  const m = lit ? T.map((x) => x.split(" ")[0]) : T.map((x, i) => (i ? x.toLowerCase() : x));
+  return m.slice(0, -1).join(", ") + " ou " + m[m.length - 1] + (lit ? " de large" : "");
+}
+
 export type Paiement = { url: string; champs: [string, string][] };
 /** Envoie un formulaire à /api/commande sans quitter la page. true = bien parti, false = erreur, ou la page de paiement à ouvrir. */
 export async function envoyer(donnees: FormData): Promise<boolean | Paiement> {

@@ -1,5 +1,5 @@
 // La page d'une catégorie : les produits tout de suite, les explications en dessous.
-// Les matelas ont leurs deux affiches et les tailles de lit ; les fauteuils, leur télécommande ; les autres, leur article prêt à acheter.
+// Les matelas sont en grand tous les deux, avec les tailles de lit ; les fauteuils, leur télécommande ; les autres, leur article prêt à acheter.
 import Link from "next/link";
 import { PRODUITS, RAYONS } from "@/data/catalogue";
 import { GUIDES } from "@/data/guides";
@@ -46,6 +46,11 @@ export default function PageRayon({ slug }: { slug: string }) {
       <div className="avec-vague fin-bleue">
         <Vague />
       </div>
+      {produits.length > 1 && (
+        <div className="bloc in">
+          <Rappel fauteuil={slug === "fauteuils-releveurs"} />
+        </div>
+      )}
       {slug === "matelas" && <TaillesDeLit />}
       {slug === "fauteuils-releveurs" && <FauteuilPositions />}
       {produits.length === 1 && <Grille titre="Pour aller avec" produits={AVEC[produits[0]]} litComplet />}
@@ -77,8 +82,7 @@ export default function PageRayon({ slug }: { slug: string }) {
           ))}
         </div>
       </section>
-      <Questions faq={r.faq} />
-      <Rappel fauteuil={r.slug === "fauteuils-releveurs"} />
+      <Questions faq={r.faq} fin />
     </>
   );
 }

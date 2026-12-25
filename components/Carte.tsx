@@ -1,9 +1,11 @@
-// Une case du catalogue : l'article sur sa couleur, son nom, son prix. On touche n'importe où, sa page s'ouvre.
+// Une case du catalogue, comme dans toutes les boutiques : l'article chez soi, son nom, ce que c'est, ses tailles, son prix, et « Ajouter au panier ».
+// On touche n'importe où, sa page s'ouvre. Le bouton, lui, met dans le panier.
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
-import { euros, type Produit } from "@/data/catalogue";
-import { articleDe, imagesDe } from "@/data/vitrine";
-import { offre } from "@/lib/boutique";
+import type { Produit } from "@/data/catalogue";
+import { photoDe, secondeDe, taillesDe, type Vue } from "@/data/images";
+import { articleDe } from "@/data/vitrine";
+import { fr } from "@/lib/typo";
+import { AchatCarte } from "./Achat";
 
 type Props = {
   p: Produit;
@@ -15,39 +17,29 @@ type Props = {
 
 export default function Carte({ p, taille, vite }: Props) {
   const a = articleDe(p.slug);
-  const o = offre(p, taille);
   return (
-    <article className={`carte ${a.monde}`}>
-      <Link href={o.adresse}>
-        <span className="carte-photo">
-          <img
-            className={`ca-${a.img}`}
-            src={`/vitrine/m/${a.img}.webp`}
-            srcSet={imagesDe(a)}
-            sizes="(max-width: 699px) 46vw, 380px"
-            alt=""
-            width={a.l}
-            height={a.h}
-            loading={vite ? "eager" : "lazy"}
-          />
-          <i className="carte-aller" aria-hidden="true">
-            <ArrowRight size={20} weight="bold" />
-          </i>
-        </span>
-        <h3>{a.nom}</h3>
-        <span className="carte-prix">
-          {o.montre?.prix != null ? (
-            <strong>
-              {o.varie && <small>dès </small>}
-              {euros(o.montre.prix)}
-            </strong>
-          ) : (
-            <strong className="sans-prix">Prix sur demande</strong>
-          )}
-          {taille && o.detail && <small>{o.detail}</small>}
-          {o.montre?.exemple && <small className="exemple">prix d'exemple</small>}
-        </span>
-      </Link>
+    <article className="carte">
+      <AchatCarte p={p} taille={taille}>
+        <CartePhoto nom={a.img} v={photoDe(p.slug)} seconde={secondeDe(p.slug)} vite={vite} />
+        <h3>
+          <Link href={`/produit/${p.slug}`}>{a.nom}</Link>
+        </h3>
+        <p>{fr(a.quoi)}</p>
+      </AchatCarte>
     </article>
+  );
+}
+
+/** La photo. Au téléphone, elle est carrée et cadrée de plus près (public/rayon/c/). Avec une souris, une seconde photo apparaît quand on passe dessus ;
+ *  un téléphone ne la charge pas. */
+export function CartePhoto({ nom, v, seconde, vite }: { nom: string; v: Vue; seconde?: Vue; vite?: boolean }) {
+  return (
+    <div className="carte-photo">
+      <picture>
+        <source media="(max-width: 699px)" srcSet={`/rayon/c/${nom}.webp`} />
+        <img src={v.petite} srcSet={taillesDe(v)} sizes="(max-width: 1099px) 42vw, 520px" alt="" width={v.l} height={v.h} loading={vite ? "eager" : "lazy"} />
+      </picture>
+      {seconde && <img className="carte-seconde" src={seconde.petite} alt="" width={seconde.l} height={seconde.h} loading="lazy" />}
+    </div>
   );
 }

@@ -7,7 +7,6 @@ import { fr } from "@/lib/typo";
 import Avantages from "./Avantages";
 import Grille from "./Grille";
 import Questions from "./Questions";
-import Rappel from "./Rappel";
 import { FilAriane } from "./ui";
 import Titre from "./Titre";
 import Vague from "./Vague";
@@ -68,7 +67,6 @@ export default function PageGuide({ slug }: { slug: string }) {
           </ul>
         </div>
       </nav>
-      <Rappel />
     </>
   );
 }

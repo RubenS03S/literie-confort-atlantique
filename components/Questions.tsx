@@ -9,10 +9,11 @@ import Titre from "./Titre";
 import Vague from "./Vague";
 import Volets from "./Volets";
 
-export default function Questions({ faq, titre = "Vos questions" }: { faq: { q: string; a: string }[]; titre?: string }) {
+/** `fin` : les questions sont la dernière partie de la page, le blanc du pied remonte en vague dessous */
+export default function Questions({ faq, titre = "Vos questions", fin }: { faq: { q: string; a: string }[]; titre?: string; fin?: boolean }) {
   if (!faq.length) return null;
   return (
-    <section className={"faq avec-vague sur-or" + (titre.length > 16 ? " longue" : "")} aria-labelledby="questions">
+    <section className={"faq avec-vague sur-or" + (titre.length > 16 ? " longue" : "") + (fin ? " derniere" : "")} aria-labelledby="questions">
       <JsonLd data={schemaFaq(faq)} />
       <Vague />
       <div className="in faq-in">
@@ -36,6 +37,7 @@ export default function Questions({ faq, titre = "Vos questions" }: { faq: { q: 
           </Volets>
         </div>
       </div>
+      {fin && <Vague bas sens={-1} />}
     </section>
   );
 }

@@ -27,6 +27,7 @@ npm run controle   # vérifier les liens, les images, les titres, et la liste de
 | La vague du logo, les titres et leur ruban, les quatre promesses | `app/vague.css` (les tracés : `lib/vague.ts`, les textes : `data/promesses.ts`) |
 | Le catalogue et les pages des articles | `app/article.css` |
 | Le menu | `app/menu.css` |
+| Joindre la boutique : la case « Une question ? », la pastille avec le numéro, la feuille « Être rappelé » | `app/joindre.css` |
 | Le pied de page et la carte des cookies | `app/pied.css` |
 | Le haut de l'accueil et les deux fauteuils | `app/vitrine.css` |
 | « Comment ça se passe » | `app/jour.css` |
@@ -39,13 +40,14 @@ npm run controle   # vérifier les liens, les images, les titres, et la liste de
 
 - L'accueil : `components/Accueil.tsx`
 - Une catégorie : `components/PageRayon.tsx`
-- Un article : `components/PageArticle.tsx`. Le haut (photos, taille, prix, bouton) : `components/Fiche.tsx`
+- Un article : `components/PageArticle.tsx`. Le haut (photos, taille, prix, bouton, numéro) : `components/Fiche.tsx`. La bande de photos qu'on fait glisser et ses petites images : `components/Photos.tsx`
 - Le haut de l'accueil, où on glisse d'un article à l'autre : `components/Vitrine.tsx`
 - Les quatre promesses : `components/Promesses.tsx` en grand sur l'accueil, `components/Avantages.tsx` en petit ailleurs. La vague entre deux parties : `components/Vague.tsx`. Un titre et son ruban : `components/Titre.tsx`
 - Les deux fauteuils en grand : `components/Fauteuils.tsx`
 - « Qui sommes-nous » : `components/QuiSommesNous.tsx`. Les questions : `components/Questions.tsx`, dépliées par `Volets.tsx`
-- Les deux grandes affiches MOUSSE et LATEX de la page des matelas : `components/Affiche.tsx`. L'affiche seule, la même partout : `components/Poster.tsx`
-- Une case de la boutique : `components/Carte.tsx`, rangée par `components/Grille.tsx`. Toute la case mène à la page de l'article. Prix et bouton d'achat : `components/Achat.tsx`
+- Les deux matelas en grand, sur la page des matelas : `components/Affiche.tsx`. L'article seul devant son mot géant : `components/Poster.tsx`
+- Une case de la boutique (la photo dans une chambre, le nom, ce que c'est, les tailles, le prix, le bouton) : `components/Carte.tsx`, rangée par `components/Grille.tsx`. Toute la case mène à la page de l'article. Tailles, prix et bouton d'achat : `components/Achat.tsx`. La ligne sous le nom : `quoi`, dans `data/vitrine.ts`
+- De quoi joindre la boutique, juste sous les articles sur toutes les pages : `components/Rappel.tsx` (le numéro, et le formulaire « On vous rappelle »). Partout ailleurs, `components/Joindre.tsx` : le téléphone de l'en-tête, la pastille avec le numéro en bas de l'écran du téléphone, et la feuille « Une question ? »
 - Le lit en direct de la page d'un article : `components/LitEnDirect.tsx`
 - La carte de livraison : `components/Zone.tsx`. « Comment ça se passe », la même chambre en quatre étapes : `components/CommentCaSePasse.tsx`
 - Le fauteuil et sa télécommande : `components/FauteuilPositions.tsx`

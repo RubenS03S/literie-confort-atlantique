@@ -1,0 +1,395 @@
+/* Joindre la boutique.   1. La case sous le catalogue (Rappel.tsx)   2. L'en-tête, la pastille et la feuille (Joindre.tsx)
+   3. Le numéro dans le menu et dans la barre d'achat.   Partout le même signe : le téléphone sur un rond d'or. */
+
+/* ---------- 1. La case : l'or avec le numéro, puis la vague bleue avec le formulaire ---------- */
+.rappel {
+  display: grid;
+  border-radius: 18px;
+  background: var(--or);
+  color: var(--nuit-2);
+  overflow: hidden;
+  isolation: isolate;
+}
+.grille + .rappel {
+  margin-top: 6px;
+}
+.rappel-or {
+  padding: 22px 18px 0;
+}
+.rappel h2 {
+  margin: 0 0 5px;
+  font: 900 2rem/1 var(--titre);
+  letter-spacing: -0.04em;
+  color: inherit;
+}
+.rappel-or p {
+  margin: 0 0 14px;
+  line-height: 1.35;
+}
+.rappel-tel {
+  width: 100%;
+  min-height: 54px;
+  gap: 11px;
+  font: 800 1.5rem/1 var(--titre);
+  letter-spacing: -0.02em;
+}
+.rappel-tel svg {
+  color: var(--or);
+}
+.rappel small {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.rappel-bleu {
+  position: relative;
+  margin-top: 62px;
+  padding: 0 18px 20px;
+  background: var(--mer);
+  color: #fff;
+}
+.rappel-vague,
+.rappel-debout {
+  position: absolute;
+  pointer-events: none;
+}
+.rappel-vague {
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: 58px;
+}
+.rappel-debout {
+  display: none;
+}
+.rappel .v-or {
+  fill: #5aa7ee;
+}
+.rappel .v-filet {
+  fill: #fff;
+}
+.rappel .v-corps {
+  fill: var(--mer);
+}
+.rappel h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: inherit;
+}
+.rappel form {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 12px 10px;
+  margin-top: 10px;
+}
+.rappel form > :is(button, .err, .rappel-sujet) {
+  grid-column: 1 / -1;
+}
+.rappel label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.rappel input {
+  border-color: #fff;
+  color: var(--encre);
+}
+.rappel .err {
+  color: #ffc9c2;
+}
+.rappel .rappel-ok {
+  min-height: 120px;
+  margin: 0;
+  color: #a5f5c4;
+}
+.rappel-bleu :focus-visible {
+  outline-color: var(--or);
+}
+
+/* ---------- 2. L'en-tête, la pastille, la feuille ---------- */
+.entete-droite {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 4px;
+}
+.entete-tel {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nuit-2);
+  cursor: pointer;
+}
+.entete-tel svg {
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--or);
+}
+.entete-tel span {
+  display: none;
+}
+.pastille {
+  position: fixed;
+  z-index: 14;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px 0 5px;
+  border-radius: 23px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(21, 48, 95, 0.1),
+    0 6px 20px rgba(13, 33, 70, 0.28);
+  font: 800 1.0625rem/1 var(--titre);
+  letter-spacing: -0.015em;
+  color: var(--nuit);
+  text-decoration: none;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    transform 0.25s,
+    opacity 0.2s,
+    visibility 0.25s;
+}
+.pastille i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--or);
+  color: var(--nuit-2);
+}
+.pastille.la {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.45s var(--doux),
+    opacity 0.25s,
+    visibility 0s;
+}
+.pastille:active {
+  background: var(--drap);
+}
+/* la carte des cookies est en bas de l'écran : elle se pose juste au-dessus, et redescend quand la carte s'en va */
+@media (max-width: 639px) {
+  body:has(.cookies) .pastille.la {
+    transform: translateY(-122px);
+  }
+}
+/* la barre d'achat ou le clavier sont là : elle attend */
+body:has(.barre-achat.vue, :is(input, textarea, select):focus) .pastille.pastille {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+}
+.joindre header {
+  align-items: center;
+}
+.joindre header h2 {
+  font-size: 1.625rem;
+  font-weight: 900;
+}
+.joindre-tel {
+  margin-top: 12px;
+  font: 800 1.375rem/1 var(--titre);
+  letter-spacing: -0.02em;
+}
+.joindre-heures {
+  margin: 8px 0 22px;
+  font-size: 0.9375rem;
+  text-align: center;
+  color: var(--gris);
+}
+.joindre h3 {
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--trait);
+  font-size: 1.25rem;
+}
+.joindre form {
+  margin-top: 12px;
+}
+.joindre form .bouton {
+  border-color: var(--nuit);
+  background: var(--nuit);
+  color: #fff;
+}
+.rappel-sujet {
+  margin: 0;
+}
+.rappel-ok {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  font-weight: 600;
+}
+
+/* ---------- 3. Dans le menu et dans la barre d'achat ---------- */
+.menu .menu-tel {
+  position: absolute;
+  z-index: 2;
+  top: var(--by, 8px);
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  width: calc(var(--lm) - 36px);
+  min-height: 44px;
+  padding-left: 45%;
+  font: 800 1.0625rem/1 var(--titre);
+  letter-spacing: -0.015em;
+  color: var(--nuit);
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.menu.ouvert .menu-tel {
+  opacity: 1;
+  transition: opacity 0.22s 0.2s;
+}
+.menu-tel svg {
+  flex: none;
+  box-sizing: content-box;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--or);
+  color: var(--nuit-2);
+}
+.barre-tel {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -2px;
+  border-radius: 50%;
+  background: var(--case);
+  color: var(--nuit);
+}
+.barre-achat .barre-tel + p {
+  margin-right: auto;
+}
+
+/* un tout petit téléphone : le logo laisse la place au téléphone et au panier */
+@media (max-width: 349px) {
+  .marque img {
+    width: 100px;
+  }
+  .rappel form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .carte .bouton {
+    padding-inline: 2px;
+    font-size: 0.875rem;
+  }
+}
+@media (min-width: 620px) {
+  .rappel-or {
+    padding: 34px 32px 0;
+  }
+  .rappel-bleu {
+    padding: 0 32px 32px;
+  }
+}
+@media (min-width: 900px) {
+  .rappel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    border-radius: 22px;
+  }
+  .rappel-or {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    padding: 46px 30px 46px 52px;
+  }
+  .rappel h2 {
+    margin-bottom: 10px;
+    font-size: 2.75rem;
+  }
+  .rappel-or p {
+    max-width: 24em;
+    margin-bottom: 22px;
+    font-size: 1.125rem;
+  }
+  .rappel-tel {
+    width: auto;
+    min-height: 60px;
+    padding-inline: 28px;
+    font-size: 1.75rem;
+  }
+  .rappel small {
+    margin-top: 12px;
+  }
+  .rappel-bleu {
+    margin: 0 0 0 62px;
+    padding: 46px 52px 46px 22px;
+    align-content: center;
+    display: grid;
+  }
+  .rappel-vague {
+    display: none;
+  }
+  .rappel-debout {
+    top: 0;
+    right: calc(100% - 1px);
+    display: block;
+    width: 60px;
+    height: 100%;
+    transform: scaleX(-1);
+  }
+  .rappel h3 {
+    font-size: 1.5rem;
+  }
+  .rappel form {
+    gap: 16px 14px;
+    margin-top: 14px;
+  }
+}
+/* sur un ordinateur, le numéro est écrit dans l'en-tête, qui reste en haut : la pastille ne sert plus */
+@media (min-width: 1040px) {
+  .entete-droite {
+    gap: 20px;
+  }
+  .entete-tel {
+    grid-auto-flow: column;
+    gap: 7px;
+    width: auto;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .entete-tel svg {
+    width: 18px;
+    height: 18px;
+    padding: 7px;
+  }
+  .entete-tel span {
+    display: inline;
+  }
+  .pastille {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pastille,
+  .pastille.la {
+    transform: none;
+    transition: none;
+  }
+}

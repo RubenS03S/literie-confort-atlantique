@@ -6,7 +6,6 @@ import { aVille } from "@/lib/ville";
 import Avantages from "./Avantages";
 import Grille from "./Grille";
 import Questions from "./Questions";
-import Rappel from "./Rappel";
 import { FilAriane } from "./ui";
 import Titre from "./Titre";
 import Vague from "./Vague";
@@ -69,7 +68,6 @@ export default function PageVille({ slug }: { slug: string }) {
           </div>
         </nav>
       )}
-      <Rappel />
     </>
   );
 }

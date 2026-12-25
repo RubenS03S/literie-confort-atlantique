@@ -1,5 +1,5 @@
 "use client";
-// La grande affiche d'un matelas, posé sur la vague du logo : on touche sa taille, le prix suit, on ajoute au panier.
+// La page des matelas : chaque matelas en grand, chez soi, posé sur la vague du logo. On fait glisser ses photos, on touche sa taille, le prix suit, on ajoute au panier.
 import Link from "next/link";
 import { PRODUITS, type Produit } from "@/data/catalogue";
 import { articleDe } from "@/data/vitrine";
@@ -9,20 +9,21 @@ import { BoutonAchat, useOffre } from "./Achat";
 import Eco from "./boutique/Eco";
 import Prix from "./boutique/Prix";
 import { useMaTaille } from "./MaTaille";
-import Poster from "./Poster";
+import { Piste, usePhotos, Vignettes } from "./Photos";
 import Vague from "./Vague";
 
-/** `suite` : au téléphone, elle vient sous une autre affiche, et la vague du dessus descend sur elle */
+/** `suite` : au téléphone, elle vient sous une autre, et la vague du dessus descend sur elle */
 export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?: boolean }) {
   const o = useOffre(p);
   const { choisir } = useMaTaille();
+  const ph = usePhotos(p.slug);
   const a = articleDe(p.slug);
   const prise = o.choisie?.dimensions;
   return (
     <article className={`affiche ${a.monde}`}>
-      <Link href={o.adresse} className="affiche-scene" tabIndex={-1} aria-hidden="true">
-        <Poster slug={p.slug} sizes="(max-width: 899px) 100vw, 50vw" vite={vite} />
-      </Link>
+      <div className="affiche-scene">
+        <Piste ph={ph} sizes="(max-width: 899px) 100vw, 50vw" lien={o.adresse} vite={vite} />
+      </div>
       {suite && <Vague haut />}
       <div className="affiche-bas">
         <svg className="affiche-vague" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -56,6 +57,7 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
           </p>
           <BoutonAchat p={p} o={o} />
         </div>
+        <Vignettes ph={ph} />
         <p className="voir-page">
           <Link href={o.adresse}>Voir toutes les photos et les détails</Link>
         </p>
@@ -69,7 +71,7 @@ export default function LesMatelas({ vite }: { vite?: boolean }) {
   return (
     <div className="affiches">
       {PRODUITS.filter((p) => p.rayon === "matelas").map((p, i) => (
-        <Affiche key={p.slug} p={p} vite={vite} suite={i > 0} />
+        <Affiche key={p.slug} p={p} vite={vite && !i} suite={i > 0} />
       ))}
     </div>
   );

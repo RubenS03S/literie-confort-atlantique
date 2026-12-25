@@ -8,6 +8,7 @@ import "./menu.css";
 import "./passage.css";
 import "./article.css";
 import "./pied.css";
+import "./joindre.css";
 import "./jour.css";
 import "./qui.css";
 import "./faq.css";
@@ -16,6 +17,7 @@ import "./achat.css";
 import Avance from "@/components/Avance";
 import Cookies from "@/components/Cookies";
 import Entete from "@/components/Entete";
+import Joindre from "@/components/Joindre";
 import Passage from "@/components/Passage";
 import { FeuilleTailleFournisseur } from "@/components/FeuilleTaille";
 import { MaTailleFournisseur } from "@/components/MaTaille";
@@ -50,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </FeuilleTailleFournisseur>
           </PanierFournisseur>
         </MaTailleFournisseur>
+        <Joindre />
         <Cookies />
         <Passage />
         <Avance />

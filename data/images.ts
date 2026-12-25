@@ -1,10 +1,11 @@
 // Les photos de la boutique, article par article. Rien que de vraies photos du fournisseur, sauf mention contraire.
 // Pour changer une photo : remplacer le fichier, garder le même nom (public/photos/ et la même en petit dans public/photos/m/).
-// La première image de chaque article est son affiche : data/vitrine.ts et components/Poster.tsx.
+// Avant elles, dans l'ordre : l'article dans une chambre (CHAMBRE, plus bas), puis son affiche de couleur (components/Poster.tsx).
 
 export type Vue = {
   src: string;
   petite: string; // la même photo en petit
+  moyenne?: string; // et en moyen, pour les téléphones récents
   alt: string;
   dit: string; // la légende, courte : ce qu'on voit
   l: number; // largeur de l'image, en pixels
@@ -26,6 +27,27 @@ const fauteuil = (modele: "paris" | "bordeaux", n: number, alt: string, dit: str
   couleur,
 });
 
+// La photo du catalogue, et la première de la page de l'article : la vraie photo du fournisseur, posée dans une chambre calculée.
+// Seul le sommier est calculé lui aussi, en attendant une vraie photo. Pour changer une image : public/rayon/<nom>.webp, et la même dans g/, m/ et p/.
+const chambre = (nom: string, alt: string, dit: string, calculee = false): Vue => ({
+  src: `/rayon/${nom}.webp`,
+  moyenne: `/rayon/g/${nom}.webp`,
+  petite: `/rayon/m/${nom}.webp`,
+  alt,
+  dit,
+  l: 1600,
+  h: 1200,
+  calculee,
+});
+export const CHAMBRE: Record<string, Vue> = {
+  "matelas-mousse-21-cm": chambre("mousse", "Le matelas mousse posé sur un sommier gris, dans une chambre bleue", "Dans la chambre"),
+  "matelas-latex-mal-de-dos": chambre("latex", "Le matelas latex posé sur un sommier gris, dans une chambre jaune", "Dans la chambre"),
+  sommier: chambre("sommier", "Le sommier seul, en tissu gris, sur ses pieds en bois", "Le sommier seul, sans matelas", true),
+  "surmatelas-royal-palace": chambre("royal", "Le surmatelas blanc posé sur un matelas en drap bleu", "Il se pose sur votre matelas"),
+  "oreiller-confort": chambre("oreiller", "L'oreiller blanc posé sur un lit en drap jaune", "Sur le lit"),
+};
+export const LIT_COMPLET = chambre("lit", "Un lit complet : le sommier, le matelas et deux oreillers", "Le lit complet", true);
+
 export const VUES: Record<string, Vue[]> = {
   "matelas-mousse-21-cm": [
     photo("matelas-mousse-21-cm-coin", "Le coin du matelas mousse, avec son liseré rayé", "Le liseré rayé, cousu tout autour", 840, 560),
@@ -38,15 +60,6 @@ export const VUES: Record<string, Vue[]> = {
     photo("matelas-latex-tissu", "Le tissu en relief du matelas latex, de près", "Le tissu en relief, vu de près", 990, 660),
   ],
   sommier: [
-    {
-      src: "/affiches/sommier.webp",
-      petite: "/affiches/sommier-m.webp",
-      alt: "Le sommier dans une chambre",
-      dit: "Posé dans la chambre",
-      l: 1500,
-      h: 1138,
-      calculee: true,
-    },
     {
       src: "/produits/sommier-pres.webp",
       petite: "/produits/m/sommier-pres.webp",
@@ -133,3 +146,9 @@ export const AVEC: Record<string, string[]> = {
   "fauteuil-relax-paris": ["fauteuil-relax-bordeaux"],
   "fauteuil-relax-bordeaux": ["fauteuil-relax-paris"],
 };
+
+/** La photo d'un article dans le catalogue, et celle qu'on découvre en passant la souris dessus. */
+export const photoDe = (slug: string): Vue => CHAMBRE[slug] ?? VUES[slug][0];
+export const secondeDe = (slug: string): Vue | undefined => VUES[slug]?.[CHAMBRE[slug] ? 0 : 1];
+/** les trois tailles d'une photo, pour que chaque écran prenne la sienne */
+export const taillesDe = (v: Vue) => (v.moyenne ? `${v.petite} 720w, ${v.moyenne} 1200w, ${v.src} ${v.l}w` : `${v.petite} 800w, ${v.src} ${v.l}w`);

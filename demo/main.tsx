@@ -10,6 +10,7 @@ import "../app/menu.css";
 import "../app/passage.css";
 import "../app/article.css";
 import "../app/pied.css";
+import "../app/joindre.css";
 import "../app/jour.css";
 import "../app/qui.css";
 import "../app/faq.css";
@@ -36,6 +37,7 @@ import Accueil from "../components/Accueil";
 import Avance from "../components/Avance";
 import Cookies from "../components/Cookies";
 import Entete from "../components/Entete";
+import Joindre from "../components/Joindre";
 import { FeuilleTailleFournisseur } from "../components/FeuilleTaille";
 import { MaTailleFournisseur } from "../components/MaTaille";
 import PageArticle from "../components/PageArticle";
@@ -155,6 +157,7 @@ function App() {
           <Barre />
         </FeuilleTailleFournisseur>
       </PanierFournisseur>
+      <Joindre />
       <Cookies />
       <Maree />
       <Avance />

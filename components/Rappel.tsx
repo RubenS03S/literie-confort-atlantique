@@ -1,13 +1,16 @@
 "use client";
-// Le client hésite : un prénom, un numéro, on le rappelle. Un bouton qui porte data-sujet="…" dit de quoi il s'agit.
-import { useEffect, useState } from "react";
+// Joindre la boutique : dans l'or, le numéro ; dans la vague bleue, le formulaire le plus court possible. Un prénom, un numéro, on rappelle.
+// Cette case vient tout de suite après les articles, sur toutes les pages. De partout ailleurs, on a la même chose en un geste : Joindre.tsx.
+import { useState } from "react";
 import { CheckCircle, Phone } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
 import { envoyer } from "@/lib/boutique";
-import Titre from "./Titre";
-import Vague from "./Vague";
+import { fr } from "@/lib/typo";
+import { DEBOUT, MER } from "@/lib/vague";
 
-/** Un prénom, un numéro : le formulaire le plus court possible. Sert en bas des pages et dans « Composez votre lit ». */
+type Props = { sujet?: string; message: string; bouton?: string; merci?: string; id?: string };
+
+/** Un prénom, un numéro. Sert dans cette case, dans la feuille « Une question ? » et dans « Composez votre lit ». */
 export function FormulaireRappel({ sujet, message, bouton = "Être rappelé", merci = "C'est noté, on vous rappelle.", id = "rappel" }: Props) {
   const [etat, setEtat] = useState<"" | "envoi" | "ok" | "erreur" | "tel">("");
   async function valider(e: React.FormEvent<HTMLFormElement>) {
@@ -55,38 +58,38 @@ export function FormulaireRappel({ sujet, message, bouton = "Être rappelé", me
     </form>
   );
 }
-type Props = { sujet?: string; message: string; bouton?: string; merci?: string; id?: string };
 
-export default function Rappel({ titre = "Un doute ? On vous rappelle.", fauteuil = false }: { titre?: string; fauteuil?: boolean }) {
-  const [sujet, setSujet] = useState("");
-  useEffect(() => {
-    const noter = (e: MouseEvent) => {
-      const x = (e.target as Element).closest<HTMLElement>("[data-sujet]")?.dataset.sujet;
-      if (x) setSujet(x);
-    };
-    document.addEventListener("click", noter);
-    return () => document.removeEventListener("click", noter);
-  }, []);
+type Case = { titre?: string; texte?: string; /** sur les pages des fauteuils */ fauteuil?: boolean };
+export default function Rappel({ titre = "Une question ?", texte, fauteuil }: Case) {
   return (
-    <section className="bloc rappel avec-vague sur-bleu" id="rappel">
-      <Vague sens={-1} />
-      <div className="in">
-        <div>
-          <Titre>{titre}</Titre>
-          <p>
-            {fauteuil
-              ? "Dites-nous pour qui il est, on vous dit quel fauteuil prendre."
-              : "Dites-nous comment vous dormez, on vous dit quel matelas prendre et à quel prix."}
-          </p>
-          {SITE.telephone && (
-            <a className="bouton bouton-ligne" href={`tel:${SITE.telephoneLien}`}>
-              <Phone size={20} aria-hidden /> {SITE.telephone}
-            </a>
-          )}
-        </div>
-        <FormulaireRappel sujet={sujet} message={"Demande de rappel depuis le site" + (sujet ? " : " + sujet : "")} />
+    <aside className="rappel" id="rappel" aria-labelledby="rappel-titre">
+      <div className="rappel-or">
+        <h2 id="rappel-titre">{fr(titre)}</h2>
+        <p>
+          {texte ||
+            (fauteuil ? "Dites-nous pour qui il est, on vous dit quel fauteuil prendre." : "Dites-nous comment vous dormez, on vous dit quel matelas prendre.")}
+        </p>
+        {SITE.telephone && (
+          <a className="bouton rappel-tel" href={`tel:${SITE.telephoneLien}`}>
+            <Phone size={22} weight="fill" aria-hidden /> {SITE.telephone}
+          </a>
+        )}
+        <small>{fr(SITE.horaires)}</small>
       </div>
-      <Vague bas />
-    </section>
+      <div className="rappel-bleu">
+        <svg className="rappel-vague" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path className="v-or" d={MER.or} />
+          <path className="v-filet" d={MER.filet} />
+          <path className="v-corps" d={MER.corps} />
+        </svg>
+        <svg className="rappel-debout" viewBox="340 0 60 1200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path className="v-or" d={DEBOUT.or} />
+          <path className="v-filet" d={DEBOUT.filet} />
+          <path className="v-corps" d={DEBOUT.bleu} />
+        </svg>
+        <h3>Ou on vous rappelle</h3>
+        <FormulaireRappel message="Demande de rappel depuis le site" />
+      </div>
+    </aside>
   );
 }

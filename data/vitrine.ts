@@ -11,6 +11,7 @@ export type Article = {
   l: number; // taille de l'image, en pixels
   h: number;
   dit: string; // une seule phrase
+  quoi: string; // ce que c'est, en trois mots : la ligne sous le nom, dans le catalogue
   debout?: boolean; // un article plus haut que large : les fauteuils
 };
 
@@ -24,6 +25,7 @@ export const ARTICLES: Article[] = [
     l: 1798,
     h: 904,
     dit: "Ferme, fabriqué en France. 15 jours pour l'essayer.",
+    quoi: "Ferme, fabriqué en France",
   },
   {
     slug: "matelas-latex-mal-de-dos",
@@ -34,6 +36,7 @@ export const ARTICLES: Article[] = [
     l: 1799,
     h: 812,
     dit: "Il soutient le dos et reste souple aux épaules.",
+    quoi: "Soutient le dos, souple aux épaules",
   },
   {
     slug: "sommier",
@@ -44,6 +47,7 @@ export const ARTICLES: Article[] = [
     l: 1560,
     h: 835,
     dit: "Fabriqué en France. On le monte dans votre chambre.",
+    quoi: "Il porte le matelas, monté chez vous",
   },
   {
     slug: "surmatelas-royal-palace",
@@ -54,6 +58,7 @@ export const ARTICLES: Article[] = [
     l: 1560,
     h: 888,
     dit: "7 cm de mémoire de forme, à poser sur votre matelas.",
+    quoi: "7 cm, à poser sur votre matelas",
   },
   {
     slug: "oreiller-confort",
@@ -64,6 +69,7 @@ export const ARTICLES: Article[] = [
     l: 1560,
     h: 1042,
     dit: "La nuque bien soutenue, la tête bien posée.",
+    quoi: "Moelleux, il soutient la nuque",
   },
   {
     slug: "fauteuil-relax-paris",
@@ -74,6 +80,7 @@ export const ARTICLES: Article[] = [
     l: 1380,
     h: 1408,
     dit: "Il s'allonge et vous aide à vous lever.",
+    quoi: "Électrique, il vous aide à vous lever",
     debout: true,
   },
   {
@@ -85,6 +92,7 @@ export const ARTICLES: Article[] = [
     l: 1380,
     h: 1365,
     dit: "Le dos et les jambes se règlent séparément.",
+    quoi: "Électrique, dos et jambes réglés à part",
     debout: true,
   },
 ];

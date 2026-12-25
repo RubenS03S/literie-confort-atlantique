@@ -1,12 +1,12 @@
 "use client";
-// Le haut de toutes les pages : le menu à gauche, le logo dans le creux de la vague, le panier à droite.
+// Le haut de toutes les pages : le menu à gauche, le logo dans le creux de la vague, le téléphone et le panier à droite.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone } from "@phosphor-icons/react/dist/ssr";
 import { CATEGORIES } from "@/data/images";
 import { SITE } from "@/data/site";
 import { CREUX } from "@/lib/vague";
 import { BoutonPanier } from "./boutique/Panier";
+import { BoutonJoindre } from "./Joindre";
 import Menu from "./Menu";
 
 export default function Entete() {
@@ -33,12 +33,10 @@ export default function Entete() {
               </Link>
             ))}
           </nav>
-          {SITE.telephone && (
-            <a className="entete-tel" href={`tel:${SITE.telephoneLien}`}>
-              <Phone size={18} aria-hidden /> {SITE.telephone}
-            </a>
-          )}
-          <BoutonPanier />
+          <div className="entete-droite">
+            <BoutonJoindre />
+            <BoutonPanier />
+          </div>
         </div>
       </header>
     </>

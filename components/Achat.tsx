@@ -1,8 +1,8 @@
 "use client";
-// Ce que le haut de l'accueil et les affiches ont en commun : le prix à montrer, et le bouton « Ajouter au panier ».
+// Ce que le haut de l'accueil, les cases du catalogue et la page des matelas ont en commun : le prix à montrer, et le bouton « Ajouter au panier ».
 import Link from "next/link";
-import type { Produit } from "@/data/catalogue";
-import { enCm, offre, type Offre } from "@/lib/boutique";
+import { euros, type Produit } from "@/data/catalogue";
+import { enCm, offre, taillesDites, type Offre } from "@/lib/boutique";
 import { usePanier } from "./boutique/Panier";
 import { useFeuilleTaille } from "./FeuilleTaille";
 import { useMaTaille } from "./MaTaille";
@@ -45,5 +45,32 @@ export function BoutonAchat({ p, o }: { p: Produit; o: Offre }) {
     >
       Ajouter au panier
     </button>
+  );
+}
+
+/** Dans une case du catalogue : les tailles, le prix et le bouton. Si le client a déjà donné sa taille, les trois parlent de celle-là.
+ *  `children` : ce qui vient au-dessus, la photo et le nom. */
+export function AchatCarte({ p, taille, children }: { p: Produit; taille?: string; children: React.ReactNode }) {
+  const { taille: mienne } = useMaTaille();
+  const o = offre(p, taille || mienne);
+  return (
+    <>
+      <div>
+        {children}
+        <p className="carte-tailles">{o.choisie ? enCm(o.choisie.dimensions) : taillesDites(p)}</p>
+      </div>
+      <p className="carte-prix">
+        {o.montre?.prix != null ? (
+          <strong>
+            {o.varie && <small>dès </small>}
+            {euros(o.montre.prix)}
+          </strong>
+        ) : (
+          <strong className="sans-prix">Prix sur demande</strong>
+        )}
+        {o.montre?.exemple && <small className="exemple">prix d'exemple</small>}
+      </p>
+      <BoutonAchat p={p} o={o} />
+    </>
   );
 }

@@ -1,7 +1,7 @@
 /* Le catalogue et les pages des articles.
    0. La ligne des catégories (Rayons.tsx)
-   1. L'affiche d'un article (Poster.tsx)   2. Les affiches des matelas (Affiche.tsx)   3. Le catalogue (Grille.tsx, Carte.tsx)
-   4. Le haut d'une page d'article (Fiche.tsx)   5. Le reste de la page (PageArticle.tsx)   6. La feuille du bas (FeuilleTaille.tsx) */
+   1. L'affiche d'un article (Poster.tsx) et la bande de photos (Photos.tsx)   2. Les matelas en grand (Affiche.tsx)
+   3. Le catalogue (Grille.tsx, Carte.tsx)   4. Le haut d'une page d'article (Fiche.tsx)   5. Le reste de la page (PageArticle.tsx)   6. La feuille du bas (FeuilleTaille.tsx) */
 
 /* ---------- 0. La ligne des catégories ---------- */
 .rayons ul {
@@ -130,11 +130,88 @@
   --dx: 2;
 }
 
-/* ---------- 2. Les affiches des matelas, sur la page de la catégorie ---------- */
+/* la bande de photos qu'on fait glisser, et les mêmes en tout petit */
+.piste {
+  display: flex;
+  height: 75vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.piste::-webkit-scrollbar,
+.vignettes::-webkit-scrollbar {
+  display: none;
+}
+.piste li {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  background: var(--fond);
+  overflow: hidden;
+}
+.piste li > a {
+  display: block;
+  height: 100%;
+}
+.piste li img:not(.poster img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+/* la chambre : la vague passe sur le tapis, jamais sur le lit */
+.piste .chambre img:not(.poster img) {
+  height: 106%;
+  object-position: 50% 100%;
+}
+.piste-fleche {
+  display: none;
+}
+.vignettes {
+  display: flex;
+  gap: 7px;
+  margin: 0 -16px 12px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vignettes button {
+  flex: none;
+  width: 58px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.vignettes img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vignettes .seul {
+  background: var(--fond);
+}
+.vignettes .seul img {
+  padding: 2px;
+  object-fit: contain;
+}
+.vignettes [aria-current] {
+  border-color: var(--or);
+}
+
+/* ---------- 2. Les matelas en grand, sur la page de la catégorie ---------- */
 .affiches {
   display: grid;
 }
-/* de bas en haut : l'affiche, la vague du logo, l'article */
+/* de bas en haut : ses photos, la vague du logo, l'article */
 .affiche {
   position: relative;
   display: flex;
@@ -144,8 +221,7 @@
   container-type: inline-size;
 }
 .affiche-scene {
-  display: block;
-  height: 75cqw;
+  position: relative;
 }
 .affiche-bas {
   position: relative;
@@ -277,8 +353,8 @@
   background: none;
 }
 @media (max-width: 899px) {
-  .affiche:has(> .vague.haut) .affiche-scene {
-    height: calc(75cqw + 34px);
+  .affiche:has(> .vague.haut) .piste {
+    height: calc(68vw + 34px);
   }
   .affiche:has(> .vague.haut) .poster-mot {
     top: calc(var(--cent) * 11 + 34px);
@@ -297,117 +373,108 @@
 }
 
 /* ---------- 3. Le catalogue : des cases toutes pareilles ---------- */
+/* d'une case à l'autre, les prix et les boutons sont sur la même ligne (subgrid) : en haut la photo et le nom, puis le prix, puis le bouton */
 .grille {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 12px;
-}
-/* du bleu des affiches au blanc de la suite */
-.fin-bleue {
-  --fond-vague: var(--mer);
-  height: 0;
+  gap: 0 13px;
 }
 .carte {
+  position: relative;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  align-content: start;
   min-width: 0;
-}
-.carte > a {
-  display: block;
-  color: var(--encre);
-  text-decoration: none;
+  padding-bottom: 30px;
 }
 .carte-photo {
   position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1 / 0.94;
-  border-radius: 18px;
-  background: linear-gradient(to bottom, transparent 30%, color-mix(in srgb, var(--fond) 58%, var(--clair)) 84%) var(--fond, var(--mer));
+  aspect-ratio: 1;
+  border-radius: var(--r);
+  background: var(--case);
   overflow: hidden;
-}
-/* une seule photo sur la dernière ligne : elle prend toute la largeur */
-.grille > .carte:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-.grille > .carte:last-child:nth-child(odd) .carte-photo {
-  aspect-ratio: 2 / 1;
-}
-.grille > .carte:last-child:nth-child(odd) .carte-photo img:not([src*="lit-complet"]) {
-  width: auto;
-  height: 82%;
+  isolation: isolate;
 }
 .carte-photo img {
-  width: 97%;
-  height: auto;
-  max-width: none;
-  margin-top: -6%;
-}
-.carte-photo .ca-sommier {
-  width: 101%;
-}
-.carte-photo .ca-royal {
-  width: 92%;
-}
-.carte-photo .ca-oreiller {
-  width: 78%;
-}
-.carte-photo .ca-paris,
-.carte-photo .ca-bordeaux {
-  width: 78%;
-  margin-top: -9%;
-}
-.carte-lit .carte-photo img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  margin: 0;
   object-fit: cover;
-  object-position: 50% 92%;
 }
-.carte-aller {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--or);
-  color: var(--nuit-2);
+.carte-seconde {
+  display: none;
 }
 .carte h3 {
-  margin: 10px 0 1px;
-  font: 800 1.0625rem/1.18 var(--titre);
+  margin: 11px 0 2px;
+  font: 800 1.0625rem/1.16 var(--titre);
   letter-spacing: -0.02em;
   color: var(--mer);
 }
-.carte-prix {
+.carte h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+/* toute la case se touche */
+.carte h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r);
+}
+.carte p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.32;
+}
+.carte p.carte-tailles {
+  margin-top: 2px;
+  color: var(--gris);
+}
+.carte p.carte-prix {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 7px;
-  font-size: 0.875rem;
-  color: var(--gris);
+  margin: 8px 0 9px;
 }
 .carte-prix strong {
-  font-size: 1.0625rem;
+  font: 800 1.375rem/1.1 var(--titre);
+  letter-spacing: -0.03em;
   color: var(--encre);
-  font-variant-numeric: tabular-nums;
 }
-.carte-prix small {
-  font-size: 0.875rem;
-  font-weight: 500;
+.carte-prix strong small {
+  font: 600 0.875rem/1 var(--corps);
+  letter-spacing: 0;
 }
 .carte-prix strong.sans-prix {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--gris);
+  font-size: 1rem;
+  letter-spacing: -0.01em;
 }
 .carte-prix .exemple {
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--or-txt);
+}
+.carte .bouton {
+  position: relative;
+  z-index: 1;
+  min-height: 42px;
+  padding: 6px;
+  font-size: 0.9375rem;
+}
+/* une case seule sur la dernière ligne prend toute la largeur */
+.grille > .carte:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.grille > .carte:last-child:nth-child(odd) .carte-photo {
+  aspect-ratio: 16 / 10;
+}
+/* du bleu des matelas au blanc de la suite */
+.fin-bleue {
+  --fond-vague: var(--mer);
+  height: 0;
 }
 
 /* ---------- 4. Le haut de la page d'un article ---------- */
@@ -425,16 +492,20 @@ main > script:first-child + .fi {
   position: relative;
   background: var(--fond);
 }
+/* sur un fond clair, il se lit sur toutes les photos */
 .fi .ariane {
   position: absolute;
   z-index: 3;
-  top: 11px;
-  left: 16px;
+  top: 8px;
+  left: 10px;
   margin: 0;
+  padding: 3px 12px 3px 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.86);
 }
 .fi .ariane :is(ol, a),
 .fi .ariane li::before {
-  color: var(--e);
+  color: var(--nuit-2);
 }
 /* au téléphone, un simple retour à la catégorie */
 @media (max-width: 899px) {
@@ -452,34 +523,6 @@ main > script:first-child + .fi {
     font-weight: 600;
   }
 }
-.fi-vues ul:not(.ariane ul) {
-  display: flex;
-  height: 75vw;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.fi-vues ul::-webkit-scrollbar {
-  display: none;
-}
-.fi-vues li:not(.ariane li) {
-  flex: 0 0 100%;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-  background: var(--fond);
-}
-.fi-vues li > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-.fi-fleche {
-  display: none;
-}
 .fi-bas {
   position: relative;
   padding: 0 16px 24px;
@@ -494,44 +537,6 @@ main > script:first-child + .fi {
 }
 .fi-debout {
   display: none;
-}
-.fi-vignettes {
-  display: flex;
-  gap: 7px;
-  margin: 0 -16px 12px;
-  padding: 0 16px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.fi-vignettes::-webkit-scrollbar {
-  display: none;
-}
-.fi-vignettes button {
-  flex: none;
-  width: 58px;
-  height: 44px;
-  padding: 0;
-  border: 2px solid transparent;
-  border-radius: 10px;
-  background: #fff;
-  overflow: hidden;
-  cursor: pointer;
-  transition: border-color 0.2s;
-}
-.fi-vignettes img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.fi-vignettes button:first-child {
-  background: var(--fond);
-}
-.fi-vignettes .entiere {
-  padding: 2px;
-  object-fit: contain;
-}
-.fi-vignettes [aria-current] {
-  border-color: var(--or);
 }
 .fi :is(h1, h2) {
   margin: 0;
@@ -595,6 +600,25 @@ main > script:first-child + .fi {
   font-size: 0.875rem;
   color: #dbe6f8;
 }
+.fi-question {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0 -8px;
+  font-size: 0.9375rem;
+}
+.fi-question a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+  color: #fff;
+  text-underline-offset: 4px;
+}
+.fi-question svg {
+  color: var(--or);
+}
 .barre-achat {
   color: var(--encre);
 }
@@ -603,8 +627,15 @@ main > script:first-child + .fi {
 }
 /* la même, sur la page d'une catégorie : plus courte, tout tient sur le premier écran */
 @media (max-width: 899px) {
-  .seule :is(.fi-vignettes, .fi-plus) {
+  .seule .fi-plus {
     display: none;
+  }
+  .seule .piste,
+  .affiche .piste {
+    height: 68vw;
+  }
+  :is(.seule, .affiche) .vignettes {
+    margin: 18px -16px 2px;
   }
   .seule h2 {
     font-size: 1.5rem;
@@ -984,7 +1015,7 @@ main > script:first-child + .fi {
   .fi-bas {
     padding-inline: 28px;
   }
-  .fi-vignettes {
+  .vignettes {
     margin-inline: -28px;
     padding-inline: 28px;
   }
@@ -992,20 +1023,20 @@ main > script:first-child + .fi {
 @media (min-width: 700px) {
   .grille {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 34px 20px;
+    gap: 0 20px;
   }
   .grille.par-quatre {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  .grille.par-quatre .carte-photo {
+    aspect-ratio: 1 / 0.92;
+  }
   .grille > .carte:last-child:nth-child(odd) {
     grid-column: auto;
   }
+  .carte-photo,
   .grille > .carte:last-child:nth-child(odd) .carte-photo {
-    aspect-ratio: 1 / 0.94;
-  }
-  .grille > .carte:last-child:nth-child(odd) .carte-photo img:not([src*="lit-complet"]) {
-    width: 97%;
-    height: auto;
+    aspect-ratio: 4 / 3;
   }
   .grille.une {
     grid-template-columns: minmax(0, 420px);
@@ -1036,7 +1067,7 @@ main > script:first-child + .fi {
   .affiches {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .affiche-scene {
+  .affiche .piste {
     height: min(75cqw, 560px);
   }
   .affiche-bas {
@@ -1066,15 +1097,16 @@ main > script:first-child + .fi {
     display: grid;
     grid-template-columns: minmax(0, 1.42fr) minmax(400px, 1fr);
   }
-  .fi-vues ul:not(.ariane ul) {
+  .fi .piste {
     height: var(--haut);
   }
-  .fi-vues li > img {
+  .fi .piste li img:not(.poster img) {
     object-position: 50% 50%;
   }
   .fi .ariane {
-    top: 28px;
-    left: max(36px, calc((100vw - 1200px) / 2));
+    top: 24px;
+    left: max(20px, calc((100vw - 1200px) / 2 - 16px));
+    padding: 6px 16px;
   }
   /* l'affiche garde ses proportions de téléphone, au milieu de la hauteur */
   .fi .poster-mot {
@@ -1090,7 +1122,7 @@ main > script:first-child + .fi {
   .fi :is(.po-paris, .po-bordeaux) {
     --b: 2.5;
   }
-  .fi-fleche {
+  .piste-fleche {
     position: absolute;
     z-index: 3;
     top: 50%;
@@ -1107,11 +1139,14 @@ main > script:first-child + .fi {
     cursor: pointer;
     transition: background-color 0.2s;
   }
-  .fi-fleche:hover {
+  .piste-fleche:hover {
     background: #fff;
   }
-  .fi-fleche.apres {
+  .piste-fleche.apres {
     left: auto;
+    right: 18px;
+  }
+  .fi .piste-fleche.apres {
     right: 74px;
   }
   .fi-bas {
@@ -1137,13 +1172,17 @@ main > script:first-child + .fi {
     flex-direction: column;
     max-width: 460px;
   }
-  .fi-vignettes {
+  .affiche .vignettes {
+    margin: 22px 0 4px;
+    padding: 0;
+  }
+  .fi .vignettes {
     order: 9;
     flex-wrap: wrap;
     margin: 26px 0 0;
     padding: 0;
   }
-  .fi-vignettes button {
+  .vignettes button {
     width: 66px;
     height: 50px;
   }
@@ -1231,37 +1270,55 @@ main > script:first-child + .fi {
     margin: 0;
   }
   .grille {
-    gap: 48px 28px;
+    gap: 0 30px;
   }
-  .carte-aller {
-    right: 14px;
-    bottom: 14px;
-    width: 46px;
-    height: 46px;
+  .carte {
+    padding-bottom: 50px;
   }
   .carte h3 {
     margin-top: 16px;
     font-size: 1.375rem;
   }
-  .carte-prix,
-  .carte-prix small {
+  .carte p {
     font-size: 1rem;
   }
+  .carte p.carte-prix {
+    margin: 12px 0 14px;
+  }
   .carte-prix strong {
-    font-size: 1.25rem;
+    font-size: 1.625rem;
+  }
+  .carte-prix strong.sans-prix {
+    font-size: 1.125rem;
+  }
+  .carte .bouton {
+    justify-self: start;
+    min-width: 200px;
+    min-height: 46px;
+    font-size: 1rem;
+  }
+  .par-quatre .carte h3 {
+    font-size: 1.1875rem;
+  }
+  .par-quatre .carte .bouton {
+    justify-self: stretch;
+    min-width: 0;
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .carte-photo img {
-    transition: transform 0.6s var(--doux);
+    transition: opacity 0.35s;
   }
-  .carte > a:hover .carte-photo img {
-    transform: scale(1.04);
+  .carte-seconde {
+    display: block;
+    opacity: 0;
   }
-  .carte-aller svg {
-    transition: transform 0.3s var(--doux);
+  .carte:hover .carte-seconde {
+    opacity: 1;
   }
-  .carte > a:hover .carte-aller svg {
-    transform: translateX(3px);
+  .carte:hover h3 a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
 }

@@ -18,7 +18,6 @@ import Grille from "./Grille";
 import LitEnDirect from "./LitEnDirect";
 import { useDimension } from "./MaTaille";
 import Questions from "./Questions";
-import Rappel from "./Rappel";
 import Titre from "./Titre";
 import { FilAriane } from "./ui";
 import Vague from "./Vague";
@@ -126,7 +125,6 @@ export default function PageArticle({ p }: { p: Produit }) {
       <Avantages codePostal={false} fauteuil={!!fauteuil} />
       <Questions faq={c.faq} />
       <Grille titre={fauteuil ? "L'autre modèle" : "Pour aller avec"} produits={AVEC[p.slug]} litComplet={!fauteuil} vague />
-      <Rappel fauteuil={!!fauteuil} />
     </>
   );
 }
