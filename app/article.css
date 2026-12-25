@@ -680,6 +680,10 @@ main > script:first-child + .fi {
 .mesures:not(.monde-royal, .monde-bordeaux) .mesures-photo path {
   stroke: var(--mot);
 }
+/* surmatelas blanc sur fond bleu : l'or se voit sur les deux, le blanc se perdait sur le tissu */
+.monde-royal .mesures-photo {
+  --trait-mesure: var(--or);
+}
 @media (max-width: 899px) {
   .mesures-photo .large {
     display: none;
