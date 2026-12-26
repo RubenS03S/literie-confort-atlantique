@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Phone } from "@phosphor-icons/react/dist/ssr";
-import { euros, type Produit } from "@/data/catalogue";
+import { euros, garantieDe, type Produit } from "@/data/catalogue";
 import { FAUTEUILS } from "@/data/images";
 import { SITE } from "@/data/site";
 import { articleDe } from "@/data/vitrine";
@@ -15,7 +15,7 @@ import { DEBOUT, MER } from "@/lib/vague";
 import Eco from "./boutique/Eco";
 import { usePanier } from "./boutique/Panier";
 import Prix from "./boutique/Prix";
-import Francais from "./Francais";
+import Francais, { Garanti } from "./Francais";
 import { useDimension, type Dimension } from "./MaTaille";
 import { Piste, usePhotos, Vignettes } from "./Photos";
 import type { PhotoPoster } from "./Poster";
@@ -108,7 +108,12 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
           {!seule && vignettes}
           <H>{a.nom}</H>
           <p className="fi-dit">{fr(a.dit)}</p>
-          {p.francais && <Francais />}
+          {(p.francais || garantieDe(p)) && (
+            <p className="surs">
+              {p.francais && <Francais />}
+              <Garanti p={p} />
+            </p>
+          )}
           {!unique && (
             <fieldset className={"fi-choix" + (fauteuil ? " couleurs" : "")}>
               <legend className="visually-hidden">{fauteuil ? "La couleur du tissu" : "La taille"}</legend>

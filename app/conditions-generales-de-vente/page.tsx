@@ -107,8 +107,9 @@ export default function Cgv() {
       </p>
       <EncadreGaranties />
       <p>
-        En plus, nos matelas ont une garantie de 2 à 5 ans selon la gamme, sans supplément. Sa durée, ce qu'elle couvre et la façon de s'en servir sont écrits
-        sur le certificat remis à la livraison. Elle s'ajoute aux garanties de la loi, qui s'appliquent dans tous les cas.
+        En plus, sans supplément : nos sommiers sont garantis 10 ans, et nos matelas de 2 à 5 ans selon la gamme. La durée est sur la fiche de chaque produit.
+        La garantie de 5 ans vaut pour un matelas posé sur un sommier adapté, à sa taille et en bon état. Sa durée, ce qu'elle couvre et la façon de s'en servir
+        sont écrits sur le certificat remis à la livraison. Elle s'ajoute aux garanties de la loi, qui s'appliquent dans tous les cas.
       </p>
 
       <h2>10. Vos données</h2>

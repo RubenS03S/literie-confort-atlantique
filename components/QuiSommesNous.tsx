@@ -19,7 +19,7 @@ const FAITS = [
   {
     drapeau: true,
     titre: "Fabrication française",
-    texte: "Nos matelas portent le drapeau : fabriqués en France, garantis de 2 à 5 ans, avec un certificat de garantie remis à la livraison.",
+    texte: "Matelas garantis de 2 à 5 ans, sommiers garantis 10 ans, avec un certificat remis à la livraison. Le drapeau sur la fiche dit lesquels sont fabriqués en France.",
   },
 ];
 

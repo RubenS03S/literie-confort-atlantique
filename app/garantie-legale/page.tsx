@@ -27,9 +27,9 @@ export default function GarantieLegale() {
       </p>
       <h2>Le texte de la loi française</h2>
       <EncadreGaranties />
-      <h2>Et la garantie de votre matelas</h2>
+      <h2>Et la garantie de votre literie</h2>
       <p>
-        En plus de la loi, nos matelas sont garantis de 2 à 5 ans selon la gamme.{" "}
+        En plus de la loi, nos sommiers sont garantis 10 ans, et nos matelas de 2 à 5 ans selon la gamme.{" "}
         <Link href="/garanties-satisfait-ou-rembourse">Voir l'essai et les garanties</Link>.
       </p>
     </Legal>

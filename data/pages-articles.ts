@@ -32,6 +32,11 @@ const DATE = {
   q: "Quand est-ce que je suis livré ?",
   a: "À la commande, vous nous dites les jours où vous êtes chez vous en général. On vous appelle ensuite pour fixer la date ensemble.",
 };
+const GARANTIE5 = {
+  q: "Comment marche la garantie de 5 ans ?",
+  a: "Elle vaut si le matelas est posé sur un sommier adapté, en bon état : c'est ce qui l'empêche de s'affaisser. Si vous gardez le vôtre, décrivez-le-nous au téléphone, on vous dit s'il convient. Les 2 ans de garantie de la loi, eux, s'appliquent dans tous les cas.",
+};
+const GARANTIE10 = { q: "Combien de temps est-il garanti ?", a: "10 ans. Un certificat de garantie vous est remis à la livraison." };
 const SOMMIER = {
   q: "Puis-je garder mon sommier ?",
   a: "Oui, s'il est en bon état. On vous dit franchement s'il vaut mieux le changer : un sommier fatigué abîme un matelas neuf.",
@@ -106,6 +111,7 @@ export const PAGES: Record<string, PageArticle> = {
       },
       { q: "Convient-il pour dormir à deux ?", a: "Oui. Il existe en 140 × 190 et en 160 × 200, et la mémoire de forme amortit les mouvements de l'autre." },
       SOMMIER,
+      GARANTIE5,
       REPRISE,
       DATE,
     ],
@@ -237,6 +243,7 @@ export const PAGES: Record<string, PageArticle> = {
         a: "Il est épais et se plie moins qu'un matelas en mousse. Donnez-nous la largeur de l'escalier au téléphone, on vous répond avant la commande.",
       },
       SOMMIER,
+      GARANTIE5,
       REPRISE,
       DATE,
     ],
@@ -276,6 +283,7 @@ export const PAGES: Record<string, PageArticle> = {
       },
       { q: "Convient-il à une personne allergique au latex ?", a: "Non, il contient du latex naturel. Appelez-nous, on vous conseille un autre modèle." },
       SOMMIER,
+      GARANTIE5,
       REPRISE,
       DATE,
     ],
@@ -294,7 +302,7 @@ export const PAGES: Record<string, PageArticle> = {
       { gros: "Dès 136 €", petit: "livré et monté dans votre chambre" },
       { gros: "Inclus", petit: "les pieds sont compris dans le prix" },
       { gros: "2 tailles", petit: "140 × 190 et 160 × 200" },
-      { gros: "France", petit: "c'est là qu'il est fabriqué" },
+      { gros: "10 ans", petit: "de garantie, avec un certificat" },
     ],
     propre: {
       titre: "Des lattes et une barre au milieu",
@@ -314,6 +322,7 @@ export const PAGES: Record<string, PageArticle> = {
         q: "Quelle différence avec le sommier tapissier ?",
         a: "Le sommier tapissier est recouvert de tissu. Le cadre à lattes reste ouvert : on voit le cadre noir et les lattes en bois. C'est le plus simple des deux, et le premier prix.",
       },
+      GARANTIE10,
       REPRISE,
       DATE,
     ],
@@ -332,7 +341,7 @@ export const PAGES: Record<string, PageArticle> = {
       { gros: "Monté", petit: "dans votre chambre, même à l'étage" },
       { gros: "3 tailles", petit: "90, 140 et 160 de large" },
       { gros: "Repris", petit: "on repart avec l'ancien" },
-      { gros: "France", petit: "c'est là qu'il est fabriqué" },
+      { gros: "10 ans", petit: "de garantie, avec un certificat" },
     ],
     propre: {
       titre: "À la taille du matelas",
@@ -341,6 +350,7 @@ export const PAGES: Record<string, PageArticle> = {
     faq: [
       { q: "Le montage est-il compris ?", a: "Oui. On installe le sommier et le matelas dans la chambre, et on retire les emballages." },
       SOMMIER,
+      GARANTIE10,
       REPRISE,
       DATE,
     ],

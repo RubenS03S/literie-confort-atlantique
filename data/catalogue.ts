@@ -18,7 +18,7 @@ export type Produit = {
   photo?: string; // l'image montrée quand on partage la page. Les photos de la boutique sont dans data/images.ts
   /** fabriqué en France, c'est sûr : le drapeau s'affiche */ francais?: boolean;
   /** la taille montrée en premier, quand ce n'est pas la première de la liste */ depart?: string;
-  garantieAns?: number; // 2 à 5 ans selon la gamme (certificat de garantie remis à la livraison)
+  garantieAns?: number; // matelas : 5 ans pour les plus chers, 2 ans pour les autres ; sommiers : 10 ans (William, 26/12/2026). Certificat remis à la livraison.
   essaiGratuit?: boolean; // gamme concernée par l'essai satisfait ou remboursé
   exemple?: boolean;
 };
@@ -34,6 +34,10 @@ export type Rayon = {
   sections: { h2: string; p: string[] }[];
   faq: { q: string; a: string }[];
 };
+
+/** Au-delà des 2 ans de la loi. Pour un matelas, les 5 ans valent sur un sommier adapté ; la garantie légale, elle, n'a pas de condition. */
+export const garantieDe = (p: Produit) =>
+  p.garantieAns && p.garantieAns > 2 ? `Garanti ${p.garantieAns} ans${p.rayon === "matelas" ? ", sur un sommier adapté" : ""}` : "";
 
 export const RAYONS: Rayon[] = [
   {
@@ -85,7 +89,7 @@ export const RAYONS: Rayon[] = [
     motCle: "sommier nantes",
     metaTitle: "Sommiers et ensembles matelas + sommier à Nantes | Literie Confort Atlantique",
     metaDesc:
-      "Sommiers tapissiers, à lattes ou relevables, et ensembles matelas + sommier à Nantes. Livraison, montage et reprise de l'ancienne literie gratuits à 100 km.",
+      "Sommiers tapissiers, à lattes ou relevables, et ensembles matelas + sommier à Nantes, sommiers garantis 10 ans. Livraison, montage et reprise de l'ancienne literie gratuits à 100 km.",
     h1: "Sommiers et ensembles literie à Nantes",
     intro:
       "Un bon matelas sur un sommier fatigué, c'est un matelas qui s'abîme plus vite. Sommier tapissier, à lattes ou relevable : on vous livre, on monte tout et on repart avec l'ancien.",
@@ -104,6 +108,7 @@ export const RAYONS: Rayon[] = [
       },
     ],
     faq: [
+      { q: "Combien de temps le sommier est-il garanti ?", a: "10 ans, avec un certificat remis à la livraison." },
       { q: "Montez-vous le sommier ?", a: "Oui, le montage est compris : on installe le sommier et le matelas, et on retire les emballages." },
       {
         q: "Puis-je garder mon sommier et changer seulement le matelas ?",
@@ -237,9 +242,8 @@ export const PRODUITS: Produit[] = [
       "Soutien mi-ferme",
       "4 poignées",
       "Fabrication française",
-      "Garantie 2 ans",
     ],
-    garantieAns: 2,
+    garantieAns: 5,
     tailles: [
       { dimensions: "140 × 190", prix: 1550 },
       { dimensions: "160 × 200", prix: 1750 },
@@ -340,9 +344,8 @@ export const PRODUITS: Produit[] = [
       "Accueil souple",
       "4 poignées",
       "Fabrication française",
-      "Garantie 2 ans",
     ],
-    garantieAns: 2,
+    garantieAns: 5,
     tailles: [
       { dimensions: "140 × 190", prix: null },
       { dimensions: "160 × 200", prix: null },
@@ -370,6 +373,7 @@ export const PRODUITS: Produit[] = [
       "Ressorts ensachés",
       "Tissu brodé",
     ],
+    garantieAns: 5,
     tailles: [
       { dimensions: "140 × 190", prix: 3990 },
       { dimensions: "160 × 200", prix: 4590 },
@@ -388,6 +392,7 @@ export const PRODUITS: Produit[] = [
       "On le livre, on le monte dans votre chambre et on repart avec votre ancien sommier, gratuitement.",
     ],
     caracteristiques: ["Fabrication française", "Pieds inclus", "Lattes en bois", "Barre centrale", "Montage compris"],
+    garantieAns: 10,
     // « à partir de 136 € » : c'est le prix de la plus petite taille
     tailles: [
       { dimensions: "140 × 190", prix: 136 },
@@ -406,6 +411,7 @@ export const PRODUITS: Produit[] = [
       "On le livre, on le monte et on repart avec votre ancien sommier, gratuitement.",
     ],
     caracteristiques: ["Fabrication française", "Montage compris"],
+    garantieAns: 10,
     tailles: [
       { dimensions: "90 × 190", prix: null },
       { dimensions: "140 × 190", prix: null },

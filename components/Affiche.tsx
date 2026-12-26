@@ -1,7 +1,7 @@
 "use client";
 // La page des matelas : chaque matelas en grand, chez soi, posé sur la vague du logo. On fait glisser ses photos, on touche sa taille, le prix suit, on ajoute au panier.
 import Link from "next/link";
-import { PRODUITS, type Produit } from "@/data/catalogue";
+import { garantieDe, PRODUITS, type Produit } from "@/data/catalogue";
 import { articleDe } from "@/data/vitrine";
 import { fr } from "@/lib/typo";
 import { TAILLES_LIT } from "@/lib/boutique";
@@ -9,7 +9,7 @@ import { MER, DEBOUT } from "@/lib/vague";
 import { BoutonAchat, useOffre } from "./Achat";
 import Eco from "./boutique/Eco";
 import Prix from "./boutique/Prix";
-import Francais from "./Francais";
+import Francais, { Garanti } from "./Francais";
 import { useMaTaille } from "./MaTaille";
 import { Piste, usePhotos, Vignettes } from "./Photos";
 import Vague from "./Vague";
@@ -45,7 +45,12 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
           <Link href={o.adresse}>{a.nom}</Link>
         </h3>
         <p className="affiche-dit">{fr(a.dit)}</p>
-        {p.francais && <Francais />}
+        {(p.francais || garantieDe(p)) && (
+          <p className="surs">
+            {p.francais && <Francais />}
+            <Garanti p={p} />
+          </p>
+        )}
         <div className="affiche-tailles" role="group" aria-label={`La taille : ${a.nom}`}>
           {tailles.map((t) => (
             <button key={t.dimensions} type="button" aria-pressed={prise === t.dimensions} onClick={() => choisir(prise === t.dimensions ? "" : t.dimensions)}>

@@ -1708,8 +1708,15 @@ input[role="switch"]:checked::after {
 .vi-info .francais {
   margin: 0 0 8px;
 }
-:is(.affiche-bas, .fi-in) > .francais {
+:is(.affiche-bas, .fi-in) > .surs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
   margin: 0 0 14px;
+}
+.surs svg {
+  flex: none;
+  color: var(--or);
 }
 .pied .francais {
   margin-top: 12px;

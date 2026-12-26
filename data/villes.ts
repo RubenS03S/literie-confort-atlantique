@@ -1634,7 +1634,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Quelle garantie sur la literie livrée à Treillières ?",
-        a: "De 2 à 5 ans selon le modèle, écrite sur le certificat que l'on vous remet à la livraison.",
+        a: "10 ans sur les sommiers, de 2 à 5 ans sur les matelas selon le modèle. Elle est écrite sur le certificat que l'on vous remet à la livraison.",
       },
       {
         q: "À quelle distance du radiateur placer le lit ?",

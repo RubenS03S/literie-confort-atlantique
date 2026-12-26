@@ -41,7 +41,7 @@ const FAQ = [
   },
   {
     q: "Puis-je essayer le matelas ?",
-    a: "Oui, nos matelas premier prix s'essaient 15 jours chez vous : satisfait ou remboursé. Nos matelas sont fabriqués en France et garantis de 2 à 5 ans, avec un certificat de garantie remis à la livraison.",
+    a: "Oui, nos matelas premier prix s'essaient 15 jours chez vous : satisfait ou remboursé. Nos matelas sont fabriqués en France et garantis de 2 à 5 ans, les sommiers 10 ans, avec un certificat de garantie remis à la livraison.",
   },
   {
     q: "Comment payer ?",

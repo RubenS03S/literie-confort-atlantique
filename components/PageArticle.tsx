@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check } from "@phosphor-icons/react/dist/ssr";
-import type { Produit } from "@/data/catalogue";
+import { garantieDe, type Produit } from "@/data/catalogue";
 import { AVEC, CATEGORIES, FAUTEUILS, VUES } from "@/data/images";
 import { PAGES, type PageArticle as Page, type Trait } from "@/data/pages-articles";
 import { SITE } from "@/data/site";
@@ -107,10 +107,10 @@ export default function PageArticle({ p }: { p: Produit }) {
                   {fr(x)}
                 </li>
               ))}
-              {p.garantieAns && p.garantieAns > 2 && (
+              {garantieDe(p) && (
                 <li>
                   <Check size={18} weight="bold" aria-hidden />
-                  Garantie {p.garantieAns} ans
+                  {garantieDe(p)}
                 </li>
               )}
               <li>

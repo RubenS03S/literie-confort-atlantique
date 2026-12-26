@@ -14,7 +14,7 @@ Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles s
 - [ ] La boîte qui reçoit les commandes : `CONTACT_TO` dans Cloudflare. C'est aussi là que part le lien de l'appli `/gestion`, donc la vraie boîte de la boutique, et personne d'autre dedans.
 - [ ] Google Analytics et Google Ads : variables `GA_ID` et `ADS_ID` dans GitHub (voir `docs/achat.md`). Dès qu'elles sont remplies, la petite carte des cookies apparaît, une fois le premier écran passé et jamais sur une partie qui s'anime (sur l'accueil : après « Tout est compris »). Sans elles, il n'y a rien à demander : elle reste cachée, sauf sur l'adresse de test (`….pages.dev`), pour la voir.
 - [ ] Les conditions de vente relues par un professionnel du droit. Le texte est complet, mais ce n'est pas un avis d'avocat.
-- [ ] La garantie de 2 à 5 ans des matelas : si c'est le fabricant qui la donne, sans supplément et sur tout le matelas, le label européen GARAN doit être affiché à côté du produit depuis le 27 septembre 2026. Demander au fournisseur.
+- [ ] La garantie des matelas (2 à 5 ans) et des sommiers (10 ans), donnée par William le 26/12/2026 (les fiches du fabricant disent 2 ans pour Confort 25 cm et Grand Luxe) : si c'est le fabricant qui la donne, sans supplément et sur tout le matelas, le label européen GARAN doit être affiché à côté du produit depuis le 27 septembre 2026. Demander au fournisseur.
 - [ ] La notice européenne (`public/legal/`) : elle vient de la page officielle de l'Union européenne. La version vectorielle se télécharge sur commission.europa.eu, « EU notice and label product guarantees ».
 - [ ] Une commande d'essai à 1 € avec une vraie carte, puis son remboursement.
 

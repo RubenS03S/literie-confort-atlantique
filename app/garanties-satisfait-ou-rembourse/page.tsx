@@ -3,9 +3,9 @@ import PageService from "@/components/PageService";
 import { meta } from "@/lib/seo";
 
 export const metadata = meta({
-  title: "Matelas français garantis 2 à 5 ans, satisfait ou remboursé | Literie Confort Atlantique",
+  title: "Matelas garantis 2 à 5 ans, sommiers 10 ans, satisfait ou remboursé | Literie Confort Atlantique",
   description:
-    "Matelas fabriqués en France, garantis 2 à 5 ans avec certificat de garantie, essai gratuit satisfait ou remboursé. Livrés et installés gratuitement autour de Nantes.",
+    "Matelas fabriqués en France, garantis 2 à 5 ans, sommiers garantis 10 ans, essai gratuit satisfait ou remboursé. Livrés et installés gratuitement autour de Nantes.",
   path: "/garanties-satisfait-ou-rembourse",
 });
 
@@ -17,6 +17,10 @@ const FAQ = [
   {
     q: "Que couvre la garantie ?",
     a: "Elle couvre les défauts de fabrication du matelas, comme un affaissement anormal ou une couture qui lâche, pendant 2 à 5 ans selon la gamme. Tout est écrit sur le certificat de garantie remis à la livraison.",
+  },
+  {
+    q: "C'est quoi, un sommier adapté ?",
+    a: "Un sommier à la taille du matelas, en bon état, qui le porte sur toute sa surface. Le plus simple est de prendre les deux ensemble. Si vous gardez le vôtre, décrivez-le-nous au téléphone et on vous dit s'il convient. La garantie de 5 ans en dépend, pas les 2 ans de la loi.",
   },
   { q: "Où sont fabriqués vos matelas ?", a: "En France." },
   {
@@ -30,7 +34,7 @@ export default function Garanties() {
     <PageService
       nom="Essai et garanties"
       lien="/garanties-satisfait-ou-rembourse"
-      titre="Matelas français, garantis 2 à 5 ans, satisfait ou remboursé"
+      titre="Matelas garantis 2 à 5 ans, sommiers garantis 10 ans"
       intro="Acheter un matelas sans magasin, c'est une question de confiance. Alors on s'engage par écrit."
       etapes={[
         {
@@ -39,9 +43,9 @@ export default function Garanties() {
             "Nos matelas premier prix s'essaient 15 jours chez vous. Si le confort ne vous convient pas, on vous rembourse. C'est écrit sur la fiche des matelas concernés.",
         },
         {
-          titre: "Garantis de 2 à 5 ans",
+          titre: "Matelas 2 à 5 ans, sommiers 10 ans",
           texte:
-            "La durée dépend de la gamme. Le jour de la livraison, on vous remet un certificat : la durée et ce qui est couvert y sont écrits noir sur blanc.",
+            "Nos sommiers sont garantis 10 ans. Les matelas haut de gamme 5 ans, sur un sommier adapté, et les autres 2 ans. Le certificat remis à la livraison dit ce qui est couvert.",
         },
         { titre: "Fabriqués en France", texte: "Des matériaux contrôlés, une fabrication suivie, et un fabricant qui répond en cas de souci." },
       ]}
