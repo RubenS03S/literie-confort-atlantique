@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Phone } from "@phosphor-icons/react/dist/ssr";
+import FormulaireContact from "@/components/FormulaireContact";
 import { FilAriane } from "@/components/ui";
 import { SITE } from "@/data/site";
 import { meta } from "@/lib/seo";
@@ -25,26 +26,7 @@ export default function Contact() {
           )}
           <p>{SITE.horaires}</p>
         </div>
-        <form method="post" action="/api/commande" className="formulaire">
-          <h2>Ou laissez un message</h2>
-          <input type="text" name="site_web" tabIndex={-1} autoComplete="off" className="cache" aria-hidden="true" />
-          <input type="hidden" name="type" value="contact" />
-          <label>
-            Votre prénom
-            <input name="nom" autoComplete="given-name" required />
-          </label>
-          <label>
-            Votre téléphone
-            <input name="telephone" type="tel" inputMode="tel" autoComplete="tel" required />
-          </label>
-          <label className="large">
-            Votre message
-            <textarea name="message" rows={4} />
-          </label>
-          <button type="submit" className="bouton">
-            Envoyer
-          </button>
-        </form>
+        <FormulaireContact />
         <address>
           {SITE.nom}
           <br />

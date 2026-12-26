@@ -44,3 +44,19 @@ La liste est dans `docs/avant-ouverture.md`.
 - `components/boutique/Commande.tsx`, `Merci.tsx`, `BonDeCommande.tsx`, `Suivi.tsx`, `Gestion.tsx` : les pages.
 - `lib/bon.ts` : ce que contient une commande, et le PDF. `lib/pdf.ts` : le petit moteur PDF. `public/bon/` et `data/bon-pdf.json` : le début du PDF, déjà préparé.
 - `functions/api/` : `commande.ts` (reçoit), `paiement.ts` (réponse de myPOS), `suivi.ts`, `gestion.ts`. Les prix sont toujours relus dans le catalogue, jamais pris dans le navigateur.
+
+## Les formulaires et les e-mails
+
+| Le client… | Il reçoit | La boutique reçoit |
+| --- | --- | --- |
+| demande à être rappelé (prénom, numéro) | « C'est noté » à l'écran, avec le numéro qui va l'appeler | « À rappeler : Luc, 06… », avec la page qu'il regardait |
+| écrit depuis Contact | la même chose à l'écran, et un e-mail s'il a laissé son adresse | « Message : Marie, 06… » |
+| demande un prix | un e-mail avec l'article en photo et la suite | « Prix à donner : Sophie, 06… », avec l'article, la taille et l'adresse |
+| commande | la confirmation, la suite, le bon en PDF | « Nouvelle commande », ce qu'il faut faire, l'adresse, la date limite |
+| paie par carte | « C'est payé, merci » et le bon | « Paiement en cours », puis « Commande payée » |
+| a sa date fixée dans `/gestion` | la date, et quoi préparer | rien, c'est la boutique qui l'a fixée |
+| renonce | l'accusé de réception daté (obligatoire) | « Rétractation », et le délai pour rembourser |
+
+- Les textes : `lib/courriels-commande.ts` et `lib/courriels-messages.ts`. La mise en page : `lib/courriel.ts`. Les images : `public/mail/` (l'en-tête est une seule image, pour rester lisible en mode sombre).
+- Si un envoi échoue, le client garde ce qu'il a écrit et voit le numéro à appeler.
+- Rien ne part tant que `RESEND_API_KEY`, `CONTACT_TO` et `CONTACT_FROM` ne sont pas réglés dans Cloudflare.

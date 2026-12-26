@@ -1,8 +1,8 @@
 "use client";
-// Formulaire de commande. Tant que myPOS n'est pas branché (SITE.paiementEnLigne = false),
-// la commande part par e-mail à William, qui rappelle le client pour confirmer et faire payer.
+// Demander un prix, avec le moins de questions possible (l'adresse et l'ancien lit se voient au téléphone) : pour un article sans prix affiché, ou quand le client ne sait pas encore quoi choisir.
 import { useEffect, useState } from "react";
 import { PRODUITS } from "@/data/catalogue";
+import { Erreur, useEnvoi } from "./useEnvoi";
 
 export default function FormulaireCommande() {
   const [produit, setProduit] = useState("");
@@ -12,9 +12,10 @@ export default function FormulaireCommande() {
     setProduit(q.get("produit") || "");
     setTaille(q.get("taille") || "");
   }, []);
+  const { etat, valider, corrige } = useEnvoi();
   const p = PRODUITS.find((x) => x.slug === produit);
   return (
-    <form method="post" action="/api/commande" className="formulaire" id="commande">
+    <form method="post" action="/api/commande" className="formulaire" id="commande" onSubmit={valider}>
       <input type="text" name="site_web" tabIndex={-1} autoComplete="off" className="cache" aria-hidden="true" />
       <input type="hidden" name="type" value="commande" />
       <label>
@@ -49,46 +50,39 @@ export default function FormulaireCommande() {
         </label>
       )}
       <label>
-        Nom
-        <input name="nom" autoComplete="name" required />
+        Votre prénom
+        <input name="nom" autoComplete="given-name" required />
       </label>
       <label>
-        Téléphone
-        <input name="telephone" type="tel" autoComplete="tel" required />
+        Votre téléphone
+        <input
+          name="telephone"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          required
+          onChange={corrige}
+          aria-invalid={etat === "tel"}
+          aria-describedby="demande-err"
+        />
       </label>
       <label>
-        E-mail (pour recevoir la confirmation)
+        Votre e-mail, pour garder une trace (facultatif)
         <input name="email" type="email" autoComplete="email" />
       </label>
       <label>
-        Adresse de livraison
-        <input name="adresse" autoComplete="street-address" required />
+        Code postal de livraison
+        <input name="cp" inputMode="numeric" pattern="[0-9]{5}" maxLength={5} autoComplete="postal-code" required />
       </label>
       <label>
-        Code postal
-        <input name="cp" inputMode="numeric" pattern="[0-9]{5}" autoComplete="postal-code" required />
+        Vos précisions (facultatif)
+        <textarea name="message" rows={3} />
       </label>
-      <label>
-        Ville
-        <input name="ville" autoComplete="address-level2" required />
-      </label>
-      <label>
-        Reprise de l'ancienne literie
-        <select name="reprise" defaultValue="oui">
-          <option value="oui">Oui, reprenez mon ancienne literie</option>
-          <option value="non">Non merci</option>
-        </select>
-      </label>
-      <label>
-        Précisions (étage, ascenseur, jours où vous êtes chez vous…)
-        <textarea name="message" rows={4} />
-      </label>
-      <button type="submit" className="bouton">
-        Envoyer ma commande
+      <Erreur id="demande-err" etat={etat} />
+      <button type="submit" className="bouton" disabled={etat === "envoi"}>
+        {etat === "envoi" ? "Envoi…" : "Demander le prix"}
       </button>
-      <p className="mention">
-        On vous rappelle rapidement pour confirmer votre commande, le paiement et la date de livraison. Livraison gratuite à 100 km autour de Nantes.
-      </p>
+      <p className="mention">On vous rappelle avec le prix, livraison et installation comprises. Cette demande ne vous engage à rien.</p>
     </form>
   );
 }

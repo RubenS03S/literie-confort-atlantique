@@ -28,7 +28,10 @@ export function FormulaireRappel({ sujet, message, bouton = "Être rappelé", me
   if (etat === "ok")
     return (
       <p className="rappel-ok" role="status">
-        <CheckCircle size={30} weight="fill" aria-hidden /> {merci}
+        <CheckCircle size={30} weight="fill" aria-hidden />
+        <span>
+          {merci} <small>Depuis le {SITE.telephone}.</small>
+        </span>
       </p>
     );
   return (

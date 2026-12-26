@@ -5,7 +5,7 @@
 import "../../lib/serveur";
 import { eur, type Commande } from "../../lib/bon";
 import { lire, ranger } from "../../lib/commandes";
-import { cadre, envoyer, esc, ligne, NOM, siteDe, type Env } from "../../lib/courriel";
+import { beauTel, bouton, cadre, envoyer, esc, lienTel, ligne, lignes, NOM, onAppelle, p as para, petit, siteDe, type Env } from "../../lib/courriel";
 import { aLaMaison, auClient, piece } from "../../lib/courriels-commande";
 import { cleDe, lisJeton, verifie, type Champs } from "../../lib/mypos";
 
@@ -43,27 +43,45 @@ export const onRequest = async ({ request, env }: { request: Request; env: Env }
 
   // Sans commande gardée (KV pas branché) : l'essentiel par e-mail.
   const prix = eur(Number(j.m)),
-    detail = `<table width="100%" cellpadding="0" cellspacing="0">${ligne("Commande", esc(j.n), true)}${ligne("Montant", prix, true)}${ligne("Client", esc(j.q || ""))}${ligne("Téléphone", esc(j.t || ""))}${ligne("Référence myPOS", esc(c.IPC_Trnref || ""))}</table>`;
-  const envoi = (to: string, subject: string, html: string) =>
-    envoyer(env, { from: env.CONTACT_FROM, to: [to], subject, html })
+    site = siteDe(request.url),
+    detail = lignes(ligne("Commande", esc(j.n)), ligne("Montant", prix), ligne("Référence myPOS", esc(c.IPC_Trnref || "")));
+  const envoi = (to: string, subject: string, html: string, reponse?: string) =>
+    envoyer(env, { from: env.CONTACT_FROM, to: [to], reply_to: reponse, subject, html })
       .then((r) => r.ok)
       .catch(() => false);
-  const titre = annule ? "Paiement annulé" : "Commande payée",
-    corps = cadre(
-      titre,
-      detail +
-        `<p style="font-size:16px;line-height:1.7;">${annule ? "myPOS a annulé ce paiement. Le client n'est pas débité : appelez-le." : "Le détail de la commande est dans l'e-mail reçu juste avant. Appelez le client pour fixer la date."}</p>`,
-    );
-  if (!(await envoi(env.CONTACT_TO, `${annule ? "⚠️ Paiement annulé" : "✅ Payée"} : ${j.n}, ${prix}`, corps)))
-    await envoi(env.CONTACT_TO, `${titre} : ${j.n}, ${prix}`, corps);
+  const qui = esc((j.q || "Le client").split(" ")[0]);
+  const corps = cadre({
+    titre: annule ? "Le paiement est annulé" : `${qui} a payé sa commande`,
+    apercu: `${esc(j.n)}, ${prix}`,
+    site,
+    maison: true,
+    corps:
+      para(
+        annule
+          ? "<b>À faire :</b> appelez le client. myPOS a annulé ce paiement, il n'est pas débité."
+          : "<b>À faire :</b> appelez pour fixer la date ensemble. L'adresse et les articles sont dans l'e-mail reçu juste avant.",
+      ) +
+      (j.t ? bouton(lienTel(j.t), `Appeler ${qui} : ${esc(beauTel(j.t))}`) : "") +
+      detail,
+  });
+  const objet = `${annule ? "⚠️ Paiement annulé" : "✅ Commande payée"} : ${j.n}, ${prix}`;
+  if (!(await envoi(env.CONTACT_TO, objet, corps, j.e || undefined))) await envoi(env.CONTACT_TO, objet, corps);
   if (!annule && j.e)
     await envoi(
       j.e,
       `C'est payé, merci - ${NOM}`,
-      cadre(
-        "Votre commande est payée",
-        `<p style="font-size:16px;">Bonjour ${esc((j.q || "").split(" ")[0])},</p><p style="font-size:16px;line-height:1.7;">On a bien reçu votre paiement. On vous appelle pour fixer la date de livraison avec vous.</p>${detail}<p style="font-size:16px;line-height:1.7;">Vous avez 14 jours après la livraison pour changer d'avis.</p>`,
-      ),
+      cadre({
+        titre: `Merci ${qui}, c'est payé !`,
+        apercu: "Il reste à choisir la date de livraison ensemble.",
+        site,
+        corps:
+          para(`On a bien reçu votre paiement de <b>${prix}</b>.`) +
+          (j.t ? onAppelle(j.t) : "") +
+          para("Au téléphone, on choisit la date de livraison ensemble.") +
+          detail +
+          petit("Vous avez 14 jours après la livraison pour changer d'avis, même si le matelas est déballé."),
+      }),
+      env.CONTACT_TO,
     );
   return OK();
 };

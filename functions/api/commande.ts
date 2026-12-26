@@ -4,11 +4,13 @@
 // Réglages dans Cloudflare (Settings > Variables and secrets, et Bindings) : voir docs/achat.md.
 import "../../lib/serveur";
 import { PRODUITS } from "../../data/catalogue";
-import { type Commande, dateLongue, type LigneBon, MOMENTS, numeroNeuf, paris, SEMAINE } from "../../lib/bon";
+import { type Commande, type LigneBon, MOMENTS, numeroNeuf, SEMAINE } from "../../lib/bon";
 import { ranger } from "../../lib/commandes";
-import { bouton, cadre, envoyer, esc, ligne, NOM, siteDe, type Env } from "../../lib/courriel";
+import { esc, quand, siteDe, type Env } from "../../lib/courriel";
 import { aLaMaison, auClient, piece } from "../../lib/courriels-commande";
+import { type Message, messageClient, messageMaison, pageDe, retractation } from "../../lib/courriels-messages";
 import { achat, cleDe, jeton, montant } from "../../lib/mypos";
+import { CP_ZONE } from "../../data/zone";
 import { verifierCp } from "../../lib/zone";
 
 const MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -27,26 +29,12 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   // Rétractation en ligne (obligatoire depuis le 19 juin 2026) : accusé de réception immédiat, daté.
   if (v("type") === "retractation") {
     if (!v("nom") || !v("commande") || !MAIL.test(v("email"))) return va("/retractation?erreur=1");
-    const d = paris(new Date().toISOString()),
-      quand = `${dateLongue(new Date().toISOString())} à ${d.toISOString().slice(11, 19).replace(":", " h ").replace(":", " min ")} s`;
-    const detail = `<table width="100%" cellpadding="0" cellspacing="0">${ligne("Client", esc(v("nom")), true)}${ligne("Commande", esc(v("commande")))}${ligne("Produits", esc(v("produits", 600) || "Toute la commande"))}${ligne("Reçue le", quand)}${ligne("E-mail", esc(v("email")))}</table>`;
-    const a = await envoyer(env, {
-      from: env.CONTACT_FROM,
-      to: [env.CONTACT_TO],
-      reply_to: v("email"),
-      subject: `Rétractation - ${v("nom")}`,
-      html: cadre("Un client renonce à sa commande", detail),
-    });
-    const b = await envoyer(env, {
-      from: env.CONTACT_FROM,
-      to: [v("email")],
-      subject: `Accusé de réception de votre rétractation - ${NOM}`,
-      html: cadre(
-        "Votre rétractation est bien reçue",
-        `<p style="font-size:16px;">Gardez cet e-mail : il prouve la date de votre demande. On vous appelle pour organiser le retour.</p>${detail}`,
-      ),
-    });
-    return va(a.ok && b.ok ? "/merci?message=1" : "/retractation?erreur=1");
+    const parti = await retractation(
+      { nom: v("nom"), commande: v("commande"), produits: v("produits", 600), mail: v("email"), le: quand() },
+      env,
+      siteDe(request.url),
+    );
+    return va(parti ? "/merci?message=1" : "/retractation?erreur=1");
   }
 
   const tel = v("telephone", 30),
@@ -72,37 +60,26 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
 
   // Une demande : message, rappel, ou produit sans prix.
   if (type !== "commande" || !lignes.length) {
-    const cmd = type === "commande",
-      prod = v("produit") ? v("produit").replace(/-/g, " ") : cmd ? "Conseil demandé (pas encore de produit choisi)" : "",
-      n = tel.replace(/[^\d+]/g, "");
-    const r = await envoyer(env, {
-      from: env.CONTACT_FROM,
-      to: [env.CONTACT_TO],
-      reply_to: mail || undefined,
-      subject: cmd ? `🛏️ Demande de prix - ${v("ville") || v("nom")}` : `✉️ Nouveau message - ${v("nom")}`,
-      html: cadre(
-        cmd ? "Demande de prix" : "Nouveau message",
-        `<table width="100%" cellpadding="0" cellspacing="0">${ligne("Produit", esc(prod), true)}${ligne("Taille", esc(v("taille")))}${ligne("Nom", esc(v("nom")), true)}${ligne("Téléphone", esc(tel), true)}${ligne("E-mail", esc(mail || "Non fourni"))}${ligne("Adresse", esc([v("adresse"), `${v("cp")} ${v("ville")}`.trim()].filter(Boolean).join(", ")))}${cmd ? ligne("Ancienne literie", v("reprise") === "non" ? "Le client la garde" : "À reprendre") : ""}${ligne(
-          "Message",
-          esc(
-            String(f.get("message") || "")
-              .trim()
-              .slice(0, 2000),
-          ),
-        )}</table><p style="text-align:center;margin-top:20px;">${bouton("tel:" + esc(n), "Appeler " + esc(v("nom").split(" ")[0]))}</p>`,
-      ),
-    }).catch(() => null);
-    if (r?.ok && mail)
-      await envoyer(env, {
-        from: env.CONTACT_FROM,
-        to: [mail],
-        subject: `Votre message est bien reçu - ${NOM}`,
-        html: cadre(
-          "Votre message est bien reçu",
-          `<p style="font-size:16px;">Bonjour ${esc(v("nom").split(" ")[0])},</p><p style="font-size:16px;line-height:1.7;">Merci ! On vous rappelle rapidement.</p><p style="font-size:16px;">À bientôt,<br><b>${NOM}</b></p>`,
-        ),
-      }).catch(() => null); // la confirmation n'empêche jamais le message d'arriver
-    return va(r?.ok ? "/merci?message=1" : (cmd ? "/commander" : "/contact") + "?erreur=1");
+    const z = CP_ZONE[v("cp", 5)],
+      secteur = z ? `(secteur ${z[1]})` : ""; // un code postal couvre souvent plusieurs communes
+    const m: Message = {
+      prix: type === "commande",
+      nom: v("nom"),
+      tel,
+      mail,
+      produit: v("produit"),
+      taille: v("taille"),
+      adresse: [v("adresse"), `${v("cp")} ${v("ville") || secteur}`.trim()].filter(Boolean).join(", "),
+      reprise: v("reprise"),
+      texte: String(f.get("message") || "")
+        .trim()
+        .slice(0, 2000),
+      page: pageDe(request.headers.get("referer")),
+    };
+    const site = siteDe(request.url),
+      parti = await messageMaison(m, env, site);
+    if (parti && mail) await messageClient(m, env, site); // la confirmation n'empêche jamais le message d'arriver
+    return va(parti ? "/merci?message=1" : (m.prix ? "/commander" : "/contact") + "?erreur=1");
   }
 
   // Une vraie commande. Des oreillers sans literie : on en parle d'abord au téléphone (le site ne propose pas de les commander).

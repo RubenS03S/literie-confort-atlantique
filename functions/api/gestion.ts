@@ -3,7 +3,7 @@
 import "../../lib/serveur";
 import { type Commande } from "../../lib/bon";
 import { lire, numero, pareil, permis, ranger, rate, signer, toutes, trop } from "../../lib/commandes";
-import { bouton, cadre, type Env, envoyer, esc, siteDe } from "../../lib/courriel";
+import { bouton, cadre, type Env, envoyer, esc, p, petit, siteDe } from "../../lib/courriel";
 import { auClient, piece } from "../../lib/courriels-commande";
 
 const dit = (o: unknown, status = 200, h: Record<string, string> = {}) => Response.json(o, { status, headers: { "Cache-Control": "no-store", ...h } }),
@@ -50,10 +50,16 @@ export const onRequest = async ({ request, env }: { request: Request; env: Env }
       from: env.CONTACT_FROM,
       to: [env.CONTACT_TO],
       subject: "Votre lien pour ouvrir les commandes",
-      html: cadre(
-        "Ouvrir vos commandes",
-        `<p style="font-size:16px;">Touchez ce bouton sur l'appareil où vous voulez voir les commandes.</p><p style="text-align:center;margin:22px 0;">${bouton(esc(url.toString()), "Ouvrir mes commandes")}</p><p style="font-size:14px;color:#5b6478;">Le lien marche un quart d'heure. Vous n'avez rien demandé ? Ne faites rien : sans cet e-mail, personne ne peut entrer.</p>`,
-      ),
+      html: cadre({
+        titre: "Ouvrir vos commandes",
+        apercu: "Le lien marche un quart d'heure.",
+        site: siteDe(request.url),
+        maison: true,
+        corps:
+          p("Touchez ce bouton sur l'appareil où vous voulez voir les commandes.") +
+          bouton(esc(url.toString()), "Ouvrir mes commandes") +
+          petit("Le lien marche un quart d'heure. Vous n'avez rien demandé ? Ne faites rien : sans cet e-mail, personne ne peut entrer."),
+      }),
     }).catch(() => null);
     return r?.ok ? dit({ ok: true }) : dit({ erreur: "mail" }, 502);
   }

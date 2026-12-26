@@ -84,7 +84,10 @@ export default function Merci() {
               Commande <strong>{n}</strong>. Votre bon de commande est dans l'e-mail de confirmation.
             </>
           ) : (
-            "On vous rappelle rapidement pour tout confirmer avec vous."
+            <>
+              On vous rappelle rapidement, depuis le <strong style={{ whiteSpace: "nowrap" }}>{SITE.telephone}</strong>. Enregistrez ce numéro : vous saurez que
+              c'est nous.
+            </>
           )}
         </p>
         <p className="appel">
