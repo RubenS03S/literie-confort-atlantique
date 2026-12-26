@@ -36,8 +36,8 @@ export const VISUELS: Record<string, VisuelGuide> = {
   },
   "matelas-mal-de-dos": {
     sorte: "dos",
-    img: "dos-juste",
-    alt: "",
+    img: "dos",
+    alt: "Le coin du matelas Confort Premium, spécial dos",
     produits: ["matelas-premium-special-dos", "matelas-confort-25-cm", "sommier", "oreiller-confort"],
     titre: "Pour bien soutenir le dos",
     outil: "questions",

@@ -59,9 +59,9 @@ export const VUES: Record<string, Vue[]> = {
     photo("matelas-mousse-21-cm-tissu", "Le tissu matelassé du matelas mousse, de près", "Le tissu, matelassé en vagues", 600, 400),
   ],
   "matelas-premium-special-dos": [
-    photo("matelas-premium-coin", "Le coin du matelas Confort Premium, avec son tissu en relief", "Le bord, et sa bande qui laisse passer l'air", 1500, 1000),
     photo("matelas-premium-poignee", "La poignée grise du matelas Confort Premium, de près", "Les poignées, cousues sur le côté", 1500, 1000),
     photo("matelas-premium-tissu", "Le tissu en relief du matelas Confort Premium, de près", "Le tissu en relief, vu de près", 990, 660),
+    photo("matelas-premium-entier", "Le matelas Confort Premium en entier, sur fond blanc", "Le matelas en entier", 1500, 1000),
   ],
   "matelas-confort-25-cm": [
     photo("matelas-confort-coin", "Le coin du matelas Confort, avec sa bande d'aération grise", "Le coin, et la bande qui laisse passer l'air", 1024, 683),

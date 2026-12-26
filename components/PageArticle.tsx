@@ -66,16 +66,17 @@ export default function PageArticle({ p }: { p: Produit }) {
               {auLit && !c.propre.img && <Tailles p={p} d={d} />}
             </div>
             {c.propre.img ? (
-              <img
-                className="propre-img"
-                src={c.propre.img.petite}
-                srcSet={`${c.propre.img.petite} 560w, ${c.propre.img.src} ${c.propre.img.l}w`}
-                sizes="(max-width: 899px) 100vw, 640px"
-                alt={c.propre.img.alt}
-                width={c.propre.img.l}
-                height={c.propre.img.h}
-                loading="lazy"
-              />
+              <span className={`propre-img ${a.monde}`}>
+                <img
+                  src={c.propre.img.petite}
+                  srcSet={`${c.propre.img.petite} 560w, ${c.propre.img.src} ${c.propre.img.l}w`}
+                  sizes="(max-width: 899px) 100vw, 640px"
+                  alt={c.propre.img.alt}
+                  width={c.propre.img.l}
+                  height={c.propre.img.h}
+                  loading="lazy"
+                />
+              </span>
             ) : (
               auLit && (
                 <div className="propre-lit">

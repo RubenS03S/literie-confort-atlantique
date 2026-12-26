@@ -180,8 +180,9 @@
   visibility: visible;
 }
 /* la barre d'achat est là : la carte se pose au-dessus */
-body:has(.barre-achat.vue) .cookies {
-  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+/* une seule chose à la fois en bas de l'écran : la barre d'achat attend que les cookies soient fermés */
+body:has(.cookies.la) .barre-achat {
+  visibility: hidden;
 }
 .cookies svg {
   position: absolute;

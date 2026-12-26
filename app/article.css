@@ -663,6 +663,15 @@ main > script:first-child + .fi {
 .barre-achat p {
   min-width: 0;
 }
+.barre-achat :is(strong, span, .bouton) {
+  white-space: nowrap;
+}
+@media (max-width: 379px) {
+  .barre-achat .bouton {
+    padding-inline: 12px;
+    font-size: 0.9375rem;
+  }
+}
 /* la même, sur la page d'une catégorie : plus courte, tout tient sur le premier écran */
 @media (max-width: 899px) {
   .seule .fi-plus {
@@ -863,10 +872,17 @@ main > script:first-child + .fi {
   margin: 0;
   font-size: 1.0625rem;
 }
+/* la photo du fabricant est sur fond blanc : elle prend le même fond clair que « De près ». */
 .propre-img {
-  width: calc(100% + 32px);
-  max-width: none;
-  margin-inline: -16px;
+  display: block;
+  margin: 0 -16px;
+  background: var(--case);
+}
+.propre-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
 }
 .propre-lit {
   aspect-ratio: 390 / 270;
@@ -1313,6 +1329,7 @@ main > script:first-child + .fi {
   .propre-lit {
     width: 100%;
     margin: 0;
+    overflow: hidden;
     border-radius: 18px;
   }
   .propre-lit {

@@ -181,8 +181,8 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
             </a>
           )}
           <p>
-            <strong>{t.prix !== null ? euros(t.prix) : "Prix sur demande"}</strong>
-            <span>{unique ? a.nom : enCm(dim)}</span>
+            <strong>{t.prix !== null ? euros(t.prix) : unique ? a.nom : enCm(dim)}</strong>
+            <span>{t.prix === null ? "Prix sur demande" : unique ? a.nom : enCm(dim)}</span>
           </p>
           {bouton}
         </div>

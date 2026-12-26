@@ -127,15 +127,15 @@ export const PAGES: Record<string, PageArticle> = {
       { gros: "Lavable", petit: "la housse passe en machine" },
     ],
     propre: {
-      titre: "La colonne reste droite",
+      titre: "Ferme dessous, doux dessus",
       texte:
-        "Quand un matelas est trop mou, le bassin s'enfonce et le dos se tord. Ici, les épaules et les hanches s'enfoncent juste ce qu'il faut, et la colonne reste droite.",
+        "Quand un matelas est trop mou, le bassin s'enfonce et le dos se tord. Ici, la mousse haute densité tient les reins, et 5 cm de mémoire de forme laissent leur place aux épaules et aux hanches.",
       img: {
-        src: "/guides/dos-juste-pres.webp",
-        petite: "/guides/m/dos-juste-pres.webp",
-        alt: "Une personne allongée sur le côté : la colonne reste droite",
-        l: 920,
-        h: 590,
+        src: "/photos/matelas-premium-coin.webp",
+        petite: "/photos/m/matelas-premium-coin.webp",
+        alt: "Le coin du matelas Confort Premium : le dessus en relief et la bande qui laisse passer l'air",
+        l: 1500,
+        h: 1000,
       },
     },
     faq: [
