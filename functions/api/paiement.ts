@@ -5,7 +5,24 @@
 import "../../lib/serveur";
 import { eur, type Commande } from "../../lib/bon";
 import { lire, ranger } from "../../lib/commandes";
-import { beauTel, bouton, cadre, envoyer, esc, lienTel, ligne, lignes, NOM, onAppelle, p as para, petit, siteDe, type Env } from "../../lib/courriel";
+import {
+  beauTel,
+  boite,
+  bouton,
+  cadre,
+  conseil,
+  envoyer,
+  esc,
+  lienTel,
+  ligne,
+  lignes,
+  NOM,
+  onAppelle,
+  p as para,
+  petit,
+  siteDe,
+  type Env,
+} from "../../lib/courriel";
 import { aLaMaison, auClient, piece } from "../../lib/courriels-commande";
 import { cleDe, lisJeton, verifie, type Champs } from "../../lib/mypos";
 
@@ -44,7 +61,7 @@ export const onRequest = async ({ request, env }: { request: Request; env: Env }
   // Sans commande gardée (KV pas branché) : l'essentiel par e-mail.
   const prix = eur(Number(j.m)),
     site = siteDe(request.url),
-    detail = lignes(ligne("Commande", esc(j.n)), ligne("Montant", prix), ligne("Référence myPOS", esc(c.IPC_Trnref || "")));
+    detail = boite("Le paiement", lignes(ligne("Commande", esc(j.n)), ligne("Montant", prix), ligne("Référence myPOS", esc(c.IPC_Trnref || ""))));
   const envoi = (to: string, subject: string, html: string, reponse?: string) =>
     envoyer(env, { from: env.CONTACT_FROM, to: [to], reply_to: reponse, subject, html })
       .then((r) => r.ok)
@@ -54,12 +71,13 @@ export const onRequest = async ({ request, env }: { request: Request; env: Env }
     titre: annule ? "Le paiement est annulé" : `${qui} a payé sa commande`,
     apercu: `${esc(j.n)}, ${prix}`,
     site,
-    maison: true,
+    bandeau: annule ? "m-refus" : "m-payee",
     corps:
-      para(
+      conseil(
+        "À faire",
         annule
-          ? "<b>À faire :</b> appelez le client. myPOS a annulé ce paiement, il n'est pas débité."
-          : "<b>À faire :</b> appelez pour fixer la date ensemble. L'adresse et les articles sont dans l'e-mail reçu juste avant.",
+          ? "Appelez le client. myPOS a annulé ce paiement, il n'est pas débité."
+          : "Appelez pour fixer la date ensemble. L'adresse et les articles sont dans l'e-mail reçu juste avant.",
       ) +
       (j.t ? bouton(lienTel(j.t), `Appeler ${qui} : ${esc(beauTel(j.t))}`) : "") +
       detail,
@@ -71,12 +89,13 @@ export const onRequest = async ({ request, env }: { request: Request; env: Env }
       j.e,
       `C'est payé, merci - ${NOM}`,
       cadre({
-        titre: `Merci ${qui}, c'est payé !`,
+        bandeau: "c-payee",
+        titre: `Merci ${qui} !`,
         apercu: "Il reste à choisir la date de livraison ensemble.",
         site,
         corps:
           para(`On a bien reçu votre paiement de <b>${prix}</b>.`) +
-          (j.t ? onAppelle(j.t) : "") +
+          (j.t ? onAppelle(site, j.t) : "") +
           para("Au téléphone, on choisit la date de livraison ensemble.") +
           detail +
           petit("Vous avez 14 jours après la livraison pour changer d'avis, même si le matelas est déballé."),

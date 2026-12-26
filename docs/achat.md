@@ -60,3 +60,8 @@ La liste est dans `docs/avant-ouverture.md`.
 - Les textes : `lib/courriels-commande.ts` et `lib/courriels-messages.ts`. La mise en page : `lib/courriel.ts`. Les images : `public/mail/` (l'en-tête est une seule image, pour rester lisible en mode sombre).
 - Si un envoi échoue, le client garde ce qu'il a écrit et voit le numéro à appeler.
 - Rien ne part tant que `RESEND_API_KEY`, `CONTACT_TO` et `CONTACT_FROM` ne sont pas réglés dans Cloudflare.
+
+
+## L'habillage des e-mails
+
+Les images sont dans `public/mail/` : `c-*.jpg` (bandeaux du client), `m-*.jpg` (bandeaux de la boutique), `i-*.png` (icônes), une vignette par article. Le titre du bandeau est dans l'image : pour le changer, il faut refaire l'image et changer aussi son texte dans `BANDEAUX`, dans `lib/courriel.ts`.

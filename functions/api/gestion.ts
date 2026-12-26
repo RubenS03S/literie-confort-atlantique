@@ -54,7 +54,7 @@ export const onRequest = async ({ request, env }: { request: Request; env: Env }
         titre: "Ouvrir vos commandes",
         apercu: "Le lien marche un quart d'heure.",
         site: siteDe(request.url),
-        maison: true,
+        bandeau: "m-liste",
         corps:
           p("Touchez ce bouton sur l'appareil où vous voulez voir les commandes.") +
           bouton(esc(url.toString()), "Ouvrir mes commandes") +
