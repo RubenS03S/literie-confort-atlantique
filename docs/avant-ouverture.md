@@ -2,6 +2,7 @@
 
 Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles sont vides, elles s'affichent en jaune sur les pages légales, et `npm run controle` les rappelle.
 
+- [ ] **Le jour de l'ouverture : enlever le bloc `/*` noindex en haut de `public/_headers`**, sinon le site reste invisible sur Google.
 - [ ] `immatriculation` : le numéro et la ville du registre, écrits sur l'extrait d'immatriculation.
 - [ ] `mediateur` : le nom, l'adresse et le site du médiateur de la consommation. Obligatoire pour vendre à des particuliers.
 - [ ] `retours` : qui paie le retour quand un client change d'avis, et combien.

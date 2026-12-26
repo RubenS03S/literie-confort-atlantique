@@ -1,3 +1,7 @@
+# AVANT L'OUVERTURE : tout le site est caché de Google, même sur le vrai domaine. Enlever ces trois lignes le jour de l'ouverture.
+/*
+  X-Robots-Tag: noindex
+
 # L'adresse provisoire *.pages.dev ne doit pas être indexée par Google (contenu en double avec le vrai domaine)
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
