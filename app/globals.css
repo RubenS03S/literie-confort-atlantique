@@ -46,12 +46,35 @@
   --ombre: #0b3283;
   --lettres: 23.5;
 }
-.monde-latex {
+.monde-premium {
   --fond: #f6cbb5;
   --mot: #bd4a2c;
   --e: #42180f;
   --ombre: #93310f;
+  --lettres: 14.6;
+}
+.monde-confort {
+  --fond: #bfe2e0;
+  --mot: #1c6c70;
+  --e: #0a2f31;
+  --ombre: #0b5558;
+  --lettres: 18.6;
+}
+.monde-latex {
+  --fond: #e0e5b4;
+  --mot: #66711a;
+  --e: #2a2f0a;
+  --ombre: #59640f;
   --lettres: 30;
+}
+.monde-luxe {
+  --fond: #1b2544;
+  --mot: #f3b72f;
+  --e: #f8f2e4;
+  --sur: #121a33;
+  --clair: #8792b8;
+  --ombre: #0a0e1e;
+  --lettres: 34;
 }
 .monde-sommier {
   --fond: #c3dac8;
@@ -547,6 +570,18 @@ textarea::placeholder {
   margin: 14px 0 0;
   padding: 0;
   list-style: none;
+}
+.feuille ul.deux {
+  grid-template-columns: 1fr 1fr;
+}
+.feuille ul.deux li > :is(button, a) {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+}
+.feuille ul.deux .feuille-prix {
+  font-size: 0.9375rem;
 }
 .feuille li > button,
 .feuille li > a {

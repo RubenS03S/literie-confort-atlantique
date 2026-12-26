@@ -9,7 +9,7 @@ const etatDe = (p: Produit, dim: string): EtatLit => {
   const T = +dim.split(" ")[0] as EtatLit["T"];
   return {
     T,
-    mat: p.slug.includes("latex") ? "lat" : "mou",
+    mat: p.slug.includes("premium") ? "lat" : "mou",
     som: true,
     sur: p.slug.startsWith("surmatelas"),
     ore: p.rayon === "sommiers" ? 0 : T === 90 ? 1 : 2,

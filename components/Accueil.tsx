@@ -12,7 +12,16 @@ import Vitrine from "./Vitrine";
 import Zone from "./Zone";
 import ComposeLit from "./boutique/ComposeLit";
 
-const POUR_LE_LIT = ["matelas-mousse-21-cm", "matelas-latex-mal-de-dos", "sommier", "surmatelas-royal-palace", "oreiller-confort"];
+const POUR_LE_LIT = [
+  "matelas-mousse-21-cm",
+  "matelas-confort-25-cm",
+  "matelas-premium-special-dos",
+  "matelas-latex",
+  "matelas-grand-luxe-30-cm",
+  "sommier",
+  "surmatelas-royal-palace",
+  "oreiller-confort",
+];
 
 const FAQ = [
   {

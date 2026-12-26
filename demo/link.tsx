@@ -29,7 +29,7 @@ const EXEMPLE = () => {
     moments: ["matin"],
     reprise: true,
     lignes: [
-      { slug: "matelas-latex-mal-de-dos", nom: "Matelas latex spécial mal de dos", dim: "160 × 200", qte: 1, prix: 790, exemple: true },
+      { slug: "matelas-premium-special-dos", nom: "Matelas Confort Premium, spécial dos", dim: "160 × 200", qte: 1, prix: 790, exemple: true },
       { slug: "sommier", nom: "Sommier", dim: "160 × 200", qte: 1, prix: 249, exemple: true },
       { slug: "oreiller-confort", nom: "Oreiller confort", dim: "60 × 60", qte: 2, prix: 29, exemple: true },
     ],

@@ -7,13 +7,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CaretLeft, CaretRight, HandSwipeLeft } from "@phosphor-icons/react/dist/ssr";
 import { euros } from "@/data/catalogue";
-import { ARTICLES, imagesDe, type Article } from "@/data/vitrine";
+import { EN_VITRINE, imagesDe, type Article } from "@/data/vitrine";
 import { trouver } from "@/lib/boutique";
 import { fr } from "@/lib/typo";
 import { MER } from "@/lib/vague";
 import { BoutonAchat, useOffre } from "./Achat";
 
-const N = ARTICLES.length;
+const N = EN_VITRINE.length;
 const tour = (n: number) => ((n % N) + N) % N;
 /** la place d'un article par rapport au milieu, en prenant le chemin le plus court */
 const ecart = (i: number, p: number) => {
@@ -310,7 +310,7 @@ export default function Vitrine() {
   return (
     <section
       ref={boite}
-      className={`vi ${ARTICLES[actif].monde}${vu ? " compris" : ""}`}
+      className={`vi ${EN_VITRINE[actif].monde}${vu ? " compris" : ""}`}
       aria-roledescription="carrousel"
       aria-label="Tout ce qu'on vend"
       onKeyDown={(e) => {
@@ -319,7 +319,7 @@ export default function Vitrine() {
       }}
     >
       <div className="vi-fonds" aria-hidden="true">
-        {ARTICLES.map((a, i) => (
+        {EN_VITRINE.map((a, i) => (
           <i key={a.slug} ref={(x) => void (fonds.current[i] = x)} className={a.monde} style={{ visibility: i ? "hidden" : "visible" }} />
         ))}
       </div>
@@ -327,13 +327,13 @@ export default function Vitrine() {
       <h1 className="vi-titre">{fr("Literie à Nantes : matelas et sommiers livrés et installés chez vous")}</h1>
       <div className="vi-scene">
         <div className="vi-mots" aria-hidden="true">
-          {ARTICLES.map((a, i) => (
+          {EN_VITRINE.map((a, i) => (
             <span key={a.slug} ref={(x) => void (mots.current[i] = x)} className={a.monde + (a.debout ? " debout" : "")} style={styleMot(ecart(i, 0))}>
               {a.mot}
             </span>
           ))}
         </div>
-        {ARTICLES.map((a, i) => (
+        {EN_VITRINE.map((a, i) => (
           <div
             key={a.slug}
             ref={(x) => void (arts.current[i] = x)}
@@ -385,7 +385,7 @@ export default function Vitrine() {
           <CaretRight size={24} aria-hidden />
         </button>
         <div className="vi-infos" aria-live="polite">
-          {ARTICLES.map((a, i) => (
+          {EN_VITRINE.map((a, i) => (
             <Info key={a.slug} a={a} actif={i === actif} />
           ))}
         </div>
@@ -393,7 +393,7 @@ export default function Vitrine() {
           <button type="button" className="vi-fleche" onClick={() => pas(-1)} aria-label="Article précédent">
             <CaretLeft size={22} aria-hidden />
           </button>
-          {ARTICLES.map((a, i) => (
+          {EN_VITRINE.map((a, i) => (
             <button key={a.slug} type="button" className="vi-petite" aria-current={i === actif} aria-label={a.nom} onClick={() => montrer(i)}>
               <img src={`/vitrine/p/${a.img}.webp`} alt="" width={120} height={90} />
             </button>

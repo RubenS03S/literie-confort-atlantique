@@ -320,7 +320,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Vos matelas sont-ils fabriqués en France ?",
-        a: "Oui, les matelas mousse et latex que l'on vend sont de fabrication française, garantis de 2 à 5 ans selon le modèle.",
+        a: "Oui, tous nos matelas sont de fabrication française, garantis de 2 à 5 ans selon le modèle.",
       },
       {
         q: "Je travaille en semaine à Nantes, comment fixer la livraison ?",
@@ -358,9 +358,9 @@ export const VILLES: Ville[] = [
     conseil: {
       titre: "Mal au dos après les vendanges ou le jardin ?",
       texte:
-        "Un soutien trop mou laisse le bassin s'enfoncer. Le latex garde le dos aligné tout en restant souple aux épaules. Si la douleur dure, parlez-en d'abord à votre médecin.",
-      lien: "Voir le matelas latex",
-      url: "/produit/matelas-latex-mal-de-dos",
+        "Un soutien trop mou laisse le bassin s'enfoncer. Notre Confort Premium tient les reins et reste doux aux épaules. Si la douleur dure, parlez-en d'abord à votre médecin.",
+      lien: "Voir le Confort Premium",
+      url: "/produit/matelas-premium-special-dos",
     },
     autour:
       "On livre le bourg, Beautour, le quartier du Chêne et les villages du vignoble, ainsi que Saint-Fiacre-sur-Maine, La Haie-Fouassière et Les Sorinières.",
@@ -766,7 +766,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Vendez-vous des lits pour une petite chambre de maison ancienne ?",
-        a: "On vend des sommiers et des matelas en 90, 140 et 160 de large. Dans une pièce étroite, prenez les mesures à hauteur du sol et à hauteur du lit : les vieux murs ne sont pas toujours droits.",
+        a: "Oui. Nos sommiers font 90, 140 ou 160 de large, et notre matelas spécial dos descend jusqu'à 70. Dans une pièce étroite, prenez les mesures à hauteur du sol et à hauteur du lit : les vieux murs ne sont pas toujours droits.",
       },
     ],
   },
@@ -2142,7 +2142,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Vous livrez dans un camping ou un mobil-home ?",
-        a: "Appelez-nous d'abord : les lits de mobil-home ont souvent des tailles à part, et les nôtres font 90 × 190, 140 × 190 et 160 × 200.",
+        a: "Appelez-nous d'abord : les lits de mobil-home ont souvent des tailles à part, souvent plus étroites. Notre Confort Premium se fait en 14 tailles, on regarde ensemble laquelle convient.",
       },
       {
         q: "Peut-on livrer pendant que je suis à la plage ?",
@@ -2365,7 +2365,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Le lit de ma grand-mère fait 120 de large, que faire ?",
-        a: "Nos matelas existent en 90, 140 et 160. Souvent, on passe à un sommier et un matelas en 140 et on garde seulement la belle tête de lit.",
+        a: "Notre matelas Confort Premium existe en 120 × 190 et en 120 × 200. Autre solution : passer à un sommier et un matelas en 140, et garder la belle tête de lit.",
       },
       {
         q: "Peut-on fixer une ancienne tête de lit au nouveau sommier ?",
@@ -2663,7 +2663,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Le matelas latex est-il ferme ou mou ?",
-        a: "Entre les deux : il soutient le dos sur toute sa longueur et reste souple aux épaules et aux hanches.",
+        a: "Il est souple : le latex suit vos mouvements. Pour un soutien plus ferme, regardez le Confort Premium spécial dos.",
       },
       {
         q: "Le bruit du sommier peut-il venir des pieds ?",
@@ -2823,7 +2823,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "La maison de mes grands-parents a des lits en 120, vendez-vous cette taille ?",
-        a: "Nos matelas se font en 90, 140 et 160 de large. Le 120 n'est pas dans nos tailles courantes : appelez-nous avec les mesures exactes de l'ancien cadre et on vous dira si une solution existe.",
+        a: "Oui, notre Confort Premium se fait en 120 × 190 et en 120 × 200. Mesurez quand même l'intérieur de l'ancien cadre avant de commander : les vieux lits font parfois quelques centimètres de moins.",
       },
     ],
   },
@@ -3315,7 +3315,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Vos matelas contiennent-ils des ressorts ?",
-        a: "Pas les deux modèles que l'on vend aujourd'hui : l'un est en mousse, l'autre en latex.",
+        a: "Un seul : le Grand Luxe de 30 cm, avec des ressorts ensachés. Les autres sont en mousse, en mémoire de forme ou en latex.",
       },
       {
         q: "Un matelas en latex convient-il si l'on dort à deux ?",

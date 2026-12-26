@@ -35,7 +35,7 @@ export function MaTailleFournisseur({ children }: { children: React.ReactNode })
 /** La taille (ou la couleur) choisie sur la page d'un article : celle de l'adresse, sinon celle déjà donnée ailleurs, sinon la première. */
 export function useDimension(p: Produit) {
   const { taille, choisir } = useMaTaille();
-  const [dim, setDim] = useState(p.tailles[0].dimensions);
+  const [dim, setDim] = useState(p.depart || p.tailles[0].dimensions);
   const decide = useRef(false); // elle vient de l'adresse ou d'un appui : on ne la change plus tout seul
   useEffect(() => {
     if (decide.current) return;

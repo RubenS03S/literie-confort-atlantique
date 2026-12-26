@@ -118,7 +118,7 @@ export function FeuilleTailleFournisseur({ children }: { children: React.ReactNo
                   <X size={22} aria-hidden />
                 </button>
               </header>
-              <ul>
+              <ul className={p.tailles.length > 5 ? "deux" : ""}>
                 {p.tailles.map((t) => {
                   const lit = TAILLES_LIT.find((x) => x.dim === t.dimensions);
                   const contenu = (

@@ -46,7 +46,7 @@ export const GUIDES: Guide[] = [
       },
       {
         h2: "Les tailles",
-        p: ["90 × 190, 140 × 190, 160 × 200 et 180 × 200 cm. Pour une autre taille, demandez-nous."],
+        p: ["Notre Confort Premium à mémoire de forme se fait en 14 tailles, de 70 × 190 à 200 × 200 cm."],
       },
     ],
     faq: [
@@ -121,18 +121,18 @@ export const GUIDES: Guide[] = [
     nom: "Matelas pour le mal de dos",
     rayon: "matelas",
     motCle: "matelas mal de dos",
-    metaTitle: "Matelas pour le mal de dos à Nantes : latex, livré et installé | Literie Confort Atlantique",
-    metaDesc: "Mal au dos le matin ? Notre matelas latex spécial mal de dos, fabriqué en France. " + LIVRAISON,
+    metaTitle: "Matelas pour le mal de dos à Nantes, livré et installé | Literie Confort Atlantique",
+    metaDesc: "Mal au dos le matin ? Notre matelas Confort Premium spécial dos : mousse haute densité et mémoire de forme. " + LIVRAISON,
     h1: "Matelas pour le mal de dos, livré et installé à Nantes",
     intro:
-      "Se réveiller avec mal au dos, c'est souvent le signe d'un matelas fatigué ou mal adapté. Notre matelas latex spécial mal de dos garde la colonne droite et soulage les points de pression. " +
+      "Se réveiller avec mal au dos, c'est souvent le signe d'un matelas fatigué ou mal adapté. Notre matelas Confort Premium spécial dos garde la colonne droite et relâche la pression sur les épaules, les lombaires et les hanches. " +
       LIVRAISON,
     sections: [
       {
         h2: "Quel matelas quand on a mal au dos ?",
         p: [
           "Ni trop dur, ni trop mou. Un matelas trop ferme crée des points de pression aux épaules et aux hanches ; un matelas trop mou laisse le bassin s'enfoncer et cambre le bas du dos. Il faut un soutien ferme, avec un accueil qui épouse le corps.",
-          "Le latex fait exactement ça : il soutient le dos sur toute sa longueur et s'adapte à la forme du corps. Il est aussi aéré et dure longtemps.",
+          "C'est ce que fait notre Confort Premium : une mousse haute densité tient le dos sur toute sa longueur, et 5 cm de mémoire de forme prennent la forme du corps. Il est mi-ferme à ferme et se fait en 14 tailles, de 70 à 200 cm de large.",
         ],
       },
       {
@@ -144,8 +144,8 @@ export const GUIDES: Guide[] = [
     ],
     faq: [
       {
-        q: "Mousse ou latex pour le mal de dos ?",
-        a: "Les deux peuvent convenir. Le latex est plus souple et plus durable, la mousse haute densité plus ferme et moins chère. Appelez-nous, on vous conseille selon votre poids et votre façon de dormir.",
+        q: "Mousse, latex ou ressorts pour le mal de dos ?",
+        a: "Les trois peuvent convenir. La mousse haute densité tient le plus fermement, le latex est plus souple, les ressorts ensachés soutiennent point par point. Appelez-nous, on vous conseille selon votre poids et votre façon de dormir.",
       },
       {
         q: "Combien de temps pour s'habituer à un nouveau matelas ?",

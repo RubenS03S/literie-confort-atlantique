@@ -16,6 +16,7 @@ export type Produit = {
   caracteristiques: string[];
   tailles: Taille[];
   photo?: string; // l'image montrée quand on partage la page. Les photos de la boutique sont dans data/images.ts
+  /** la taille montrée en premier, quand ce n'est pas la première de la liste */ depart?: string;
   garantieAns?: number; // 2 à 5 ans selon la gamme (certificat de garantie remis à la livraison)
   essaiGratuit?: boolean; // gamme concernée par l'essai satisfait ou remboursé
   exemple?: boolean;
@@ -55,7 +56,7 @@ export const RAYONS: Rayon[] = [
       {
         h2: "Les tailles disponibles",
         p: [
-          "Une place : 90 × 190 cm. Deux places : 140 × 190 cm, 160 × 200 cm (queen size) et 180 × 200 cm (king size). Pour une autre taille, demandez-nous : on vous dit ce qu'on peut trouver.",
+          "Une place : 90 × 190 cm. Deux places : 140 × 190 cm, 160 × 200 cm (queen size) et 180 × 200 cm (king size). Notre Confort Premium spécial dos se fait en 14 tailles, de 70 × 190 à 200 × 200 cm.",
         ],
       },
       {
@@ -214,21 +215,134 @@ export const PRODUITS: Produit[] = [
     photo: "/photos/matelas-mousse-21-cm-nantes.webp",
     essaiGratuit: true, // matelas premier prix : essai 15 jours
   },
+  // La gamme complète (26/12/2026). Matières, épaisseurs et photos : la fiche du fabricant de chaque modèle.
+  // ⚠️ Prix à confirmer avec lui : tant qu'un prix est à null, le site écrit « Prix sur demande ».
   {
-    slug: "matelas-latex-mal-de-dos",
+    slug: "matelas-confort-25-cm",
     rayon: "matelas",
-    nom: "Matelas latex spécial mal de dos",
-    accroche: "Pensé pour ceux qui se réveillent avec mal au dos.",
+    nom: "Matelas Confort 25 cm",
+    accroche: "Un accueil doux dessus, un bon maintien dessous.",
     description: [
-      "Un matelas en latex qui soutient le dos sur toute sa longueur et garde la colonne bien droite, tout en restant souple aux épaules et aux hanches. Le latex est aéré et durable. Fabriqué en France.",
+      "Un matelas de 25 cm qui met une couche à mémoire de forme sur une mousse haute densité. On s'y pose en douceur, sans s'enfoncer. C'est le bon choix si vous voulez plus de confort que l'entrée de gamme, sans aller jusqu'au haut de gamme.",
       "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
     ],
-    caracteristiques: ["Latex", "Soutien adapté au mal de dos", "Fabrication française"],
+    caracteristiques: [
+      "Épaisseur : 25 cm",
+      "Mousse haute densité et mémoire de forme",
+      "Mousses certifiées CertiPUR",
+      "Tissu certifié Oeko-Tex, bande d'aération sur le côté",
+      "Soutien mi-ferme",
+      "4 poignées",
+      "Fabrication française",
+      "Garantie 2 ans",
+    ],
+    garantieAns: 2,
     tailles: [
       { dimensions: "140 × 190", prix: null },
       { dimensions: "160 × 200", prix: null },
     ],
-    photo: "/photos/matelas-latex-mal-de-dos-nantes.webp", // ⚠️ photo Dycaflex à confirmer avec William
+    photo: "/photos/matelas-confort-entier.webp",
+  },
+  {
+    slug: "matelas-premium-special-dos",
+    rayon: "matelas",
+    nom: "Matelas Confort Premium, spécial dos",
+    accroche: "Le dos bien tenu, les épaules au repos.",
+    description: [
+      "Le modèle à choisir quand on se lève avec le dos raide. Dessous, une mousse haute densité garde le bassin et les reins à leur place. Dessus, 5 cm de mémoire de forme prennent la forme du corps et relâchent la pression sur les épaules, les lombaires et les hanches.",
+      "À deux, chacun bouge sans réveiller l'autre. La housse laisse passer l'air, se retire et se lave en machine. Une face pour l'été, une face pour l'hiver.",
+      "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
+    ],
+    caracteristiques: [
+      "Épaisseur : 24 cm",
+      "Mousse haute densité",
+      "5 cm de mémoire de forme",
+      "Soutien mi-ferme à ferme",
+      "Bonne indépendance de couchage",
+      "Bande d'aération tout autour",
+      "Déhoussable, lavable en machine à 30 °C (pas de sèche-linge)",
+      "Une face été, une face hiver",
+      "Mousses certifiées CertiPUR, tissu certifié Oeko-Tex",
+      "Fabrication française",
+      "Garantie 2 ans",
+    ],
+    garantieAns: 2,
+    depart: "140 × 190",
+    tailles: [
+      { dimensions: "70 × 190", prix: null },
+      { dimensions: "80 × 190", prix: null },
+      { dimensions: "80 × 200", prix: null },
+      { dimensions: "90 × 190", prix: null },
+      { dimensions: "90 × 200", prix: null },
+      { dimensions: "100 × 190", prix: null },
+      { dimensions: "100 × 200", prix: null },
+      { dimensions: "120 × 190", prix: null },
+      { dimensions: "120 × 200", prix: null },
+      { dimensions: "140 × 190", prix: null },
+      { dimensions: "140 × 200", prix: null },
+      { dimensions: "160 × 200", prix: null },
+      { dimensions: "180 × 200", prix: null },
+      { dimensions: "200 × 200", prix: null },
+    ],
+    photo: "/photos/matelas-premium-special-dos-nantes.webp",
+  },
+  {
+    slug: "matelas-latex",
+    rayon: "matelas",
+    nom: "Matelas latex et mémoire de forme",
+    accroche: "Souple et vivant : il suit chacun de vos mouvements.",
+    description: [
+      "Trois matières dans un seul matelas : du latex percé de petits trous, de la mémoire de forme et une mousse haute densité. Le latex remonte tout de suite quand on se retourne, la mémoire de forme adoucit, la mousse tient l'ensemble.",
+      "Sa housse se retire et se lave en machine. Si vous êtes allergique au latex, dites-le-nous : on vous oriente vers un autre modèle.",
+      "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
+    ],
+    caracteristiques: [
+      "Épaisseur : 24 cm",
+      "Latex perforé, mémoire de forme et mousse haute densité",
+      "Mousses certifiées CertiPUR",
+      "Tissu certifié Oeko-Tex",
+      "Soutien souple",
+      "Déhoussable, lavable en machine à 30 °C (pas de sèche-linge)",
+      "Fabrication française",
+      "Garantie 2 ans",
+    ],
+    garantieAns: 2,
+    depart: "140 × 190",
+    tailles: [
+      { dimensions: "90 × 190", prix: null },
+      { dimensions: "140 × 190", prix: null },
+      { dimensions: "160 × 200", prix: null },
+    ],
+    photo: "/photos/matelas-latex-entier.webp",
+  },
+  {
+    slug: "matelas-grand-luxe-30-cm",
+    rayon: "matelas",
+    nom: "Matelas Grand Luxe 30 cm",
+    accroche: "Des ressorts ensachés, et un surmatelas déjà posé dessus.",
+    description: [
+      "Notre plus beau matelas. 30 cm d'épaisseur : des ressorts ensachés qui travaillent chacun de leur côté, et par-dessus un surmatelas à mémoire de forme assorti. C'est le confort d'une chambre d'hôtel, tous les soirs.",
+      "Les ressorts laissent circuler l'air et limitent les mouvements quand on dort à deux. Le tissu brodé et le tour matelassé sont soignés jusque dans les coins.",
+      "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
+    ],
+    caracteristiques: [
+      "Épaisseur : 30 cm",
+      "Ressorts ensachés",
+      "Surmatelas à mémoire de forme intégré",
+      "Mousse haute densité",
+      "Mousses certifiées CertiPUR, tissu certifié Oeko-Tex",
+      "Accueil souple",
+      "4 poignées",
+      "Fabrication française",
+      "Garantie 2 ans",
+    ],
+    garantieAns: 2,
+    tailles: [
+      { dimensions: "140 × 190", prix: null },
+      { dimensions: "160 × 200", prix: null },
+      { dimensions: "180 × 200", prix: null },
+    ],
+    photo: "/photos/matelas-grand-luxe-entier.webp",
   },
   {
     slug: "sommier",

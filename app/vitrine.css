@@ -101,10 +101,15 @@
   --b: -3;
   --dx: 3;
 }
-.vi-latex {
+.vi-premium {
   --l: 111;
   --b: -2;
   --dx: 3;
+}
+.vi-luxe {
+  --l: 80;
+  --b: -1;
+  --dx: 0;
 }
 .vi-sommier {
   --l: 113;
@@ -294,8 +299,8 @@
   position: relative;
   z-index: 30;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
   margin-top: 14px;
 }
 .vi-fleche {
@@ -383,8 +388,12 @@
     --l: 68;
     --b: 0.6;
   }
-  .vi-latex {
+  .vi-premium {
     --l: 70;
+    --b: 1.6;
+  }
+  .vi-luxe {
+    --l: 49;
     --b: 1.6;
   }
   .vi-sommier {

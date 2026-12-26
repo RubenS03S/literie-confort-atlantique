@@ -19,7 +19,9 @@ Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles s
 - [ ] Une commande d'essai à 1 € avec une vraie carte, puis son remboursement.
 
 ## Photos
-- [ ] Vérifier avec la maison que chaque photo montre bien le modèle vendu : matelas mousse, matelas latex, surmatelas, oreiller.
+- [ ] Vérifier avec la maison que chaque photo montre bien le modèle vendu : les cinq matelas, surmatelas, oreiller.
+- [ ] Prix à confirmer, taille par taille : Confort 25 cm, Confort Premium spécial dos (14 tailles), latex, Grand Luxe, sommier, oreiller. Ils se remplissent dans `data/catalogue.ts` (`prix: null` = « Prix sur demande »).
+- [ ] Confirmer que les 14 tailles du Confort Premium se commandent toutes chez le fabricant.
 - [ ] Avoir l'accord du fournisseur pour ses photos.
 - [ ] Une vraie photo du sommier : c'est le seul article sans photo.
 

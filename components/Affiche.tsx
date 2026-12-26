@@ -4,7 +4,8 @@ import Link from "next/link";
 import { PRODUITS, type Produit } from "@/data/catalogue";
 import { articleDe } from "@/data/vitrine";
 import { fr } from "@/lib/typo";
-import { MER } from "@/lib/vague";
+import { TAILLES_LIT } from "@/lib/boutique";
+import { MER, DEBOUT } from "@/lib/vague";
 import { BoutonAchat, useOffre } from "./Achat";
 import Eco from "./boutique/Eco";
 import Prix from "./boutique/Prix";
@@ -19,6 +20,9 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
   const ph = usePhotos(p.slug);
   const a = articleDe(p.slug);
   const prise = o.choisie?.dimensions;
+  // beaucoup de tailles : les plus demandées ici, toutes les autres sur la page de l'article
+  const beaucoup = p.tailles.length > 5;
+  const tailles = beaucoup ? p.tailles.filter((t) => TAILLES_LIT.some((x) => x.dim === t.dimensions)) : p.tailles;
   return (
     <article className={`affiche ${a.monde}`}>
       <div className="affiche-scene">
@@ -31,12 +35,17 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
           <path className="v-filet" d={MER.filet} />
           <path className="v-corps" d={MER.corps} />
         </svg>
+        <svg className="affiche-debout" viewBox="340 0 60 1200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path className="v-or" d={DEBOUT.or} />
+          <path className="v-filet" d={DEBOUT.filet} />
+          <path className="v-corps" d={DEBOUT.bleu} />
+        </svg>
         <h3>
           <Link href={o.adresse}>{a.nom}</Link>
         </h3>
         <p className="affiche-dit">{fr(a.dit)}</p>
         <div className="affiche-tailles" role="group" aria-label={`La taille : ${a.nom}`}>
-          {p.tailles.map((t) => (
+          {tailles.map((t) => (
             <button key={t.dimensions} type="button" aria-pressed={prise === t.dimensions} onClick={() => choisir(prise === t.dimensions ? "" : t.dimensions)}>
               {t.dimensions}
             </button>
@@ -59,7 +68,7 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
         </div>
         <Vignettes ph={ph} />
         <p className="voir-page">
-          <Link href={o.adresse}>Voir toutes les photos et les détails</Link>
+          <Link href={o.adresse}>{beaucoup ? `Voir les ${p.tailles.length} tailles et toutes les photos` : "Voir toutes les photos et les détails"}</Link>
         </p>
       </div>
     </article>

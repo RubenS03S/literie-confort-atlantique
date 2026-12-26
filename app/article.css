@@ -104,7 +104,13 @@
   --b: -3;
   --dx: 3;
 }
-.po-latex {
+.po-confort,
+.po-latex,
+.po-luxe {
+  --l: 92;
+  --b: -1;
+}
+.po-premium {
   --l: 111;
   --b: -2;
   --dx: 3;
@@ -227,6 +233,9 @@
   position: relative;
   flex: 1;
   padding: 2px 16px 30px;
+}
+.affiche-debout {
+  display: none;
 }
 .affiche-vague {
   position: absolute;
@@ -556,6 +565,34 @@ main > script:first-child + .fi {
   margin: 0 0 14px;
   padding: 0;
   border: 0;
+}
+.fi-choix select {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: var(--rb);
+  background: transparent;
+  color: inherit;
+  font: 600 1rem var(--texte, inherit);
+  cursor: pointer;
+}
+@media (max-width: 639px) {
+  .fi-choix:has(select) {
+    flex-wrap: wrap;
+  }
+  .fi-choix select {
+    flex-basis: 100%;
+  }
+}
+.fi-choix select.pris {
+  border-color: #fff;
+  background: #fff;
+  color: var(--nuit-2);
+}
+.fi-choix option {
+  color: #0d2146;
 }
 .fi-choix label {
   position: relative;
@@ -1078,6 +1115,33 @@ main > script:first-child + .fi {
   }
   .affiche:nth-child(even) .affiche-bas {
     padding-right: max(36px, calc(100cqw - 600px));
+  }
+  /* le dernier, seul sur sa ligne : la photo à gauche, l'article à droite, sur toute la largeur */
+  .affiche:last-child:nth-child(odd) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.42fr) minmax(400px, 1fr);
+    border-top: 3px solid #fff;
+  }
+  .affiche:last-child:nth-child(odd) .affiche-bas {
+    align-content: center;
+    padding: 30px max(36px, calc((100cqw - 1200px) / 2)) 30px 26px;
+  }
+  .affiche:last-child:nth-child(odd) .affiche-vague {
+    display: none;
+  }
+  .affiche:last-child:nth-child(odd) .affiche-debout {
+    position: absolute;
+    top: 0;
+    right: calc(100% - 1px);
+    display: block;
+    width: 60px;
+    height: 100%;
+    transform: scaleX(-1);
+    pointer-events: none;
+  }
+  .affiche:last-child:nth-child(odd) .piste-fleche.apres {
+    right: 74px;
   }
   .affiche h3 {
     font-size: 1.875rem;

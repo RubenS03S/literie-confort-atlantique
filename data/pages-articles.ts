@@ -70,7 +70,47 @@ export const PAGES: Record<string, PageArticle> = {
       DATE,
     ],
   },
-  "matelas-latex-mal-de-dos": {
+  "matelas-confort-25-cm": {
+    mesure: {
+      cadre: [-60, -10, 1910, 849],
+      traits: [
+        { de: [1074, 414], a: [1074, 655], dit: "25 cm", ou: [1074, 785], cale: "middle" },
+        { de: [66, 361], a: [916, 654], dit: "longueur", ou: [466, 575], cale: "end" },
+        { de: [1181, 661], a: [1691, 423], dit: "largeur", ou: [1465, 608], cale: "start" },
+      ],
+      texte: 104,
+    },
+    titre: "Plus de confort, sans se ruiner",
+    faits: [
+      { gros: "25 cm", petit: "d'épaisseur" },
+      { gros: "Mi-ferme", petit: "ni trop dur, ni trop mou" },
+      { gros: "Mémoire", petit: "de forme, sur le dessus" },
+      { gros: "France", petit: "c'est là qu'il est fabriqué" },
+    ],
+    propre: {
+      titre: "Deux couches, deux rôles",
+      texte:
+        "La mémoire de forme, au-dessus, épouse les épaules et les hanches. La mousse haute densité, en dessous, porte le corps et garde sa tenue. La bande grise, tout autour, laisse passer l'air.",
+      img: {
+        src: "/photos/matelas-confort-poignee.webp",
+        petite: "/photos/m/matelas-confort-poignee.webp",
+        alt: "Le côté du matelas Confort : les deux couches, et la bande d'aération grise au milieu",
+        l: 1024,
+        h: 683,
+      },
+    },
+    faq: [
+      {
+        q: "Quelle différence avec le matelas mousse 21 cm ?",
+        a: "Il est plus épais et il a une couche à mémoire de forme en plus. L'accueil est plus doux. Le matelas mousse 21 cm est plus ferme et moins cher.",
+      },
+      { q: "Convient-il pour dormir à deux ?", a: "Oui. Il existe en 140 × 190 et en 160 × 200, et la mémoire de forme amortit les mouvements de l'autre." },
+      SOMMIER,
+      REPRISE,
+      DATE,
+    ],
+  },
+  "matelas-premium-special-dos": {
     mesure: {
       cadre: [-50, 30, 1850, 730],
       traits: [
@@ -79,12 +119,12 @@ export const PAGES: Record<string, PageArticle> = {
       ],
       texte: 104,
     },
-    titre: "Pensé pour le mal de dos",
+    titre: "Le dos bien tenu, toute la nuit",
     faits: [
-      { gros: "Le dos", petit: "soutenu sur toute la longueur" },
-      { gros: "Souple", petit: "aux épaules et aux hanches" },
-      { gros: "Latex", petit: "une matière aérée et durable" },
-      { gros: "France", petit: "c'est là qu'il est fabriqué" },
+      { gros: "24 cm", petit: "d'épaisseur" },
+      { gros: "5 cm", petit: "de mémoire de forme" },
+      { gros: "14 tailles", petit: "de 70 à 200 de large" },
+      { gros: "Lavable", petit: "la housse passe en machine" },
     ],
     propre: {
       titre: "La colonne reste droite",
@@ -101,7 +141,95 @@ export const PAGES: Record<string, PageArticle> = {
     faq: [
       {
         q: "Est-ce le bon matelas pour mon dos ?",
-        a: "Il soutient bien le dos et reste souple aux épaules. Appelez-nous : selon votre poids et votre façon de dormir, on vous dit franchement s'il vous convient.",
+        a: "Il est mi-ferme à ferme : il tient bien les reins et reste doux aux épaules. Appelez-nous : selon votre poids et votre façon de dormir, on vous dit franchement s'il vous convient.",
+      },
+      {
+        q: "Est-ce qu'un matelas soigne le mal de dos ?",
+        a: "Non, un matelas ne soigne pas. Un bon soutien évite d'ajouter de la fatigue pendant la nuit. Si la douleur dure, parlez-en à votre médecin.",
+      },
+      {
+        q: "Tient-il chaud ?",
+        a: "La bande d'aération fait circuler l'air, et vous pouvez le retourner : une face pour l'été, une face pour l'hiver.",
+      },
+      SOMMIER,
+      REPRISE,
+      DATE,
+    ],
+  },
+  "matelas-latex": {
+    mesure: {
+      cadre: [-60, -10, 1910, 838],
+      traits: [
+        { de: [784, 473], a: [784, 643], dit: "24 cm", ou: [784, 773], cale: "middle" },
+        { de: [51, 301], a: [659, 632], dit: "longueur", ou: [324, 531], cale: "end" },
+        { de: [924, 653], a: [1674, 425], dit: "largeur", ou: [1322, 607], cale: "start" },
+      ],
+      texte: 104,
+    },
+    titre: "Trois matières, un seul matelas",
+    faits: [
+      { gros: "Latex", petit: "percé, pour laisser passer l'air" },
+      { gros: "24 cm", petit: "d'épaisseur" },
+      { gros: "Souple", petit: "il suit les mouvements" },
+      { gros: "Lavable", petit: "la housse passe en machine" },
+    ],
+    propre: {
+      titre: "La housse s'enlève et se lave",
+      texte: "Une fermeture éclair fait le tour du matelas. On retire la housse, on la lave à 30 °C, on la laisse sécher à l'air et on la remet.",
+      img: {
+        src: "/photos/matelas-latex-zip.webp",
+        petite: "/photos/m/matelas-latex-zip.webp",
+        alt: "La fermeture éclair de la housse du matelas latex",
+        l: 1024,
+        h: 683,
+      },
+    },
+    faq: [
+      { q: "Est-ce un matelas 100 % latex ?", a: "Non. Il associe trois matières : du latex perforé, de la mémoire de forme et une mousse haute densité." },
+      {
+        q: "Le latex convient-il aux personnes allergiques ?",
+        a: "Il résiste bien aux acariens. Mais si vous êtes allergique au latex lui-même, prenez un autre modèle : appelez-nous, on vous conseille.",
+      },
+      SOMMIER,
+      REPRISE,
+      DATE,
+    ],
+  },
+  "matelas-grand-luxe-30-cm": {
+    mesure: {
+      cadre: [-60, -10, 1910, 1026],
+      traits: [
+        { de: [991, 514], a: [1015, 833], dit: "30 cm", ou: [1015, 963], cale: "middle" },
+        { de: [83, 435], a: [863, 815], dit: "longueur", ou: [443, 690], cale: "end" },
+        { de: [1135, 816], a: [1694, 460], dit: "largeur", ou: [1449, 701], cale: "start" },
+      ],
+      texte: 104,
+    },
+    titre: "Le confort d'un bel hôtel, chez vous",
+    faits: [
+      { gros: "30 cm", petit: "d'épaisseur" },
+      { gros: "Ressorts", petit: "ensachés, chacun dans sa poche" },
+      { gros: "Surmatelas", petit: "à mémoire de forme intégré" },
+      { gros: "3 tailles", petit: "140, 160 et 180 de large" },
+    ],
+    propre: {
+      titre: "Un matelas et son surmatelas",
+      texte:
+        "En dessous, chaque ressort travaille seul : quand l'un bouge, l'autre ne le sent presque pas. Au-dessus, la mémoire de forme adoucit l'accueil. Pas besoin d'acheter un surmatelas en plus.",
+      img: {
+        src: "/photos/matelas-grand-luxe-face.webp",
+        petite: "/photos/m/matelas-grand-luxe-face.webp",
+        alt: "Le matelas Grand Luxe vu de face, avec son surmatelas posé dessus",
+        l: 1024,
+        h: 683,
+      },
+    },
+    faq: [
+      { q: "Les ressorts font-ils du bruit ?", a: "Non. Chaque ressort est enfermé dans sa poche de tissu, il ne frotte pas contre les autres." },
+      { q: "Mes draps vont-ils aller ?", a: "Il fait 30 cm d'épaisseur : prenez un drap-housse avec un bonnet d'au moins 30 cm." },
+      {
+        q: "Passe-t-il dans un escalier étroit ?",
+        a: "Il est épais et se plie moins qu'un matelas en mousse. Donnez-nous la largeur de l'escalier au téléphone, on vous répond avant la commande.",
       },
       SOMMIER,
       REPRISE,

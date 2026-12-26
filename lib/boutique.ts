@@ -17,7 +17,8 @@ export function taillesDites(p: Produit) {
   const T = p.tailles.map((t) => t.dimensions);
   if (T.length === 1) return enCm(T[0]);
   const lit = /^\d/.test(T[0]);
-  const m = lit ? T.map((x) => x.split(" ")[0]) : T.map((x, i) => (i ? x.toLowerCase() : x));
+  const m = lit ? [...new Set(T.map((x) => x.split(" ")[0]))] : T.map((x, i) => (i ? x.toLowerCase() : x));
+  if (m.length > 4) return `${T.length} tailles, de ${m[0]} à ${m[m.length - 1]} de large`;
   return m.slice(0, -1).join(", ") + " ou " + m[m.length - 1] + (lit ? " de large" : "");
 }
 

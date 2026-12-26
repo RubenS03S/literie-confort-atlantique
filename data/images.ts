@@ -41,7 +41,10 @@ const chambre = (nom: string, alt: string, dit: string, calculee = false): Vue =
 });
 export const CHAMBRE: Record<string, Vue> = {
   "matelas-mousse-21-cm": chambre("mousse", "Le matelas mousse posé sur un sommier gris, dans une chambre bleue", "Dans la chambre"),
-  "matelas-latex-mal-de-dos": chambre("latex", "Le matelas latex posé sur un sommier gris, dans une chambre jaune", "Dans la chambre"),
+  "matelas-premium-special-dos": chambre("premium", "Le matelas Confort Premium posé sur un sommier gris, dans une chambre jaune", "Dans la chambre"),
+  "matelas-confort-25-cm": chambre("confort", "Le matelas Confort 25 cm posé sur un sommier gris, dans une chambre jaune", "Dans la chambre"),
+  "matelas-latex": chambre("latex", "Le matelas latex posé sur un sommier gris, dans une chambre bleue", "Dans la chambre"),
+  "matelas-grand-luxe-30-cm": chambre("luxe", "Le matelas Grand Luxe posé sur un sommier gris, dans une chambre bleue", "Dans la chambre"),
   sommier: chambre("sommier", "Le sommier seul, en tissu gris, sur ses pieds en bois", "Le sommier seul, sans matelas", true),
   "surmatelas-royal-palace": chambre("royal", "Le surmatelas blanc posé sur un matelas en drap bleu", "Il se pose sur votre matelas"),
   "oreiller-confort": chambre("oreiller", "L'oreiller blanc posé sur un lit en drap jaune", "Sur le lit"),
@@ -54,10 +57,25 @@ export const VUES: Record<string, Vue[]> = {
     photo("matelas-mousse-21-cm-poignee", "La poignée noire du matelas mousse, de près", "Les poignées, pour le déplacer", 1500, 1000),
     photo("matelas-mousse-21-cm-tissu", "Le tissu matelassé du matelas mousse, de près", "Le tissu, matelassé en vagues", 600, 400),
   ],
-  "matelas-latex-mal-de-dos": [
-    photo("matelas-latex-coin", "Le coin du matelas latex, avec son tissu en relief", "Le bord, et sa bande qui laisse passer l'air", 1500, 1000),
-    photo("matelas-latex-poignee", "La poignée grise du matelas latex, de près", "Les poignées, cousues sur le côté", 1500, 1000),
-    photo("matelas-latex-tissu", "Le tissu en relief du matelas latex, de près", "Le tissu en relief, vu de près", 990, 660),
+  "matelas-premium-special-dos": [
+    photo("matelas-premium-coin", "Le coin du matelas Confort Premium, avec son tissu en relief", "Le bord, et sa bande qui laisse passer l'air", 1500, 1000),
+    photo("matelas-premium-poignee", "La poignée grise du matelas Confort Premium, de près", "Les poignées, cousues sur le côté", 1500, 1000),
+    photo("matelas-premium-tissu", "Le tissu en relief du matelas Confort Premium, de près", "Le tissu en relief, vu de près", 990, 660),
+  ],
+  "matelas-confort-25-cm": [
+    photo("matelas-confort-coin", "Le coin du matelas Confort, avec sa bande d'aération grise", "Le coin, et la bande qui laisse passer l'air", 1024, 683),
+    photo("matelas-confort-tissu", "Le tissu à petits galets du matelas Confort, matelassé en losanges", "Le tissu, matelassé en losanges", 1024, 683),
+    photo("matelas-confort-entier", "Le matelas Confort en entier, sur fond blanc", "Le matelas en entier", 1024, 683),
+  ],
+  "matelas-latex": [
+    photo("matelas-latex-bord", "Le bord du matelas latex, blanc dessus, gris chiné dessous", "Le bord, et son liseré orange", 1024, 683),
+    photo("matelas-latex-tissu", "Le tissu blanc en relief du matelas latex, de près", "Le tissu en relief, vu de près", 1024, 683),
+    photo("matelas-latex-entier", "Le matelas latex en entier, sur fond blanc", "Le matelas en entier", 1024, 683),
+  ],
+  "matelas-grand-luxe-30-cm": [
+    photo("matelas-grand-luxe-coin", "Le coin du matelas Grand Luxe et son surmatelas brodé", "Le surmatelas brodé, posé dessus", 1024, 683),
+    photo("matelas-grand-luxe-poignee", "La poignée du matelas Grand Luxe, sur son tour matelassé gris", "Le tour matelassé et ses poignées", 1024, 683),
+    photo("matelas-grand-luxe-entier", "Le matelas Grand Luxe en entier, sur fond blanc", "Le matelas en entier", 1024, 683),
   ],
   sommier: [
     {
@@ -139,10 +157,13 @@ export const CATEGORIES = [
 // « Pour aller avec » : ce qu'on propose sous chaque produit, avec la case « Le lit complet ».
 export const AVEC: Record<string, string[]> = {
   "matelas-mousse-21-cm": ["sommier", "surmatelas-royal-palace", "oreiller-confort"],
-  "matelas-latex-mal-de-dos": ["sommier", "surmatelas-royal-palace", "oreiller-confort"],
-  sommier: ["matelas-mousse-21-cm", "matelas-latex-mal-de-dos", "oreiller-confort"],
+  "matelas-confort-25-cm": ["sommier", "surmatelas-royal-palace", "oreiller-confort"],
+  "matelas-premium-special-dos": ["sommier", "surmatelas-royal-palace", "oreiller-confort"],
+  "matelas-latex": ["sommier", "oreiller-confort", "matelas-premium-special-dos"],
+  "matelas-grand-luxe-30-cm": ["sommier", "oreiller-confort", "matelas-premium-special-dos"],
+  sommier: ["matelas-mousse-21-cm", "matelas-premium-special-dos", "oreiller-confort"],
   "surmatelas-royal-palace": ["matelas-mousse-21-cm", "sommier", "oreiller-confort"],
-  "oreiller-confort": ["matelas-mousse-21-cm", "matelas-latex-mal-de-dos", "sommier"],
+  "oreiller-confort": ["matelas-mousse-21-cm", "matelas-premium-special-dos", "sommier"],
   "fauteuil-relax-paris": ["fauteuil-relax-bordeaux"],
   "fauteuil-relax-bordeaux": ["fauteuil-relax-paris"],
 };

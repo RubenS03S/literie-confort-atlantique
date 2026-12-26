@@ -12,6 +12,7 @@ export type Article = {
   h: number;
   dit: string; // une seule phrase
   quoi: string; // ce que c'est, en trois mots : la ligne sous le nom, dans le catalogue
+  /** dans le catalogue, mais pas dans le haut de l'accueil */ horsVitrine?: boolean;
   debout?: boolean; // un article plus haut que large : les fauteuils
 };
 
@@ -28,15 +29,50 @@ export const ARTICLES: Article[] = [
     quoi: "Ferme, fabriqué en France",
   },
   {
-    slug: "matelas-latex-mal-de-dos",
-    nom: "Matelas latex mal de dos",
+    slug: "matelas-confort-25-cm",
+    nom: "Matelas Confort 25 cm",
+    mot: "CONFORT",
+    monde: "monde-confort",
+    img: "confort",
+    l: 1800,
+    h: 759,
+    dit: "Mémoire de forme dessus, mousse haute densité dessous.",
+    quoi: "25 cm, doux dessus, ferme dessous",
+    horsVitrine: true,
+  },
+  {
+    slug: "matelas-premium-special-dos",
+    nom: "Confort Premium, spécial dos",
+    mot: "SPÉCIAL DOS",
+    monde: "monde-premium",
+    img: "premium",
+    l: 1799,
+    h: 812,
+    dit: "Il tient le dos et soulage les épaules et les hanches.",
+    quoi: "Le dos bien tenu, 5 cm de mémoire de forme",
+  },
+  {
+    slug: "matelas-latex",
+    nom: "Matelas latex",
     mot: "LATEX",
     monde: "monde-latex",
     img: "latex",
-    l: 1799,
-    h: 812,
-    dit: "Il soutient le dos et reste souple aux épaules.",
-    quoi: "Soutient le dos, souple aux épaules",
+    l: 1800,
+    h: 748,
+    dit: "Latex, mémoire de forme et mousse haute densité.",
+    quoi: "Souple et aéré, trois matières en une",
+    horsVitrine: true,
+  },
+  {
+    slug: "matelas-grand-luxe-30-cm",
+    nom: "Matelas Grand Luxe 30 cm",
+    mot: "LUXE",
+    monde: "monde-luxe",
+    img: "luxe",
+    l: 1800,
+    h: 936,
+    dit: "Ressorts ensachés, surmatelas intégré.",
+    quoi: "Le plus épais, 30 cm de confort",
   },
   {
     slug: "sommier",
@@ -97,6 +133,8 @@ export const ARTICLES: Article[] = [
   },
 ];
 
+/** ceux qu'on fait glisser en haut de l'accueil */
+export const EN_VITRINE = ARTICLES.filter((a) => !a.horsVitrine);
 export const articleDe = (slug: string) => ARTICLES.find((a) => a.slug === slug)!;
 /** trois tailles de chaque image : petite, moyenne (dossier g/, pour les téléphones récents), grande */
 export const imagesDe = (a: Article) =>

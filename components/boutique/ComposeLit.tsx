@@ -7,7 +7,7 @@ import { euros } from "@/data/catalogue";
 import { apresLesPhotos } from "@/lib/avance";
 import { TAILLES_LIT, taille } from "@/lib/boutique";
 import { ouvrirFenetre } from "@/lib/fenetre";
-import { DEPART, MATELAS, OREILLER, SOMMIER, SUR, lignesDe, normaliser, ticketDe, type Config } from "@/lib/lits";
+import { DEPART, MATELAS, enImages, OREILLER, SOMMIER, SUR, lignesDe, normaliser, ticketDe, type Config } from "@/lib/lits";
 import { volerPhoto } from "@/lib/voler";
 import { FormulaireRappel } from "../Rappel";
 import { usePanier } from "./Panier";
@@ -22,7 +22,7 @@ const ETAPES = ["Taille", "Matelas", "Sommier", "Surmatelas", "Oreillers"] as co
 const QUESTION = ["Quelle taille ?", "Quel matelas ?", "Avec un sommier ?", "Encore plus moelleux ?", "Combien d'oreillers ?"];
 const AIDE = [
   "À deux, prenez au moins 140 de large.",
-  "Les deux sont fabriqués en France.",
+  "Deux modèles ici, les autres sont dans le catalogue.",
   "Livré monté, pieds vissés.",
   "7 cm de mémoire de forme par-dessus.",
   "Livrés avec le lit, le même jour.",
@@ -31,7 +31,7 @@ const AIDE = [
 const SUITE = ["le matelas", "le sommier", "le surmatelas", "les oreillers"];
 const etatDe = (c: Config, fait: boolean): EtatLit => ({
   T: +c.dim.split(" ")[0] as EtatLit["T"],
-  mat: c.mat.includes("latex") ? "lat" : "mou",
+  mat: c.mat.includes("premium") ? "lat" : "mou",
   som: c.som,
   sur: c.sur,
   ore: c.ore,
@@ -133,14 +133,14 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
     setPart(false);
     setEt(0);
   }
-  const macro = et === 2 && cf.som ? "som" : et === 4 && cf.ore ? "ore" : cf.sur ? "sur" : cf.mat.includes("latex") ? "lat" : "mou",
+  const macro = et === 2 && cf.som ? "som" : et === 4 && cf.ore ? "ore" : cf.sur ? "sur" : cf.mat.includes("premium") ? "lat" : "mou",
     [px, py] = PRES[`${macro}-${t.l}`],
     z = (ZOOM as unknown as Record<string, number>)[macro];
   const nomLit = `${tk.lignes.map((l) => l.nom).join(", ")}, en ${cf.dim} cm`,
     exemple = tk.lignes.some((l) => l.exemple);
   const resume = [
     `lit ${cf.dim}`,
-    cf.mat.includes("latex") ? "matelas latex" : "matelas mousse 21 cm",
+    cf.mat.includes("premium") ? "matelas Confort Premium" : "matelas mousse 21 cm",
     cf.som && "sommier",
     cf.sur && "surmatelas Royal Palace",
     cf.ore > 0 && `${cf.ore} oreiller${cf.ore > 1 ? "s" : ""}`,
@@ -231,15 +231,15 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
                 {et === 1 &&
                   MATELAS.map((p) => {
                     const d = taille(p, cf.dim),
-                      l = p.slug.includes("latex");
+                      l = p.slug.includes("premium");
                     return (
                       <Opt
                         key={p.slug}
                         on={cf.mat === p.slug}
-                        off={!d}
+                        off={!d || !enImages(p.slug, cf.dim)}
                         clic={() => change({ mat: p.slug })}
-                        titre={l ? "Latex, mal de dos" : "Mousse 21 cm"}
-                        detail={d ? prixDe(p) : "À partir de 140"}
+                        titre={l ? "Premium, spécial dos" : "Mousse 21 cm"}
+                        detail={d && enImages(p.slug, cf.dim) ? prixDe(p) : "À partir de 140"}
                         img={vig(l ? "m-lat" : "m-mou")}
                       />
                     );
