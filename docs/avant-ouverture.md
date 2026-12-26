@@ -11,7 +11,7 @@ Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles s
 - [ ] Le paiement par carte : clé myPOS dans Cloudflare, puis `paiementEnLigne: true` (`docs/achat.md`).
 - [ ] La mémoire des commandes branchée dans Cloudflare (`COMMANDES`, voir `docs/achat.md`). Sans elle, « Suivre ma commande » et `/gestion` restent fermés.
 - [ ] Le nom de domaine validé dans Resend. **Tant qu'il ne l'est pas, les e-mails n'arrivent que dans la boîte du compte Resend** : le client reçoit son bon à l'écran, mais pas par e-mail.
-- [ ] La boîte qui reçoit les commandes : `CONTACT_TO` dans Cloudflare. C'est aussi là que part le code de l'appli `/gestion`, donc la vraie boîte de la boutique, et personne d'autre dedans.
+- [ ] La boîte qui reçoit les commandes : `CONTACT_TO` dans Cloudflare. C'est aussi là que part le lien de l'appli `/gestion`, donc la vraie boîte de la boutique, et personne d'autre dedans.
 - [ ] Google Analytics et Google Ads : variables `NEXT_PUBLIC_GA_ID` et `NEXT_PUBLIC_ADS_ID`. Dès qu'elles sont remplies, la petite carte des cookies apparaît, une fois le premier écran passé et jamais sur une partie qui s'anime (sur l'accueil : après « Tout est compris »). Sans elles, il n'y a rien à demander : elle reste cachée, sauf sur l'adresse de test (`….pages.dev`), pour la voir.
 - [ ] Les conditions de vente relues par un professionnel du droit. Le texte est complet, mais ce n'est pas un avis d'avocat.
 - [ ] La garantie de 2 à 5 ans des matelas : si c'est le fabricant qui la donne, sans supplément et sur tout le matelas, le label européen GARAN doit être affiché à côté du produit depuis le 27 septembre 2026. Demander au fournisseur.

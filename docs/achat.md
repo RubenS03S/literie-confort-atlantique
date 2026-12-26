@@ -14,7 +14,7 @@ Des oreillers sans literie : le panier demande d'appeler (règle écrite sur le 
 ## Ce que voit la maison
 
 - Un e-mail à chaque commande, avec le bon en PDF, l'adresse, l'étage, et les jours où le client est chez lui.
-- `/gestion` : l'appli « Commandes » de la boutique, à mettre sur l'écran d'accueil du téléphone. La première fois, la page montre comment l'installer. Ensuite, on touche « Recevoir mon code », le code à 6 chiffres part à la boîte de la boutique (`CONTACT_TO`), on le tape, et le téléphone reste connecté (90 jours, prolongés à chaque visite).
+- `/gestion` : l'appli « Commandes » de la boutique, à mettre sur l'écran d'accueil du téléphone. La boutique a un lien à elle (`/gestion?cle=…`) : elle l'ouvre, elle met la page sur l'écran d'accueil, et l'appli s'ouvre ensuite toute seule. Ni mot de passe ni code. Pour obtenir ce lien : ouvrir `/gestion` et toucher « Recevoir mon lien », il part à `CONTACT_TO`. Lien perdu ou vu par quelqu'un d'autre : changer `GESTION_MDP` dans Cloudflare, l'ancien ne marche plus.
   - Trois onglets : « À appeler », « À livrer » (jour par jour, avec le trajet), « Terminées ». Dans une commande, on appelle, on touche le jour et l'heure, on valide : le client reçoit la date par e-mail, et un SMS tout prêt est proposé.
   - « C'est payé », « C'est livré » et « Annuler » demandent toujours une confirmation. Une commande terminée peut être remise à faire.
 - `/gestion/essai` : la même appli avec des clients inventés, pour apprendre et pour la montrer. Rien n'est envoyé, rien n'est gardé.
@@ -30,7 +30,7 @@ Pages > le projet > Settings.
 | `CONTACT_TO` | Variables | L'adresse qui reçoit les commandes. |
 | `CONTACT_FROM` | Variables | L'expéditeur, sur le domaine vérifié chez Resend. |
 | `COMMANDES` | Bindings > KV namespace | La mémoire des commandes (2 ans), pour le suivi et la page `/gestion`. À créer une fois : Storage & databases > KV > Create, nom `literie-commandes`, puis la relier ici sous le nom `COMMANDES` et relancer une mise en ligne. Sans elle, tout part quand même par e-mail, mais `/suivi` et `/gestion` restent fermés. |
-| `GESTION_MDP` | Variables, secret | Facultatif : un mot de passe pour `/gestion`, en plus du lien envoyé par e-mail. |
+| `GESTION_MDP` | Variables, secret | Facultatif. N'importe quels mots : les changer change le lien de la boutique et ferme les téléphones déjà connectés. |
 | `MYPOS_CONFIG` | Variables, secret | La clé donnée par myPOS (Checkout > Integration > Configuration Pack). |
 | `MYPOS_TEST` | Variables | `1` pour essayer avec les cartes de test de myPOS. À enlever le jour de l'ouverture. |
 
@@ -45,7 +45,7 @@ La liste est dans `docs/avant-ouverture.md`.
 ## Les fichiers
 
 - `components/boutique/Commande.tsx`, `Merci.tsx`, `BonDeCommande.tsx`, `Suivi.tsx` : les pages.
-- `components/patron/` : l'appli de la boutique (`Patron.tsx` la liste, `Fiche.tsx` une commande, `Entrer.tsx` le code, `Installer.tsx`). Style : `app/patron.css`. Son nom et ses icônes : `public/appli/`.
+- `components/patron/` : l'appli de la boutique (`Patron.tsx` la liste, `Fiche.tsx` une commande, `Entrer.tsx` pour redemander son lien). Style : `app/patron.css`. Son nom et ses icônes : `public/appli/`.
 - `lib/bon.ts` : ce que contient une commande, et le PDF. `lib/pdf.ts` : le petit moteur PDF. `public/bon/` et `data/bon-pdf.json` : le début du PDF, déjà préparé.
 - `functions/api/` : `commande.ts` (reçoit), `paiement.ts` (réponse de myPOS), `suivi.ts`, `gestion.ts`. Les prix sont toujours relus dans le catalogue, jamais pris dans le navigateur.
 

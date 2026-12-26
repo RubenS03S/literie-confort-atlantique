@@ -11,7 +11,7 @@ export interface Env {
   MYPOS_CONFIG?: string;
   MYPOS_TEST?: string;
   /** les commandes gardées (KV), pour le suivi et la gestion */ COMMANDES?: Magasin;
-  /** facultatif : un mot de passe pour /gestion, en plus du lien par e-mail */ GESTION_MDP?: string;
+  /** facultatif : le changer change le lien de /gestion */ GESTION_MDP?: string;
   /** les fichiers du site, fourni par Cloudflare */ ASSETS?: { fetch(u: string): Promise<Response> };
   /** pour les essais seulement */ RESEND_URL?: string;
 }

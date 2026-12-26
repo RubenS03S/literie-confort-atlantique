@@ -26,26 +26,11 @@ export const essai: Api = async (corps, q) => {
   return (await import("@/lib/gestion-essai")).pourDeFaux(corps, q);
 };
 export const ERR: Record<string, string> = {
-  code: "Ce n'est pas le bon code. Regardez le dernier e-mail reçu.",
-  mdp: "Ce n'est pas le bon mot de passe.",
   attendre: "Trop d'essais. Attendez un quart d'heure.",
-  lien: "Ce lien ne marche plus. Demandez un code.",
+  lien: "Ce lien ne marche plus. Demandez-en un nouveau.",
   mail: "L'e-mail n'est pas parti. Réessayez dans une minute.",
   ferme: "La page n'est pas encore branchée.",
   reseau: "Pas de connexion. Réessayez.",
-};
-export const lire = (cle: string) => {
-  try {
-    return localStorage.getItem(cle) || "";
-  } catch {
-    return "";
-  }
-};
-export const garder = (cle: string, v: string) => {
-  try {
-    if (v) localStorage.setItem(cle, v);
-    else localStorage.removeItem(cle);
-  } catch {}
 };
 export const prenom = (nom: string) => nom.trim().split(/\s+/)[0];
 export const lienTel = (t: string) => `tel:${t.replace(/[^\d+]/g, "")}`;

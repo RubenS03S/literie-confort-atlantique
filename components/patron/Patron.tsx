@@ -11,8 +11,7 @@ import { requete } from "@/lib/nav";
 import { fr } from "@/lib/typo";
 import Entrer from "./Entrer";
 import Fiche, { CestFait, type Fait } from "./Fiche";
-import Installer, { enAppli, telephone } from "./Installer";
-import { Appeler, carte, ERR, essai as fausse, garder, Haut, lire, Photo, vraie } from "./outils";
+import { Appeler, carte, ERR, essai as fausse, Haut, Photo, vraie } from "./outils";
 
 type Onglet = "appeler" | "livrer" | "fini";
 const FINI = ["livree", "annulee"],
@@ -20,34 +19,38 @@ const FINI = ["livree", "annulee"],
   heure = (x: Resume) => Number(x.creneau?.match(/\d+/)?.[0] || 24),
   quandDe = (j: string) => (j === jourDe(0) ? "Aujourd'hui, " : j === jourDe(1) ? "Demain, " : j < jourDe(0) ? "Déjà passé, " : "") + dateJour(j);
 
+/** l'adresse de la page, avec la clé de la boutique, et la commande ouverte */
+const adresse = (n = "") => {
+  const q = requete();
+  q.delete("n");
+  if (n) q.set("n", n);
+  return location.pathname + (q.size ? "?" + q : "");
+};
+
 export default function Patron({ essai = false }: { essai?: boolean }) {
   const api = essai ? fausse : vraie,
-    [vue, setVue] = useState<"" | "installer" | "entrer" | "liste" | "panne">(""),
-    [sur, setSur] = useState(""),
+    [vue, setVue] = useState<"" | "entrer" | "liste" | "panne">(""),
     [l, setL] = useState<Resume[]>([]),
     [c, setC] = useState<Commande | null>(null),
     [fait, setFait] = useState<{ f: Fait; c: Commande; envoye: boolean } | null>(null),
     [ong, setOng] = useState<Onglet>("appeler"),
     [libre, setLibre] = useState(""), // « qui est disponible le mardi ? »
-    [avecMdp, setAvecMdp] = useState(false),
     [err, setErr] = useState(""),
     [att, setAtt] = useState(false);
 
   const charge = useCallback(async () => {
-    if (essai && !lire("patron-essai")) return setVue("entrer");
     const r = await api();
     if (r.commandes) {
       setL(r.commandes);
       setErr("");
       setVue("liste");
     } else if (r.erreur === "connexion") {
-      setAvecMdp(!!r.mdp);
       setVue("entrer");
     } else {
       setErr(r.erreur || "reseau");
       setVue((v) => (v === "liste" ? v : "panne"));
     }
-  }, [api, essai]);
+  }, [api]);
   const montre = useCallback(
     async (n: string) => {
       if (!n) return setC(null);
@@ -69,17 +72,16 @@ export default function Patron({ essai = false }: { essai?: boolean }) {
 
   useEffect(() => {
     (async () => {
-      // le lien de l'e-mail ouvre la page, puis disparaît de l'adresse
-      const code = DEMO || essai ? undefined : location.hash.match(/^#(\d+\.[0-9a-f]+)$/)?.[1];
-      if (code) {
-        const r = await api({ code });
-        history.replaceState(history.state, "", location.pathname + location.search);
+      // le lien de la boutique ouvre la page. La clé reste dans l'adresse : c'est elle que le téléphone garde quand on met la page sur l'écran d'accueil.
+      const cle = DEMO || essai ? "" : requete().get("cle");
+      if (cle) {
+        const r = await api({ cle });
         if (r.erreur) setErr(r.erreur);
+        // Android veut un fichier qui décrit l'appli ; l'iPhone garde l'adresse affichée et n'en a pas besoin
+        else if (/Android/.test(navigator.userAgent))
+          document.head.append(Object.assign(document.createElement("link"), { rel: "manifest", href: "/api/gestion?appli=" + cle }));
       }
-      const t = telephone();
-      setSur(t);
-      if (!DEMO && t && !enAppli() && !code && !requete().get("n") && !lire("patron-sans")) setVue("installer");
-      else entree();
+      entree();
     })();
     // le bouton « retour » du téléphone ferme la commande, pas la page
     const recule = () => {
@@ -98,11 +100,11 @@ export default function Patron({ essai = false }: { essai?: boolean }) {
   }, [api, charge, entree, essai, montre]);
 
   const ouvre = (n: string) => {
-      if (!DEMO) history.pushState(history.state, "", `${location.pathname}?n=${n}`);
+      if (!DEMO) history.pushState(history.state, "", adresse(n));
       montre(n);
     },
     ferme = () => {
-      if (!DEMO) history.replaceState(history.state, "", location.pathname);
+      if (!DEMO) history.replaceState(history.state, "", adresse());
       setC(null);
       setFait(null);
       setErr("");
@@ -129,30 +131,7 @@ export default function Patron({ essai = false }: { essai?: boolean }) {
 
   const dedans = () => {
     if (!vue) return <Haut titre="Vos commandes" sous="Un instant…" />;
-    if (vue === "installer")
-      return (
-        <Installer
-          sur={sur}
-          passer={() => {
-            garder("patron-sans", "1");
-            entree();
-          }}
-        />
-      );
-    if (vue === "entrer")
-      return (
-        <Entrer
-          api={api}
-          avecMdp={avecMdp}
-          err0={err}
-          essai={essai}
-          n={requete().get("n") || ""}
-          entrer={() => {
-            if (essai) garder("patron-essai", "1");
-            entree();
-          }}
-        />
-      );
+    if (vue === "entrer") return <Entrer api={api} err0={err} />;
     if (vue === "panne")
       return (
         <>

@@ -2,7 +2,7 @@
 import { prochaines, type Commande, type LigneBon } from "./bon";
 import { resume, type Resume } from "./commandes";
 
-export type Rep = { commandes?: Resume[]; commande?: Commande; ok?: boolean; envoye?: boolean; erreur?: string; mdp?: boolean; jeton?: string; vers?: string };
+export type Rep = { commandes?: Resume[]; commande?: Commande; ok?: boolean; envoye?: boolean; erreur?: string };
 const il = (h: number) => new Date(Date.now() - h * 36e5).toISOString(),
   num = (h: number, n: number) => `LCA-${il(h).slice(2, 10).replace(/-/g, "")}-${n}`,
   P: Record<string, LigneBon> = {
@@ -96,8 +96,6 @@ let L: Commande[] | null = null;
 export function pourDeFaux(corps?: Record<string, unknown>, q = "", enPlus?: Commande | null): Rep {
   L ??= depart();
   if (enPlus && enPlus.etat !== "attente" && !L.some((x) => x.n === enPlus.n)) L.unshift(structuredClone(enPlus));
-  if (corps?.lien) return { ok: true, jeton: "essai", vers: "la boîte de la boutique" };
-  if (corps?.code) return { ok: true };
   if (!corps && !q) return { commandes: L.map(resume).sort((a, b) => b.le.localeCompare(a.le)) };
   const n = corps ? String(corps.n) : decodeURIComponent(q.split("=")[1] || ""),
     i = L.findIndex((x) => x.n === n);

@@ -1,14 +1,13 @@
 // Fonction Cloudflare Pages : la page de gestion des commandes (/gestion). Fermée tant que COMMANDES (KV) n'est pas branché.
-// Rien à retenir pour entrer : un code à 6 chiffres (et un lien) part à la boîte de la boutique, il ouvre la page pour 90 jours sur l'appareil. GESTION_MDP (un mot de passe) est facultatif.
+// Rien à retenir ni à taper : la boutique ouvre son lien (/gestion?cle=…), le met sur son écran d'accueil, et c'est tout. Changer GESTION_MDP (facultatif) change le lien.
 import "../../lib/serveur";
 import { type Commande } from "../../lib/bon";
-import { lire, type Magasin, numero, pareil, permis, ranger, rate, signer, toutes, trop } from "../../lib/commandes";
-import { bouton, cadre, encadre, type Env, envoyer, esc, p, petit, siteDe } from "../../lib/courriel";
+import { lire, numero, pareil, permis, ranger, signer, toutes } from "../../lib/commandes";
+import { bouton, cadre, type Env, envoyer, p, petit, siteDe } from "../../lib/courriel";
 import { auClient, piece } from "../../lib/courriels-commande";
 
 const dit = (o: unknown, status = 200, h: Record<string, string> = {}) => Response.json(o, { status, headers: { "Cache-Control": "no-store", ...h } }),
-  MOIS = 7776000, // 90 jours, repoussés à chaque visite
-  QUART = 9e5;
+  MOIS = 7776000; // 90 jours, repoussés à chaque visite
 /** Ce qui signe les liens et les connexions. Changer la clé d'e-mail (ou le mot de passe) ferme toutes les pages ouvertes. */
 const secret = (env: Env) => (env.GESTION_MDP || "") + env.RESEND_API_KEY;
 const temoin = async (env: Env, fin: number, pour = "gestion") => `${fin}.${await signer(secret(env), `${pour}:${fin}`)}`;
@@ -17,28 +16,8 @@ const valable = async (env: Env, t: string, pour?: string) => {
   const m = t.match(/^(\d{13})\.[0-9a-f]{32}$/);
   return !!m && Number(m[1]) > Date.now() && pareil(t, await temoin(env, Number(m[1]), pour));
 };
-/** Une demande de code : signée, elle marche un quart d'heure et seulement sur l'appareil qui l'a faite. Le code à 6 chiffres en est calculé, il n'est gardé nulle part. */
-const nouveauJeton = async (env: Env) => {
-  const d = `${Date.now() + QUART}.${[...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("")}`;
-  return `${d}.${await signer(secret(env), "jeton:" + d)}`;
-};
-const codeDe = async (env: Env, jeton: string) => String(parseInt((await signer(secret(env), "code:" + jeton)).slice(0, 12), 16) % 1e6).padStart(6, "0");
-async function bonCode(env: Env, k: Magasin, code: string, jeton: string) {
-  const m = jeton.match(/^((\d{13})\.[0-9a-f]{24})\.([0-9a-f]{32})$/);
-  if (!m || Number(m[2]) < Date.now() || !pareil(m[3], await signer(secret(env), "jeton:" + m[1]))) return false;
-  // cinq essais par demande. Si le compteur ne peut pas s'écrire (trop d'essais à la fois), on refuse.
-  const cle = "j:" + m[3],
-    n = Number(await k.get(cle).catch(() => 9)) || 0;
-  if (n >= 5) return false;
-  try {
-    await k.put(cle, String(n + 1), { expirationTtl: 1800 });
-  } catch {
-    return false;
-  }
-  return pareil(code, await codeDe(env, jeton));
-}
-/** co•••@exemple.fr */
-const cache = (m: string) => m.replace(/^([^@]{1,2})[^@]*@/, "$1•••@");
+/** La clé du lien de la boutique : /gestion?cle=… Elle ne change pas, pour que l'appli de l'écran d'accueil s'ouvre toute seule. */
+const cleDe = (env: Env) => signer(secret(env), "cle");
 const cookie = (v: string, age: number) => ({ "Set-Cookie": `lca_g=${v}; Path=/api/gestion; Max-Age=${age}; HttpOnly; Secure; SameSite=Strict` });
 const entrer = async (env: Env) => cookie(await temoin(env, Date.now() + MOIS * 1000), MOIS);
 
@@ -47,8 +26,26 @@ export const onRequest = async ({ request, env }: { request: Request; env: Env }
   if (!k || !env.RESEND_API_KEY) return dit({ erreur: "ferme" }, 503);
   const t = (request.headers.get("cookie") || "").match(/(?:^|;\s*)lca_g=([0-9a-f.]+)/)?.[1] || "",
     ouvert = await valable(env, t),
-    non = () => dit({ erreur: "connexion", mdp: !!env.GESTION_MDP }, 401);
+    non = () => dit({ erreur: "connexion" }, 401);
   if (request.method === "GET") {
+    // la description de l'appli pour Android, avec le lien de la boutique comme page de départ
+    const appli = new URL(request.url).searchParams.get("appli");
+    if (appli !== null) {
+      if (!pareil(appli, await cleDe(env))) return dit({ erreur: "lien" }, 401);
+      const icone = (f: string, t: number, purpose = "any") => ({ src: `/appli/${f}.png`, sizes: `${t}x${t}`, type: "image/png", purpose });
+      return dit({
+        id: "/gestion",
+        name: "Commandes Literie Confort Atlantique",
+        short_name: "Commandes",
+        start_url: "/gestion?cle=" + appli,
+        scope: "/gestion",
+        display: "standalone",
+        lang: "fr",
+        background_color: "#ffffff",
+        theme_color: "#ffffff",
+        icons: [icone("icone-192", 192), icone("icone-512", 512), icone("icone-plein", 512, "maskable")],
+      });
+    }
     if (!ouvert) return non();
     const n = new URL(request.url).searchParams.get("n");
     if (n) {
@@ -66,41 +63,25 @@ export const onRequest = async ({ request, env }: { request: Request; env: Env }
   if (d.lien) {
     if (!(await permis(k, "l:" + ip, 5, 900)) || !(await permis(k, "l:" + new Date().toISOString().slice(0, 10), 20, 86400)))
       return dit({ erreur: "attendre" }, 429);
-    const n = numero(String(d.n || "")),
-      jeton = await nouveauJeton(env),
-      code = await codeDe(env, jeton),
-      url = new URL(`/gestion${n ? "?n=" + n : ""}#${await temoin(env, Date.now() + QUART, "lien")}`, request.url);
+    const url = `${siteDe(request.url)}/gestion?cle=${await cleDe(env)}`;
     const r = await envoyer(env, {
       from: env.CONTACT_FROM,
       to: [env.CONTACT_TO],
-      subject: `${code} : votre code pour ouvrir les commandes`,
+      subject: "Votre lien pour ouvrir les commandes",
       html: cadre({
-        titre: "Voici votre code",
-        apercu: "Il marche un quart d'heure.",
+        titre: "Voici votre lien",
+        apercu: "Il ouvre vos commandes, sans mot de passe.",
         site: siteDe(request.url),
         bandeau: "m-liste",
         corps:
-          p("Tapez-le dans l'appli « Commandes ».") +
-          encadre(siteDe(request.url), "ok", "Votre code", `${code.slice(0, 3)}&nbsp;${code.slice(3)}`, "Il marche un quart d'heure.") +
-          p("Vous êtes sur un ordinateur ? Touchez plutôt ce bouton.") +
-          bouton(esc(url.toString()), "Ouvrir mes commandes", true) +
-          petit("Vous n'avez rien demandé ? Ne faites rien : sans cet e-mail, personne ne peut entrer."),
+          p("Touchez ce bouton : vos commandes s'ouvrent.") +
+          bouton(url, "Ouvrir mes commandes") +
+          petit("Gardez ce lien pour vous : la personne qui l'a peut voir vos commandes."),
       }),
     }).catch(() => null);
-    return r?.ok ? dit({ ok: true, jeton, vers: cache(env.CONTACT_TO) }) : dit({ erreur: "mail" }, 502);
+    return r?.ok ? dit({ ok: true }) : dit({ erreur: "mail" }, 502);
   }
-  if (typeof d.code === "string" || typeof d.mdp === "string") {
-    if (await trop(k, ip)) return dit({ erreur: "attendre" }, 429);
-    const bon =
-      typeof d.code === "string"
-        ? typeof d.jeton === "string"
-          ? await bonCode(env, k, d.code, d.jeton)
-          : await valable(env, d.code, "lien")
-        : !!env.GESTION_MDP && pareil(await signer("x", String(d.mdp)), await signer("x", env.GESTION_MDP));
-    if (bon) return dit({ ok: true }, 200, await entrer(env));
-    await rate(k, ip);
-    return dit({ erreur: typeof d.jeton === "string" ? "code" : typeof d.code === "string" ? "lien" : "mdp" }, 401);
-  }
+  if (typeof d.cle === "string") return pareil(d.cle, await cleDe(env)) ? dit({ ok: true }, 200, await entrer(env)) : dit({ erreur: "lien" }, 401);
   if (!ouvert) return non();
   if (d.action === "sortir") return dit({ ok: true }, 200, cookie("", 0));
   const c = await lire(k, numero(String(d.n || "")));

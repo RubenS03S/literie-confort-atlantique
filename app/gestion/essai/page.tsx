@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Commandes, essai",
   robots: { index: false, follow: false },
   manifest: "/appli/essai.webmanifest",
+  other: { "apple-mobile-web-app-capable": "yes" },
   appleWebApp: { capable: true, title: "Commandes", statusBarStyle: "default" },
 };
 export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
