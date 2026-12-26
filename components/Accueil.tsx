@@ -20,6 +20,7 @@ const POUR_LE_LIT = [
   "matelas-latex",
   "matelas-grand-luxe-30-cm",
   "matelas-terre-d-origine",
+  "sommier-cadre-a-lattes",
   "sommier",
   "surmatelas-royal-palace",
   "oreiller-confort",

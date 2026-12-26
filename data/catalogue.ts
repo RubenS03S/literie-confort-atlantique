@@ -93,7 +93,7 @@ export const RAYONS: Rayon[] = [
       {
         h2: "Tapissier, à lattes ou relevable ?",
         p: [
-          "Le sommier tapissier donne une literie plus haute et plus ferme. Le sommier à lattes s'adapte au matelas et laisse bien respirer la literie. Le sommier relevable (manuel ou électrique) permet de lire ou de regarder la télévision au lit, et soulage certaines douleurs.",
+          "Le sommier tapissier donne une literie plus haute et plus ferme. Le sommier à lattes s'adapte au matelas et laisse bien respirer la literie. Le sommier relevable (manuel ou électrique) permet de lire ou de regarder la télévision au lit.",
         ],
       },
       {
@@ -378,10 +378,28 @@ export const PRODUITS: Produit[] = [
     photo: "/photos/matelas-terre-d-origine-entier.webp",
   },
   {
+    slug: "sommier-cadre-a-lattes",
+    francais: true,
+    rayon: "sommiers",
+    nom: "Sommier cadre à lattes",
+    accroche: "Le sommier à petit prix, pieds inclus, monté chez vous.",
+    description: [
+      "Un cadre noir, des lattes en bois et une barre au milieu pour soutenir le matelas. Il est fabriqué en France, et les pieds sont inclus dans le prix.",
+      "On le livre, on le monte dans votre chambre et on repart avec votre ancien sommier, gratuitement.",
+    ],
+    caracteristiques: ["Fabrication française", "Pieds inclus", "Lattes en bois", "Barre centrale", "Montage compris"],
+    // « à partir de 136 € » : c'est le prix de la plus petite taille
+    tailles: [
+      { dimensions: "140 × 190", prix: 136 },
+      { dimensions: "160 × 200", prix: null },
+    ],
+    photo: "/photos/sommier-cadre-a-lattes-entier.webp",
+  },
+  {
     slug: "sommier",
     francais: true,
     rayon: "sommiers",
-    nom: "Sommier",
+    nom: "Sommier tapissier",
     accroche: "La base d'un bon lit, livrée et montée chez vous.",
     description: [
       "Un sommier solide qui soutient votre matelas sur toute sa surface et prolonge sa durée de vie. Fabriqué en France.",

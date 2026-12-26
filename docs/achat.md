@@ -36,6 +36,8 @@ Pages > le projet > Settings.
 | `MYPOS_CONFIG` | Variables, secret | La clé donnée par myPOS (Checkout > Integration > Configuration Pack). |
 | `MYPOS_TEST` | Variables | `1` pour essayer avec les cartes de test de myPOS. À enlever le jour de l'ouverture. |
 
+Côté myPOS : Stores > eCommerce > créer une boutique (nom, adresse du site, euros), méthode « Checkout API ». L'adresse est le domaine seul, en https, sans page derrière : il faut donc que le vrai domaine soit branché avant. myPOS vérifie la boutique, jusqu'à 5 jours ouvrés. Supprimer la clé chez myPOS coupe le paiement tout de suite.
+
 Ensuite, dans `data/site.ts`, passer `paiementEnLigne` à `true` : c'est ce qui affiche le paiement par carte.
 
 Tout tient dans l'offre gratuite de Cloudflare : une commande demande moins de 10 ms de calcul, et le PDF est fabriqué sans bibliothèque.

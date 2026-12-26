@@ -31,12 +31,12 @@ export default function PageRayon({ slug }: { slug: string }) {
         <FilAriane items={[{ nom: r.nom, url: `/${r.slug}` }]} />
         <h1>{fr(r.h1)}</h1>
       </div>
-      {slug === "matelas" ? (
+      {slug === "matelas" || slug === "sommiers" ? (
         <section aria-labelledby="nos-matelas">
           <h2 id="nos-matelas" className="visually-hidden">
-            Nos matelas
+            Nos {slug}
           </h2>
-          <LesMatelas vite />
+          <LesMatelas vite rayon={slug} />
         </section>
       ) : slug === "fauteuils-releveurs" ? (
         <Fauteuils discret />
@@ -48,14 +48,14 @@ export default function PageRayon({ slug }: { slug: string }) {
         <Vague />
       </div>
       {(slug === "matelas" || slug === "sommiers") && <OffreEnsemble />}
-      {produits.length > 1 && (
+      {produits.length > 1 && slug !== "sommiers" && (
         <div className="bloc in">
           <Rappel fauteuil={slug === "fauteuils-releveurs"} />
         </div>
       )}
       {slug === "matelas" && <TaillesDeLit />}
       {slug === "fauteuils-releveurs" && <FauteuilPositions />}
-      {produits.length === 1 && <Grille titre="Pour aller avec" produits={AVEC[produits[0]]} litComplet />}
+      {(produits.length === 1 || slug === "sommiers") && <Grille titre="Pour aller avec" produits={AVEC[produits[0]]} litComplet />}
       <Avantages />
       {guides.length > 0 && (
         <nav className="bloc guides-liens" aria-labelledby="guides-titre">

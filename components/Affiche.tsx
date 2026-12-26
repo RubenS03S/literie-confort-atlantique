@@ -77,11 +77,11 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
   );
 }
 
-/** Les deux matelas, chacun dans sa couleur, d'un bord à l'autre de l'écran. */
-export default function LesMatelas({ vite }: { vite?: boolean }) {
+/** Les articles d'un rayon (matelas, sommiers), chacun dans sa couleur, d'un bord à l'autre de l'écran. */
+export default function LesMatelas({ vite, rayon = "matelas" }: { vite?: boolean; rayon?: string }) {
   return (
     <div className="affiches">
-      {PRODUITS.filter((p) => p.rayon === "matelas").map((p, i) => (
+      {PRODUITS.filter((p) => p.rayon === rayon).map((p, i) => (
         <Affiche key={p.slug} p={p} vite={vite && !i} suite={i > 0} />
       ))}
     </div>

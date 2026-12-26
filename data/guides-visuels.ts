@@ -105,7 +105,7 @@ export const VISUELS: Record<string, VisuelGuide> = {
     sorte: "eclate",
     img: "eclate",
     alt: "",
-    produits: ["matelas-mousse-21-cm", "matelas-premium-special-dos", "sommier"],
+    produits: ["matelas-mousse-21-cm", "matelas-premium-special-dos", "sommier-cadre-a-lattes", "sommier"],
     titre: "Choisissez les deux",
     outil: "composer",
   },

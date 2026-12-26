@@ -83,6 +83,13 @@
   --ombre: #3d472f;
   --lettres: 22;
 }
+.monde-lattes {
+  --fond: #cddff0;
+  --mot: #2f65a6;
+  --e: #10233f;
+  --ombre: #1c4576;
+  --lettres: 24;
+}
 .monde-sommier {
   --fond: #c3dac8;
   --mot: #2c6a4b;

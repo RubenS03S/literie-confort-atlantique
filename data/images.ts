@@ -46,6 +46,7 @@ export const CHAMBRE: Record<string, Vue> = {
   "matelas-latex": chambre("latex", "Le matelas latex posé sur un sommier gris, dans une chambre bleue", "Dans la chambre"),
   "matelas-grand-luxe-30-cm": chambre("luxe", "Le matelas Grand Luxe posé sur un sommier gris, dans une chambre bleue", "Dans la chambre"),
   "matelas-terre-d-origine": chambre("terre", "Le matelas Terre d'Origine sur un lit brun à tête de lit matelassée", "Dans une chambre"),
+  "sommier-cadre-a-lattes": chambre("lattes", "Le sommier à lattes, cadre noir et pieds ronds, dans une chambre jaune", "Dans la chambre, sans matelas"),
   sommier: chambre("sommier", "Le sommier seul, en tissu gris, sur ses pieds en bois", "Le sommier seul, sans matelas", true),
   "surmatelas-royal-palace": chambre("royal", "Le surmatelas blanc posé sur un matelas en drap bleu", "Il se pose sur votre matelas"),
   "oreiller-confort": chambre("oreiller", "L'oreiller blanc posé sur un lit en drap jaune", "Sur le lit"),
@@ -81,6 +82,10 @@ export const VUES: Record<string, Vue[]> = {
   "matelas-terre-d-origine": [
     photo("matelas-terre-d-origine-coin", "Le coin du matelas Terre d'Origine, ses capitons et son tissu brodé", "Les capitons et le tissu brodé", 1024, 683),
     photo("matelas-terre-d-origine-entier", "Le matelas Terre d'Origine en entier, sur fond blanc", "Le matelas en entier", 1024, 683),
+  ],
+  "sommier-cadre-a-lattes": [
+    photo("sommier-cadre-a-lattes-entier", "Le sommier entier : cadre noir, lattes en bois, pieds ronds", "Le cadre entier, avec ses pieds", 1500, 1000),
+    photo("sommier-cadre-a-lattes-pres", "Un coin du cadre noir, le pied rond et les lattes en bois", "Le coin, le pied et les lattes", 1200, 800),
   ],
   sommier: [
     {
@@ -161,12 +166,13 @@ export const CATEGORIES = [
 
 // « Pour aller avec » : ce qu'on propose sous chaque produit, avec la case « Le lit complet ».
 export const AVEC: Record<string, string[]> = {
-  "matelas-mousse-21-cm": ["sommier", "surmatelas-royal-palace", "oreiller-confort"],
+  "matelas-mousse-21-cm": ["sommier-cadre-a-lattes", "surmatelas-royal-palace", "oreiller-confort"],
   "matelas-confort-25-cm": ["sommier", "surmatelas-royal-palace", "oreiller-confort"],
   "matelas-premium-special-dos": ["sommier", "surmatelas-royal-palace", "oreiller-confort"],
   "matelas-latex": ["sommier", "oreiller-confort", "matelas-premium-special-dos"],
   "matelas-terre-d-origine": ["sommier", "oreiller-confort", "matelas-grand-luxe-30-cm"],
   "matelas-grand-luxe-30-cm": ["sommier", "oreiller-confort", "matelas-premium-special-dos"],
+  "sommier-cadre-a-lattes": ["matelas-mousse-21-cm", "matelas-confort-25-cm", "oreiller-confort"],
   sommier: ["matelas-mousse-21-cm", "matelas-premium-special-dos", "oreiller-confort"],
   "surmatelas-royal-palace": ["matelas-mousse-21-cm", "sommier", "oreiller-confort"],
   "oreiller-confort": ["matelas-mousse-21-cm", "matelas-premium-special-dos", "sommier"],

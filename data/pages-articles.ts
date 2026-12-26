@@ -280,6 +280,44 @@ export const PAGES: Record<string, PageArticle> = {
       DATE,
     ],
   },
+  "sommier-cadre-a-lattes": {
+    mesure: {
+      cadre: [-130, 0, 1960, 1120],
+      traits: [
+        { de: [45, 440], a: [455, 985], dit: "longueur", ou: [215, 790], cale: "end" },
+        { de: [580, 1012], a: [1660, 752], dit: "largeur", ou: [1150, 1020], cale: "start" },
+      ],
+      texte: 104,
+    },
+    titre: "Simple, solide, à petit prix",
+    faits: [
+      { gros: "Dès 136 €", petit: "livré et monté dans votre chambre" },
+      { gros: "Inclus", petit: "les pieds sont compris dans le prix" },
+      { gros: "2 tailles", petit: "140 × 190 et 160 × 200" },
+      { gros: "France", petit: "c'est là qu'il est fabriqué" },
+    ],
+    propre: {
+      titre: "Des lattes et une barre au milieu",
+      texte: "Le matelas repose sur deux rangées de lattes en bois, légèrement bombées. Une barre au milieu du cadre les tient, d'un bout à l'autre du lit.",
+      img: {
+        src: "/photos/sommier-cadre-a-lattes-milieu.webp",
+        petite: "/photos/m/sommier-cadre-a-lattes-milieu.webp",
+        alt: "La barre centrale du cadre et les deux rangées de lattes en bois",
+        l: 1200,
+        h: 800,
+      },
+    },
+    faq: [
+      { q: "Les pieds sont-ils compris ?", a: "Oui, les pieds sont inclus dans le prix." },
+      { q: "Le montage est-il compris ?", a: "Oui. On monte le sommier dans la chambre, on pose le matelas dessus et on retire les emballages." },
+      {
+        q: "Quelle différence avec le sommier tapissier ?",
+        a: "Le sommier tapissier est recouvert de tissu. Le cadre à lattes reste ouvert : on voit le cadre noir et les lattes en bois. C'est le plus simple des deux, et le premier prix.",
+      },
+      REPRISE,
+      DATE,
+    ],
+  },
   sommier: {
     mesure: {
       cadre: [30, -10, 1580, 820],

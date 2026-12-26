@@ -1,7 +1,7 @@
 "use client";
 // Le haut de la page d'un article : ses photos qu'on fait glisser, posées sur la vague ;
 // dans le bleu, son nom, sa taille, son prix, le bouton, et le numéro. Au téléphone, tout tient sur le premier écran.
-// Sert aussi sur les catégories qui n'ont qu'un article : sommiers, surmatelas, oreillers.
+// Sert aussi sur les catégories qui n'ont qu'un article : surmatelas, oreillers.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Phone } from "@phosphor-icons/react/dist/ssr";
