@@ -41,7 +41,38 @@ for (const f of pages) {
     vides.set(t, [...(vides.get(t) || []), "/" + f.replace(/\.html$/, "")]);
   }
 }
+// Les pages des villes : le texte propre à chacune, et ce qui se ressemble d'une ville à l'autre (suites de cinq mots)
+const villes = pages
+  .filter((f) => /^literie-[^/]+\.html$/.test(f))
+  .map((f) => {
+    const h = fs.readFileSync(path.join(O, f), "utf8");
+    const morceau = (re) => (h.match(re) || [""])[0];
+    const t =
+      (
+        morceau(/<section class="bloc ville-mots">[\s\S]*?<\/section>/) +
+        morceau(/<div class="faq-pile">[\s\S]*?<\/section>/) +
+        morceau(/<p class="ville-autour">[\s\S]*?<\/p>/)
+      )
+        .replace(/<[^>]*>/g, " ")
+        .toLowerCase()
+        .match(/[a-zà-ÿœ0-9]+/g) || [];
+    return { f, mots: t.length, suites: new Set(t.slice(4).map((_, i) => t.slice(i, i + 5).join(" "))) };
+  });
+let pire = [0, ""];
+for (const a of villes) {
+  if (a.mots < 300) fautes.push(`${a.f} : seulement ${a.mots} mots propres à la ville`);
+  for (const b of villes)
+    if (a.f < b.f) {
+      const commun = [...a.suites].filter((x) => b.suites.has(x)).length / Math.min(a.suites.size, b.suites.size);
+      if (commun > pire[0]) pire = [commun, `${a.f} et ${b.f}`];
+      if (commun > 0.15) fautes.push(`${a.f} : ${Math.round(commun * 100)} % du texte ressemble à ${b.f}`);
+    }
+}
 console.log(`${pages.length} pages regardées.`);
+if (villes.length)
+  console.log(
+    `${villes.length} pages de villes : ${Math.min(...villes.map((v) => v.mots))} à ${Math.max(...villes.map((v) => v.mots))} mots propres à chacune, ressemblance maximum ${(pire[0] * 100).toFixed(1)} % (${pire[1]}).`,
+  );
 if (vides.size) {
   console.log("\nÀ remplir avant d'ouvrir (data/site.ts) :");
   for (const [t, p] of vides) console.log(`- ${t.replace(/^À compléter\s*:\s*/, "")} (${[...new Set(p)].join(", ")})`);

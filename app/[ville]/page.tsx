@@ -3,7 +3,6 @@ import { VILLES } from "@/data/villes";
 import { SITE } from "@/data/site";
 import { meta } from "@/lib/seo";
 import PageVille from "@/components/PageVille";
-import { aVille } from "@/lib/ville";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -17,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ville: st
   if (!v) return {};
   return meta({
     title: `Literie ${v.nom} : matelas livré et installé | ${SITE.nom}`,
-    description: `Matelas, sommiers et literie ${aVille(v.nom)} (${v.cp}) : livraison et installation gratuites, reprise de votre ancienne literie. ${SITE.slogan}.`,
+    description: `${v.accroche} Matelas et sommiers, livraison gratuite (${v.cp}).`,
     path: `/literie-${v.slug}`,
     image: `/villes/${v.slug}.webp`,
   });

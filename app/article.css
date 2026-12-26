@@ -1322,3 +1322,56 @@ main > script:first-child + .fi {
     text-underline-offset: 4px;
   }
 }
+
+/* ---------- La page d'une ville : les logements, l'anecdote sur le bleu de la vague, le conseil ---------- */
+.ville-mots .in {
+  display: grid;
+  gap: 32px;
+}
+.ville-mots p {
+  max-width: 62ch;
+  margin: 0 0 12px;
+}
+.ville-mots .titre + p {
+  margin-top: 20px;
+}
+.ville-mots :is(.ville-anecdote, .ville-conseil) h2 {
+  font-size: 1.3125rem;
+}
+.ville-anecdote {
+  padding: 24px 22px;
+  border-radius: var(--r);
+  color: #fff;
+  background: var(--mer);
+}
+.ville-anecdote h2 {
+  color: var(--or);
+}
+.ville-anecdote p {
+  margin: 0;
+}
+.ville-conseil a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.ville-autour {
+  max-width: 66ch;
+  margin: 20px 0 16px;
+}
+@media (min-width: 900px) {
+  .ville-mots .in {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 28px 72px;
+  }
+  .ville-anecdote {
+    grid-area: 1 / 2;
+    align-self: start;
+    padding: 32px;
+  }
+  .ville-conseil {
+    grid-column: 1 / -1;
+  }
+}
