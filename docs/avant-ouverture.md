@@ -20,7 +20,9 @@ Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles s
 
 ## Photos
 - [ ] Vérifier avec la maison que chaque photo montre bien le modèle vendu : les cinq matelas, surmatelas, oreiller.
-- [ ] Prix à confirmer, taille par taille : Confort 25 cm, Confort Premium spécial dos (14 tailles), latex, Grand Luxe, sommier, oreiller. Ils se remplissent dans `data/catalogue.ts` (`prix: null` = « Prix sur demande »).
+- [ ] Prix à confirmer, taille par taille : Confort Premium spécial dos (14 tailles), latex, Grand Luxe, sommier, oreiller. Ils se remplissent dans `data/catalogue.ts` (`prix: null` = « Prix sur demande »).
+- [ ] Offre matelas + sommier à 285 € : quelle taille de lit ? À écrire dans `components/OffreEnsemble.tsx` (`TAILLE`).
+- [ ] Terre d'Origine : est-il fabriqué en France ? Si oui, `francais: true` dans `data/catalogue.ts` et le drapeau s'affiche. S'il ne l'est pas, revoir les phrases « Matelas français » du site.
 - [ ] Confirmer que les 14 tailles du Confort Premium se commandent toutes chez le fabricant.
 - [ ] Avoir l'accord du fournisseur pour ses photos.
 - [ ] Une vraie photo du sommier : c'est le seul article sans photo.

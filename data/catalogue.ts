@@ -16,6 +16,7 @@ export type Produit = {
   caracteristiques: string[];
   tailles: Taille[];
   photo?: string; // l'image montrée quand on partage la page. Les photos de la boutique sont dans data/images.ts
+  /** fabriqué en France, c'est sûr : le drapeau s'affiche */ francais?: boolean;
   /** la taille montrée en premier, quand ce n'est pas la première de la liste */ depart?: string;
   garantieAns?: number; // 2 à 5 ans selon la gamme (certificat de garantie remis à la livraison)
   essaiGratuit?: boolean; // gamme concernée par l'essai satisfait ou remboursé
@@ -199,6 +200,7 @@ export const PRODUITS: Produit[] = [
   // ⚠️ À compléter avec William : tailles et prix de chaque produit, garantie de chaque modèle, photos.
   {
     slug: "matelas-mousse-21-cm",
+    francais: true,
     rayon: "matelas",
     nom: "Matelas mousse 21 cm",
     accroche: "Un vrai matelas épais et confortable, au meilleur prix.",
@@ -219,11 +221,12 @@ export const PRODUITS: Produit[] = [
   // ⚠️ Prix à confirmer avec lui : tant qu'un prix est à null, le site écrit « Prix sur demande ».
   {
     slug: "matelas-confort-25-cm",
+    francais: true,
     rayon: "matelas",
     nom: "Matelas Confort 25 cm",
     accroche: "Un accueil doux dessus, un bon maintien dessous.",
     description: [
-      "Un matelas de 25 cm qui met une couche à mémoire de forme sur une mousse haute densité. On s'y pose en douceur, sans s'enfoncer. C'est le bon choix si vous voulez plus de confort que l'entrée de gamme, sans aller jusqu'au haut de gamme.",
+      "Un matelas de 25 cm qui met une couche à mémoire de forme sur une mousse haute densité. On s'y pose en douceur, sans s'enfoncer. C'est le bon choix si vous voulez un vrai cran de confort au-dessus de l'entrée de gamme.",
       "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
     ],
     caracteristiques: [
@@ -238,13 +241,14 @@ export const PRODUITS: Produit[] = [
     ],
     garantieAns: 2,
     tailles: [
-      { dimensions: "140 × 190", prix: null },
-      { dimensions: "160 × 200", prix: null },
+      { dimensions: "140 × 190", prix: 1550 },
+      { dimensions: "160 × 200", prix: 1750 },
     ],
     photo: "/photos/matelas-confort-entier.webp",
   },
   {
     slug: "matelas-premium-special-dos",
+    francais: true,
     rayon: "matelas",
     nom: "Matelas Confort Premium, spécial dos",
     accroche: "Le dos bien tenu, les épaules au repos.",
@@ -288,6 +292,7 @@ export const PRODUITS: Produit[] = [
   },
   {
     slug: "matelas-latex",
+    francais: true,
     rayon: "matelas",
     nom: "Matelas latex et mémoire de forme",
     accroche: "Souple et vivant : il suit chacun de vos mouvements.",
@@ -317,6 +322,7 @@ export const PRODUITS: Produit[] = [
   },
   {
     slug: "matelas-grand-luxe-30-cm",
+    francais: true,
     rayon: "matelas",
     nom: "Matelas Grand Luxe 30 cm",
     accroche: "Des ressorts ensachés, et un surmatelas déjà posé dessus.",
@@ -345,7 +351,35 @@ export const PRODUITS: Produit[] = [
     photo: "/photos/matelas-grand-luxe-entier.webp",
   },
   {
+    // la fiche du fabricant ne dit pas où il est fait : pas de drapeau tant que ce n'est pas confirmé
+    slug: "matelas-terre-d-origine",
+    rayon: "matelas",
+    nom: "Matelas Terre d'Origine",
+    accroche: "Fait à la main, en lin, en latex et en poils de chameau.",
+    description: [
+      "Le plus naturel de nos matelas, et le plus travaillé. Il est fait à la main : du lin sur le dessus, des poils de chameau qui régulent la chaleur, du latex naturel percé, puis des ressorts ensachés qui travaillent chacun de leur côté.",
+      "Ses gros capitons donnent ce dessus bombé et moelleux. C'est un matelas pour ceux qui veulent ce qui se fait de mieux.",
+      "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
+    ],
+    caracteristiques: [
+      "Fait à la main",
+      "Lin naturel",
+      "Poils de chameau naturels",
+      "Latex naturel perforé",
+      "Mousse haute densité, 7 zones de confort",
+      "Ressorts ensachés",
+      "Tissu brodé",
+    ],
+    tailles: [
+      { dimensions: "140 × 190", prix: 3990 },
+      { dimensions: "160 × 200", prix: 4590 },
+      { dimensions: "180 × 200", prix: 4990 },
+    ],
+    photo: "/photos/matelas-terre-d-origine-entier.webp",
+  },
+  {
     slug: "sommier",
+    francais: true,
     rayon: "sommiers",
     nom: "Sommier",
     accroche: "La base d'un bon lit, livrée et montée chez vous.",

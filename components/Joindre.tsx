@@ -39,10 +39,12 @@ export default function Joindre() {
   const [n, setN] = useState(0); // un formulaire neuf à chaque ouverture
   const feuille = useRef<HTMLDialogElement>(null);
   const slug = /^\/produit\/([^/]+)/.exec(ici)?.[1];
-  const sujet = slug && articleDe(slug)?.nom;
+  const [offre, setOffre] = useState(""); // une offre touchée quelque part : le formulaire en parle
+  const sujet = offre || (slug && articleDe(slug)?.nom);
 
   useEffect(() => {
-    const ouvrir = () => {
+    const ouvrir = (e: Event) => {
+      setOffre(e instanceof CustomEvent && typeof e.detail === "string" ? e.detail : "");
       setN((x) => x + 1);
       ouvrirFenetre(feuille.current);
     };
@@ -90,7 +92,7 @@ export default function Joindre() {
       >
         <div className="feuille-in">
           <header>
-            <h2 id="joindre-titre">{fr("Une question ?")}</h2>
+            <h2 id="joindre-titre">{fr(offre ? "On s'en occupe" : "Une question ?")}</h2>
             <button type="button" className="rond" onClick={() => feuille.current?.close()} aria-label="Fermer">
               <X size={22} aria-hidden />
             </button>

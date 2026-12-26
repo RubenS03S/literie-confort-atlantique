@@ -5,6 +5,7 @@ import type { Produit } from "@/data/catalogue";
 import { photoDe, secondeDe, taillesDe, type Vue } from "@/data/images";
 import { articleDe } from "@/data/vitrine";
 import { fr } from "@/lib/typo";
+import Francais from "./Francais";
 import { AchatCarte } from "./Achat";
 
 type Props = {
@@ -25,6 +26,7 @@ export default function Carte({ p, taille, vite }: Props) {
           <Link href={`/produit/${p.slug}`}>{a.nom}</Link>
         </h3>
         <p>{fr(a.quoi)}</p>
+        {p.francais && <Francais />}
       </AchatCarte>
     </article>
   );

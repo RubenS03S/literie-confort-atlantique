@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CaretLeft, CaretRight, HandSwipeLeft } from "@phosphor-icons/react/dist/ssr";
 import { euros } from "@/data/catalogue";
+import Francais from "./Francais";
 import { EN_VITRINE, imagesDe, type Article } from "@/data/vitrine";
 import { trouver } from "@/lib/boutique";
 import { fr } from "@/lib/typo";
@@ -416,6 +417,7 @@ function Info({ a, actif }: { a: Article; actif: boolean }) {
         <Link href={o.adresse}>{a.nom}</Link>
       </h2>
       <p className="vi-dit">{fr(a.dit)}</p>
+      {p.francais && <Francais />}
       <div className="vi-achat">
         <p className="vi-prix">
           {o.montre?.prix != null ? (

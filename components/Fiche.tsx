@@ -15,6 +15,7 @@ import { DEBOUT, MER } from "@/lib/vague";
 import Eco from "./boutique/Eco";
 import { usePanier } from "./boutique/Panier";
 import Prix from "./boutique/Prix";
+import Francais from "./Francais";
 import { useDimension, type Dimension } from "./MaTaille";
 import { Piste, usePhotos, Vignettes } from "./Photos";
 import type { PhotoPoster } from "./Poster";
@@ -107,6 +108,7 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
           {!seule && vignettes}
           <H>{a.nom}</H>
           <p className="fi-dit">{fr(a.dit)}</p>
+          {p.francais && <Francais />}
           {!unique && (
             <fieldset className={"fi-choix" + (fauteuil ? " couleurs" : "")}>
               <legend className="visually-hidden">{fauteuil ? "La couleur du tissu" : "La taille"}</legend>

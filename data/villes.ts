@@ -320,7 +320,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Vos matelas sont-ils fabriqués en France ?",
-        a: "Oui, tous nos matelas sont de fabrication française, garantis de 2 à 5 ans selon le modèle.",
+        a: "Oui, le petit drapeau français sur la fiche vous le dit pour chaque modèle. Ils sont garantis de 2 à 5 ans.",
       },
       {
         q: "Je travaille en semaine à Nantes, comment fixer la livraison ?",
@@ -3315,7 +3315,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Vos matelas contiennent-ils des ressorts ?",
-        a: "Un seul : le Grand Luxe de 30 cm, avec des ressorts ensachés. Les autres sont en mousse, en mémoire de forme ou en latex.",
+        a: "Deux en ont, et ils sont ensachés : le Grand Luxe de 30 cm et le Terre d'Origine. Les autres sont en mousse, en mémoire de forme ou en latex.",
       },
       {
         q: "Un matelas en latex convient-il si l'on dort à deux ?",

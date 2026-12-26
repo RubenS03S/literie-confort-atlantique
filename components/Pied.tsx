@@ -7,6 +7,7 @@ import { fr } from "@/lib/typo";
 import { VILLES, VILLES_PIED } from "@/data/villes";
 import GererCookies from "./GererCookies";
 import Titre from "./Titre";
+import Francais from "./Francais";
 import Vague from "./Vague";
 
 // Une trentaine de liens : on ne charge pas ces pages d'avance, le téléphone du client a mieux à faire.
@@ -45,6 +46,7 @@ export default function Pied() {
               </a>
             )}
             <p>{fr(SITE.horaires)}</p>
+            <Francais texte="Matelas et sommiers français" />
             <address>
               {SITE.adresse.rue},{" "}
               <span>

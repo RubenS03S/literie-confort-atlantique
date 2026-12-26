@@ -25,8 +25,8 @@ export const ARTICLES: Article[] = [
     img: "mousse",
     l: 1798,
     h: 904,
-    dit: "Ferme, fabriqué en France. 15 jours pour l'essayer.",
-    quoi: "Ferme, fabriqué en France",
+    dit: "Ferme. 15 jours pour l'essayer chez vous.",
+    quoi: "Ferme, à petit prix",
   },
   {
     slug: "matelas-confort-25-cm",
@@ -75,6 +75,18 @@ export const ARTICLES: Article[] = [
     quoi: "Le plus épais, 30 cm de confort",
   },
   {
+    slug: "matelas-terre-d-origine",
+    nom: "Matelas Terre d'Origine",
+    mot: "ORIGINE",
+    monde: "monde-terre",
+    img: "terre",
+    l: 1800,
+    h: 959,
+    dit: "Fait à la main : lin, latex et poils de chameau.",
+    quoi: "Fait à la main, matières naturelles",
+    horsVitrine: true,
+  },
+  {
     slug: "sommier",
     nom: "Sommier",
     mot: "SOMMIER",
@@ -82,7 +94,7 @@ export const ARTICLES: Article[] = [
     img: "sommier",
     l: 1560,
     h: 835,
-    dit: "Fabriqué en France. On le monte dans votre chambre.",
+    dit: "On le monte dans votre chambre.",
     quoi: "Il porte le matelas, monté chez vous",
   },
   {

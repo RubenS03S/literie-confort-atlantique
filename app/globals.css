@@ -76,6 +76,13 @@
   --ombre: #0a0e1e;
   --lettres: 34;
 }
+.monde-terre {
+  --fond: #d9dcd3;
+  --mot: #59634a;
+  --e: #23291b;
+  --ombre: #3d472f;
+  --lettres: 22;
+}
 .monde-sommier {
   --fond: #c3dac8;
   --mot: #2c6a4b;
@@ -1652,5 +1659,126 @@ input[role="switch"]:checked::after {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Le drapeau français, et l'offre matelas + sommier ---------- */
+.drapeau {
+  display: inline-flex;
+  flex: none;
+  width: 1.5em;
+  height: 1em;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(13, 33, 70, 0.22);
+  vertical-align: -0.12em;
+}
+.drapeau i {
+  flex: 1;
+  background: #fff;
+}
+.drapeau i:first-child {
+  background: #1f3f9a;
+}
+.drapeau i:last-child {
+  background: #e0313a;
+}
+.francais {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.annonce .drapeau {
+  margin-right: 4px;
+}
+.carte .francais {
+  margin: 2px 0 4px;
+  font-size: 0.8125rem;
+}
+.vi-info .francais {
+  margin: 0 0 8px;
+}
+:is(.affiche-bas, .fi-in) > .francais {
+  margin: 0 0 14px;
+}
+.pied .francais {
+  margin-top: 12px;
+  color: #fff;
+}
+.qui-bas h3 .drapeau {
+  margin-right: 4px;
+}
+.ens {
+  --corps-vague: var(--or);
+  --ruban: var(--mer);
+  color: var(--nuit-2);
+}
+.ens-in {
+  display: grid;
+  gap: 4px;
+  padding-top: 10px;
+  padding-bottom: 44px;
+}
+.ens img {
+  width: 100%;
+  height: auto;
+}
+.ens h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.875rem, 8.4vw, 3.25rem);
+  line-height: 1.05;
+}
+.ens-prix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+  margin: 6px 0 12px;
+}
+.ens-prix strong {
+  font: 900 clamp(4rem, 21vw, 7.5rem) / 0.95 var(--titre);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.ens-prix span {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.ens-taille {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.ens-achat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin: 18px 0 0;
+}
+.ens-achat .bouton {
+  min-height: 52px;
+  padding-inline: 26px;
+  border-color: var(--nuit-2);
+  background: var(--nuit-2);
+  color: #fff;
+}
+.ens-achat a {
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 800;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  .ens-in {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    padding-top: 30px;
+    padding-bottom: 64px;
   }
 }

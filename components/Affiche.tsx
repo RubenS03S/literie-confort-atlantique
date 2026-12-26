@@ -9,6 +9,7 @@ import { MER, DEBOUT } from "@/lib/vague";
 import { BoutonAchat, useOffre } from "./Achat";
 import Eco from "./boutique/Eco";
 import Prix from "./boutique/Prix";
+import Francais from "./Francais";
 import { useMaTaille } from "./MaTaille";
 import { Piste, usePhotos, Vignettes } from "./Photos";
 import Vague from "./Vague";
@@ -44,6 +45,7 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
           <Link href={o.adresse}>{a.nom}</Link>
         </h3>
         <p className="affiche-dit">{fr(a.dit)}</p>
+        {p.francais && <Francais />}
         <div className="affiche-tailles" role="group" aria-label={`La taille : ${a.nom}`}>
           {tailles.map((t) => (
             <button key={t.dimensions} type="button" aria-pressed={prise === t.dimensions} onClick={() => choisir(prise === t.dimensions ? "" : t.dimensions)}>

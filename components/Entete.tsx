@@ -7,14 +7,15 @@ import { SITE } from "@/data/site";
 import { CREUX } from "@/lib/vague";
 import { BoutonPanier } from "./boutique/Panier";
 import { BoutonJoindre } from "./Joindre";
+import { Drapeau } from "./Francais";
 import Menu from "./Menu";
 
 export default function Entete() {
   const ici = usePathname();
   return (
     <>
-      <aside className="annonce" aria-label="Livraison">
-        Livraison, installation et reprise gratuites
+      <aside className="annonce" aria-label="Fabrication et livraison">
+        <Drapeau /> Matelas français. Livraison et installation gratuites
       </aside>
       <header className="entete">
         <div className="in entete-in">

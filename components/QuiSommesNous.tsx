@@ -3,6 +3,7 @@
 import { Phone } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
 import { fr } from "@/lib/typo";
+import { Drapeau } from "./Francais";
 import Titre from "./Titre";
 import Vague from "./Vague";
 
@@ -16,8 +17,9 @@ const FAITS = [
     texte: "On monte le lit dans la chambre, puis on repart avec l'ancien et les cartons. Gratuitement, à 100 km autour de Nantes.",
   },
   {
-    titre: "Des matelas français",
-    texte: "Fabriqués en France, garantis de 2 à 5 ans, avec un certificat de garantie remis à la livraison.",
+    drapeau: true,
+    titre: "Fabrication française",
+    texte: "Nos matelas portent le drapeau : fabriqués en France, garantis de 2 à 5 ans, avec un certificat de garantie remis à la livraison.",
   },
 ];
 
@@ -50,7 +52,9 @@ export default function QuiSommesNous() {
         <ul>
           {FAITS.map((f) => (
             <li key={f.titre}>
-              <h3>{f.titre}</h3>
+              <h3>
+                {f.drapeau && <Drapeau />} {f.titre}
+              </h3>
               <p>{fr(f.texte)}</p>
             </li>
           ))}

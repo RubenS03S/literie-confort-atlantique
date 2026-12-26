@@ -80,7 +80,7 @@ export const PAGES: Record<string, PageArticle> = {
       ],
       texte: 104,
     },
-    titre: "Plus de confort, sans se ruiner",
+    titre: "Doux dessus, ferme dessous",
     faits: [
       { gros: "25 cm", petit: "d'épaisseur" },
       { gros: "Mi-ferme", petit: "ni trop dur, ni trop mou" },
@@ -231,6 +231,45 @@ export const PAGES: Record<string, PageArticle> = {
         q: "Passe-t-il dans un escalier étroit ?",
         a: "Il est épais et se plie moins qu'un matelas en mousse. Donnez-nous la largeur de l'escalier au téléphone, on vous répond avant la commande.",
       },
+      SOMMIER,
+      REPRISE,
+      DATE,
+    ],
+  },
+  "matelas-terre-d-origine": {
+    mesure: {
+      cadre: [-60, -10, 1910, 1049],
+      traits: [
+        { de: [70, 574], a: [735, 883], dit: "largeur", ou: [374, 794], cale: "end" },
+        { de: [908, 874], a: [1691, 476], dit: "longueur", ou: [1330, 740], cale: "start" },
+      ],
+      texte: 104,
+    },
+    titre: "Fait à la main, du début à la fin",
+    faits: [
+      { gros: "Lin", petit: "naturel" },
+      { gros: "Latex", petit: "naturel, percé de petits trous" },
+      { gros: "Chameau", petit: "ses poils régulent la chaleur" },
+      { gros: "Ressorts", petit: "ensachés, chacun dans sa poche" },
+    ],
+    propre: {
+      titre: "Regardez ce qu'il y a dedans",
+      texte:
+        "De haut en bas : le lin (A), les poils de chameau (C), le latex naturel (D), la mousse à 7 zones (E et G), puis les ressorts ensachés (H). Chaque couche a son rôle.",
+      img: {
+        src: "/photos/matelas-terre-d-origine-couches.webp",
+        petite: "/photos/m/matelas-terre-d-origine-couches.webp",
+        alt: "Le matelas Terre d'Origine ouvert, avec ses couches repérées par des lettres",
+        l: 1024,
+        h: 683,
+      },
+    },
+    faq: [
+      {
+        q: "À quoi servent les poils de chameau ?",
+        a: "C'est une fibre naturelle qui garde la chaleur l'hiver et laisse partir l'humidité l'été. On dort plus au sec.",
+      },
+      { q: "Convient-il à une personne allergique au latex ?", a: "Non, il contient du latex naturel. Appelez-nous, on vous conseille un autre modèle." },
       SOMMIER,
       REPRISE,
       DATE,

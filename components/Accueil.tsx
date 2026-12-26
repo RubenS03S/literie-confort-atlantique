@@ -6,6 +6,7 @@ import CommentCaSePasse from "./CommentCaSePasse";
 import Fauteuils from "./Fauteuils";
 import Grille from "./Grille";
 import QuiSommesNous from "./QuiSommesNous";
+import OffreEnsemble from "./OffreEnsemble";
 import Promesses from "./Promesses";
 import Questions from "./Questions";
 import Vitrine from "./Vitrine";
@@ -18,6 +19,7 @@ const POUR_LE_LIT = [
   "matelas-premium-special-dos",
   "matelas-latex",
   "matelas-grand-luxe-30-cm",
+  "matelas-terre-d-origine",
   "sommier",
   "surmatelas-royal-palace",
   "oreiller-confort",
@@ -57,6 +59,7 @@ export default function Accueil() {
     <>
       <Vitrine />
       <Promesses />
+      <OffreEnsemble />
       <Grille titre="Tout pour votre lit" produits={POUR_LE_LIT} litComplet vague />
       <ComposeLit />
       <Fauteuils />

@@ -11,6 +11,7 @@ import FauteuilPositions from "./FauteuilPositions";
 import Fauteuils from "./Fauteuils";
 import { FicheSeule } from "./Fiche";
 import Grille from "./Grille";
+import OffreEnsemble from "./OffreEnsemble";
 import Questions from "./Questions";
 import Rappel from "./Rappel";
 import Rayons from "./Rayons";
@@ -46,6 +47,7 @@ export default function PageRayon({ slug }: { slug: string }) {
       <div className="avec-vague fin-bleue">
         <Vague />
       </div>
+      {(slug === "matelas" || slug === "sommiers") && <OffreEnsemble />}
       {produits.length > 1 && (
         <div className="bloc in">
           <Rappel fauteuil={slug === "fauteuils-releveurs"} />
