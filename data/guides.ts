@@ -132,7 +132,7 @@ export const GUIDES: Guide[] = [
         h2: "Quel matelas quand on a mal au dos ?",
         p: [
           "Ni trop dur, ni trop mou. Un matelas trop ferme crée des points de pression aux épaules et aux hanches ; un matelas trop mou laisse le bassin s'enfoncer et cambre le bas du dos. Il faut un soutien ferme, avec un accueil qui épouse le corps.",
-          "C'est ce que fait notre Confort Premium : une mousse haute densité tient le dos sur toute sa longueur, et 5 cm de mémoire de forme prennent la forme du corps. Il est mi-ferme à ferme et se fait en 14 tailles, de 70 à 200 cm de large.",
+          "C'est ce que fait notre Confort Premium : une mousse haute densité tient le dos sur toute sa longueur, et 5 cm de mémoire de forme prennent la forme du corps. Il est mi-ferme et se fait en 14 tailles, de 70 à 200 cm de large.",
         ],
       },
       {
@@ -143,6 +143,10 @@ export const GUIDES: Guide[] = [
       },
     ],
     faq: [
+      {
+        q: "Avez-vous un matelas orthopédique ?",
+        a: "Si vous cherchez un matelas qui soutient bien le dos, regardez le Confort Premium spécial dos : un bon soutien sous les reins, un accueil doux aux épaules. Ce n'est pas un matelas médical. Si votre médecin vous en a prescrit un, dites-le-nous avant de commander.",
+      },
       {
         q: "Mousse, latex ou ressorts pour le mal de dos ?",
         a: "Les trois peuvent convenir. La mousse haute densité tient le plus fermement, le latex est plus souple, les ressorts ensachés soutiennent point par point. Appelez-nous, on vous conseille selon votre poids et votre façon de dormir.",

@@ -48,7 +48,7 @@ export const ARTICLES: Article[] = [
     img: "premium",
     l: 1799,
     h: 812,
-    dit: "Il tient le dos et soulage les épaules et les hanches.",
+    dit: "Il tient le dos et reste doux aux épaules.",
     quoi: "Le dos bien tenu, 5 cm de mémoire de forme",
   },
   {

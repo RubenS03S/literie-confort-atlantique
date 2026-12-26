@@ -140,8 +140,12 @@ export const PAGES: Record<string, PageArticle> = {
     },
     faq: [
       {
+        q: "Est-ce un matelas orthopédique ?",
+        a: "On appelle souvent « orthopédique » un matelas qui soutient bien et garde le dos droit. C'est ce qu'on recherche ici : une mousse haute densité qui tient les reins, et 5 cm de mémoire de forme pour les épaules. Mais ce n'est pas un matelas médical, et on préfère vous le dire.",
+      },
+      {
         q: "Est-ce le bon matelas pour mon dos ?",
-        a: "Il est mi-ferme à ferme : il tient bien les reins et reste doux aux épaules. Appelez-nous : selon votre poids et votre façon de dormir, on vous dit franchement s'il vous convient.",
+        a: "Il est mi-ferme : il tient bien les reins et reste doux aux épaules. Appelez-nous : selon votre poids et votre façon de dormir, on vous dit franchement s'il vous convient.",
       },
       {
         q: "Est-ce qu'un matelas soigne le mal de dos ?",

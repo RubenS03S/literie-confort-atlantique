@@ -261,7 +261,7 @@ export const PRODUITS: Produit[] = [
       "Épaisseur : 24 cm",
       "Mousse haute densité",
       "5 cm de mémoire de forme",
-      "Soutien mi-ferme à ferme",
+      "Soutien mi-ferme",
       "Bonne indépendance de couchage",
       "Bande d'aération tout autour",
       "Déhoussable, lavable en machine à 30 °C (pas de sèche-linge)",
