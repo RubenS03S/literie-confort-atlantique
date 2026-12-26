@@ -5,6 +5,7 @@ import { useState } from "react";
 import { CheckCircle, Phone } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
 import { envoyer } from "@/lib/boutique";
+import { mesurer } from "@/lib/mesure";
 import { fr } from "@/lib/typo";
 import { DEBOUT, MER } from "@/lib/vague";
 
@@ -23,7 +24,9 @@ export function FormulaireRappel({ sujet, message, bouton = "Être rappelé", me
       return;
     }
     setEtat("envoi");
-    setEtat((await envoyer(d)) ? "ok" : "erreur");
+    const ok = await envoyer(d);
+    if (ok) mesurer("demande");
+    setEtat(ok ? "ok" : "erreur");
   }
   if (etat === "ok")
     return (

@@ -7,6 +7,7 @@ import { SITE } from "@/data/site";
 import { fr } from "@/lib/typo";
 import { dateJour, dateLongue, disponible, type Commande } from "@/lib/bon";
 import { derniere, garder, garderCoord, preparerBon } from "@/lib/commander";
+import { mesurer } from "@/lib/mesure";
 import { requete } from "@/lib/nav";
 import BonDeCommande, { BoutonBon } from "./BonDeCommande";
 import { usePanier } from "./Panier";
@@ -56,9 +57,14 @@ export default function Merci() {
       vider();
       garderCoord(null);
     }
+    if (requete().get("message") === "1") {
+      mesurer("demande");
+      history.replaceState(history.state, "", "/merci?message=lu"); // recharger la page ne compte pas une deuxième fois
+    }
     if (d && !requete().get("message") && (!paye || paye === d.n)) {
       const x: Commande = paye && !d.paye ? { ...d, etat: "payee", paye: new Date().toISOString() } : d;
       if (x !== d) garder(x);
+      if (x.etat !== "attente") mesurer("commande", x.total, x.n);
       setC(x);
       preparerBon().catch(() => {});
     } else setC(null);

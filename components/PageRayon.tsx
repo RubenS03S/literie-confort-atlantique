@@ -22,7 +22,7 @@ import Vague from "./Vague";
 export default function PageRayon({ slug }: { slug: string }) {
   const r = RAYONS.find((x) => x.slug === slug)!;
   const produits = PRODUITS.filter((p) => p.rayon === slug).map((p) => p.slug);
-  const guides = GUIDES.filter((g) => !g.horsMenu && (g.rayon === slug || (slug === "matelas" && g.rayon === "guide")));
+  const guides = GUIDES.filter((g) => (!g.horsMenu && g.rayon === slug) || (slug === "matelas" && g.rayon === "guide"));
   return (
     <>
       <Rayons actif={slug} />

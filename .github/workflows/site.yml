@@ -15,6 +15,12 @@ jobs:
         with: { node-version: 20, cache: npm }
       - run: npm ci
       - run: npm run build
+        env: # Google Analytics et Google Ads (Settings > Secrets and variables > Actions > Variables). Vides, rien ne se charge.
+          NEXT_PUBLIC_GA_ID: ${{ vars.GA_ID }}
+          NEXT_PUBLIC_ADS_ID: ${{ vars.ADS_ID }}
+          NEXT_PUBLIC_ADS_APPEL: ${{ vars.ADS_APPEL }}
+          NEXT_PUBLIC_ADS_DEMANDE: ${{ vars.ADS_DEMANDE }}
+          NEXT_PUBLIC_ADS_COMMANDE: ${{ vars.ADS_COMMANDE }}
       - name: Mise en ligne Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -11,6 +11,7 @@ import Link from "next/link";
 import { X } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
 import { ouvrirFenetre } from "@/lib/fenetre";
+import { mesurer, rattraper } from "@/lib/mesure";
 import { TITRE } from "@/lib/vague";
 
 const CLE = "consentement-cookies";
@@ -50,6 +51,7 @@ function charger(c: Choix) {
   w.gtag("js", new Date());
   if (ga) w.gtag("config", ga, { cookie_expires: 60 * 60 * 24 * 395 }); // 13 mois
   if (ads) w.gtag("config", ads);
+  rattraper();
   const s = document.createElement("script");
   s.id = "google";
   s.async = true;
@@ -73,6 +75,14 @@ export default function Cookies() {
   const [etat, setEtat] = useState<"" | "attend" | "fait">("");
   /** rien ne s'anime à l'écran : la carte peut venir */
   const [calme, setCalme] = useState(false);
+  // chaque numéro touché compte comme un appel, où qu'il soit sur le site (sauf dans l'appli de la boutique)
+  useEffect(() => {
+    const appel = (e: MouseEvent) => {
+      if ((e.target as Element).closest?.('a[href^="tel:"]') && !location.pathname.startsWith("/gestion")) mesurer("appel");
+    };
+    document.addEventListener("click", appel);
+    return () => document.removeEventListener("click", appel);
+  }, []);
   const [c, setC] = useState<Choix>({ mesure: false, pub: false });
   /** ce qu'il y a à demander */
   const [demande, setDemande] = useState<Choix>({ mesure: !!SITE.gaId, pub: !!SITE.ads.id });

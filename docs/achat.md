@@ -30,6 +30,8 @@ Pages > le projet > Settings.
 | `CONTACT_TO` | Variables | L'adresse qui reçoit les commandes. |
 | `CONTACT_FROM` | Variables | L'expéditeur, sur le domaine vérifié chez Resend. |
 | `COMMANDES` | Bindings > KV namespace | La mémoire des commandes (2 ans), pour le suivi et la page `/gestion`. À créer une fois : Storage & databases > KV > Create, nom `literie-commandes`, puis la relier ici sous le nom `COMMANDES` et relancer une mise en ligne. Sans elle, tout part quand même par e-mail, mais `/suivi` et `/gestion` restent fermés. |
+| `GA_ID`, `ADS_ID` | GitHub, Actions > Variables | Google Analytics (`G-…`) et Google Ads (`AW-…`). |
+| `ADS_APPEL`, `ADS_DEMANDE`, `ADS_COMMANDE` | GitHub, Actions > Variables | Les étiquettes des trois conversions Google Ads : un numéro touché, une demande envoyée, une commande (avec son montant). |
 | `GESTION_MDP` | Variables, secret | Facultatif. N'importe quels mots : les changer change le lien de la boutique et ferme les téléphones déjà connectés. |
 | `MYPOS_CONFIG` | Variables, secret | La clé donnée par myPOS (Checkout > Integration > Configuration Pack). |
 | `MYPOS_TEST` | Variables | `1` pour essayer avec les cartes de test de myPOS. À enlever le jour de l'ouverture. |

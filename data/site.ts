@@ -36,7 +36,10 @@ export const SITE = {
   gaId: process.env.NEXT_PUBLIC_GA_ID || "",
   ads: {
     id: process.env.NEXT_PUBLIC_ADS_ID || "",
+    // une étiquette par action comptée dans Google Ads (lib/mesure.ts)
     commande: process.env.NEXT_PUBLIC_ADS_COMMANDE || "",
+    demande: process.env.NEXT_PUBLIC_ADS_DEMANDE || "",
+    appel: process.env.NEXT_PUBLIC_ADS_APPEL || "",
   },
   // ⚠️ Les quatre informations qui manquent pour ouvrir. Vides, elles s'affichent en jaune (« À compléter ») sur les pages légales.
   mediateur: "", // médiateur de la consommation : nom, adresse et site. Obligatoire pour vendre aux particuliers.
