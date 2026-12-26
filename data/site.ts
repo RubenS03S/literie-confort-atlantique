@@ -2,7 +2,7 @@
 // Toutes les infos de l'entreprise sont ici : une seule source pour tout le site.
 
 export const SITE = {
-  url: "https://literie-confort-atlantique.fr",
+  url: "https://www.literie-confort-atlantique.fr",
   nom: "Literie Confort Atlantique",
   nomCourt: "Confort Atlantique",
   slogan: "Le confort au meilleur prix",

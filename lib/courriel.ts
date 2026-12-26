@@ -17,7 +17,7 @@ export interface Env {
 }
 
 export const NOM = "Literie Confort Atlantique";
-export const SITE = "https://literie-confort-atlantique.fr";
+export const SITE = "https://www.literie-confort-atlantique.fr";
 /** L'adresse mise dans les boutons des e-mails : le vrai domaine, ou l'adresse de test quand la commande y a été faite. */
 export const siteDe = (url: string) => {
   const u = new URL(url);
