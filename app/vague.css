@@ -185,6 +185,16 @@
   width: 100%;
   pointer-events: none;
 }
+.prom-cache,
+.prom-cache svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.prom-cache {
+  overflow: hidden;
+}
 
 /* téléphone : le ruban descend, les objets sont posés tantôt à droite, tantôt à gauche */
 @media (max-width: 699px) {
@@ -357,10 +367,22 @@
   .prom.pret li:not(.vu) .prom-objet {
     visibility: hidden;
   }
-  .prom.pret .prom-ruban {
-    /* la coupe est en biais, contre la pente du ruban : elle reste cachée derrière l'objet sur tous les téléphones */
-    clip-path: polygon(0 0, 100% 0, 100% var(--droite, var(--fin)), 0 var(--fin));
-    transition: clip-path 1.1s cubic-bezier(0.4, 0.1, 0.3, 1);
+  /* le cache avance et le ruban recule d'autant : le ruban reste en place, il se découvre. Que des déplacements, donc fluide.
+     --biais : la coupe est en biais, contre la pente du ruban, pour rester cachée derrière l'objet sur tous les téléphones */
+  .prom.pret .prom-cache,
+  .prom.pret .prom-cache svg {
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  .prom.pret .prom-cache {
+    transform: translateY(calc(var(--fin) - 100%)) skewY(var(--biais, 0deg));
+  }
+  .prom.pret .prom-cache svg {
+    transform: skewY(calc(var(--biais, 0deg) * -1)) translateY(calc(100% - var(--fin)));
+  }
+  .prom.pret[data-vu] .prom-cache,
+  .prom.pret[data-vu] .prom-cache svg {
+    transition: transform 1.25s cubic-bezier(0.22, 0.5, 0.3, 1);
   }
   .prom {
     --fin: 7%;
@@ -374,7 +396,7 @@
   }
   .prom[data-vu="3"] {
     --fin: 59%;
-    --droite: 54.5%;
+    --biais: -6.06deg;
   }
   .prom[data-vu="4"] {
     --fin: 100%;
@@ -444,9 +466,15 @@
   .prom:not([data-vu]) {
     --fin: 0%;
   }
-  .prom.pret .prom-ruban {
-    clip-path: inset(0 calc(100% - var(--fin)) 0 0);
-    transition: clip-path 2.1s cubic-bezier(0.4, 0.1, 0.4, 1);
+  .prom.pret .prom-cache {
+    transform: translateX(calc(var(--fin) - 100%));
+  }
+  .prom.pret .prom-cache svg {
+    transform: translateX(calc(100% - var(--fin)));
+  }
+  .prom.pret[data-vu] .prom-cache,
+  .prom.pret[data-vu] .prom-cache svg {
+    transition: transform 2.1s cubic-bezier(0.4, 0.1, 0.4, 1);
   }
   .pret .prom-installe.vu img:nth-child(1) {
     animation-delay: 0.4s;

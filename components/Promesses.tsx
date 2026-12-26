@@ -30,7 +30,18 @@ export default function Promesses() {
       { rootMargin: "0px 0px -16% 0px", threshold: 0.35 },
     );
     L.forEach((l) => io.observe(l));
+    // les images sont prêtes avant d'entrer en scène : rien à décoder pendant que le ruban avance
+    const avance = new IntersectionObserver(
+      (v) => {
+        if (!v.some((x) => x.isIntersecting)) return;
+        avance.disconnect();
+        b.querySelectorAll("img").forEach((m) => m.decode().catch(() => {}));
+      },
+      { rootMargin: "0px 0px 90% 0px" },
+    );
+    avance.observe(b);
     return () => {
+      avance.disconnect();
       io.disconnect();
       clearTimeout(t);
     };
@@ -38,16 +49,10 @@ export default function Promesses() {
 
   return (
     <section ref={boite} className="prom" aria-labelledby="promesses">
-      <svg className="prom-ruban tel" viewBox="0 0 100 236" aria-hidden="true" focusable="false">
-        <path className="v-bleu" d={RUBANS.tel.bleu} />
-        <path className="v-or" d={RUBANS.tel.or} />
-      </svg>
+      <Ruban sorte="tel" dessin="0 0 100 236" />
       <div className="prom-in">
         <h2 id="promesses">Tout est compris</h2>
-        <svg className="prom-ruban ordi" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path className="v-bleu" d={RUBANS.ordi.bleu} />
-          <path className="v-or" d={RUBANS.ordi.or} />
-        </svg>
+        <Ruban sorte="ordi" dessin="0 0 100 32" />
         <ul>
           {PROMESSES.map((p) => (
             <li key={p.cle} className={`prom-${p.cle}`}>
@@ -69,6 +74,20 @@ export default function Promesses() {
         </ul>
       </div>
     </section>
+  );
+}
+
+/** un cache glisse et découvre le ruban, qui reste immobile : le téléphone n'a rien à redessiner, ça ne saccade pas */
+function Ruban({ sorte, dessin }: { sorte: "tel" | "ordi"; dessin: string }) {
+  return (
+    <div className={`prom-ruban ${sorte}`} aria-hidden="true">
+      <div className="prom-cache">
+        <svg viewBox={dessin} preserveAspectRatio="none" focusable="false">
+          <path className="v-bleu" d={RUBANS[sorte].bleu} />
+          <path className="v-or" d={RUBANS[sorte].or} />
+        </svg>
+      </div>
+    </div>
   );
 }
 
