@@ -33,7 +33,7 @@ export default function PageGuide({ slug }: { slug: string }) {
             sizes="(max-width: 899px) 100vw, 600px"
             alt={v.alt}
             width={1120}
-            height={840}
+            height={v.h || 840}
             fetchPriority="high"
           />
           {v.legende && <figcaption>{fr(v.legende)}</figcaption>}

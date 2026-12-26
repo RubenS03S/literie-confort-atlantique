@@ -20,7 +20,7 @@ export type PageArticle = {
   titre: string; // le titre de la bande de couleur
   faits: { gros: string; petit: string }[];
   /** la partie qui n'appartient qu'à lui */
-  propre: { titre: string; texte: string; lignes?: [string, string][]; img?: { src: string; petite: string; alt: string; l: number; h: number } };
+  propre: { titre: string; texte: string; lignes?: [string, string][]; img?: { src: string; petite: string; alt: string; l: number; h: number; dit?: string } };
   faq: { q: string; a: string }[];
 };
 
@@ -131,11 +131,12 @@ export const PAGES: Record<string, PageArticle> = {
       texte:
         "Quand un matelas est trop mou, le bassin s'enfonce et le dos se tord. Ici, la mousse haute densité tient les reins, et 5 cm de mémoire de forme laissent leur place aux épaules et aux hanches.",
       img: {
-        src: "/photos/matelas-premium-coin.webp",
-        petite: "/photos/m/matelas-premium-coin.webp",
-        alt: "Le coin du matelas Confort Premium : le dessus en relief et la bande qui laisse passer l'air",
+        src: "/guides/dos-colonne.webp",
+        petite: "/guides/m/dos-colonne.webp",
+        alt: "Une femme allongée sur le côté, la ligne de son dos est dessinée en bleu",
         l: 1500,
-        h: 1000,
+        h: 873,
+        dit: "Image d'illustration, le matelas montré n'est pas le Confort Premium.",
       },
     },
     faq: [

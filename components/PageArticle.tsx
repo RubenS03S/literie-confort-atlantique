@@ -76,6 +76,7 @@ export default function PageArticle({ p }: { p: Produit }) {
                   height={c.propre.img.h}
                   loading="lazy"
                 />
+                {c.propre.img.dit && <small>{fr(c.propre.img.dit)}</small>}
               </span>
             ) : (
               auLit && (

@@ -1,6 +1,7 @@
 // L'image et les produits de chaque guide. Les images sont des images de synthèse faites d'après les vrais produits de William.
 export type VisuelGuide = {
   sorte?: "tailles" | "dos" | "eclate" | "matieres";
+  h?: number; // hauteur de l'image pour 1120 de large (840 sinon)
   img: string; // public/guides/<img>.webp
   alt: string;
   legende?: string; // sous l'image, quand on montre l'intérieur d'un matelas
@@ -36,8 +37,10 @@ export const VISUELS: Record<string, VisuelGuide> = {
   },
   "matelas-mal-de-dos": {
     sorte: "dos",
-    img: "dos",
-    alt: "Le coin du matelas Confort Premium, spécial dos",
+    img: "dos-colonne",
+    alt: "Une femme allongée sur le côté, la ligne de son dos est dessinée en bleu",
+    h: 652,
+    legende: "Image d'illustration",
     produits: ["matelas-premium-special-dos", "matelas-confort-25-cm", "sommier", "oreiller-confort"],
     titre: "Pour bien soutenir le dos",
     outil: "questions",
