@@ -3,9 +3,9 @@
 Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles sont vides, elles s'affichent en jaune sur les pages légales, et `npm run controle` les rappelle.
 
 - [ ] **Le jour de l'ouverture : enlever le bloc `/*` noindex en haut de `public/_headers`**, sinon le site reste invisible sur Google.
-- [ ] `immatriculation` : le numéro et la ville du registre, écrits sur l'extrait d'immatriculation.
+- [ ] (RNE mis en attendant ; à remplacer par le RCS dès que la vente de literie est ajoutée) `immatriculation` : le numéro et la ville du registre, écrits sur l'extrait d'immatriculation.
 - [ ] `mediateur` : le nom, l'adresse et le site du médiateur de la consommation. Obligatoire pour vendre à des particuliers.
-- [ ] `retours` : qui paie le retour quand un client change d'avis, et combien.
+- [x] (client à ses frais, dit par William ; il manque une estimation du prix, sinon la boutique risque de devoir payer) `retours` : qui paie le retour quand un client change d'avis, et combien.
 - [ ] `repMeubles` : l'identifiant unique « éléments d'ameublement », donné par l'éco-organisme ou le fournisseur.
 - [ ] Le prix de chaque produit, par taille (`data/catalogue.ts`). Sans prix, la case dit « Prix sur demande » et le bouton « Demander le prix ».
 - [ ] L'éco-participation de chaque produit : champ `eco` à côté du prix, elle s'affiche alors toute seule.
@@ -15,7 +15,7 @@ Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles s
 - [ ] La boîte qui reçoit les commandes : `CONTACT_TO` dans Cloudflare. C'est aussi là que part le lien de l'appli `/gestion`, donc la vraie boîte de la boutique, et personne d'autre dedans.
 - [ ] Google Analytics et Google Ads : variables `GA_ID` et `ADS_ID` dans GitHub (voir `docs/achat.md`). Dès qu'elles sont remplies, la petite carte des cookies apparaît, une fois le premier écran passé et jamais sur une partie qui s'anime (sur l'accueil : après « Tout est compris »). Sans elles, il n'y a rien à demander : elle reste cachée, sauf sur l'adresse de test (`….pages.dev`), pour la voir.
 - [ ] Les conditions de vente relues par un professionnel du droit. Le texte est complet, mais ce n'est pas un avis d'avocat.
-- [ ] La garantie des matelas (2 à 5 ans) et des sommiers (10 ans), donnée par William le 26/12/2026 (les fiches du fabricant disent 2 ans pour Confort 25 cm et Grand Luxe) : si c'est le fabricant qui la donne, sans supplément et sur tout le matelas, le label européen GARAN doit être affiché à côté du produit depuis le 27 septembre 2026. Demander au fournisseur.
+- [ ] La garantie des matelas (2 à 5 ans) et des sommiers (10 ans), donnée par William le 26/12/2026 (les fiches du fabricant disent 2 ans pour Confort 25 cm) : si c'est le fabricant qui la donne, sans supplément et sur tout le matelas, le label européen GARAN doit être affiché à côté du produit depuis le 27 septembre 2026. Demander au fournisseur.
 - [ ] La notice européenne (`public/legal/`) : elle vient de la page officielle de l'Union européenne. La version vectorielle se télécharge sur commission.europa.eu, « EU notice and label product guarantees ».
 - [ ] Une commande d'essai à 1 € avec une vraie carte, puis son remboursement.
 

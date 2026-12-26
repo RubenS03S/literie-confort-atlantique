@@ -35,7 +35,7 @@ export default function Retractation() {
           <ul className="ret-l">
             <li>Vous remplissez ce formulaire.</li>
             <li>Vous recevez tout de suite un accusé de réception par e-mail.</li>
-            <li>On vous appelle pour organiser le retour.</li>
+            <li>On vous appelle pour organiser le retour, à vos frais. Si le produit a un défaut, il est gratuit.</li>
           </ul>
         </div>
         <div className="ret-f">

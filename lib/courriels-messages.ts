@@ -173,7 +173,7 @@ export async function retractation(d: { nom: string; commande: string; produits:
           p("On a bien reçu votre rétractation.") +
           conseil("Gardez cet e-mail", "Il prouve la date de votre demande.") +
           detail +
-          p("On vous appelle pour organiser le retour."),
+          p("On vous appelle pour organiser le retour. Il est à vos frais, sauf si le produit a un défaut."),
       }),
     }),
   );

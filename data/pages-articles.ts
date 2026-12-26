@@ -243,7 +243,7 @@ export const PAGES: Record<string, PageArticle> = {
         a: "Il est épais et se plie moins qu'un matelas en mousse. Donnez-nous la largeur de l'escalier au téléphone, on vous répond avant la commande.",
       },
       SOMMIER,
-      GARANTIE5,
+
       REPRISE,
       DATE,
     ],

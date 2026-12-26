@@ -131,7 +131,7 @@ export async function auClient(c: Commande, env: Env, pj: Pj, quoi: "recue" | "p
     date: Pas = ["date", "On choisit la date ensemble", `C'est noté, vous êtes disponible ${disponible(c)}.`],
     bon = pj.length ? petit("Votre bon de commande est en pièce jointe. Gardez-le, il a votre numéro.") : "",
     droits = petit(
-      `Vous avez 14 jours après la livraison pour changer d'avis, même si le matelas est déballé : ${lien(`${site}/retractation`, "renoncer à la commande")}.${pj.length ? " Le formulaire est aussi en page 2 du bon de commande." : ""}`,
+      `Vous avez 14 jours après la livraison pour changer d'avis, même si le matelas est déballé. Le retour est à vos frais : ${lien(`${site}/retractation`, "renoncer à la commande")}.${pj.length ? " Le formulaire est aussi en page 2 du bon de commande." : ""}`,
     );
   const t: { bandeau: Parameters<typeof cadre>[0]["bandeau"]; objet: string; titre: string; apercu: string; corps: string } = {
     recue: {

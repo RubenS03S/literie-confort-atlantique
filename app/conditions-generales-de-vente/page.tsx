@@ -86,8 +86,7 @@ export default function Cgv() {
         abîmé par autre chose qu'un essai normal, on peut réduire le remboursement.
       </p>
       <p>
-        On convient avec vous du retour, au plus tard 14 jours après votre décision. Frais de retour :{" "}
-        {SITE.retours || <ACompleter>qui paie le retour, et combien</ACompleter>}
+        On convient avec vous du retour, au plus tard 14 jours après votre décision. {SITE.retours || <ACompleter>qui paie le retour, et combien</ACompleter>}
       </p>
       <p>
         On vous rembourse tout ce que vous avez payé, dans les 14 jours après votre décision, avec le même moyen de paiement. On peut attendre d'avoir récupéré
@@ -96,8 +95,8 @@ export default function Cgv() {
 
       <h2>8. L'essai de 15 jours</h2>
       <p>
-        Les matelas marqués « 15 jours pour l'essayer » peuvent être essayés 15 jours chez vous après la livraison. S'il ne vous convient pas, on le reprend et
-        on vous rembourse. Cet engagement s'ajoute au droit de changer d'avis, il ne le remplace pas.
+        Les matelas marqués « 15 jours pour l'essayer » peuvent être essayés 15 jours chez vous après la livraison. S'il ne vous convient pas, vous nous le
+        rendez, à vos frais, et on vous rembourse. Cet engagement s'ajoute au droit de changer d'avis, il ne le remplace pas.
       </p>
 
       <h2>9. Les garanties</h2>

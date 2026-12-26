@@ -464,7 +464,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Et si le matelas mousse ne me plaît pas une fois à Carquefou ?",
-        a: "Notre matelas premier prix s'essaie 15 jours chez vous. S'il ne vous convient pas, on vous rembourse.",
+        a: "Notre matelas premier prix s'essaie 15 jours chez vous. S'il ne vous convient pas, on vous rembourse et le retour est à vos frais.",
       },
       {
         q: "Est-ce qu'il faut démonter l'ancien lit avant votre arrivée ?",
@@ -683,7 +683,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Comment se passe le changement d'avis ?",
-        a: "Vous avez 14 jours après la livraison pour changer d'avis. Il suffit de nous l'écrire ou de nous appeler.",
+        a: "Vous avez 14 jours après la livraison pour changer d'avis. Il suffit de nous l'écrire. Le retour est à vos frais.",
       },
       {
         q: "Faut-il aérer un matelas neuf ?",

@@ -43,8 +43,9 @@ export const SITE = {
   },
   // ⚠️ Les quatre informations qui manquent pour ouvrir. Vides, elles s'affichent en jaune (« À compléter ») sur les pages légales.
   mediateur: "", // médiateur de la consommation : nom, adresse et site. Obligatoire pour vendre aux particuliers.
-  immatriculation: "", // par exemple "RCS Nantes 434 323 168" : c'est écrit sur l'extrait d'immatriculation
-  retours: "", // qui paie le retour quand le client change d'avis, et combien. Exemple : "La reprise est gratuite."
+  immatriculation: "Registre national des entreprises (RNE), n° 434 323 168", // par exemple "RCS Nantes 434 323 168" : c'est écrit sur l'extrait d'immatriculation
+  // William, 26/12/2026 : le client paie le retour, sans prix affiché. La loi demande une estimation pour un objet volumineux (docs/avant-ouverture.md).
+  retours: "Si vous changez d'avis, le retour est à vos frais. Si le produit a un défaut ou n'est pas celui que vous avez commandé, le retour est gratuit.",
   repMeubles: "", // identifiant unique « éléments d'ameublement » (éco-participation), donné par l'éco-organisme ou le fournisseur
 };
 

@@ -274,7 +274,7 @@ export function bonPdf(c: Commande): Uint8Array {
     bl(
       219,
       "Vous changez d'avis ?",
-      `Vous avez 14 jours après la livraison, même si le matelas est déballé : ${WEB}/retractation, ou le formulaire de la page 2.`,
+      `Vous avez 14 jours après la livraison, même si le matelas est déballé. Le retour est à vos frais : ${WEB}/retractation, ou le formulaire de la page 2.`,
     );
     bl(398, "Vos garanties", "Garantie légale de conformité de 2 ans sur tous nos produits. Le certificat de garantie est remis à la livraison.");
   }
@@ -351,7 +351,7 @@ export function bonPdf(c: Commande): Uint8Array {
   y = d.bloc(
     G,
     y + 18,
-    "On vous appelle pour organiser le retour, puis on vous rembourse dans les 14 jours. Le remboursement peut attendre que le produit soit récupéré.",
+    "On vous appelle pour organiser le retour. Il est à vos frais, sauf si le produit a un défaut. On vous rembourse dans les 14 jours. Le remboursement peut attendre que le produit soit récupéré.",
     10.2,
     L,
     { inter: 14.4 },

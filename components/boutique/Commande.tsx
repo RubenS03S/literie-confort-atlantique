@@ -505,7 +505,7 @@ export default function Commande() {
                       : ""}
               </p>
               <p className="petit centre">
-                <Check size={16} aria-hidden /> 14 jours pour changer d'avis.{" "}
+                <Check size={16} aria-hidden /> 14 jours pour changer d'avis, retour à vos frais.{" "}
                 <Link href="/garantie-legale" target="_blank">
                   Garantie légale de 2 ans
                 </Link>

@@ -279,7 +279,7 @@ function TiroirPanier() {
                     Commander
                   </Link>
                   <p className="petit centre">
-                    <Check size={16} aria-hidden /> 14 jours pour changer d'avis après la livraison
+                    <Check size={16} aria-hidden /> 14 jours pour changer d'avis, retour à vos frais
                   </p>
                 </>
               )}

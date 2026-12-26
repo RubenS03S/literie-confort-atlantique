@@ -12,7 +12,7 @@ export const metadata = meta({
 const FAQ = [
   {
     q: "Puis-je essayer un matelas avant de le garder ?",
-    a: "Oui, nos matelas premier prix s'essaient 15 jours chez vous. Si le confort ne vous convient pas, on vous rembourse. Les matelas concernés sont indiqués sur leur fiche.",
+    a: "Oui, nos matelas premier prix s'essaient 15 jours chez vous. Si le confort ne vous convient pas, on vous rembourse, le retour est à vos frais. Les matelas concernés sont indiqués sur leur fiche.",
   },
   {
     q: "Que couvre la garantie ?",
@@ -40,7 +40,7 @@ export default function Garanties() {
         {
           titre: "15 jours pour essayer",
           texte:
-            "Nos matelas premier prix s'essaient 15 jours chez vous. Si le confort ne vous convient pas, on vous rembourse. C'est écrit sur la fiche des matelas concernés.",
+            "Nos matelas premier prix s'essaient 15 jours chez vous. Si le confort ne vous convient pas, on vous rembourse, le retour est à vos frais. C'est écrit sur la fiche des matelas concernés.",
         },
         {
           titre: "Matelas 2 à 5 ans, sommiers 10 ans",
@@ -52,7 +52,7 @@ export default function Garanties() {
       faq={FAQ}
     >
       <p className="etapes-suite">
-        Et dans tous les cas, 14 jours pour changer d'avis et 2 ans de garantie par la loi. <Link href="/garantie-legale">Voir la notice officielle</Link>.
+        Et dans tous les cas, 14 jours pour changer d'avis (retour à vos frais) et 2 ans de garantie par la loi. <Link href="/garantie-legale">Voir la notice officielle</Link>.
       </p>
     </PageService>
   );
