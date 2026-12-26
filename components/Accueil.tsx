@@ -22,6 +22,7 @@ const POUR_LE_LIT = [
   "matelas-terre-d-origine",
   "sommier-cadre-a-lattes",
   "sommier",
+  "sommier-luxe",
   "surmatelas-royal-palace",
   "oreiller-confort",
 ];
@@ -41,7 +42,7 @@ const FAQ = [
   },
   {
     q: "Puis-je essayer le matelas ?",
-    a: "Oui, nos matelas premier prix s'essaient 15 jours chez vous : satisfait ou remboursé, seul le retour est à vos frais. Nos matelas sont fabriqués en France et garantis de 2 à 5 ans, les sommiers 10 ans, avec un certificat de garantie remis à la livraison.",
+    a: "Oui, nos matelas premier prix s'essaient 15 jours chez vous : satisfait ou remboursé, seul le retour est à vos frais. Nos matelas sont fabriqués en France et garantis de 2 à 5 ans, les sommiers jusqu'à 10 ans, avec un certificat de garantie remis à la livraison.",
   },
   {
     q: "Comment payer ?",

@@ -41,6 +41,7 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
           <path className="v-filet" d={DEBOUT.filet} />
           <path className="v-corps" d={DEBOUT.bleu} />
         </svg>
+        {p.gamme && <p className="gamme">{p.gamme}</p>}
         <h3>
           <Link href={o.adresse}>{a.nom}</Link>
         </h3>

@@ -106,6 +106,7 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
         </svg>
         <div className="fi-in">
           {!seule && vignettes}
+          {p.gamme && <p className="gamme">{p.gamme}</p>}
           <H>{a.nom}</H>
           <p className="fi-dit">{fr(a.dit)}</p>
           {(p.francais || garantieDe(p)) && (

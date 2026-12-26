@@ -28,7 +28,7 @@ const fauteuil = (modele: "paris" | "bordeaux", n: number, alt: string, dit: str
 });
 
 // La photo du catalogue, et la première de la page de l'article : la vraie photo du fournisseur, posée dans une chambre calculée.
-// Seul le sommier est calculé lui aussi, en attendant une vraie photo. Pour changer une image : public/rayon/<nom>.webp, et la même dans g/, m/ et p/.
+// Pour changer une image : public/rayon/<nom>.webp, et la même dans g/, m/ et p/.
 const chambre = (nom: string, alt: string, dit: string, calculee = false): Vue => ({
   src: `/rayon/${nom}.webp`,
   moyenne: `/rayon/g/${nom}.webp`,
@@ -47,7 +47,8 @@ export const CHAMBRE: Record<string, Vue> = {
   "matelas-grand-luxe-30-cm": chambre("luxe", "Le matelas Grand Luxe posé sur un sommier gris, dans une chambre bleue", "Dans la chambre"),
   "matelas-terre-d-origine": chambre("terre", "Le matelas Terre d'Origine sur un lit brun à tête de lit matelassée", "Dans une chambre"),
   "sommier-cadre-a-lattes": chambre("lattes", "Le sommier à lattes, cadre noir et pieds ronds, dans une chambre jaune", "Dans la chambre, sans matelas"),
-  sommier: chambre("sommier", "Le sommier seul, en tissu gris, sur ses pieds en bois", "Le sommier seul, sans matelas", true),
+  sommier: chambre("sommier-confort", "Le sommier tapissier à lattes, en tissu gris foncé, dans une chambre bleu clair", "Dans la chambre, sans matelas"),
+  "sommier-luxe": chambre("sommier-luxe", "Le sommier tapissier Luxe, dessus clair et pieds en bois, dans une chambre bleue", "Dans la chambre, sans matelas"),
   "surmatelas-royal-palace": chambre("royal", "Le surmatelas blanc posé sur un matelas en drap bleu", "Il se pose sur votre matelas"),
   "oreiller-confort": chambre("oreiller", "L'oreiller blanc posé sur un lit en drap jaune", "Sur le lit"),
 };
@@ -88,25 +89,14 @@ export const VUES: Record<string, Vue[]> = {
     photo("sommier-cadre-a-lattes-pres", "Un coin du cadre noir, le pied rond et les lattes en bois", "Le coin, le pied et les lattes", 1200, 800),
   ],
   sommier: [
-    {
-      src: "/produits/sommier-pres.webp",
-      petite: "/produits/m/sommier-pres.webp",
-      alt: "Le tissu et le pied du sommier, de près",
-      dit: "Le tissu et les pieds",
-      l: 1250,
-      h: 938,
-      calculee: true,
-    },
-    {
-      src: "/produits/sommier-chambre.webp",
-      petite: "/produits/m/sommier-chambre.webp",
-      alt: "Le sommier avec un matelas dessus",
-      dit: "Avec un matelas dessus",
-      l: 1250,
-      h: 938,
-      calculee: true,
-    },
+    photo("sommier-confort-entier", "Le sommier entier : cadre en tissu gris foncé, lattes en bois, pieds noirs", "Le sommier entier", 1500, 1000),
+    photo("sommier-confort-pres", "Un coin du sommier : le tissu, le pied noir et les lattes", "Le tissu, le pied et les lattes", 1200, 800),
   ],
+  "sommier-luxe": [
+    photo("sommier-luxe-entier", "Le sommier entier : tissu gris foncé, dessus clair, quatre pieds en bois", "Le sommier entier", 1500, 1001),
+    photo("sommier-luxe-pres", "Un coin du sommier Luxe : le tissu, le bord et le pied en bois clair", "Le tissu et le pied en bois", 1200, 800),
+  ],
+
   "surmatelas-royal-palace": [
     photo("surmatelas-royal-palace-coin", "Le coin du surmatelas Royal Palace, de près", "Le coin, bien rond", 780, 520),
     photo("surmatelas-royal-palace-tissu", "Le tissu à petits galets du surmatelas Royal Palace", "Le tissu à petits galets", 600, 400),
@@ -167,13 +157,14 @@ export const CATEGORIES = [
 // « Pour aller avec » : ce qu'on propose sous chaque produit, avec la case « Le lit complet ».
 export const AVEC: Record<string, string[]> = {
   "matelas-mousse-21-cm": ["sommier-cadre-a-lattes", "surmatelas-royal-palace", "oreiller-confort"],
-  "matelas-confort-25-cm": ["sommier", "surmatelas-royal-palace", "oreiller-confort"],
+  "matelas-confort-25-cm": ["sommier-luxe", "surmatelas-royal-palace", "oreiller-confort"],
   "matelas-premium-special-dos": ["sommier", "surmatelas-royal-palace", "oreiller-confort"],
   "matelas-latex": ["sommier", "oreiller-confort", "matelas-premium-special-dos"],
-  "matelas-terre-d-origine": ["sommier", "oreiller-confort", "matelas-grand-luxe-30-cm"],
+  "matelas-terre-d-origine": ["sommier-luxe", "oreiller-confort", "matelas-grand-luxe-30-cm"],
   "matelas-grand-luxe-30-cm": ["sommier", "oreiller-confort", "matelas-premium-special-dos"],
   "sommier-cadre-a-lattes": ["matelas-mousse-21-cm", "matelas-confort-25-cm", "oreiller-confort"],
-  sommier: ["matelas-mousse-21-cm", "matelas-premium-special-dos", "oreiller-confort"],
+  sommier: ["matelas-premium-special-dos", "matelas-latex", "oreiller-confort"],
+  "sommier-luxe": ["matelas-confort-25-cm", "matelas-terre-d-origine", "oreiller-confort"],
   "surmatelas-royal-palace": ["matelas-mousse-21-cm", "sommier", "oreiller-confort"],
   "oreiller-confort": ["matelas-mousse-21-cm", "matelas-premium-special-dos", "sommier"],
   "fauteuil-relax-paris": ["fauteuil-relax-bordeaux"],

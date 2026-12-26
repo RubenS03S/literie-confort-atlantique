@@ -36,6 +36,7 @@ const GARANTIE5 = {
   q: "Comment marche la garantie de 5 ans ?",
   a: "Elle vaut si le matelas est posé sur un sommier adapté, en bon état : c'est ce qui l'empêche de s'affaisser. Si vous gardez le vôtre, décrivez-le-nous au téléphone, on vous dit s'il convient. Les 2 ans de garantie de la loi, eux, s'appliquent dans tous les cas.",
 };
+const GARANTIE2 = { q: "Combien de temps est-il garanti ?", a: "2 ans. Nos sommiers des gammes Confort et Luxe sont garantis 10 ans." };
 const GARANTIE10 = { q: "Combien de temps est-il garanti ?", a: "10 ans. Un certificat de garantie vous est remis à la livraison." };
 const SOMMIER = {
   q: "Puis-je garder mon sommier ?",
@@ -302,7 +303,7 @@ export const PAGES: Record<string, PageArticle> = {
       { gros: "Dès 136 €", petit: "livré et monté dans votre chambre" },
       { gros: "Inclus", petit: "les pieds sont compris dans le prix" },
       { gros: "2 tailles", petit: "140 × 190 et 160 × 200" },
-      { gros: "10 ans", petit: "de garantie, avec un certificat" },
+      { gros: "France", petit: "c'est là qu'il est fabriqué" },
     ],
     propre: {
       titre: "Des lattes et une barre au milieu",
@@ -322,34 +323,84 @@ export const PAGES: Record<string, PageArticle> = {
         q: "Quelle différence avec le sommier tapissier ?",
         a: "Le sommier tapissier est recouvert de tissu. Le cadre à lattes reste ouvert : on voit le cadre noir et les lattes en bois. C'est le plus simple des deux, et le premier prix.",
       },
-      GARANTIE10,
+      GARANTIE2,
       REPRISE,
       DATE,
     ],
   },
   sommier: {
     mesure: {
-      cadre: [30, -10, 1580, 820],
+      cadre: [-130, -10, 1960, 950],
       traits: [
-        { de: [120, 381], a: [770, 753], dit: "longueur", ou: [404, 690], cale: "end" },
-        { de: [896, 761], a: [1461, 503], dit: "largeur", ou: [1236, 766], cale: "start" },
+        { de: [80, 385], a: [470, 762], dit: "longueur", ou: [240, 660], cale: "end" },
+        { de: [590, 798], a: [1630, 614], dit: "largeur", ou: [1140, 830], cale: "start" },
       ],
-      texte: 92,
+      texte: 100,
     },
-    titre: "La base d'un bon lit",
+    titre: "Il soutient bien le dos du matelas",
     faits: [
-      { gros: "Monté", petit: "dans votre chambre, même à l'étage" },
-      { gros: "3 tailles", petit: "90, 140 et 160 de large" },
-      { gros: "Repris", petit: "on repart avec l'ancien" },
+      { gros: "Dès 227 €", petit: "livré et monté dans votre chambre" },
+      { gros: "Renforcé", petit: "des lattes de soutien renforcé" },
+      { gros: "Inclus", petit: "les pieds sont compris dans le prix" },
       { gros: "10 ans", petit: "de garantie, avec un certificat" },
     ],
     propre: {
-      titre: "À la taille du matelas",
-      texte: "Touchez une taille, le lit change. On monte le sommier dans votre chambre et on pose le matelas dessus.",
+      titre: "Des lattes de soutien renforcé",
+      texte: "Deux rangées de lattes en bois et une barre au milieu portent le matelas. C'est le sommier à prendre avec un matelas de soutien du dos.",
+      img: {
+        src: "/photos/sommier-confort-lattes.webp",
+        petite: "/photos/m/sommier-confort-lattes.webp",
+        alt: "Les deux rangées de lattes du sommier tapissier, et la barre du milieu",
+        l: 1200,
+        h: 503,
+      },
+    },
+    faq: [
+      { q: "Les pieds sont-ils compris ?", a: "Oui, les pieds sont inclus dans le prix." },
+      { q: "Le montage est-il compris ?", a: "Oui. On installe le sommier et le matelas dans la chambre, et on retire les emballages." },
+      {
+        q: "Quelle différence avec le cadre à lattes ?",
+        a: "Ici, le cadre est habillé de tissu et les lattes ont un soutien renforcé. Le cadre à lattes est plus simple et moins cher, avec un cadre noir sans tissu.",
+      },
+      GARANTIE10,
+      REPRISE,
+      DATE,
+    ],
+  },
+  "sommier-luxe": {
+    mesure: {
+      cadre: [-130, -10, 1960, 1020],
+      traits: [
+        { de: [73, 409], a: [570, 851], dit: "longueur", ou: [270, 730], cale: "end" },
+        { de: [680, 875], a: [1630, 667], dit: "largeur", ou: [1190, 890], cale: "start" },
+      ],
+      texte: 100,
+    },
+    titre: "Le plus beau, entièrement habillé",
+    faits: [
+      { gros: "Plat", petit: "le matelas se pose bien à plat" },
+      { gros: "Habillé", petit: "de tissu gris foncé" },
+      { gros: "Bois clair", petit: "pour les pieds" },
+      { gros: "10 ans", petit: "de garantie, avec un certificat" },
+    ],
+    propre: {
+      titre: "Un sommier qu'on peut montrer",
+      texte:
+        "Pas de lattes apparentes : le dessus est plat et clair, le tour est en tissu gris foncé, et les pieds ronds sont en bois clair. Il fait un vrai lit, même sans cadre autour.",
+      img: {
+        src: "/rayon/sommier-luxe.webp",
+        petite: "/rayon/m/sommier-luxe.webp",
+        alt: "Le sommier Luxe dans une chambre bleue, sans matelas",
+        l: 1600,
+        h: 1200,
+      },
     },
     faq: [
       { q: "Le montage est-il compris ?", a: "Oui. On installe le sommier et le matelas dans la chambre, et on retire les emballages." },
-      SOMMIER,
+      {
+        q: "Quelle différence avec le sommier tapissier à lattes ?",
+        a: "Le Luxe a un dessus plat et des pieds en bois clair. Le tapissier à lattes a des lattes apparentes et des pieds noirs, et il est moins cher.",
+      },
       GARANTIE10,
       REPRISE,
       DATE,

@@ -111,10 +111,10 @@
   --b: -1;
   --dx: 0;
 }
-.vi-sommier {
-  --l: 113;
-  --b: -4.5;
-  --dx: -1;
+.vi-sommier-confort {
+  --l: 100;
+  --b: -2;
+  --dx: 1;
 }
 .vi-royal {
   --l: 96;
@@ -396,8 +396,8 @@
     --l: 49;
     --b: 1.6;
   }
-  .vi-sommier {
-    --l: 68;
+  .vi-sommier-confort {
+    --l: 60;
     --b: 0;
   }
   .vi-royal {

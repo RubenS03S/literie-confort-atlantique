@@ -92,8 +92,8 @@ export const VISUELS: Record<string, VisuelGuide> = {
   "sommier-tapissier": {
     img: "lattes",
     alt: "Un sommier tapissier ouvert sur le dessus : on voit les lattes en bois",
-    produits: ["sommier"],
-    titre: "Notre sommier",
+    produits: ["sommier", "sommier-luxe"],
+    titre: "Nos sommiers tapissiers",
   },
   "sommier-coffre": {
     img: "coffre",

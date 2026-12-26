@@ -78,7 +78,7 @@ export const ENGAGEMENTS = [
   },
   {
     titre: "Garantie 2 à 10 ans",
-    texte: "Les matelas sont garantis de 2 à 5 ans selon la gamme, les sommiers 10 ans, avec un certificat de garantie remis à la livraison.",
+    texte: "Les matelas sont garantis de 2 à 5 ans selon la gamme, les sommiers jusqu'à 10 ans, avec un certificat de garantie remis à la livraison.",
     lien: "/garanties-satisfait-ou-rembourse",
   },
 ];

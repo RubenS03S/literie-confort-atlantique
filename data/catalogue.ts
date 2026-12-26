@@ -18,7 +18,8 @@ export type Produit = {
   photo?: string; // l'image montrée quand on partage la page. Les photos de la boutique sont dans data/images.ts
   /** fabriqué en France, c'est sûr : le drapeau s'affiche */ francais?: boolean;
   /** la taille montrée en premier, quand ce n'est pas la première de la liste */ depart?: string;
-  garantieAns?: number; // matelas : 5 ans pour les plus chers, 2 ans pour les autres ; sommiers : 10 ans (William, 26/12/2026). Certificat remis à la livraison.
+  gamme?: string; // sommiers : Premier prix, Confort, Luxe
+  garantieAns?: number; // matelas : 5 ans pour les plus chers, 2 ans pour les autres ; sommiers : 10 ans, sauf le premier prix, 2 ans (affiche de William, 26/12/2026). Certificat remis à la livraison.
   essaiGratuit?: boolean; // gamme concernée par l'essai satisfait ou remboursé
   exemple?: boolean;
 };
@@ -89,7 +90,7 @@ export const RAYONS: Rayon[] = [
     motCle: "sommier nantes",
     metaTitle: "Sommiers et ensembles matelas + sommier à Nantes | Literie Confort Atlantique",
     metaDesc:
-      "Sommiers tapissiers, à lattes ou relevables, et ensembles matelas + sommier à Nantes, sommiers garantis 10 ans. Livraison, montage et reprise de l'ancienne literie gratuits à 100 km.",
+      "Sommiers tapissiers, à lattes ou relevables, et ensembles matelas + sommier à Nantes, garantis jusqu'à 10 ans. Livraison, montage et reprise de l'ancienne literie gratuits à 100 km.",
     h1: "Sommiers et ensembles literie à Nantes",
     intro:
       "Un bon matelas sur un sommier fatigué, c'est un matelas qui s'abîme plus vite. Sommier tapissier, à lattes ou relevable : on vous livre, on monte tout et on repart avec l'ancien.",
@@ -108,7 +109,10 @@ export const RAYONS: Rayon[] = [
       },
     ],
     faq: [
-      { q: "Combien de temps le sommier est-il garanti ?", a: "10 ans, avec un certificat remis à la livraison." },
+      {
+        q: "Combien de temps le sommier est-il garanti ?",
+        a: "10 ans pour les gammes Confort et Luxe, 2 ans pour le premier prix. Un certificat vous est remis à la livraison.",
+      },
       { q: "Montez-vous le sommier ?", a: "Oui, le montage est compris : on installe le sommier et le matelas, et on retire les emballages." },
       {
         q: "Puis-je garder mon sommier et changer seulement le matelas ?",
@@ -386,14 +390,15 @@ export const PRODUITS: Produit[] = [
     slug: "sommier-cadre-a-lattes",
     francais: true,
     rayon: "sommiers",
+    gamme: "Premier prix",
     nom: "Sommier cadre à lattes",
     accroche: "Le sommier à petit prix, pieds inclus, monté chez vous.",
     description: [
       "Un cadre noir, des lattes en bois et une barre au milieu pour soutenir le matelas. Il est fabriqué en France, et les pieds sont inclus dans le prix.",
       "On le livre, on le monte dans votre chambre et on repart avec votre ancien sommier, gratuitement.",
     ],
-    caracteristiques: ["Fabrication française", "Pieds inclus", "Lattes en bois", "Barre centrale", "Montage compris"],
-    garantieAns: 10,
+    caracteristiques: ["Fabrication française", "Pieds inclus", "Lattes en bois", "Barre centrale", "Montage compris", "Garantie 2 ans"],
+    garantieAns: 2,
     // « à partir de 136 € » : c'est le prix de la plus petite taille
     tailles: [
       { dimensions: "140 × 190", prix: 136 },
@@ -405,19 +410,49 @@ export const PRODUITS: Produit[] = [
     slug: "sommier",
     francais: true,
     rayon: "sommiers",
-    nom: "Sommier tapissier",
-    accroche: "La base d'un bon lit, livrée et montée chez vous.",
+    gamme: "Confort",
+    nom: "Sommier tapissier à lattes",
+    accroche: "Des lattes de soutien renforcé, dans un cadre en tissu.",
     description: [
-      "Un sommier solide qui soutient votre matelas sur toute sa surface et prolonge sa durée de vie. Fabriqué en France.",
-      "On le livre, on le monte et on repart avec votre ancien sommier, gratuitement.",
+      "Un cadre habillé de tissu gris foncé, avec des lattes de soutien renforcé à l'intérieur. Il va bien avec les matelas de soutien du dos, comme notre Confort Premium. Fabriqué en France, pieds inclus.",
+      "On le livre, on le monte dans votre chambre et on repart avec votre ancien sommier, gratuitement.",
     ],
-    caracteristiques: ["Fabrication française", "Montage compris"],
+    caracteristiques: [
+      "Fabrication française",
+      "Lattes de soutien renforcé",
+      "Adapté aux matelas de soutien du dos",
+      "Cadre habillé de tissu gris foncé",
+      "Pieds inclus",
+      "Montage compris",
+    ],
     garantieAns: 10,
+    // « à partir de 227 € » en 140 × 190 (William, 26/12/2026)
+    depart: "140 × 190",
     tailles: [
       { dimensions: "90 × 190", prix: null },
-      { dimensions: "140 × 190", prix: 273 },
+      { dimensions: "140 × 190", prix: 227 },
       { dimensions: "160 × 200", prix: null },
     ],
+    photo: "/photos/sommier-confort-entier.webp",
+  },
+  {
+    // la photo de William ne dit pas où il est fait : pas de drapeau tant que ce n'est pas confirmé. Taille du prix : 140 × 190, comme les autres.
+    slug: "sommier-luxe",
+    rayon: "sommiers",
+    gamme: "Luxe",
+    nom: "Sommier tapissier Luxe",
+    accroche: "Un beau tissu, un dessus plat, des pieds en bois clair.",
+    description: [
+      "Le plus beau de nos sommiers. Il est entièrement habillé : un tissu gris foncé tout autour, un dessus plat et clair où le matelas se pose bien à plat, et des pieds ronds en bois clair.",
+      "On le livre, on le monte dans votre chambre et on repart avec votre ancien sommier, gratuitement.",
+    ],
+    caracteristiques: ["Dessus plat, entièrement habillé", "Tissu gris foncé", "Pieds ronds en bois clair", "Montage compris"],
+    garantieAns: 10,
+    tailles: [
+      { dimensions: "140 × 190", prix: 589 },
+      { dimensions: "160 × 200", prix: null },
+    ],
+    photo: "/photos/sommier-luxe-entier.webp",
   },
   {
     slug: "surmatelas-royal-palace",

@@ -90,6 +90,13 @@
   --ombre: #1c4576;
   --lettres: 24;
 }
+.monde-sommier-luxe {
+  --fond: #e9dccb;
+  --mot: #8a5a2b;
+  --e: #33210f;
+  --ombre: #6b4218;
+  --lettres: 34;
+}
 .monde-sommier {
   --fond: #c3dac8;
   --mot: #2c6a4b;
@@ -1729,6 +1736,18 @@ input[role="switch"]:checked::after {
   --corps-vague: var(--or);
   --ruban: var(--mer);
   color: var(--nuit-2);
+}
+.gamme {
+  align-self: flex-start;
+  width: fit-content;
+  margin: 0 0 8px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--or);
+  color: var(--nuit-2);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.4;
 }
 .ens-in {
   display: grid;
