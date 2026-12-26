@@ -49,7 +49,7 @@ const villes = pages
     const morceau = (re) => (h.match(re) || [""])[0];
     const t =
       (
-        morceau(/<section class="bloc ville-mots">[\s\S]*?<\/section>/) +
+        (h.match(/<section class="bloc ville-mots[^"]*">[\s\S]*?<\/section>/g) || []).join(" ") +
         morceau(/<div class="faq-pile">[\s\S]*?<\/section>/) +
         morceau(/<p class="ville-autour">[\s\S]*?<\/p>/)
       )
@@ -60,7 +60,7 @@ const villes = pages
   });
 let pire = [0, ""];
 for (const a of villes) {
-  if (a.mots < 300) fautes.push(`${a.f} : seulement ${a.mots} mots propres à la ville`);
+  if (a.mots < 600) fautes.push(`${a.f} : seulement ${a.mots} mots propres à la ville`);
   for (const b of villes)
     if (a.f < b.f) {
       const commun = [...a.suites].filter((x) => b.suites.has(x)).length / Math.min(a.suites.size, b.suites.size);

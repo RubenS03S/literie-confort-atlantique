@@ -719,3 +719,100 @@
     min-width: 220px;
   }
 }
+/* Sur ordinateur, toute la section tient dans l'écran, sous l'en-tête : titre, fauteuils, positions, prix et bouton.
+   Les fauteuils prennent la hauteur qui reste. */
+@media (min-width: 900px) {
+  .fauteuils {
+    scroll-margin-top: 72px;
+  }
+  .fauteuils-tete {
+    padding-block: 30px 20px;
+  }
+  .fauteuils-tete .titre {
+    margin-bottom: 1.02em;
+    font-size: clamp(1.875rem, 5svh, 2.75rem);
+  }
+  .fauteuils-tete p {
+    max-width: none;
+  }
+  .fa {
+    --cent: min(1cqw, calc(clamp(210px, 100svh - 466px, 620px) / 72));
+  }
+  .fa > * {
+    --cent: min(1cqw, calc(clamp(210px, 100svh - 466px, 620px) / 72));
+  }
+  .fa-photos {
+    height: calc(var(--cent) * 72);
+  }
+  .fa-mot {
+    top: calc(var(--cent) * 7);
+  }
+  .fa-bas,
+  .fa:first-child .fa-bas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    gap: 10px 24px;
+    padding-block: 8px 20px;
+  }
+  .fa-bas > .fa-vague {
+    height: calc(var(--cent) * 13);
+  }
+  .fa-choix,
+  .fa-couleurs,
+  .fa-dit,
+  .fa .voir-page {
+    margin: 0;
+  }
+  .fa-choix {
+    order: 1;
+    justify-self: start;
+    width: min(100%, 300px);
+  }
+  .fa-couleurs {
+    order: 2;
+    align-items: center;
+  }
+  .fa-nom,
+  .fa-achat {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+  .fa-dit,
+  .fa .voir-page {
+    order: 4;
+  }
+  .fa-achat {
+    order: 5;
+  }
+  .fa-dit {
+    margin-top: -6px;
+    font-size: 0.9688rem;
+  }
+  .fa-achat small {
+    text-align: left;
+  }
+  .fa .voir-page {
+    margin-top: -8px;
+  }
+}
+/* un écran étroit : les réglages et le bouton passent l'un sous l'autre */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .fa-couleurs button {
+    padding-right: 11px;
+  }
+  .fa-bas,
+  .fa:first-child .fa-bas {
+    padding-inline: 24px;
+    column-gap: 12px;
+  }
+  .fa h3 {
+    font-size: 1.375rem;
+  }
+  .fa-nom p {
+    font-size: 1.5rem;
+  }
+  .fa-achat small {
+    display: none;
+  }
+}

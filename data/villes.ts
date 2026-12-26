@@ -11,6 +11,8 @@ export type Ville = {
   zone: "metropole" | "estuaire" | "cote" | "vignoble" | "loire" | "vendee" | "anjou" | "nord";
   accroche: string;
   /** les logements de la ville et ce que ça change pour livrer un lit */ logement: { titre: string; texte: string[] };
+  /** le terrain : les quartiers, et comment on arrive chez vous */ secteur: { titre: string; texte: string[] };
+  /** quel lit et quelle chambre pour les logements d'ici */ chambre: { titre: string; texte: string[] };
   /** une histoire vraie et vérifiable */ anecdote: { titre: string; texte: string };
   conseil: { titre: string; texte: string; lien: string; url: string };
   /** quartiers et communes voisines */ autour: string;
@@ -72,6 +74,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-140x190",
     },
     autour: "On livre dans tous les quartiers : Pont-Rousseau, Trentemoult-Les Îles, l'Hôtel de ville, et du côté des Sorinières, de Bouguenais et de Vertou.",
+    secteur: {
+      titre: "Livrer entre la Loire et la route des Sorinières",
+      texte: [
+        "Rezé change de visage tous les kilomètres. Le long du fleuve, Trentemoult et ses façades colorées se parcourent à pied, avec des passages où deux personnes se croisent à peine. Autour de Pont-Rousseau, on trouve des immeubles et des maisons de ville. Plus au sud, les rues s'élargissent et les pavillons reprennent le dessus.",
+        "Pour nous, c'est la même tournée, mais pas le même matériel sorti du camion. Un diable sert sur un trottoir, des sangles dans un escalier. C'est pour cette raison qu'on vous demande une adresse précise et, si possible, le nom de la rue la plus proche où un fourgon peut attendre un quart d'heure.",
+      ],
+    },
+    chambre: {
+      titre: "Quel lit pour une maison toute en hauteur ?",
+      texte: [
+        "Dans une maison à trois niveaux, on change rarement de chambre. Autant choisir un lit que vous garderez : un sommier en deux parties se monte plus facilement qu'un grand cadre d'un seul tenant, et il se redescendra aussi bien le jour où vous déménagerez.",
+        "Sous une toiture, la place manque surtout en hauteur. Asseyez-vous à l'endroit de l'oreiller et levez la tête : si vous touchez la pente, tournez le lit d'un quart. Un ensemble un peu plus bas, sommier fin et matelas de 21 cm, règle souvent le problème sans toucher aux murs.",
+      ],
+    },
     faq: [
       {
         q: "Pouvez-vous livrer un matelas dans une ruelle de Trentemoult ?",
@@ -96,6 +112,10 @@ export const VILLES: Ville[] = [
       {
         q: "Quel est le meilleur moment pour changer de lit à Rezé ?",
         a: "Juste avant de repeindre la chambre ou juste après, quand la pièce est vide. On monte le lit neuf et vous n'avez rien à protéger.",
+      },
+      {
+        q: "Mon logement donne sur les quais, faut-il craindre l'humidité pour le lit ?",
+        a: "Un matelas craint surtout l'air qui ne circule pas. Laissez un espace sous le sommier, ouvrez dix minutes chaque matin et ne rangez pas de cartons dessous. Avec ces trois habitudes, être près de la Loire ne pose pas de problème.",
       },
     ],
   },
@@ -126,6 +146,20 @@ export const VILLES: Ville[] = [
       url: "/comment-choisir-son-matelas",
     },
     autour: "On passe au Bourg, à Bellevue, au Tillay, près du val de Chézine et du Moulin Hérel, ainsi qu'à Orvault, Couëron et Sautron.",
+    secteur: {
+      titre: "Des tours, un bourg et des zones d'activité",
+      texte: [
+        "Peu de communes sont aussi contrastées. À l'est, Bellevue touche Nantes et vit au rythme des halls d'immeuble. Au centre, le Bourg garde ses maisons et ses petites rues. À l'ouest, la zone commerciale attire du monde de tout le département, surtout le samedi.",
+        "On tient compte de ces bouchons quand on choisit l'heure avec vous. Un passage en milieu de matinée, un mardi ou un jeudi, se fait bien plus tranquillement qu'une fin d'après-midi de soldes. Si votre résidence a un gardien, prévenez-le : il nous indiquera la bonne entrée.",
+      ],
+    },
+    chambre: {
+      titre: "Bien dormir quand on a des voisins au-dessus",
+      texte: [
+        "En appartement, le lit travaille aussi pour vos oreilles. Un sommier qui grince réveille la maison et parfois l'étage du dessous. Des pieds avec un feutre, un cadre bien serré et un matelas qui amortit suffisent en général à retrouver le silence.",
+        "Pensez également à la lumière du couloir et au bruit de la cage d'escalier. Si la chambre partage un mur avec elle, placez la tête de lit de l'autre côté. Ce sont des gestes gratuits, à faire avant même de comparer les matelas.",
+      ],
+    },
     faq: [
       {
         q: "Livrez-vous au dernier étage d'un immeuble de Bellevue ?",
@@ -150,6 +184,10 @@ export const VILLES: Ville[] = [
       {
         q: "Mon canapé-lit du salon me sert de lit, que prendre à la place ?",
         a: "Un vrai matelas en 140 × 190 sur un sommier. Mesurez le mur le plus long et gardez de quoi ouvrir la fenêtre.",
+      },
+      {
+        q: "Ma résidence interdit les cartons dans les poubelles, que deviennent les emballages ?",
+        a: "Ils repartent dans notre camion. On retire le plastique et les protections dans la chambre, on rassemble tout et vous n'avez aucun sac à descendre.",
       },
     ],
   },
@@ -181,6 +219,20 @@ export const VILLES: Ville[] = [
     },
     autour:
       "On livre au bourg, au Petit-Chantilly, à Plaisance, au Bois-Saint-Louis, à la Bugallière et au Bois-Raguenet, puis vers Sautron, Treillières et La Chapelle-sur-Erdre.",
+    secteur: {
+      titre: "Une commune étirée le long de ses vallons",
+      texte: [
+        "D'un bout à l'autre d'Orvault, on passe de la ville à la campagne. Le Petit-Chantilly prolonge les quartiers nord de Nantes, avec ses commerces et ses immeubles. Le bourg, lui, domine un vallon, et les lotissements s'étagent autour en impasses et en raquettes.",
+        "Ces impasses sont agréables à vivre et un peu délicates pour un fourgon. Indiquez-nous si l'on peut faire demi-tour au bout, ou si les voitures des voisins occupent la placette en journée. On se placera alors à l'entrée de la rue, et le reste se fait à bras.",
+      ],
+    },
+    chambre: {
+      titre: "Refaire la chambre des parents quand les enfants sont partis",
+      texte: [
+        "Dans les maisons de cette génération, la pièce la plus grande est souvent celle où l'on a dormi trente ans sans rien changer. Le jour où une chambre se libère, on gagne enfin de quoi déplacer le lit, et même passer à une largeur supérieure.",
+        "Mesurez d'abord le mur, puis retirez la place des tables de nuit et des prises. Avec 2 m 60 de mur, un lit de 160 et deux petits chevets tiennent sans se serrer. Au-dessous, restez en 140 : une chambre où l'on circule est toujours plus reposante.",
+      ],
+    },
     faq: [
       {
         q: "Mon escalier fait un angle droit, un 160 × 200 passera-t-il ?",
@@ -205,6 +257,10 @@ export const VILLES: Ville[] = [
       {
         q: "Un matelas ferme est-il toujours meilleur pour le dos ?",
         a: "Non. Trop dur, il appuie sur les épaules et les hanches. Il doit porter le bas du dos sans vous donner l'impression d'être sur une planche.",
+      },
+      {
+        q: "Gardez-vous mes mesures si je rappelle plus tard ?",
+        a: "Quand vous appelez, on note ce que vous nous dites avec votre commande. Si vous n'avez pas encore commandé, gardez la largeur du passage sur un papier, elle resservira.",
       },
     ],
   },
@@ -235,6 +291,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-90x190",
     },
     autour: "On livre au Bourg, à Portechaise, à la Métairie, au Douet, au Portereau et aux Savarières, et chez les voisins de Basse-Goulaine, Rezé et Vertou.",
+    secteur: {
+      titre: "Entre les deux ponts et les îles",
+      texte: [
+        "Saint-Sébastien occupe la rive sud, juste en face de Nantes. Les îles Forget et Pinette servent de jardin à toute la ville, tandis que les quartiers montent doucement vers la route de Clisson. On y trouve des petits collectifs près du Bourg et des rues de pavillons presque partout ailleurs.",
+        "Aux heures de bureau, les ponts se chargent vite. On préfère donc convenir d'un créneau en dehors des départs et des retours de travail. Vous y gagnez aussi : le trottoir est plus libre, et l'on peut s'arrêter devant votre portail sans gêner personne.",
+      ],
+    },
+    chambre: {
+      titre: "Un lit pour deux, sans se réveiller",
+      texte: [
+        "Partager un lit, c'est partager les mouvements de l'autre. La première solution reste la largeur : à deux dans un 140, chacun dispose de 70 cm, à peine la largeur d'un lit de bébé. Passer à 160 donne 80 cm par personne, et beaucoup de coudes en moins.",
+        "La seconde, c'est un matelas qui absorbe au lieu de renvoyer. Une mousse dense ou un latex transmet peu les secousses. Si l'un de vous se lève la nuit, vous le sentirez nettement moins que sur de vieux ressorts fatigués.",
+      ],
+    },
     faq: [
       {
         q: "Vous passez aussi dans les hameaux après le périphérique ?",
@@ -259,6 +329,10 @@ export const VILLES: Ville[] = [
       {
         q: "Peut-on changer de taille après avoir commandé ?",
         a: "Oui, tant que le lit n'est pas parti. Appelez-nous dès que vous avez un doute, c'est plus simple avant qu'après.",
+      },
+      {
+        q: "Ma tête de lit est fixée au mur, pouvez-vous la garder ?",
+        a: "Oui. On pose le nouveau sommier contre elle. Donnez-nous sa largeur et sa hauteur : une tête prévue pour 140 dépasse de peu derrière un lit de 160, mais il faut vérifier qu'elle ne tombe pas trop bas.",
       },
     ],
   },
@@ -290,6 +364,20 @@ export const VILLES: Ville[] = [
     },
     autour:
       "On livre le bourg, Beautour, le quartier du Chêne et les villages du vignoble, ainsi que Saint-Fiacre-sur-Maine, La Haie-Fouassière et Les Sorinières.",
+    secteur: {
+      titre: "La Sèvre, les coteaux et les villages",
+      texte: [
+        "Vertou descend vers la Sèvre nantaise et sa chaussée aux Moines. Le centre se serre autour de l'église, Beautour regarde vers Nantes, et l'est de la commune se perd dans les vignes. Entre deux villages, la route est parfois si étroite que l'on attend l'autre véhicule avant de s'engager.",
+        "Une fois arrivés, tout devient simple : beaucoup de cours permettent de se garer au plus près. Si un porche ferme l'entrée, dites-nous sa hauteur. Le fourgon restera dehors s'il le faut, mais le matelas, lui, passera dessous.",
+      ],
+    },
+    chambre: {
+      titre: "Murs épais, chambres fraîches : quoi mettre sur le lit",
+      texte: [
+        "Dans une bâtisse ancienne, la pierre garde la fraîcheur en juillet et le froid en janvier. Inutile de chercher un matelas « chaud » : c'est la couette et le surmatelas qui règlent la température. Un matelas doit d'abord soutenir.",
+        "Dans un pavillon bien isolé, c'est l'inverse, on a vite trop chaud. Évitez alors d'empiler les épaisseurs et choisissez des draps en coton. Si vous transpirez malgré tout, parlez-nous en : une matière plus aérée peut faire la différence.",
+      ],
+    },
     faq: [
       {
         q: "Livrez-vous dans les villages viticoles à l'est de Vertou ?",
@@ -314,6 +402,10 @@ export const VILLES: Ville[] = [
       {
         q: "Un vieux lit en bois massif peut-il accueillir un matelas neuf ?",
         a: "Souvent, oui. Mesurez l'intérieur du cadre : les lits anciens ont parfois des tailles à eux, comme 130 ou 185.",
+      },
+      {
+        q: "Peut-on installer le lit dans une dépendance au fond du jardin ?",
+        a: "Oui, du moment qu'un chemin praticable y mène. On vous demande seulement d'ouvrir la porte à l'avance et de vérifier qu'une lampe fonctionne.",
       },
     ],
   },
@@ -343,6 +435,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-160x200",
     },
     autour: "On livre au centre, à la Fleuriaye, à la Madeleine, le long de l'Erdre, et chez vos voisins de Thouaré, Sainte-Luce et Mauves-sur-Loire.",
+    secteur: {
+      titre: "De la Fleuriaye aux bords de l'Erdre",
+      texte: [
+        "Carquefou se partage entre un centre de bourg, des quartiers neufs et une rive de l'Erdre beaucoup plus sauvage. Les entreprises sont nombreuses à l'ouest, ce qui veut dire de grands axes et des ronds-points, mais aussi des files de voitures matin et soir.",
+        "Dans les résidences récentes, l'accès se fait souvent par un parking fermé ou une borne. Pensez à nous donner le code, ou à garder votre téléphone près de vous. Pour le reste, les paliers larges et les ascenseurs profonds rendent la manœuvre plutôt confortable.",
+      ],
+    },
+    chambre: {
+      titre: "Un logement bien isolé change votre façon de dormir",
+      texte: [
+        "Dans une maison récente, la chambre reste à la même température presque toute l'année. C'est confortable, à condition de ne pas dépasser 18 ou 19 °C. Au-delà, on dort plus légèrement, et l'on accuse le matelas à tort.",
+        "Baissez le chauffage de la chambre une semaine avant de juger votre literie. Si les réveils continuent, notez l'endroit où vous avez mal : les épaules parlent d'un lit trop dur, le bas du dos d'un lit trop mou. Avec cette seule indication, on sait déjà vers quoi vous diriger.",
+      ],
+    },
     faq: [
       {
         q: "Peut-on être livré dans une résidence sécurisée à Carquefou ?",
@@ -367,6 +473,10 @@ export const VILLES: Ville[] = [
       {
         q: "Quelle place faut-il autour d'un lit en 160 × 200 ?",
         a: "Comptez une chambre d'au moins 2 m 80 de large, pour garder 60 cm de chaque côté.",
+      },
+      {
+        q: "Je n'ai que des draps en 140, faut-il tout racheter en passant au 160 ?",
+        a: "Le drap-housse, oui. Une couette de 220 × 240 convient encore pour un lit de 160, un peu juste sur les côtés. Changez donc le drap d'abord, la couette quand elle sera usée.",
       },
     ],
   },
@@ -396,6 +506,20 @@ export const VILLES: Ville[] = [
       url: "/oreillers-couettes",
     },
     autour: "On livre le centre, la Babinière, l'Aulnay et les bords de l'Erdre, puis Sucé-sur-Erdre, Treillières et Grandchamp-des-Fontaines.",
+    secteur: {
+      titre: "Des châteaux, des parcs et des rues paisibles",
+      texte: [
+        "L'Erdre borde toute la commune, et ses châteaux ont laissé de grands parcs entre les quartiers. Résultat : on roule sous les arbres, sur des voies parfois étroites, avant d'arriver dans des lotissements très calmes où chacun a son allée.",
+        "L'automne, attention aux feuilles mouillées sur les marches. Un paillasson bien placé reste le meilleur allié d'un parquet clair. Si votre portail s'ouvre vers la rue, prévoyez juste de le laisser grand ouvert.",
+      ],
+    },
+    chambre: {
+      titre: "Quand le lit a suivi tous vos déménagements",
+      texte: [
+        "On garde un matelas par habitude, parce qu'il était bon le jour où on l'a acheté. Or il s'use sans prévenir : la nuit paraît plus courte, on se lève raide, et la gêne disparaît après le café. Ce sont des signes plus fiables que l'étiquette.",
+        "Faites un essai simple : dormez deux nuits dans un autre lit, chez des proches ou en vacances. Si vous vous levez mieux, la réponse est donnée. Il reste à choisir la fermeté, et cela se fait très bien au téléphone.",
+      ],
+    },
     faq: [
       {
         q: "Est-ce que La Chapelle-sur-Erdre est dans la zone gratuite ?",
@@ -420,6 +544,10 @@ export const VILLES: Ville[] = [
       {
         q: "Un oreiller 60 × 60 convient-il si je dors sur le côté ?",
         a: "Oui, s'il remplit bien l'espace entre l'oreille et le matelas. Votre tête doit rester dans l'alignement du dos.",
+      },
+      {
+        q: "On hésite entre changer le matelas seul ou l'ensemble, comment savoir ?",
+        a: "Retirez le matelas et appuyez au centre du sommier avec les deux mains. S'il plie, s'il craque ou si une latte bouge, changez les deux. S'il reste plat et silencieux, gardez-le.",
       },
     ],
   },
@@ -450,6 +578,20 @@ export const VILLES: Ville[] = [
       url: "/matelas",
     },
     autour: "On livre au Bourg, aux Couëts, à la Matrasserie, à la Ville-au-Denis et à Port-Lavigne, ainsi qu'à Bouaye, La Montagne et Saint-Aignan-Grandlieu.",
+    secteur: {
+      titre: "Au sud du fleuve, entre bourg et Couëts",
+      texte: [
+        "Bouguenais s'étend du bord de Loire jusqu'aux pistes de l'aéroport. Les Couëts forment presque une petite ville, avec leurs commerces et leurs immeubles bas. Le Bourg a gardé son église et ses maisons mitoyennes. Entre les deux, des lotissements et des champs.",
+        "Quand on vient de Nantes, on passe par le pont de Cheviré ou par Rezé, selon la circulation. Vous n'avez pas à y penser : dites-nous seulement si vous préférez le début ou la fin de matinée, et on cale notre route dessus.",
+      ],
+    },
+    chambre: {
+      titre: "Dormir près des avions",
+      texte: [
+        "Les fenêtres font l'essentiel du travail contre le bruit. Mais une chambre remplie de tissus, avec un tapis, des rideaux lourds et une tête de lit rembourrée, paraît tout de suite plus feutrée qu'une pièce nue. Le lit participe : plus il est stable, moins il vibre.",
+        "Si votre sommeil est coupé, tentez aussi de gagner sur l'endormissement. Une lumière basse une heure avant, un livre, et un matelas qui n'oblige pas à chercher sa place. On s'endort plus vite quand le corps se pose du premier coup.",
+      ],
+    },
     faq: [
       {
         q: "Vous livrez aux Couëts et au Bourg au même prix ?",
@@ -474,6 +616,10 @@ export const VILLES: Ville[] = [
       {
         q: "L'ancien matelas doit-il être vidé ou plié ?",
         a: "Non, laissez-le tel quel sur le lit. On s'en charge en arrivant.",
+      },
+      {
+        q: "J'ai deux étages et un palier minuscule, est-ce un souci ?",
+        a: "Pas forcément. Un matelas en mousse se plie un peu dans un virage serré, bien plus qu'un matelas à ressorts. Pour le sommier, envoyez-nous les dimensions du palier et la hauteur sous plafond.",
       },
     ],
   },
@@ -504,6 +650,20 @@ export const VILLES: Ville[] = [
       url: "/produit/matelas-mousse-21-cm",
     },
     autour: "On livre toute la commune, du bourg aux lotissements de l'ouest, puis Thouaré-sur-Loire, Carquefou et l'autre rive à Basse-Goulaine.",
+    secteur: {
+      titre: "Des rues neuves autour d'un vieux bourg",
+      texte: [
+        "Le bourg de Sainte-Luce tient dans quelques rues, puis la commune s'ouvre en quartiers récents, reliés par des pistes cyclables. À l'est, on arrive vite sur la Loire et les anciennes terres maraîchères. Pour livrer, c'est l'un des secteurs les plus commodes de l'agglomération.",
+        "La seule difficulté vient des sens uniques et des chicanes installées pour ralentir les voitures. Un camion les prend doucement. Prévenez-nous si des travaux bloquent votre rue ce mois-ci : on évitera de tourner en rond avec votre lit à bord.",
+      ],
+    },
+    chambre: {
+      titre: "Une chambre au rez-de-chaussée, vraie bonne idée",
+      texte: [
+        "Dormir en bas évite les escaliers, facilite les nuits avec un bébé et rassure après une opération. En revanche, on entend mieux la rue et la cuisine. Fermez les volets, soignez le bas de porte et installez le lit loin du mur du salon.",
+        "Côté hauteur, visez un lit où l'on s'assoit sans se laisser tomber. Mesurez l'arrière de votre genou : c'est la bonne hauteur, matelas compris. Pour quelqu'un qui a du mal à se relever, quelques centimètres de sommier en plus changent la journée.",
+      ],
+    },
     faq: [
       {
         q: "Une planche sous un matelas creusé, est-ce une bonne idée ?",
@@ -528,6 +688,14 @@ export const VILLES: Ville[] = [
       {
         q: "Faut-il aérer un matelas neuf ?",
         a: "Oui, une heure ou deux fenêtre ouverte. L'odeur de neuf disparaît vite.",
+      },
+      {
+        q: "Mes parents viennent vivre avec nous, par quoi commencer ?",
+        a: "Par le lit et le passage jusqu'à la salle de bains. Gardez 90 cm libres du côté où ils se lèvent, enlevez les tapis qui glissent, et placez une lampe à portée de main.",
+      },
+      {
+        q: "Quel lit choisir pour une chambre de bébé qui grandit ?",
+        a: "Gardez le lit à barreaux tant qu'il ne les escalade pas. Ensuite, un 90 × 190 bas, posé contre le mur, avec une petite barrière les premiers mois.",
       },
     ],
   },
@@ -557,6 +725,20 @@ export const VILLES: Ville[] = [
       url: "/sommiers",
     },
     autour: "On livre le bourg, la Chabossière, Port-Launay et les abords du lac de Beaulieu, puis Saint-Étienne-de-Montluc, Sautron et Indre.",
+    secteur: {
+      titre: "Du quai au bocage",
+      texte: [
+        "Couëron vit avec la Loire. Le quai, l'ancienne tour à plomb et les maisons basses rappellent son passé de port et d'usines. La Chabossière, plus proche de Saint-Herblain, rassemble commerces et habitat récent. Puis viennent les prairies, les marais et quelques villages isolés.",
+        "Dans ces villages, le numéro de la maison ne se voit pas toujours. Une boîte aux lettres de couleur, un puits, une haie : décrivez-nous votre repère. Et si un bac de culture ou une remorque encombre l'entrée, poussez-les la veille, on gagnera tous du temps.",
+      ],
+    },
+    chambre: {
+      titre: "Des plafonds bas, un lit bien proportionné",
+      texte: [
+        "Une chambre sous 2 m 20 de plafond paraît plus grande avec un couchage discret. Visez 45 à 50 cm au total, et gardez une tête de lit basse ou pas de tête du tout. L'œil voit le mur, donc de l'espace.",
+        "Avec un parquet ancien, glissez une plaquette de liège sous les pieds : le lit ne marque pas le bois et ne se déplace plus. Si le plancher penche, calez côté pieds, jamais sous le matelas, qui s'userait de travers.",
+      ],
+    },
     faq: [
       {
         q: "Peut-on poser un matelas directement au sol ?",
@@ -581,6 +763,10 @@ export const VILLES: Ville[] = [
       {
         q: "Pouvez-vous descendre l'ancien lit d'un escalier très raide ?",
         a: "Oui, en prenant notre temps. Enlevez les cadres au mur et les petits objets sur les marches avant notre arrivée.",
+      },
+      {
+        q: "Vendez-vous des lits pour une petite chambre de maison ancienne ?",
+        a: "On vend des sommiers et des matelas en 90, 140 et 160 de large. Dans une pièce étroite, prenez les mesures à hauteur du sol et à hauteur du lit : les vieux murs ne sont pas toujours droits.",
       },
     ],
   },
@@ -610,6 +796,20 @@ export const VILLES: Ville[] = [
       url: "/produit/matelas-mousse-21-cm",
     },
     autour: "On livre le centre, Ville-Port, Penhoët, Méan, l'Immaculée et Saint-Marc-sur-Mer, puis Trignac, Montoir-de-Bretagne et Saint-André-des-Eaux.",
+    secteur: {
+      titre: "Une ville tracée pour les camions",
+      texte: [
+        "Reconstruite avec de larges avenues, Saint-Nazaire se livre plus facilement que beaucoup de centres anciens. On stationne, on trouve le bon hall et l'on monte. Penhoët et Méan ont davantage de petites maisons d'ouvriers, collées les unes aux autres.",
+        "Du côté de Saint-Marc et de sa plage, l'été ajoute des voitures partout. Entre juin et septembre, un créneau tôt le matin fait gagner beaucoup de temps. Le reste de l'année, on s'adapte à vos horaires, y compris s'ils changent chaque semaine.",
+      ],
+    },
+    chambre: {
+      titre: "Travailler de nuit et dormir le jour",
+      texte: [
+        "Le corps accepte mal de dormir quand le soleil est levé. Il faut donc l'aider : une obscurité complète, un téléphone hors de la pièce et une chambre plus fraîche que le reste du logement. Prévenez aussi les voisins de vos horaires, la plupart feront attention.",
+        "Quand le sommeil est court, il doit être efficace. Un matelas qui vous oblige à bouger vous vole des minutes à chaque retournement. Et à deux, un lit large permet à l'autre de se lever sans vous sortir de votre nuit, même à midi.",
+      ],
+    },
     faq: [
       {
         q: "La livraison reste-t-elle gratuite à 50 km de Nantes ?",
@@ -634,6 +834,10 @@ export const VILLES: Ville[] = [
       {
         q: "Je travaille en trois-huit au chantier, à quelle heure vous joindre ?",
         a: "Du lundi au samedi, de 7 h à 23 h. Dites-nous quand vous dormez, on n'appellera pas à ce moment-là.",
+      },
+      {
+        q: "Livrez-vous un logement loué pour une mission de quelques mois ?",
+        a: "Oui, comme n'importe quelle adresse. Pour une courte durée, prenez une taille standard : vous emporterez le lit, ou vous le céderez facilement au suivant.",
       },
     ],
   },
@@ -664,6 +868,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-140x190",
     },
     autour: "On livre La Baule-les-Pins, le centre, le quartier Benoît et le bourg d'Escoublac, puis Pornichet, Le Pouliguen, Guérande et Batz-sur-Mer.",
+    secteur: {
+      titre: "Des avenues ombragées et des villas à étages",
+      texte: [
+        "À La Baule, les rues portent des noms d'oiseaux ou de fleurs et se perdent sous les pins. Les villas ont des perrons, des vérandas, des escaliers de bois cirés. Près du remblai, les résidences alignent des ascenseurs conçus pour deux personnes et une valise.",
+        "Un matelas y entre rarement à plat. On le dresse, on le sangle, et si la cabine est vraiment petite, on prend les marches. L'hiver, tout est plus facile : pas de foule sur la promenade, pas de stationnement payant à surveiller toutes les heures.",
+      ],
+    },
+    chambre: {
+      titre: "Meubler une résidence secondaire sans y passer ses vacances",
+      texte: [
+        "Une maison de famille accumule les lits dépareillés, hérités ou donnés. Faites le tour des chambres au printemps et gardez ceux où vous dormiriez vous-même. Les autres se remplacent, un ou deux par an, en commençant par la chambre des grands-parents.",
+        "Prenez des tailles identiques d'une pièce à l'autre. Le linge se range sur une seule étagère, et chaque invité trouve des draps à la bonne dimension sans vous appeler depuis le palier. Ajoutez une protection sous chaque drap : elle évite bien des soucis après une saison de crème solaire.",
+      ],
+    },
     faq: [
       {
         q: "Je ne viens à La Baule que pour les vacances, comment être livré ?",
@@ -688,6 +906,10 @@ export const VILLES: Ville[] = [
       {
         q: "Un matelas qui sert deux mois par an dure-t-il plus longtemps ?",
         a: "Il s'use moins, mais l'humidité l'abîme autrement. Ce sont l'odeur et les taches qui vous diront quand le changer.",
+      },
+      {
+        q: "Peut-on remettre les clés à une agence ou à un gardien ?",
+        a: "Oui, si cette personne est présente à notre arrivée. Donnez-nous son nom et son numéro au moment de fixer la date, et dites-lui dans quelle chambre va chaque lit.",
       },
     ],
   },
@@ -717,6 +939,20 @@ export const VILLES: Ville[] = [
     },
     autour:
       "On livre le port, Gourmalon, la Noëveillard, la Birochère, Le Clion et Sainte-Marie, puis La Bernerie-en-Retz, Saint-Michel-Chef-Chef et La Plaine-sur-Mer.",
+    secteur: {
+      titre: "Le port en bas, les quartiers en haut",
+      texte: [
+        "La vieille ville de Pornic s'enroule autour du château, avec des escaliers publics qui relient les quais au bourg. Gourmalon fait face, de l'autre côté du port. Vers Sainte-Marie, on retrouve des jardins, des chemins côtiers et des maisons plus espacées.",
+        "Les jours de marché et les longs week-ends, le centre se remplit dès 9 h. On choisira une autre date avec vous si votre porte donne sur les quais. Pour une maison accessible seulement par des marches, précisez-en le nombre, même approximatif.",
+      ],
+    },
+    chambre: {
+      titre: "Air marin et literie",
+      texte: [
+        "Le sel et l'humidité ne font pas bon ménage avec le métal. Dans une maison proche de l'eau, une structure en bois recouverte de tissu vieillit mieux qu'un cadre en acier. Gardez aussi le matelas à distance d'un mur exposé aux vents d'ouest.",
+        "Pour les séjours courts, la literie passe des semaines sans servir. Avant de fermer la maison, ôtez les draps, soulevez le matelas contre le mur et laissez les portes intérieures entrouvertes. À votre retour, il sentira le propre, et non le renfermé.",
+      ],
+    },
     faq: [
       {
         q: "Livrez-vous au Clion et à Sainte-Marie comme à Pornic ?",
@@ -741,6 +977,14 @@ export const VILLES: Ville[] = [
       {
         q: "Quel lit choisir quand la chambre sert aux enfants et aux adultes ?",
         a: "Deux 90 × 190 séparés. Vous les rapprochez pour un couple et vous les écartez pour des cousins.",
+      },
+      {
+        q: "Vous livrez aussi à La Plaine-sur-Mer et à Préfailles ?",
+        a: "Oui, toute cette côte est dans notre zone. Pour les petites routes du bord de mer, donnez-nous le nom de la plage la plus proche, c'est souvent le repère le plus sûr.",
+      },
+      {
+        q: "Notre maison est vide en semaine, quand livrez-vous ?",
+        a: "Le samedi est possible, et nous répondons jusqu'à 23 h pour en parler tranquillement. Donnez-nous vos prochains week-ends sur place et on choisit ensemble celui qui convient.",
       },
     ],
   },
@@ -771,6 +1015,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-90x190",
     },
     autour: "On livre le centre, la Trinité et les abords de la Garenne Lemot, ainsi que Gorges, Gétigné, Mouzillon et Saint-Lumine-de-Clisson.",
+    secteur: {
+      titre: "Deux rivières, des ponts et beaucoup de marches",
+      texte: [
+        "La Sèvre et la Moine se rejoignent au pied du château. Autour, la ville basse, les ruelles et les anciens moulins forment un décor superbe et un vrai casse-tête pour les camions. Sur les hauteurs, vers la gare, les rues redeviennent larges et les pavillons ont leur jardin.",
+        "Dans le centre, une hauteur limitée ou un sens interdit peut nous obliger à faire le tour. Donnez-nous le trajet que prend votre facteur : il connaît toujours le meilleur. La semaine du festival, on vous propose une autre date, pour votre tranquillité et la nôtre.",
+      ],
+    },
+    chambre: {
+      titre: "Des murs épais et des sols qui penchent",
+      texte: [
+        "Une maison ancienne a rarement deux angles identiques. Avant de placer le lit, posez une bille au sol et regardez où elle roule. Vous saurez de quel côté mettre la tête, toujours vers le haut, et combien d'épaisseur glisser sous les pieds du bas.",
+        "Dans une pièce aux poutres apparentes, évitez les ensembles trop hauts, ils mangent le volume. Un sommier tapissier de ton clair se fond bien avec la pierre. Quant au matelas, choisissez-le pour votre dos : lui, on ne le voit pas, mais on le sent toute la nuit.",
+      ],
+    },
     faq: [
       {
         q: "Livrez-vous à Clisson pendant le Hellfest ?",
@@ -795,6 +1053,10 @@ export const VILLES: Ville[] = [
       {
         q: "Y a-t-il un supplément pour monter au deuxième étage ?",
         a: "Non. On porte jusqu'à la chambre, au rez-de-chaussée comme sous les toits.",
+      },
+      {
+        q: "Notre rue est piétonne, faut-il porter le lit nous-mêmes jusqu'au camion ?",
+        a: "Non, vous ne portez rien. On laisse le véhicule à l'endroit autorisé le plus proche, on amène le neuf à pied et l'ancien fait le chemin inverse avec nous.",
       },
     ],
   },
@@ -825,6 +1087,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-140x190",
     },
     autour: "On livre Ancenis et Saint-Géréon, puis Mésanger, Oudon, Couffé, Vair-sur-Loire et Orée-d'Anjou de l'autre côté du pont.",
+    secteur: {
+      titre: "Entre le pont suspendu et la gare",
+      texte: [
+        "Ancenis se trouve à mi-chemin d'Angers et de Nantes. Le château, les quais et les rues commerçantes occupent la rive nord, reliée à l'Anjou par un grand pont suspendu. Saint-Géréon, réuni à la ville en 2019, apporte ses quartiers pavillonnaires.",
+        "Le jeudi, le marché occupe le centre et l'on évite de s'y engager le matin. Près des quais, surveillez également les périodes de crue : certaines places de parking disparaissent sous l'eau.",
+      ],
+    },
+    chambre: {
+      titre: "Bien dormir dans un logement en location",
+      texte: [
+        "On hésite à investir quand on n'est pas chez soi. Pourtant, le lit vous appartient et vous suivra. Évitez seulement les solutions sur mesure, les têtes de lit vissées au mur et les formats rares. Le reste s'emporte en une demi-heure.",
+        "Le jour du départ, protégez le matelas avec une housse épaisse et transportez-le debout. Ne le roulez pas et ne posez rien dessus dans le camion. Gardez aussi la notice et la facture au même endroit que le bail : en cas de souci couvert par la garantie, on vous les demandera.",
+      ],
+    },
     faq: [
       {
         q: "Je déménage dans six mois, dois-je attendre pour acheter un lit ?",
@@ -849,6 +1125,14 @@ export const VILLES: Ville[] = [
       {
         q: "Peut-on démonter votre sommier pour un déménagement ?",
         a: "Oui, au moins les pieds. Gardez-les ensemble dans un sac accroché au sommier, vous les retrouverez à l'arrivée.",
+      },
+      {
+        q: "Je déménage de Nantes à Ancenis, pouvez-vous livrer directement dans le nouveau logement ?",
+        a: "Oui, et c'est même le plus simple. Commandez avant le déménagement et donnez-nous la nouvelle adresse. Si l'ancien lit est resté à Nantes, dites-le au téléphone pour qu'on voie comment organiser sa reprise.",
+      },
+      {
+        q: "Mon logement donne sur une rue bruyante du centre, que faire pour mieux dormir ?",
+        a: "Placez la tête de lit contre un mur intérieur, installez un rideau lourd et vérifiez les joints de la fenêtre. Le matelas ne coupe pas le bruit, mais un lit stable évite d'ajouter des craquements.",
       },
     ],
   },
@@ -880,6 +1164,20 @@ export const VILLES: Ville[] = [
     },
     autour:
       "On livre tous les quartiers de Cholet, du centre au Val de Moine, puis La Séguinière, Le May-sur-Èvre, La Tessoualle, Maulévrier et Mortagne-sur-Sèvre.",
+    secteur: {
+      titre: "De la place Travot aux villages du bocage",
+      texte: [
+        "Cholet s'est agrandie par cercles autour de son centre et de ses anciennes usines textiles. On trouve des maisons de tisserands près du cœur de ville, des collectifs dans les quartiers des années 1960 et des lotissements vers le lac de Ribou. Le boulevard circulaire relie le tout.",
+        "Cette rocade nous simplifie la vie : on entre par le côté le plus proche de chez vous, sans traverser le centre. Les anciennes maisons ouvrières ont en revanche des couloirs étroits et un tournant en haut des marches. Une photo de ce tournant vaut toutes les explications.",
+      ],
+    },
+    chambre: {
+      titre: "Reconnaître un matelas qui durera",
+      texte: [
+        "Un beau tissu flatte l'œil, mais c'est l'intérieur qui travaille. Pour une mousse, demandez la densité : elle indique la quantité de matière, donc la résistance au tassement. La fermeté, elle, se ressent. Deux matelas aussi fermes l'un que l'autre peuvent vieillir très différemment.",
+        "Regardez aussi les bords. Assis sur le côté, vous ne devez pas glisser vers le sol. C'est important pour s'habiller le matin, et plus encore pour une personne âgée. Enfin, demandez la durée de garantie par écrit, elle en dit long sur la confiance du vendeur.",
+      ],
+    },
     faq: [
       {
         q: "Livrez-vous vraiment gratuitement jusqu'à Cholet ?",
@@ -904,6 +1202,10 @@ export const VILLES: Ville[] = [
       {
         q: "Un matelas français, qu'est-ce que ça change ?",
         a: "On sait où et comment il est fait, et on a un fabricant qui répond en cas de souci. Le certificat de garantie est remis à la livraison.",
+      },
+      {
+        q: "Êtes-vous installés à Cholet ?",
+        a: "Non, notre bureau se trouve à Nantes. On vient chez vous avec le lit, et avant cela, tout se règle par téléphone ou sur le site, sans que vous ayez à faire la route.",
       },
     ],
   },
@@ -935,6 +1237,20 @@ export const VILLES: Ville[] = [
     },
     autour:
       "On livre le centre, la Doutre, Saint-Serge, Monplaisir, Belle-Beille et le Lac de Maine, puis Avrillé, Beaucouzé, Trélazé et Saint-Barthélemy-d'Anjou.",
+    secteur: {
+      titre: "Une grande ville, cinq façons d'arriver chez vous",
+      texte: [
+        "La Maine coupe Angers en deux. Sur la rive droite, la Doutre a gardé ses pans de bois et ses rues pavées. Sur l'autre, le centre s'organise autour du Ralliement et du château. Belle-Beille et le Lac de Maine sont plus aérés, Monplaisir compte de grands immeubles, et la Madeleine conserve ses maisons de ville.",
+        "Le tramway et les zones piétonnes imposent quelques détours. Si votre adresse est dans un secteur à bornes, demandez à la mairie ou à votre syndic comment un livreur y accède, et transmettez-nous l'information. Pour les Justices ou les bords du lac, on se gare en général devant l'entrée.",
+      ],
+    },
+    chambre: {
+      titre: "Quel lit pour un appartement angevin ?",
+      texte: [
+        "Dans un studio, le lit occupe le tiers de la pièce : il doit être beau, silencieux et facile à contourner. Une largeur de 140 convient à une personne qui aime ses aises comme à un couple qui débute. Avec un sommier sur pieds, vous rangez deux grandes caisses dessous.",
+        "Dans une maison de ville avec chambre à l'étage, le tournant de l'escalier commande. Et dans un grand logement familial, mieux vaut un 160 pour les parents et des lits d'une place pour les enfants que trois lits doubles serrés. Hésitez-vous entre deux solutions ? Donnez-nous les dimensions de la chambre, on tranche avec vous.",
+      ],
+    },
     faq: [
       {
         q: "Livrez-vous partout à Angers, au 49000 comme au 49100 ?",
@@ -959,6 +1275,14 @@ export const VILLES: Ville[] = [
       {
         q: "Un lit une place suffit-il pour un étudiant ?",
         a: "Pour dormir seul dans un petit studio, oui. Si la pièce fait plus de 18 m², un 140 × 190 change la vie.",
+      },
+      {
+        q: "Mon appartement est au troisième dans la Doutre, comment savoir si un sommier passe ?",
+        a: "Mesurez la largeur de l'escalier entre le mur et la rampe, puis la hauteur au-dessus du palier. Envoyez-nous ces deux chiffres avec la taille du lit : on vous répond avant que vous ne commandiez.",
+      },
+      {
+        q: "Je pars en stage en milieu d'année, que faire du matelas ?",
+        a: "Gardez-le debout contre un mur, dans une housse, quelques semaines au plus. Pour une absence plus longue, laissez-le à plat dans un endroit sec, sans rien poser dessus.",
       },
     ],
   },
@@ -989,6 +1313,20 @@ export const VILLES: Ville[] = [
       url: "/sommiers",
     },
     autour: "On livre le Pentagone, les Forges et tous les quartiers, puis Mouilleron-le-Captif, La Ferrière, Venansault, Nesmy et Aubigny-Les Clouzeaux.",
+    secteur: {
+      titre: "Une ville dessinée à la règle",
+      texte: [
+        "Dans le Pentagone, les rues se coupent à angle droit autour de la place Napoléon et de ses animaux mécaniques. On trouve l'adresse sans hésiter. Les quartiers plus récents, comme la Garenne ou le Bourg-sous-la-Roche, alternent maisons, petits immeubles et beaucoup de verdure.",
+        "Le stationnement est limité en plein centre, mais des emplacements de livraison existent dans la plupart des rues. Dites-nous lequel est le plus proche de votre porte. Près de l'hôpital ou des lycées, mieux vaut viser les heures creuses : on roule mieux et l'on dérange moins.",
+      ],
+    },
+    chambre: {
+      titre: "Un sommier fatigué trahit le meilleur matelas",
+      texte: [
+        "Le sommier absorbe une partie du poids et laisse respirer l'ensemble. Quand il fléchit au centre, le matelas suit, et l'on croit que c'est lui le coupable. Inversez les deux côtés pendant une semaine : si le creux ne bouge pas, il vient du dessous.",
+        "Pour choisir le neuf, pensez à votre usage. Un modèle tapissier donne un aspect net sans cadre ni tête obligatoire. Vérifiez la hauteur avec les pieds, car elle décide de l'aisance à se lever. Et associez toujours des dimensions identiques, un matelas qui dépasse s'affaisse sur ses bords.",
+      ],
+    },
     faq: [
       {
         q: "La Roche-sur-Yon est-elle dans votre zone gratuite ?",
@@ -1013,6 +1351,10 @@ export const VILLES: Ville[] = [
       {
         q: "Vous reprenez l'ancien lit même à cette distance ?",
         a: "Oui, la reprise est offerte partout où l'on livre, à La Roche comme à Nantes.",
+      },
+      {
+        q: "Livrez-vous le campus et les résidences étudiantes ?",
+        a: "Oui. Vérifiez d'abord que la résidence vous autorise à remplacer le lit fourni, puis demandez-lui où ranger l'ancien, car il lui appartient souvent.",
       },
     ],
   },
@@ -1043,6 +1385,20 @@ export const VILLES: Ville[] = [
       url: "/fauteuils-releveurs",
     },
     autour: "On livre Challans et le marais : Sallertaine, Soullans, La Garnache, Commequiers, Le Perrier et Froidfond.",
+    secteur: {
+      titre: "Entre la ville et les canaux",
+      texte: [
+        "Challans est la grande ville du nord-ouest vendéen. Ses halles et ses zones commerciales attirent tout le marais, et les mardis de marché remplissent les rues du centre. Autour, les maisons sont basses, blanches, avec des toits de tuiles et des jardins de plain-pied.",
+        "Livrer sans escalier va vite, mais un seuil surélevé ou un gravier profond peut bloquer un diable. Une simple planche règle la question. Si votre allée se termine par un petit pont de marais, indiquez-nous sa largeur et le poids qu'il supporte.",
+      ],
+    },
+    chambre: {
+      titre: "Penser sa chambre pour les vingt prochaines années",
+      texte: [
+        "Un lit accessible des deux côtés, une prise près de l'oreiller, un interrupteur à portée de main : ces détails coûtent peu quand on y pense à temps. Laissez aussi l'espace pour un fauteuil, utile pour s'habiller assis et pour lire près de la fenêtre.",
+        "Avec l'âge, on supporte moins les surfaces très dures. Les hanches et les épaules réclament un accueil plus souple, sur un cœur qui reste ferme. Un surmatelas permet cet équilibre sans changer tout l'ensemble, mais il ajoute de la hauteur : comptez-la dans vos mesures.",
+      ],
+    },
     faq: [
       {
         q: "Livrez-vous à Challans les mardis de marché ?",
@@ -1067,6 +1423,10 @@ export const VILLES: Ville[] = [
       {
         q: "Peut-on essayer le fauteuil avant ?",
         a: "On n'a pas de salle d'exposition. On prend vos mesures au téléphone, et vous avez 14 jours pour changer d'avis après la livraison.",
+      },
+      {
+        q: "Le lit médicalisé fait-il partie de vos produits ?",
+        a: "Non. Un lit médicalisé se demande par l'intermédiaire de votre médecin et d'un prestataire de matériel médical. Nous vendons des sommiers, des matelas et des fauteuils releveurs pour la maison.",
       },
     ],
   },
@@ -1096,6 +1456,20 @@ export const VILLES: Ville[] = [
       url: "/fauteuils-releveurs",
     },
     autour: "On livre tout Basse-Goulaine, ainsi que Haute-Goulaine, Saint-Sébastien-sur-Loire, Saint-Julien-de-Concelles et Vertou.",
+    secteur: {
+      titre: "Au bord du marais, tout près du périphérique",
+      texte: [
+        "Basse-Goulaine a deux visages : la zone commerciale et ses magasins d'un côté, la levée de la Divatte et les maraîchers de l'autre. Entre les deux, des quartiers résidentiels où les maisons ont presque toutes un garage et une allée.",
+        "C'est parfait pour décharger. On se place devant le garage, on traverse la maison par le chemin le plus court et l'on monte. Si vous avez un chien, gardez-le dans une autre pièce le temps de l'installation, pour lui comme pour nous.",
+      ],
+    },
+    chambre: {
+      titre: "Acheter sans se presser, mais bien",
+      texte: [
+        "Un lit sert environ huit heures par nuit, plus que n'importe quel meuble de la maison. Avant de regarder les prix, écrivez ce que vous n'aimez plus dans le vôtre. Trop dur aux épaules, trop chaud, trop petit, trop bas : une plainte précise mène vite au bon modèle.",
+        "Méfiez-vous des promotions permanentes affichées à moins 60 %. Comparez plutôt ce qui est compris. Une livraison au pied de l'immeuble et un vieux matelas laissé sur les bras, cela a un coût, même si l'étiquette ne le dit pas.",
+      ],
+    },
     faq: [
       {
         q: "Pourquoi acheter en ligne quand on a des magasins de literie à Basse-Goulaine ?",
@@ -1120,6 +1494,14 @@ export const VILLES: Ville[] = [
       {
         q: "Un fauteuil releveur prend-il beaucoup de place ?",
         a: "Comptez de quoi allonger les jambes devant et un peu de recul derrière. Donnez-nous la place dont vous disposez, on vous dit si ça passe.",
+      },
+      {
+        q: "Peut-on commander un fauteuil et un lit ensemble ?",
+        a: "Oui, tout arrive dans le même camion. On installe le lit dans la chambre, on branche le fauteuil dans le salon et l'on vous montre la télécommande avant de partir.",
+      },
+      {
+        q: "Peut-on faire livrer un lit chez ses parents sans être présent ?",
+        a: "Oui, tant que quelqu'un ouvre et montre la chambre. Laissez-nous votre numéro et le leur, on vous prévient une fois le lit monté.",
       },
     ],
   },
@@ -1149,6 +1531,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-90x190",
     },
     autour: "On livre toute la commune, puis Mauves-sur-Loire, Carquefou, Sainte-Luce, et Saint-Julien-de-Concelles de l'autre côté du pont.",
+    secteur: {
+      titre: "Le fleuve, le pont et les nouveaux quartiers",
+      texte: [
+        "À Thouaré, tout le monde connaît le pont et ses files du matin. Le bourg, la gare et les quartiers récents se suivent sur la rive nord, avec des maisons à étage et de petits immeubles. On y circule bien en journée, moins aux heures d'école.",
+        "Nous évitons ces moments-là. Si vous habitez près d'un groupe scolaire, signalez-le : un arrêt à 10 h ne pose aucun problème, alors qu'à 8 h 30 la rue est pleine de vélos et de poussettes. Votre livraison se passera mieux, celle des autres aussi.",
+      ],
+    },
+    chambre: {
+      titre: "Trois enfants, trois lits, un seul budget",
+      texte: [
+        "On n'est pas obligé de tout équiper la même année. Donnez la priorité à celui qui grandit le plus vite ou qui dort encore sur un matelas récupéré. Les plus petits ont un poids léger et gardent plus longtemps un matelas en bon état.",
+        "Pour des lits jumeaux, prenez le même modèle partout. Les draps deviennent interchangeables, et personne ne se dispute la meilleure place. Pensez aussi à retourner les matelas aux changements d'heure : deux fois par an, la date est facile à retenir.",
+      ],
+    },
     faq: [
       {
         q: "Peut-on commander plusieurs lits pour les enfants en une fois ?",
@@ -1173,6 +1569,10 @@ export const VILLES: Ville[] = [
       {
         q: "Peut-on protéger le matelas d'un enfant qui fait encore pipi au lit ?",
         a: "Oui, avec une alèse imperméable sous le drap. Prenez-en deux, pour en avoir toujours une sèche.",
+      },
+      {
+        q: "Un lit superposé accepte-t-il un matelas de 21 cm ?",
+        a: "Regardez la notice : le lit du haut impose souvent une épaisseur maximale, pour que la barrière reste assez haute. En bas, il n'y a pas de limite. En cas de doute, ne prenez pas le risque et appelez-nous.",
       },
     ],
   },
@@ -1201,6 +1601,20 @@ export const VILLES: Ville[] = [
       url: "/composer-mon-lit",
     },
     autour: "On livre le bourg, Garambeau, la Ménardais et les hameaux, ainsi que Grandchamp-des-Fontaines, Vigneux-de-Bretagne et Notre-Dame-des-Landes.",
+    secteur: {
+      titre: "Le bourg, les villages et la voie express",
+      texte: [
+        "Treillières se trouve entre Nantes et Rennes, à quelques minutes de la quatre-voies. Le bourg grandit d'année en année. Autour, chaque village a sa placette, son four ou son puits, et des chemins qui se ressemblent tous quand la nuit tombe tôt.",
+        "En hiver, on préfère donc arriver de jour chez vous. Allumez la lumière extérieure si le ciel est bas, et ouvrez la barrière. Pour une maison en retrait, un simple point envoyé par téléphone vaut mieux qu'une longue explication.",
+      ],
+    },
+    chambre: {
+      titre: "Aménager les combles sans se tromper",
+      texte: [
+        "Une chambre sous le toit se dessine autour du lit. Il faut environ 1 m 80 de hauteur du côté où l'on se lève, et l'on peut descendre à 1 m 20 au-dessus des pieds. Tracez son contour au sol avec du ruban adhésif, puis marchez autour.",
+        "Attention également à la chaleur : sous les ardoises, l'été se fait sentir. Placez la tête loin du rampant exposé au sud et gardez une fenêtre qui s'ouvre. Une literie aérée aide, mais elle ne remplace pas une bonne isolation.",
+      ],
+    },
     faq: [
       {
         q: "Ma chambre est dans des combles avec un escalier escamotable, est-ce faisable ?",
@@ -1225,6 +1639,14 @@ export const VILLES: Ville[] = [
       {
         q: "À quelle distance du radiateur placer le lit ?",
         a: "Laissez au moins 30 cm. Trop près, la chaleur dessèche l'air et vous réveille la nuit.",
+      },
+      {
+        q: "Mon escalier de meunier est très étroit, peut-on passer par la fenêtre ?",
+        a: "Cela dépend de la hauteur et de l'ouverture. Envoyez-nous une photo de l'extérieur et de l'escalier. On vous dira franchement ce qui est possible, avant que vous ne payiez quoi que ce soit.",
+      },
+      {
+        q: "Peut-on mettre deux lits d'une place côte à côte pour faire un grand lit ?",
+        a: "Oui, deux 90 donnent 180 de large. Il reste une séparation au milieu, que l'on atténue avec un surmatelas ou un drap prévu pour. C'est pratique dans une chambre d'amis.",
       },
     ],
   },
@@ -1255,6 +1677,20 @@ export const VILLES: Ville[] = [
       url: "/sommiers",
     },
     autour: "On livre tout Sautron, de la Linière à Bongarant, puis Vigneux-de-Bretagne, Orvault, Couëron et Saint-Étienne-de-Montluc.",
+    secteur: {
+      titre: "Une petite ville posée sur un ancien grand chemin",
+      texte: [
+        "Avant la voie express, tout le trafic vers Vannes traversait Sautron. Il en reste une longue rue commerçante et, juste derrière, des quartiers étonnamment silencieux. Vers Bongarant et la vallée de la Chézine, on est déjà à la campagne.",
+        "La plupart des maisons ont leur place de parking. Dans le centre, les emplacements tournent vite : un cône ou votre propre voiture, garée là puis déplacée à notre arrivée, garde l'espace libre. C'est une astuce de voisinage qui marche à tous les coups.",
+      ],
+    },
+    chambre: {
+      titre: "Le lit qui fait du bruit : d'où vient-il ?",
+      texte: [
+        "Un grincement vient rarement du matelas. Commencez par secouer la tête de lit, puis les pieds, puis chaque latte. Resserrez les vis, glissez un morceau de feutre entre deux pièces de bois. La moitié des bruits s'arrête là, sans rien acheter.",
+        "Si le son vient de l'intérieur du sommier, les agrafes ou la structure ont pris du jeu. Rien ne se répare vraiment à ce stade. Un modèle neuf redonne un appui régulier, et le matelas posé dessus vieillira mieux.",
+      ],
+    },
     faq: [
       {
         q: "Pourquoi mon lit grince-t-il ?",
@@ -1279,6 +1715,10 @@ export const VILLES: Ville[] = [
       {
         q: "Le matelas neuf paraît plus dur que l'ancien, est-ce normal ?",
         a: "Oui, votre corps avait pris l'habitude du creux. Donnez-vous deux ou trois semaines avant de juger.",
+      },
+      {
+        q: "Peut-on vous donner aussi un vieux cadre de lit en bois ?",
+        a: "On reprend l'ancien matelas et l'ancien sommier. Pour un cadre, une armoire ou un chevet, demandez-nous au téléphone : on vous répond selon la place dans le camion ce jour-là.",
       },
     ],
   },
@@ -1309,6 +1749,20 @@ export const VILLES: Ville[] = [
       url: "/surmatelas",
     },
     autour: "On livre toute la commune et ses voisines : Pont-Saint-Martin, Le Bignon, Vertou, Rezé et Château-Thébaud.",
+    secteur: {
+      titre: "À la croisée des routes du sud",
+      texte: [
+        "Les Sorinières se trouvent là où se séparent les routes de La Roche-sur-Yon et de Clisson. La commune a gagné des quartiers entiers en peu d'années, avec des maisons mitoyennes, des jardins clos et des placettes partagées.",
+        "Dans ces ensembles neufs, les plans des applications ont parfois un temps de retard. Si votre rue vient d'être baptisée, donnez-nous celle d'à côté. On arrivera du premier coup, et vous n'aurez pas à guetter le camion au carrefour.",
+      ],
+    },
+    chambre: {
+      titre: "Une chambre d'amis qui donne envie de rester",
+      texte: [
+        "Un bon couchage d'appoint n'a pas besoin d'être grand, il doit être prêt. Un lit de 140 contre un mur, un éclairage de chaque côté et une couverture au pied suffisent. Vos invités dormiront mieux que sur un canapé, et vous récupérez un salon le matin.",
+        "Si la pièce sert rarement, sortez la literie de sa housse deux ou trois fois par an, une journée de soleil. Un matelas qui reste enfermé prend une odeur, même neuf. Et ne posez rien de lourd dessus entre deux visites.",
+      ],
+    },
     faq: [
       {
         q: "Comment avoir un lit moelleux qui soutient quand même ?",
@@ -1333,6 +1787,14 @@ export const VILLES: Ville[] = [
       {
         q: "Peut-on poser un surmatelas sur un canapé-lit ?",
         a: "Oui, si on le retire pour replier. Vérifiez la largeur : le nôtre existe en 140 × 190 et en 160 × 200.",
+      },
+      {
+        q: "Peut-on livrer avant l'emménagement dans une maison neuve ?",
+        a: "Oui, si vous avez les clés et que le sol est terminé. Attendez que la peinture soit sèche et que la pièce ait été aérée : un matelas neuf absorbe facilement les odeurs.",
+      },
+      {
+        q: "Le chauffage au sol gêne-t-il un matelas ?",
+        a: "Non, à condition d'avoir des pieds et de l'air dessous. Évitez de poser un matelas ou un sommier plein directement sur un sol chauffant : la chaleur s'accumule et la matière vieillit plus vite.",
       },
     ],
   },
@@ -1361,6 +1823,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-latex",
     },
     autour: "On livre Bouaye et ses voisins du lac : Saint-Aignan-Grandlieu, Saint-Léger-les-Vignes, Brains et La Montagne.",
+    secteur: {
+      titre: "Entre la voie ferrée et le lac",
+      texte: [
+        "Bouaye est à une vingtaine de minutes de Nantes, avec une gare qui la relie au centre et au Pays de Retz. Le bourg est compact. Plus loin, les routes filent vers les marais du lac de Grand-Lieu, entre roselières et prairies souvent inondées en hiver.",
+        "Quelques chemins deviennent boueux à la mauvaise saison. On garde alors nos chaussures de ville pour chez vous et nos bottes pour la cour. Dites-nous si le sol est stable devant la maison, on saura s'il faut porter un peu plus loin.",
+      ],
+    },
+    chambre: {
+      titre: "Poussière, pollens, acariens : garder un lit sain",
+      texte: [
+        "Les acariens aiment la chaleur et l'humidité, deux choses que l'on apporte en dormant. Refaire son lit dès le réveil les arrange. Mieux vaut rabattre la couette, laisser l'air passer une demi-heure et tirer les draps ensuite.",
+        "Une protection lavable entre le matelas et le drap garde l'essentiel de la transpiration. Elle passe en machine, le matelas non. Pour un enfant asthmatique, demandez conseil à votre médecin et choisissez une chambre facile à dépoussiérer, sans moquette ni gros rideaux.",
+      ],
+    },
     faq: [
       {
         q: "Comment nettoyer un matelas sans l'abîmer ?",
@@ -1389,6 +1865,14 @@ export const VILLES: Ville[] = [
       {
         q: "Vos matelas arrivent-ils avec une garantie écrite ?",
         a: "Oui, un certificat vous est remis à la livraison. Il indique la durée, de 2 à 5 ans, et ce qui est couvert.",
+      },
+      {
+        q: "Le latex convient-il à une personne allergique ?",
+        a: "Il se défend bien contre la poussière, mais certaines personnes sont allergiques au latex lui-même. Si c'est votre cas, ou en cas de doute, orientez-vous vers la mousse et prenez l'avis de votre médecin.",
+      },
+      {
+        q: "Livrez-vous les maisons au bord du lac quand l'eau monte ?",
+        a: "Oui, si la route est ouverte. En cas d'inondation, on décale avec vous, sans frais, et on revient quand l'accès est sûr.",
       },
     ],
   },
@@ -1419,6 +1903,20 @@ export const VILLES: Ville[] = [
       url: "/composer-mon-lit",
     },
     autour: "On livre le bourg et les hameaux jusqu'aux bords du lac, puis La Chevrolière, Geneston, Saint-Lumine-de-Coutais et Pont-Saint-Martin.",
+    secteur: {
+      titre: "Au bord du lac, un bourg et ses hameaux",
+      texte: [
+        "Le lac de Grand-Lieu occupe l'horizon, mais on ne le voit presque jamais depuis la route. Saint-Philbert s'étire le long de la Boulogne, avec un bourg animé et une multitude de fermes et de hameaux jusqu'aux limites du marais.",
+        "Les distances surprennent : deux adresses de la même commune peuvent être à un quart d'heure l'une de l'autre. Précisez le lieu-dit, même s'il ne figure pas sur votre courrier. Et si vous partagez une allée avec une exploitation, dites-nous à quelle heure passe le camion de lait.",
+      ],
+    },
+    chambre: {
+      titre: "Grande chambre : comment la remplir sans l'encombrer",
+      texte: [
+        "Dans vingt mètres carrés, un lit de 140 a l'air perdu. Passez au 160 si le budget suit, et placez-le au milieu du mur le plus long, face à la fenêtre ou à la porte. On dort mieux quand on voit l'entrée de la pièce, c'est un vieux réflexe.",
+        "Attention à l'écho des grands volumes. Un tapis sous le lit, des rideaux et quelques textiles réchauffent l'ambiance et coupent les bruits de la maison. Enfin, laissez un vrai passage tout autour : faire son lit sans contorsion, c'est aussi ménager son dos.",
+      ],
+    },
     faq: [
       {
         q: "Livrez-vous dans une dépendance au fond du jardin ?",
@@ -1443,6 +1941,10 @@ export const VILLES: Ville[] = [
       {
         q: "Un lit peut-il se monter sur un sol en terre cuite inégal ?",
         a: "Oui. On regarde où il bouge et on place une cale sous le bon pied.",
+      },
+      {
+        q: "Je transforme ma grange en gîte, pouvez-vous équiper plusieurs chambres ?",
+        a: "Oui. Faites la liste des pièces avec leurs dimensions et appelez-nous. On prépare un prix pour l'ensemble, et tout est installé lors du même passage si la quantité le permet.",
       },
     ],
   },
@@ -1472,6 +1974,20 @@ export const VILLES: Ville[] = [
       url: "/sommiers",
     },
     autour: "On livre la cité, Saillé et les villages du marais, puis La Turballe, Saint-Molf, Le Pouliguen, Batz-sur-Mer et Saint-Lyphard.",
+    secteur: {
+      titre: "Des portes médiévales aux villages paludiers",
+      texte: [
+        "On entre dans la cité par quatre portes, et elles n'ont pas été dessinées pour un fourgon. Autour, les faubourgs, puis Saillé, Clis ou Queniquen, avec leurs maisons de granit et leurs jardins. Au loin, les marais salants brillent jusqu'au Croisic.",
+        "Intra-muros, la circulation est réglementée une partie de la journée. On s'arrête donc à l'extérieur et l'on termine à pied, sur des pavés qui secouent un peu. Un matelas emballé ne risque rien, et il ne faut que quelques minutes de plus.",
+      ],
+    },
+    chambre: {
+      titre: "Choisir un lit pour une maison de pierre",
+      texte: [
+        "Les ouvertures anciennes sont généreuses en charme et avares en centimètres. Avant tout, relevez la plus petite porte entre la rue et la chambre. C'est elle qui décide, pas la surface de la pièce. Un sommier en deux parties contourne presque toujours l'obstacle.",
+        "Le granit garde le frais longtemps. Une descente de lit et une couette de demi-saison sont plus efficaces qu'un chauffage poussé toute la nuit. Côté matelas, préférez un modèle qui respire et posez-le sur des lattes plutôt que sur une planche pleine.",
+      ],
+    },
     faq: [
       {
         q: "Pouvez-vous entrer dans la ville close pour livrer ?",
@@ -1496,6 +2012,14 @@ export const VILLES: Ville[] = [
       {
         q: "Un mur en pierre humide peut-il abîmer un matelas ?",
         a: "Oui, s'il le touche. Reculez le lit de quelques centimètres et regardez derrière une ou deux fois par an.",
+      },
+      {
+        q: "Le jour du marché, pouvez-vous quand même livrer dans la cité ?",
+        a: "On l'évite, car les rues sont occupées par les étals. Les autres jours ne posent pas de difficulté, et on choisit avec vous une heure où l'accès aux véhicules est permis.",
+      },
+      {
+        q: "Un sommier entre-t-il dans une maison de la vieille ville ?",
+        a: "Souvent oui, mais on préfère vérifier avant. Il nous faut trois mesures : la porte d'entrée, la largeur de l'escalier et la hauteur au tournant. Une photo prise au téléphone complète bien le tout.",
       },
     ],
   },
@@ -1526,6 +2050,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-140x190",
     },
     autour: "On livre le centre, Sainte-Marguerite, Bonne-Source et la pointe du Bé, ainsi que La Baule, Saint-Nazaire et Saint-André-des-Eaux.",
+    secteur: {
+      titre: "Le port, la plage et le bois",
+      texte: [
+        "Pornichet prolonge la grande baie, avec deux ports et plusieurs plages. Sainte-Marguerite mélange villas et résidences au milieu des arbres. Le centre, autour de la gare et du marché, est habité toute l'année et reste vivant même en janvier.",
+        "Dans les immeubles du front de mer, le gardien ou le syndic impose parfois des horaires pour les livraisons. Demandez-lui avant qu'on fixe la date ensemble. Une bâche dans l'ascenseur est souvent exigée : on protège, et on laisse la cabine comme on l'a trouvée.",
+      ],
+    },
+    chambre: {
+      titre: "Un studio où l'on vit à quatre",
+      texte: [
+        "Quand la mer est à deux minutes, on accepte de se serrer. Un vrai lit double pour les parents et un couchage une place pour chaque enfant valent mieux que deux banquettes à ouvrir tous les soirs. Le dos des adultes vous remerciera le dimanche.",
+        "Exploitez la hauteur : des caissons sous le lit, des crochets derrière la porte, une étagère au-dessus de la tête de lit. En libérant le sol, vous gagnez la place d'une valise ouverte. Et gardez un accès dégagé vers la fenêtre, pour aérer sans déplacer un meuble.",
+      ],
+    },
     faq: [
       {
         q: "Peut-on ranger des affaires sous le lit ?",
@@ -1550,6 +2088,10 @@ export const VILLES: Ville[] = [
       {
         q: "Un matelas mousse est-il facile à déplacer pour le ménage ?",
         a: "Oui, la mousse est légère à manier. Une personne seule peut soulever un 90 × 190.",
+      },
+      {
+        q: "On loue notre appartement l'été, quand changer la literie ?",
+        a: "Entre octobre et mars, quand il est vide. Vous avez le temps d'aérer, de laver les protections et de prendre de nouvelles photos avant les premières réservations.",
       },
     ],
   },
@@ -1579,6 +2121,20 @@ export const VILLES: Ville[] = [
       url: "/matelas",
     },
     autour: "On livre les Pins, l'Océan et les hameaux de l'est, puis Corsept, Saint-Père-en-Retz, Paimbœuf et Saint-Michel-Chef-Chef.",
+    secteur: {
+      titre: "Huit kilomètres de sable et des rues sous les pins",
+      texte: [
+        "Face à Saint-Nazaire, juste au bout du grand pont, Saint-Brevin aligne ses villas le long de la dune. Les avenues sont droites, bordées de pins dont les racines soulèvent parfois le trottoir. À l'est, les hameaux sont plus proches des champs que de la plage.",
+        "On arrive donc soit par le pont, soit par Paimbœuf, selon le reste de la journée. Si votre rue est en sable ou en grave, dites-le nous : on préfère garer le camion sur le dur et finir avec le diable, que de creuser des ornières devant chez vous.",
+      ],
+    },
+    chambre: {
+      titre: "Retraite au bord de la mer, nouveau rythme",
+      texte: [
+        "En arrêtant de travailler, on se couche plus tard et l'on fait la sieste. Le lit sert davantage, le fauteuil aussi. C'est le bon moment pour revoir la hauteur, l'éclairage et la distance jusqu'à la salle de bains, avant d'en avoir besoin.",
+        "Une sieste de vingt minutes repose sans gâcher la nuit. Au-delà d'une heure, elle retarde l'endormissement. Beaucoup préfèrent la faire dans un fauteuil inclinable : on se relève plus vite, et le lit reste réservé au vrai sommeil.",
+      ],
+    },
     faq: [
       {
         q: "Le pont de Saint-Nazaire rallonge-t-il la livraison ?",
@@ -1603,6 +2159,14 @@ export const VILLES: Ville[] = [
       {
         q: "Peut-on laisser un matelas dans une maison sans chauffage l'hiver ?",
         a: "Oui, debout ou relevé d'un côté, sans drap ni plastique, pour que l'air passe dessous.",
+      },
+      {
+        q: "Le fauteuil releveur peut-il se poser sur un tapis ?",
+        a: "Mieux vaut un sol dur ou un tapis ras, bien à plat. Un tapis épais peut gêner le mécanisme et créer un bord sur lequel on trébuche en se levant.",
+      },
+      {
+        q: "Le pont de Saint-Nazaire peut-il retarder la livraison ?",
+        a: "Par grand vent, il arrive que la circulation y soit limitée. On vous appelle alors, et l'on passe par l'autre rive si c'est possible.",
       },
     ],
   },
@@ -1633,6 +2197,20 @@ export const VILLES: Ville[] = [
       url: "/sommiers",
     },
     autour: "On livre Savenay, La Chapelle-Launay, Malville, Bouée, Lavau-sur-Loire et Campbon.",
+    secteur: {
+      titre: "En haut du Sillon, vue sur la Loire",
+      texte: [
+        "Savenay domine l'estuaire, et ses rues suivent la pente. On passe d'un trottoir au niveau du salon à un jardin situé un étage plus bas. La gare, sur la ligne de Nantes à Saint-Nazaire, amène beaucoup d'habitants qui rentrent en fin de journée.",
+        "Pour ceux-là, le samedi reste le jour le plus pratique. Ces matinées se remplissent plus vite que les autres : si vous en voulez une, indiquez-le dès votre commande. On vous rappelle ensuite pour voir ensemble ce qui est libre.",
+      ],
+    },
+    chambre: {
+      titre: "Un train tôt, une nuit courte",
+      texte: [
+        "Se lever à 5 h 45 pour attraper son train oblige à se coucher avant 23 h. Le plus difficile n'est pas l'heure, c'est de s'endormir sur commande. Gardez le même horaire toute la semaine, dimanche compris, et le réveil devient moins brutal.",
+        "Si vous mettez longtemps à trouver votre position, le lit y est peut-être pour quelque chose. Allongé sur le dos, glissez une main sous vos reins. Elle passe largement ? Le matelas est trop ferme. Elle ne passe pas ? Il s'affaisse. Un bon soutien se situe entre les deux.",
+      ],
+    },
     faq: [
       {
         q: "Le plancher de ma chambre penche, comment installer le lit ?",
@@ -1657,6 +2235,10 @@ export const VILLES: Ville[] = [
       {
         q: "Un matelas peut-il glisser sur son sommier ?",
         a: "Oui, si le sommier est très lisse. Une fine nappe antidérapante, vendue au mètre, suffit à le caler.",
+      },
+      {
+        q: "Ma chambre est en sous-sol, un matelas y tient-il dans le temps ?",
+        a: "Oui, si la pièce est ventilée. Surveillez le taux d'humidité avec un petit appareil à quelques euros : au-dessus de 65 %, installez une aération avant d'acheter une literie neuve.",
       },
     ],
   },
@@ -1686,6 +2268,20 @@ export const VILLES: Ville[] = [
       url: "/comment-choisir-son-matelas",
     },
     autour: "On livre le centre, Saint-Guillaume, Saint-Roch et le côté de Coët-Roz, ainsi que Drefféac, Crossac, Besné et Sainte-Anne-sur-Brivet.",
+    secteur: {
+      titre: "Un bourg de carrefour, des villages tout autour",
+      texte: [
+        "Pontchâteau est à mi-chemin entre Nantes et Vannes, tout près de la Brière. La butte du calvaire et ses statues se voient de loin. Les villages, eux, se cachent derrière les haies, avec des fermes rénovées et des maisons neuves au milieu des prés.",
+        "On trouve là de longues allées et de grands jardins, donc aucune difficulté pour se garer. Attachez simplement les animaux, et ouvrez le passage le plus large, même s'il fait le tour par le cellier. Le chemin le plus court n'est pas toujours celui de la porte d'entrée.",
+      ],
+    },
+    chambre: {
+      titre: "Après le sport ou une journée debout",
+      texte: [
+        "Le corps répare ses muscles pendant le sommeil profond, surtout en début de nuit. Un dîner léger et une douche tiède aident à y entrer plus vite. Le lit doit ensuite se faire oublier : ni point dur sous la hanche, ni creux sous le bassin.",
+        "Les gabarits sportifs pèsent parfois plus lourd qu'ils n'en ont l'air. Au-dessus de 90 kilos, une mousse trop légère s'écrase plus vite. Dites-nous votre poids sans détour, c'est la donnée la plus utile pour vous conseiller une bonne densité.",
+      ],
+    },
     faq: [
       {
         q: "Vous livrez à Saint-Guillaume ou à Saint-Roch ?",
@@ -1710,6 +2306,10 @@ export const VILLES: Ville[] = [
       {
         q: "Je fais beaucoup de vélo et je dors mal après, est-ce le lit ?",
         a: "Pas forcément. Laissez deux heures entre la sortie et le coucher. Si vous avez mal aux hanches au réveil, là, regardez le matelas.",
+      },
+      {
+        q: "Livrez-vous dans les hameaux du parc de Brière ?",
+        a: "Oui, tant que l'adresse se trouve à moins de 100 km de Nantes, ce qui est le cas de tout le secteur de Pontchâteau. Tapez votre code postal sur le site pour une réponse immédiate.",
       },
     ],
   },
@@ -1740,6 +2340,20 @@ export const VILLES: Ville[] = [
       url: "/oreillers-couettes",
     },
     autour: "On livre le bourg, Saint-Émilien, Saint-Omer et les hameaux, puis Bouvron, Fay-de-Bretagne, Le Gâvre et La Chevallerais.",
+    secteur: {
+      titre: "Un canal, un château et une grande forêt",
+      texte: [
+        "Blain se situe au croisement des routes de Nozay, de Savenay et de Redon. Le château de la Groulais veille sur le canal de Nantes à Brest. Passé le pont, la forêt du Gâvre commence presque aussitôt, et avec elle des hameaux entourés de chênes.",
+        "Ici, prévoyez l'arrivée d'un véhicule plus haut qu'une voiture : une branche basse au-dessus de l'allée peut nous arrêter net. Un coup de sécateur la veille suffit. En automne, la route forestière est belle, et nous roulons doucement à cause des chevreuils.",
+      ],
+    },
+    chambre: {
+      titre: "Une chambre froide n'est pas une mauvaise chambre",
+      texte: [
+        "On dort bien autour de 17 ou 18 °C, à condition d'être couvert. Dans une longère, il est normal que la température descende la nuit. Chauffez avant le coucher, coupez ensuite, et réchauffez le lit avec une bouillotte plutôt qu'avec un radiateur poussé au maximum.",
+        "Les planchers anciens transmettent chaque pas. Un tapis épais et un lit éloigné de la porte limitent les réveils quand quelqu'un se lève. Et si le parquet présente une bosse, posez le sommier de façon qu'aucun pied ne tombe dessus : un lit qui boite s'abîme vite.",
+      ],
+    },
     faq: [
       {
         q: "Mon parquet ancien risque-t-il d'être rayé ?",
@@ -1764,6 +2378,10 @@ export const VILLES: Ville[] = [
       {
         q: "Une chambre mansardée limite-t-elle la hauteur du lit ?",
         a: "Oui, pensez à votre tête quand vous vous asseyez. Mesurez la hauteur sous la pente à l'endroit de l'oreiller.",
+      },
+      {
+        q: "Avez-vous des couettes chaudes pour une maison ancienne ?",
+        a: "Notre rayon oreillers et couettes évolue. Dites-nous la taille de votre lit et la température de la chambre, on vous indique ce qui est disponible en ce moment.",
       },
     ],
   },
@@ -1793,6 +2411,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-90x190",
     },
     autour: "On livre le bourg, le port et les hameaux du canal, ainsi que Casson, Petit-Mars, Les Touches, Saffré et Héric.",
+    secteur: {
+      titre: "Un port de plaisance à la campagne",
+      texte: [
+        "À Nort, l'Erdre devient navigable et les bateaux s'arrêtent au bassin. Le tram-train relie la ville à Nantes, ce qui a attiré beaucoup de monde. Les quartiers neufs s'ajoutent d'année en année, tandis que le canal, lui, garde son calme et ses maisons éclusières.",
+        "Les maisons du bord de l'eau s'atteignent parfois par un chemin de halage, interdit aux véhicules. On s'arrête alors au pont et l'on continue à pied. Le dimanche, ces chemins sont pleins de vélos : un jour de semaine conviendra bien mieux.",
+      ],
+    },
+    chambre: {
+      titre: "Accompagner un enfant vers son grand lit",
+      texte: [
+        "Le changement se passe bien quand il ne tombe pas au même moment qu'une naissance ou une rentrée. Installez le nouveau lit à la place de l'ancien, avec les mêmes doudous et la même veilleuse. Les premières nuits, un tapis moelleux au sol rassure tout le monde.",
+        "Pour la longueur, voyez loin : 190 cm conviennent jusqu'à l'âge adulte pour la plupart. Regardez également la hauteur. Un enfant doit pouvoir monter et descendre seul la nuit, sans tabouret. Rangez enfin les jouets hors de vue, une chambre calme se comprend tout de suite.",
+      ],
+    },
     faq: [
       {
         q: "Un lit trop haut est-il dangereux pour un petit ?",
@@ -1821,6 +2453,10 @@ export const VILLES: Ville[] = [
       {
         q: "Le train ne m'arrange pas et je n'ai pas de voiture : est-ce un problème ?",
         a: "Pas du tout. Vous n'avez nulle part où aller, tout se fait par téléphone ou sur le site, et c'est nous qui venons.",
+      },
+      {
+        q: "Vous livrez aussi le long du canal, vers Saffré et Blain ?",
+        a: "Oui, tout ce secteur du nord est compris. Pour une maison éclusière, indiquez-nous le nom de l'écluse et la route qui y mène.",
       },
     ],
   },
@@ -1851,6 +2487,20 @@ export const VILLES: Ville[] = [
       url: "/matelas",
     },
     autour: "On livre le centre, Béré et les quartiers autour de la gare, puis Soudan, Erbray, Louisfert, Rougé et Saint-Aubin-des-Châteaux.",
+    secteur: {
+      titre: "La capitale du pays de la Mée",
+      texte: [
+        "Châteaubriant est loin de tout, et ses habitants en ont fait une force : on y trouve un marché aux bestiaux réputé, un hôpital, des commerces et un château qui mélange Moyen Âge et Renaissance. Les vieilles rues se serrent autour, les faubourgs s'étendent vers la gare.",
+        "Pour nous, c'est l'un des trajets les plus longs du département. La gratuité ne change pas. On regroupe simplement les livraisons du secteur quand c'est possible, et l'on fixe avec vous un jour où quelqu'un sera présent sans avoir à poser de congé.",
+      ],
+    },
+    chambre: {
+      titre: "Se lever très tôt et tenir la journée",
+      texte: [
+        "Agriculteurs, soignants, ouvriers : beaucoup commencent avant l'aube. Quand la nuit ne dure que six heures, chaque interruption compte double. Traquez donc ce qui réveille : voyant lumineux, robinet, volet qui claque, matelas qui s'enfonce d'un côté.",
+        "La sieste fait partie des solutions. Quinze minutes en début d'après-midi, assis ou allongé, suffisent pour repartir. Au-delà, on se lève plus lourd qu'avant. Si vous le pouvez, gardez la même heure de coucher les jours de repos, votre corps ne connaît pas le week-end.",
+      ],
+    },
     faq: [
       {
         q: "Châteaubriant n'est-il pas trop loin pour vous ?",
@@ -1875,6 +2525,10 @@ export const VILLES: Ville[] = [
       {
         q: "Quand on se lève avant six heures, comment ne pas réveiller l'autre ?",
         a: "Prenez un lit plus large et un matelas qui absorbe les mouvements, comme la mousse ou le latex.",
+      },
+      {
+        q: "Faut-il payer un supplément de carburant depuis Nantes ?",
+        a: "Non. Châteaubriant se trouve dans notre zone de 100 km, donc la livraison, la mise en place et la reprise restent comprises, sans frais ajouté à l'arrivée.",
       },
     ],
   },
@@ -1905,6 +2559,20 @@ export const VILLES: Ville[] = [
       url: "/sommiers",
     },
     autour: "On livre Redon, Saint-Nicolas-de-Redon, Saint-Jean-la-Poterie, Rieux, Bains-sur-Oust et Sainte-Marie.",
+    secteur: {
+      titre: "Là où l'eau et les trains se croisent",
+      texte: [
+        "Redon est une ville de carrefour : la Vilaine y rencontre le canal, et les trains de Rennes, de Nantes et de Vannes s'y retrouvent. Le centre garde de hautes maisons à pans de bois autour de l'abbatiale. Les quartiers récents sont plutôt sur les hauteurs.",
+        "Les immeubles anciens n'ont ni ascenseur ni local à vélos, et les paliers servent un peu à tout. On passe quand même, il faut juste que la voie soit libre. Près du port, dites-nous par quel pont on arrive le plus facilement chez vous.",
+      ],
+    },
+    chambre: {
+      titre: "Appartement ancien : tirer parti des grands volumes",
+      texte: [
+        "Les logements découpés dans d'anciennes demeures ont de hauts plafonds et des pièces en longueur. Placez le lit au fond, laissez l'entrée dégagée et séparez les deux zones par un rideau. Vous obtenez une vraie chambre, même dans une seule pièce.",
+        "Les fenêtres à simple vitrage laissent entrer le froid et la rue. Un double rideau épais corrige une partie des deux. Si vous dormez contre le mur extérieur, glissez une tête de lit entre lui et vous, car l'humidité s'y condense souvent en hiver.",
+      ],
+    },
     faq: [
       {
         q: "Redon est en Bretagne : la livraison est-elle vraiment gratuite ?",
@@ -1929,6 +2597,10 @@ export const VILLES: Ville[] = [
       {
         q: "Peut-on être livré au troisième étage d'une vieille demeure des quais ?",
         a: "Oui. Comptez les marches et regardez si l'escalier tourne, puis dites-le nous au téléphone.",
+      },
+      {
+        q: "J'habite de l'autre côté du pont, en Loire-Atlantique, est-ce pareil ?",
+        a: "Exactement pareil. Saint-Nicolas-de-Redon et Redon profitent du même service, que votre adresse soit en Bretagne ou en Pays de la Loire.",
       },
     ],
   },
@@ -1958,6 +2630,20 @@ export const VILLES: Ville[] = [
     },
     autour:
       "On livre le bourg, les Chaboissières, la Chalousière, la Gobinière et les autres villages, puis Le Pallet, Mouzillon, La Regrippière et Le Landreau.",
+    secteur: {
+      titre: "Des villages au milieu des rangs de vigne",
+      texte: [
+        "On se repère à Vallet par les villages plus que par les rues. Les routes serpentent entre les parcelles, avec un moulin ici, un pressoir là. Le bourg, autour du marché, regroupe les commerces, les écoles et des maisons de ville avec un étage.",
+        "Chez les vignerons, la cour sert à tout : tonneaux, tracteur, palettes. Libérez juste un passage de la largeur d'une voiture. Si l'habitation se trouve derrière un chai, on suit volontiers quelqu'un à pied, car un plan téléphonique ne montre jamais la bonne porte.",
+      ],
+    },
+    chambre: {
+      titre: "Se remettre d'une journée pliée en deux",
+      texte: [
+        "Tailler, vendanger ou jardiner sollicite toujours les mêmes muscles. Le soir, allongez-vous cinq minutes sur le dos, genoux relevés, avant de vous glisser sous la couette. La nuit commence mieux quand la tension est déjà descendue.",
+        "Observez ensuite votre réveil. Une raideur qui s'efface en dix minutes vient souvent de la veille. Une douleur présente chaque matin, même après un jour de repos, mérite que l'on regarde le lit, et que l'on en parle à son médecin si elle persiste.",
+      ],
+    },
     faq: [
       {
         q: "Pouvez-vous venir pendant les vendanges ?",
@@ -1986,6 +2672,14 @@ export const VILLES: Ville[] = [
       {
         q: "Faut-il un matelas différent quand on est grand et costaud ?",
         a: "Il faut surtout qu'il porte bien au milieu. Donnez-nous votre taille et votre poids au téléphone, ça reste entre nous.",
+      },
+      {
+        q: "On loge des saisonniers, quels matelas prévoir ?",
+        a: "Des 90 × 190 en mousse, faciles à déplacer et à protéger. Ajoutez une housse intégrale lavable, et gardez les matelas à plat, au sec, d'une saison à l'autre.",
+      },
+      {
+        q: "À quel moment de l'année changer sa literie quand on travaille la vigne ?",
+        a: "Entre la taille et les beaux jours, ou juste après les vendanges. L'important est d'avoir une demi-heure devant vous le jour où l'on vient.",
       },
     ],
   },
@@ -2016,6 +2710,20 @@ export const VILLES: Ville[] = [
       url: "/comment-choisir-son-matelas",
     },
     autour: "On livre le bourg et les villages, puis Divatte-sur-Loire, Le Landreau, La Chapelle-Heulin, La Remaudière et Saint-Julien-de-Concelles.",
+    secteur: {
+      titre: "Un clocher que l'on voit de loin",
+      texte: [
+        "Le Loroux-Bottereau est posé sur un coteau, entre les marais de Goulaine et les vignes. La place centrale concentre la vie du bourg. Autour, des quartiers récents accueillent des familles qui travaillent à Nantes, et de nombreux hameaux parsèment la campagne.",
+        "Pour venir chez vous, on traverse souvent la Loire ou l'on remonte depuis le sud de l'agglomération. Dans les hameaux, plusieurs maisons partagent parfois le même numéro avec une lettre. Donnez-la nous en entier : le 12 bis et le 12 ter ne sont pas toujours voisins.",
+      ],
+    },
+    chambre: {
+      titre: "Le sommeil des familles qui font la route",
+      texte: [
+        "Entre l'école, le trajet et le dîner, la soirée est courte. On gagne rarement du temps le matin, mais on peut gagner en qualité. Une chambre rangée, des volets fermés tôt et un coucher à heure fixe valent mieux qu'une grasse matinée le week-end.",
+        "Pour les enfants, le raisonnement est le même. Un lit trop mou les laisse mal posés pendant dix heures, au moment où ils grandissent. Choisissez un soutien franc, une couette légère, et laissez-les choisir la couleur des draps : la paix du soir est à ce prix.",
+      ],
+    },
     faq: [
       {
         q: "Comment savoir si c'est le matelas ou l'oreiller qui me fait mal ?",
@@ -2040,6 +2748,10 @@ export const VILLES: Ville[] = [
       {
         q: "Combien d'heures faut-il pour s'habituer à un matelas en latex ?",
         a: "Plutôt des nuits que des heures. La plupart des gens trouvent leurs marques en deux semaines environ.",
+      },
+      {
+        q: "Notre maison neuve a un poêle, la chambre au-dessus est très chaude, que faire ?",
+        a: "Éloignez le lit de la grille ou du conduit et fermez la porte quand le poêle tourne. Une couette d'été suffit alors toute l'année, et le matelas s'aère le matin, fenêtre ouverte.",
       },
     ],
   },
@@ -2070,6 +2782,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-latex",
     },
     autour: "On livre Machecoul, Saint-Même-le-Tenu et les fermes du marais, puis Paulx, La Marne, Bois-de-Céné et Villeneuve-en-Retz.",
+    secteur: {
+      titre: "Aux portes du marais breton",
+      texte: [
+        "Machecoul regarde à la fois vers Nantes, Pornic et la Vendée. Son bourg commerçant et ses halles attirent les habitants des communes voisines. Dès que l'on sort, le paysage devient plat, coupé de canaux, avec des serres maraîchères et des maisons basses isolées.",
+        "Dans le marais, une adresse se trouve parfois au bout d'un chemin bordé d'eau des deux côtés. On ne prend pas le risque d'y engager un véhicule chargé sans savoir où tourner. Un voisin avec une grande cour rend souvent service, pensez à lui demander.",
+      ],
+    },
+    chambre: {
+      titre: "Dormir dans un air humide",
+      texte: [
+        "L'hygrométrie idéale d'une chambre se situe entre 40 et 60 %. Au-dessus, les draps paraissent froids et le matelas sèche mal. Un petit appareil de mesure posé sur la table de nuit vous renseigne en une journée, et coûte moins cher qu'une taie d'oreiller.",
+        "Si le chiffre reste élevé, chauffez un peu et ouvrez en grand, brièvement, plutôt que d'entrebâiller toute la journée. Laissez vingt centimètres entre le lit et un mur nord. Évitez aussi le plastique sous le drap, il retient la transpiration : prenez une alèse qui laisse passer l'air.",
+      ],
+    },
     faq: [
       {
         q: "Saint-Même-le-Tenu est-il compris dans la livraison ?",
@@ -2094,6 +2820,10 @@ export const VILLES: Ville[] = [
       {
         q: "Faut-il ouvrir la fenêtre même quand il y a du brouillard ?",
         a: "Oui, quelques minutes suffisent. L'air du dehors, même gris, est souvent moins humide que celui d'une chambre où l'on a dormi.",
+      },
+      {
+        q: "La maison de mes grands-parents a des lits en 120, vendez-vous cette taille ?",
+        a: "Nos matelas se font en 90, 140 et 160 de large. Le 120 n'est pas dans nos tailles courantes : appelez-nous avec les mesures exactes de l'ancien cadre et on vous dira si une solution existe.",
       },
     ],
   },
@@ -2124,6 +2854,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-160x200",
     },
     autour: "On livre les cinq bourgs, puis L'Herbergement, Treize-Septiers, La Bruffière, La Boissière-de-Montaigu et Vieillevigne.",
+    secteur: {
+      titre: "Au carrefour de Nantes, Cholet et La Roche",
+      texte: [
+        "La gare, l'autoroute et les entreprises font de Montaigu un lieu de passage. La ville ancienne se tient sur un éperon, au-dessus de la Maine. Boufféré et Saint-Hilaire-de-Loulay ont chacun leur centre, avec des quartiers neufs très demandés par les jeunes couples.",
+        "Depuis Nantes, la route est directe, ce qui nous permet d'arriver à l'heure convenue. Le week-end de Pâques, la ville reçoit des équipes venues du monde entier et les rues débordent. Pour une commande à cette période, on vise la semaine d'avant ou celle d'après.",
+      ],
+    },
+    chambre: {
+      titre: "Le lit de l'adolescent, entre bureau et terrain de sport",
+      texte: [
+        "À quinze ans, on dort, on révise, on téléphone et l'on reçoit les copains au même endroit. Le lit subit tout cela. Prenez une mousse dense, un sommier solide et une couette facile à remettre seul. Le tissu foncé cache mieux les petits accidents.",
+        "Un adolescent a besoin de huit à dix heures de sommeil et s'endort naturellement plus tard. Inutile de se battre : retirez le téléphone la nuit, laissez la chambre bien sombre et vérifiez que ses pieds ne touchent pas le bout. C'est souvent le vrai motif des nuits agitées.",
+      ],
+    },
     faq: [
       {
         q: "Mon fils fait 1 m 88, quelle longueur de matelas ?",
@@ -2148,6 +2892,10 @@ export const VILLES: Ville[] = [
       {
         q: "Peut-on livrer un lit dans la vieille ville de Montaigu ?",
         a: "Oui. Si la rue est trop étroite pour le camion, on s'arrête avant et on finit à pied.",
+      },
+      {
+        q: "Combien de temps garder un matelas acheté pour un ado ?",
+        a: "S'il est de bonne qualité, il l'accompagnera jusqu'à son premier logement. Retournez-le deux fois par an et utilisez une alèse, il partira avec lui en bon état.",
       },
     ],
   },
@@ -2178,6 +2926,20 @@ export const VILLES: Ville[] = [
       url: "/surmatelas",
     },
     autour: "On livre Les Herbiers, Ardelay et le Petit-Bourg, puis Beaurepaire, Mouchamps, Vendrennes, Mesnard-la-Barotière et Saint-Paul-en-Pareds.",
+    secteur: {
+      titre: "Des collines, des usines et des quartiers calmes",
+      texte: [
+        "Les Herbiers sont au pied du mont des Alouettes et de ses moulins. La ville concentre des entreprises du meuble, du bateau et de l'agroalimentaire. Entre midi et deux, tout le monde est sur la route ; le reste du temps, on circule facilement jusque dans Ardelay.",
+        "Les terrains en pente donnent des maisons avec sous-sol, où l'on accède au salon par un escalier extérieur. Précisez si l'on peut passer par l'arrière. Souvent, le jardin est au niveau des chambres, et ce détour de vingt mètres évite deux volées de marches.",
+      ],
+    },
+    chambre: {
+      titre: "Quand le travail use le corps",
+      texte: [
+        "Porter, visser, rester debout : le soir, les jambes sont lourdes et les épaules raides. Surélever légèrement les pieds avec un coussin pendant un quart d'heure soulage. Puis, pour la nuit, revenez à plat, le dos bien soutenu sur toute sa longueur.",
+        "Si vous dormez sur le côté, l'épaule du dessous reçoit presque tout le poids du buste. Un accueil trop ferme l'engourdit et vous fait vous retourner sans cesse. Dites-nous votre position habituelle et votre métier : ces deux réponses orientent le choix plus sûrement qu'un tableau de fermeté.",
+      ],
+    },
     faq: [
       {
         q: "Je travaille en équipe, de nuit une semaine sur deux, quand pouvez-vous venir ?",
@@ -2202,6 +2964,10 @@ export const VILLES: Ville[] = [
       {
         q: "Mes jambes sont lourdes le soir, le fauteuil peut-il aider ?",
         a: "Il permet de les surélever pour se reposer. Si le problème dure, parlez-en à votre médecin.",
+      },
+      {
+        q: "Livrez-vous près du Puy du Fou ?",
+        a: "Oui, le secteur est dans notre zone. En saison, les routes sont chargées en fin de matinée et le soir, on préférera donc un passage en début de journée.",
       },
     ],
   },
@@ -2232,6 +2998,20 @@ export const VILLES: Ville[] = [
       url: "/surmatelas",
     },
     autour: "On livre le bourg, le bord de mer et le marais, puis Notre-Dame-de-Monts, Le Perrier, Saint-Hilaire-de-Riez et La Barre-de-Monts.",
+    secteur: {
+      titre: "Une station, une forêt et un arrière-pays",
+      texte: [
+        "La plage s'étire sur des kilomètres, bordée d'immeubles et d'une large esplanade. Derrière, la forêt de Monts abrite des villas et des campings. Le bourg, plus en retrait, vit au rythme des habitants à l'année, et le marais commence juste après.",
+        "En juillet, il faut parfois une demi-heure pour parcourir trois kilomètres. Hors saison, cinq minutes suffisent. Les résidences ferment aussi leurs accès secondaires en hiver : vérifiez que le bon portail s'ouvre, et que l'électricité de l'ascenseur n'a pas été coupée.",
+      ],
+    },
+    chambre: {
+      titre: "Des lits qui voient passer beaucoup de monde",
+      texte: [
+        "Dans une location, un matelas accueille des dizaines de dormeurs différents en quelques années. Il lui faut deux barrières : une housse intégrale à fermeture, que l'on enlève une fois par an, et une alèse lavée entre chaque séjour. Vous préservez l'hygiène et la durée de vie.",
+        "Restez sur des teintes neutres et des tailles courantes, faciles à remplacer en pleine saison. Prévoyez également deux oreillers de hauteurs différentes par personne. C'est un détail peu coûteux, et les vacanciers le remarquent dès la première nuit.",
+      ],
+    },
     faq: [
       {
         q: "Qui doit ouvrir la maison si j'habite loin de Saint-Jean-de-Monts ?",
@@ -2256,6 +3036,10 @@ export const VILLES: Ville[] = [
       {
         q: "Peut-on équiper une maison du marais avec un escalier d'échelle ?",
         a: "Le matelas passe parfois, le sommier rarement. Envoyez-nous les mesures de la trappe avant de commander.",
+      },
+      {
+        q: "Faites-vous les livraisons dans les campings et les mobil-homes ?",
+        a: "Oui si l'accueil laisse entrer notre véhicule. Attention aux dimensions : les lits de mobil-home sont souvent plus courts ou plus étroits, mesurez le cadre avant de choisir.",
       },
     ],
   },
@@ -2286,6 +3070,20 @@ export const VILLES: Ville[] = [
       url: "/matelas",
     },
     autour: "On livre les deux rives, puis Saint-Hilaire-de-Riez, Givrand, Le Fenouiller, L'Aiguillon-sur-Vie et Bretignolles-sur-Mer.",
+    secteur: {
+      titre: "Un port de pêche entre deux plages",
+      texte: [
+        "La Vie traverse la ville avant de se jeter dans l'océan. D'un côté, les quais, la criée et les conserveries ; de l'autre, la grande plage et les rues commerçantes. Les maisons de Croix-de-Vie sont serrées, avec de minuscules cours et des volets de couleur.",
+        "Le pont est le passage obligé, et il se charge vite les matins d'été. On choisira la bonne rive dès le départ si vous l'indiquez à la commande. Dans les venelles, le fourgon reste sur le quai : le matelas fait les derniers mètres sur nos épaules.",
+      ],
+    },
+    chambre: {
+      titre: "Gagner de la place sans rogner sur le confort",
+      texte: [
+        "Dans neuf mètres carrés, chaque meuble doit servir deux fois. Une banquette-coffre remplace la commode, une applique murale remplace la lampe de chevet, une porte coulissante libère un mètre carré. Le lit, lui, ne se sacrifie pas : c'est la raison d'être de la pièce.",
+        "Prenez les mesures à trois endroits, car les murs anciens se resserrent. Gardez la plus petite et retirez deux centimètres pour pouvoir border les draps. Si le résultat tombe entre deux tailles, choisissez la plus petite des deux et gardez un vrai passage.",
+      ],
+    },
     faq: [
       {
         q: "Côté Saint-Gilles ou côté Croix-de-Vie, est-ce le même tarif ?",
@@ -2310,6 +3108,10 @@ export const VILLES: Ville[] = [
       {
         q: "Une chambre de moins de 8 m² peut-elle recevoir un lit deux places ?",
         a: "Oui, en 140 × 190, si la porte s'ouvre vers le couloir ou coulisse. Sinon, restez sur un 90.",
+      },
+      {
+        q: "La maison est fermée de novembre à mars, faut-il protéger le matelas ?",
+        a: "Oui, contre l'humidité et la poussière. Un drap de coton suffit, jamais une bâche plastique. Glissez un absorbeur d'humidité dans la pièce et laissez la porte de la chambre ouverte.",
       },
     ],
   },
@@ -2340,6 +3142,20 @@ export const VILLES: Ville[] = [
       url: "/composer-mon-lit",
     },
     autour: "On livre Les Sables, la Chaume, Olonne et Château-d'Olonne, puis L'Île-d'Olonne, Sainte-Foy, Vairé et Saint-Mathurin.",
+    secteur: {
+      titre: "Du Remblai à la Chaume, d'Olonne au Château",
+      texte: [
+        "La baie, le chenal et le marais découpent la ville en quartiers très différents. Le Remblai aligne ses immeubles face à la plage. La Chaume, de l'autre côté du chenal, garde ses ruelles de pêcheurs. L'arrière-pays, vers Olonne, offre des avenues larges et des lotissements.",
+        "Pour les tours du front de mer, réservez le monte-charge s'il y en a un. À la Chaume, relevez la largeur de la ruelle, car deux vélos y passent tout juste. L'année d'un départ du Vendée Globe, la ville est prise d'assaut tout le mois de novembre, et l'on s'organise en conséquence.",
+      ],
+    },
+    chambre: {
+      titre: "Une nouvelle vie, une nouvelle chambre",
+      texte: [
+        "Quitter une grande maison pour un appartement avec vue oblige à trier. Mesurez la chambre avant de vendre vos meubles, pas après. L'ancien lit, souvent massif, prend plus de place que le couchage lui-même : un modèle sans cadre imposant fait gagner vingt centimètres de chaque côté.",
+        "Le soleil se lève tôt sur la baie. Des rideaux doublés vous éviteront d'ouvrir l'œil à cinq heures en juin. Orientez aussi le lit pour voir la fenêtre sans recevoir la lumière en plein visage. On profite alors du matin quand on l'a décidé.",
+      ],
+    },
     faq: [
       {
         q: "Les Sables-d'Olonne, ce n'est pas trop loin pour la livraison gratuite ?",
@@ -2364,6 +3180,10 @@ export const VILLES: Ville[] = [
       {
         q: "Avez-vous des lits électriques pour une chambre de retraite ?",
         a: "Non, on ne vend pas de lit électrique. En revanche, nos deux fauteuils releveurs sont électriques, à un ou deux moteurs.",
+      },
+      {
+        q: "L'appartement est au huitième étage et l'ascenseur est minuscule, est-ce un problème ?",
+        a: "Non pour le matelas, qui se porte debout dans l'escalier si besoin. Pour le sommier, donnez-nous les dimensions de la cabine et de l'escalier de secours, on vérifie avant de fixer la date.",
       },
     ],
   },
@@ -2394,6 +3214,20 @@ export const VILLES: Ville[] = [
     },
     autour:
       "On livre Beaupréau, Andrezé, La Chapelle-du-Genêt, Gesté, Jallais, La Jubaudière, Le Pin-en-Mauges, La Poitevinière, Saint-Philbert-en-Mauges et Villedieu-la-Blouère.",
+    secteur: {
+      titre: "Dix clochers, une seule adresse",
+      texte: [
+        "De Gesté à Jallais, il faut compter une bonne vingtaine de minutes de route à travers le bocage. Chaque commune déléguée a gardé son église, son école et ses habitudes. Beaupréau, avec son château au-dessus de l'Èvre, rassemble une bonne partie des services.",
+        "Cette étendue demande un peu d'organisation. Quand deux familles du même secteur commandent en même temps, on propose volontiers le même jour. Parlez-en autour de vous si un voisin ou un cousin veut aussi changer son lit, cela arrange toute la tournée.",
+      ],
+    },
+    chambre: {
+      titre: "Dans quel ordre renouveler les lits d'une maison",
+      texte: [
+        "Faites le tour avec un carnet et notez trois choses par chambre : l'âge du matelas, qui y dort et combien de nuits par an. Un matelas de quinze ans utilisé dix fois l'année peut attendre. Un autre de huit ans, où dort un adulte qui a mal au dos, passe en premier.",
+        "Pensez ensuite aux échanges. Le lit du grand peut descendre chez le petit, à condition d'être encore plat et propre. Ne transmettez jamais un matelas creusé à un enfant sous prétexte qu'il est léger : son dos se construit justement à cet âge.",
+      ],
+    },
     faq: [
       {
         q: "Vous livrez à Jallais et à Gesté comme à Beaupréau ?",
@@ -2418,6 +3252,10 @@ export const VILLES: Ville[] = [
       {
         q: "Quel lit pour un couple avec un enfant qui vient dormir le matin ?",
         a: "Le 160 × 200. Les 20 cm de plus sont exactement la place qu'il finit par prendre.",
+      },
+      {
+        q: "Peut-on étaler l'achat de plusieurs lits dans le temps ?",
+        a: "Oui, commandez-les un par un, à votre rythme. Chaque livraison est gratuite, même pour un seul matelas, vous n'avez donc aucun intérêt à tout grouper si ce n'est pas le moment.",
       },
     ],
   },
@@ -2448,6 +3286,20 @@ export const VILLES: Ville[] = [
       url: "/matelas-mal-de-dos",
     },
     autour: "On livre Chemillé, Melay, La Jumellière, Chanzeaux, Valanjou, La Tourlandry, Saint-Georges-des-Gardes et les autres communes déléguées.",
+    secteur: {
+      titre: "Un centre, des bourgs et des kilomètres de haies",
+      texte: [
+        "Chemillé-en-Anjou s'étend entre Cholet et Angers. Au centre, la ville et ses commerces ; autour, d'anciennes communes comme Melay ou Valanjou, reliées par de petites routes. Les fermes sont souvent regroupées en hameaux, avec une cour commune et plusieurs entrées.",
+        "Prévenez-nous si deux maisons se ressemblent. Un vélo contre le mur, un volet ouvert, un signe de la main : ces petits gestes évitent de frapper chez la voisine. En période de moisson, on laisse passer les engins agricoles, ce qui explique parfois quelques minutes d'écart.",
+      ],
+    },
+    chambre: {
+      titre: "Le rituel du soir compte autant que la literie",
+      texte: [
+        "Tisane, lecture, volets : répéter les mêmes gestes prépare le cerveau à s'arrêter. L'important, c'est la régularité. Un écran juste avant d'éteindre fait l'effet inverse, surtout s'il est tenu à trente centimètres des yeux.",
+        "Une fois couché, la position s'installe d'elle-même si le lit est bien réglé. Vérifiez votre oreiller : il doit combler le vide entre la nuque et le matelas, ni plus ni moins. Un matelas neuf plus ferme oblige parfois à changer aussi d'oreiller, pensez-y dans votre budget.",
+      ],
+    },
     faq: [
       {
         q: "Comment savoir si mon matelas est creusé ?",
@@ -2472,6 +3324,10 @@ export const VILLES: Ville[] = [
       {
         q: "Quelles bonnes habitudes avant de dormir ?",
         a: "Écrans éteints une demi-heure avant, chambre aérée, et une heure de coucher qui bouge peu. La tisane, c'est en plus, pour le plaisir.",
+      },
+      {
+        q: "Une pièce traversante sert de chambre, comment placer le lit ?",
+        a: "Le long du mur sans porte, pour ne pas dormir dans le passage. Un paravent ou une armoire basse au pied du lit crée une séparation, sans travaux et sans perdre la lumière.",
       },
     ],
   },

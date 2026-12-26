@@ -1361,7 +1361,21 @@ main > script:first-child + .fi {
   max-width: 66ch;
   margin: 20px 0 16px;
 }
+/* le terrain et la chambre : deux textes côte à côte, sous le même filet d'or */
+.ville-suite {
+  padding-top: 0;
+}
+.ville-suite h2 {
+  padding-top: 18px;
+  border-top: 4px solid var(--or);
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
 @media (min-width: 900px) {
+  .ville-mots.ville-suite .in {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .ville-mots .in {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: 28px 72px;

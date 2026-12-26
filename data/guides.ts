@@ -344,40 +344,85 @@ export const GUIDES: Guide[] = [
       "Il n'existe pas de meilleur matelas pour tout le monde : il y a celui qui convient à votre corps et à votre façon de dormir. Voici les questions à se poser, sans jargon.",
     sections: [
       {
-        h2: "1. Comment dormez-vous ?",
+        h2: "1. Dans quelle position dormez-vous ?",
         p: [
-          "Sur le côté : un accueil plutôt moelleux (mémoire de forme, latex) qui laisse entrer l'épaule et la hanche. Sur le dos : un soutien ferme à mi-ferme. Sur le ventre : plutôt ferme, pour ne pas creuser le bas du dos.",
+          "Sur le côté, l'épaule et la hanche doivent s'enfoncer un peu : prenez un accueil plutôt moelleux, comme le latex ou un surmatelas à mémoire de forme. Sur le dos, un soutien mi-ferme à ferme garde le bas du dos à sa place. Sur le ventre, choisissez plutôt ferme, sinon le bassin descend et les reins se creusent.",
+          "Vous changez de position toute la nuit ? Partez sur un mi-ferme. Il pardonne le plus, et vous vous retournez sans effort.",
         ],
       },
       {
         h2: "2. Quel est votre poids ?",
         p: [
-          "Plus on est lourd, plus il faut un matelas ferme et dense, sinon il s'affaisse vite. À deux avec une grande différence de poids, les ressorts ensachés limitent l'effet « on roule vers le milieu ».",
+          "Plus on est lourd, plus il faut une matière dense, sinon elle se tasse vite. Une personne légère, au contraire, reste posée au-dessus d'un matelas très ferme et ne profite pas de son accueil.",
+          "À deux avec une grande différence de poids, on part de la personne la plus lourde pour le soutien, puis on adoucit la surface pour l'autre. Un matelas plus large aide aussi, chacun garde sa place.",
         ],
       },
       {
-        h2: "3. Avez-vous chaud la nuit ?",
-        p: ["Préférez les ressorts ensachés ou le latex, plus aérés que la mousse pleine."],
-      },
-      {
-        h2: "4. Matelas ou sommier : quoi changer ?",
+        h2: "3. Mousse, latex, mémoire de forme ou ressorts ?",
         p: [
-          "Si le sommier a plus de 10 ans, grince, ou si des lattes sont cassées, changez les deux. Sinon, un nouveau matelas peut suffire. Un matelas se change tous les 8 à 10 ans, ou plus tôt si vous vous réveillez avec mal au dos.",
+          "La mousse est simple, légère et la moins chère : c'est le bon choix pour une chambre d'enfant, un étudiant ou une chambre d'amis. Le latex est souple et aéré, il suit le corps et le remonte bien. La mémoire de forme épouse les épaules et les hanches, mais elle garde davantage la chaleur.",
+          "Les ressorts ensachés, eux, travaillent chacun dans leur coin : les mouvements de l'un se sentent moins de l'autre côté. Aucune matière n'est la meilleure pour tout le monde, c'est votre façon de dormir qui décide.",
         ],
       },
       {
-        h2: "5. La bonne taille",
-        p: ["Prenez un matelas 15 à 20 cm plus long que la personne la plus grande. À deux, le 160 × 200 donne autant de place à chacun qu'un lit une place."],
+        h2: "4. Ferme et dense, ce n'est pas pareil",
+        p: [
+          "La fermeté, c'est ce que vous sentez en vous allongeant. La densité, c'est la quantité de matière dans un mètre cube de mousse, donc ce qui fait durer le matelas. On peut avoir un matelas moelleux et solide, ou un matelas dur qui s'écrase en peu de temps.",
+          "Pour vérifier la fermeté, allongez-vous sur le dos et glissez la main sous vos reins. Si elle passe trop facilement, c'est trop dur. Si elle ne passe pas du tout, c'est trop mou.",
+        ],
+      },
+      {
+        h2: "5. Avez-vous chaud la nuit ?",
+        p: [
+          "Préférez le latex ou les ressorts, où l'air circule mieux que dans une mousse pleine. Regardez aussi la couette et la chambre : autour de 18 °C, on dort mieux, quel que soit le matelas.",
+        ],
+      },
+      {
+        h2: "6. Quelle taille prendre ?",
+        p: [
+          "Ajoutez 15 à 20 cm à la taille de la personne la plus grande : c'est la bonne longueur. À deux, un 140 laisse 70 cm à chacun, un 160 en laisse 80.",
+          "Mesurez ensuite la chambre. Il faut environ 60 cm de passage de chaque côté pour se lever et faire le lit. En dessous, mieux vaut un 140 où l'on circule qu'un 160 coincé entre deux murs.",
+        ],
+      },
+      {
+        h2: "7. Le matelas seul, ou le sommier aussi ?",
+        p: [
+          "Enlevez le matelas et appuyez au milieu du sommier. S'il plie, s'il grince ou si une latte est cassée, changez les deux : un matelas neuf sur un sommier fatigué se creuse au même endroit. S'il est plat et silencieux, gardez-le.",
+          "Prenez toujours la même taille pour les deux. Un matelas qui dépasse s'use sur les bords.",
+        ],
+      },
+      {
+        h2: "8. Quand faut-il changer ?",
+        p: [
+          "En général, au bout de huit à dix ans. Plus que l'âge, regardez les signes : un creux visible sans personne dessus, un réveil avec le dos raide, ou l'impression de mieux dormir ailleurs.",
+          "Avant d'acheter, notez votre position, votre poids, ce qui vous gêne dans le lit actuel et la taille de la chambre. Avec ces quatre réponses, on vous conseille en quelques minutes au téléphone.",
+        ],
       },
     ],
     faq: [
       {
         q: "Ferme ou moelleux, que choisir pour le dos ?",
-        a: "Ni trop dur ni trop mou : le dos doit rester droit. Un matelas trop ferme crée des points de pression, un matelas trop mou laisse le bassin s'enfoncer.",
+        a: "Ni trop dur ni trop mou : le dos doit rester droit. Trop ferme, le matelas appuie sur les épaules et les hanches. Trop mou, il laisse le bassin s'enfoncer.",
+      },
+      {
+        q: "Quelle épaisseur de matelas choisir ?",
+        a: "Autour de 20 cm, un matelas soutient bien un adulte. L'épaisseur ne dit pas tout : un matelas fin et dense vaut mieux qu'un matelas épais et léger.",
+      },
+      {
+        q: "Combien de temps faut-il pour s'habituer à un matelas neuf ?",
+        a: "Souvent deux à trois semaines. Votre corps s'était habitué au creux de l'ancien, il lui faut un peu de temps pour retrouver un appui droit.",
+      },
+      {
+        q: "Peut-on poser un matelas neuf sur un vieux sommier ?",
+        a: "Oui, si le sommier est plat, silencieux et de la même taille. S'il plie au milieu, il abîmera le matelas neuf.",
+      },
+      {
+        q: "Un surmatelas peut-il sauver un vieux matelas ?",
+        a: "Non, s'il est creusé : le surmatelas suit le creux. Il sert à adoucir un matelas trop ferme mais encore bien plat.",
       },
       {
         q: "Pouvez-vous me conseiller par téléphone ?",
-        a: "Oui, c'est ce qu'on fait tous les jours : quelques questions sur votre sommeil et on vous oriente vers le bon modèle, livré et installé gratuitement autour de Nantes.",
+        a: "Oui, c'est ce qu'on fait tous les jours : quelques questions sur votre sommeil et on vous oriente vers le bon modèle, livré et installé gratuitement à 100 km autour de Nantes.",
       },
     ],
   },

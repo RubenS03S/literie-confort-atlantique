@@ -3,6 +3,7 @@ export type VisuelGuide = {
   sorte?: "tailles" | "dos" | "eclate" | "matieres";
   img: string; // public/guides/<img>.webp
   alt: string;
+  legende?: string; // sous l'image, quand on montre l'intérieur d'un matelas
   produits: string[];
   titre: string; // titre au-dessus des produits
   dim?: string[]; // tailles mises en avant
@@ -12,6 +13,7 @@ export type VisuelGuide = {
 export const VISUELS: Record<string, VisuelGuide> = {
   "matelas-memoire-de-forme": {
     img: "main",
+    legende: "Un morceau de mousse coupé : la main s'enfonce, puis la mousse reprend sa forme.",
     alt: "Une main a laissé son empreinte dans un bloc de mousse à mémoire de forme",
     produits: ["surmatelas-royal-palace", "matelas-latex-mal-de-dos"],
     titre: "Pour un accueil enveloppant",
@@ -19,12 +21,14 @@ export const VISUELS: Record<string, VisuelGuide> = {
   },
   "matelas-latex": {
     img: "latex",
+    legende: "L'intérieur d'un matelas en latex, coupé et housse relevée. Les trous laissent passer l'air.",
     alt: "Un bloc de latex percé de petits canaux, sous sa housse relevée",
     produits: ["matelas-latex-mal-de-dos"],
     titre: "Notre matelas en latex",
   },
   "matelas-ressorts-ensaches": {
     img: "ressorts",
+    legende: "L'intérieur d'un matelas à ressorts : seuls les ressorts sous la boule s'enfoncent.",
     alt: "Une boule de bowling posée sur des ressorts ensachés : seuls les ressorts dessous s'enfoncent, le verre d'eau à côté ne bouge pas",
     produits: ["matelas-mousse-21-cm", "matelas-latex-mal-de-dos"],
     titre: "Nos matelas",
@@ -87,9 +91,8 @@ export const VISUELS: Record<string, VisuelGuide> = {
     outil: "composer",
   },
   "comment-choisir-son-matelas": {
-    sorte: "matieres",
-    img: "matieres",
-    alt: "",
+    img: "lit-neuf",
+    alt: "Un lit complet : le matelas blanc posé sur son sommier gris, entre deux tables de nuit",
     produits: ["matelas-mousse-21-cm", "matelas-latex-mal-de-dos", "surmatelas-royal-palace"],
     titre: "Nos matelas",
     outil: "questions",

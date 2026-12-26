@@ -15,7 +15,9 @@ export default function PageGuide({ slug }: { slug: string }) {
   const g = GUIDES.find((x) => x.slug === slug)!;
   const v = VISUELS[slug];
   const parent = RAYONS.find((r) => r.slug === g.rayon);
-  const autres = GUIDES.filter((x) => x.slug !== slug && !x.horsMenu && (x.rayon === g.rayon || x.rayon === "guide"));
+  const liens = GUIDES.filter((x) => x.slug !== slug && !x.horsMenu && (x.rayon === g.rayon || x.rayon === "guide"));
+  // un guide général n'a pas de rayon à lui : il renvoie vers les autres guides
+  const autres = liens.length ? liens : GUIDES.filter((x) => x.slug !== slug && !x.horsMenu).slice(0, 8);
   return (
     <>
       <div className="in page-tete avec-image">
@@ -24,15 +26,18 @@ export default function PageGuide({ slug }: { slug: string }) {
           <h1>{fr(g.h1)}</h1>
           <p>{fr(g.intro)}</p>
         </div>
-        <img
-          src={`/guides/${v.img}.webp`}
-          srcSet={`/guides/m/${v.img}.webp 640w, /guides/${v.img}.webp 1120w`}
-          sizes="(max-width: 899px) 100vw, 600px"
-          alt={v.alt}
-          width={1120}
-          height={840}
-          fetchPriority="high"
-        />
+        <figure className="page-image">
+          <img
+            src={`/guides/${v.img}.webp`}
+            srcSet={`/guides/m/${v.img}.webp 640w, /guides/${v.img}.webp 1120w`}
+            sizes="(max-width: 899px) 100vw, 600px"
+            alt={v.alt}
+            width={1120}
+            height={840}
+            fetchPriority="high"
+          />
+          {v.legende && <figcaption>{fr(v.legende)}</figcaption>}
+        </figure>
       </div>
       <Grille titre={v.titre} produits={v.produits} taille={v.dim?.[0]} litComplet={!v.produits.every((x) => x.startsWith("fauteuil"))} />
       <section className="bloc texte-bas">

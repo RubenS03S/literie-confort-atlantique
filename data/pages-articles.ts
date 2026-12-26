@@ -61,7 +61,10 @@ export const PAGES: Record<string, PageArticle> = {
       texte: "On ne choisit pas un matelas en deux minutes. Dormez dessus chez vous : s'il ne vous convient pas, on vous rembourse.",
     },
     faq: [
-      { q: "Comment marche l'essai de 15 jours ?", a: "Vous dormez dessus chez vous pendant 15 jours. S'il ne vous convient pas, vous nous le dites et on vous rembourse." },
+      {
+        q: "Comment marche l'essai de 15 jours ?",
+        a: "Vous dormez dessus chez vous pendant 15 jours. S'il ne vous convient pas, vous nous le dites et on vous rembourse.",
+      },
       SOMMIER,
       REPRISE,
       DATE,
@@ -85,8 +88,15 @@ export const PAGES: Record<string, PageArticle> = {
     ],
     propre: {
       titre: "La colonne reste droite",
-      texte: "Quand un matelas est trop mou, le bassin s'enfonce et le dos se tord. Ici, les épaules et les hanches s'enfoncent juste ce qu'il faut, et la colonne reste droite.",
-      img: { src: "/guides/dos-juste-pres.webp", petite: "/guides/m/dos-juste-pres.webp", alt: "Une personne allongée sur le côté : la colonne reste droite", l: 920, h: 590 },
+      texte:
+        "Quand un matelas est trop mou, le bassin s'enfonce et le dos se tord. Ici, les épaules et les hanches s'enfoncent juste ce qu'il faut, et la colonne reste droite.",
+      img: {
+        src: "/guides/dos-juste-pres.webp",
+        petite: "/guides/m/dos-juste-pres.webp",
+        alt: "Une personne allongée sur le côté : la colonne reste droite",
+        l: 920,
+        h: 590,
+      },
     },
     faq: [
       {

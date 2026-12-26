@@ -17,7 +17,7 @@
 }
 .pied-bleu {
   --corps-vague: var(--mer);
-  margin-top: calc(var(--hv) * 0.72);
+  margin-top: calc(var(--hv) + 14px); /* la vague passe sous le logo, sans le toucher */
   color: #d5e4fd;
 }
 .pied a,

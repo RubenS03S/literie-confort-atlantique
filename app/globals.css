@@ -1009,6 +1009,16 @@ textarea::placeholder {
   display: grid;
   gap: 14px;
 }
+.page-image {
+  margin: 0;
+}
+.page-image figcaption {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--gris);
+}
+.page-image img,
 .avec-image > img {
   width: 100%;
   border-radius: var(--r);

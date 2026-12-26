@@ -52,6 +52,18 @@ export default function PageVille({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+      <section className="bloc ville-mots ville-suite">
+        <div className="in">
+          {[v.secteur, v.chambre].map((b) => (
+            <div key={b.titre}>
+              <h2>{fr(b.titre)}</h2>
+              {b.texte.map((t) => (
+                <p key={t.slice(0, 30)}>{fr(t)}</p>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
       <Questions faq={v.faq} titre={`Vos questions ${ou}`} />
       <nav className="bloc guides-liens avec-vague" aria-labelledby="voisines-titre">
         <Vague />
