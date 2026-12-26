@@ -31,3 +31,8 @@ https://:version.:project.pages.dev/*
   Cache-Control: no-store
 /suivi
   Cache-Control: no-store
+/gestion/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/appli/*
+  Cache-Control: public, max-age=86400

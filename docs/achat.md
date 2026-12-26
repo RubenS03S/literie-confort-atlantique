@@ -14,7 +14,10 @@ Des oreillers sans literie : le panier demande d'appeler (règle écrite sur le 
 ## Ce que voit la maison
 
 - Un e-mail à chaque commande, avec le bon en PDF, l'adresse, l'étage, et les jours où le client est chez lui.
-- `/gestion` : la liste des commandes. Rien à retenir pour entrer : on touche « Recevoir mon lien », le lien part à la boîte de la boutique, et la page reste ouverte sur l'appareil (30 jours, prolongés à chaque visite). Pour préparer une tournée, on touche « mardi » : seuls les clients disponibles le mardi restent. On ouvre une commande, on appelle, et on touche la date choisie ensemble : les prochaines dates qui tombent sur un jour du client sont déjà proposées. Le client reçoit alors la vraie date par e-mail. On marque « livrée », on annule.
+- `/gestion` : l'appli « Commandes » de la boutique, à mettre sur l'écran d'accueil du téléphone. La première fois, la page montre comment l'installer. Ensuite, on touche « Recevoir mon code », le code à 6 chiffres part à la boîte de la boutique (`CONTACT_TO`), on le tape, et le téléphone reste connecté (90 jours, prolongés à chaque visite).
+  - Trois onglets : « À appeler », « À livrer » (jour par jour, avec le trajet), « Terminées ». Dans une commande, on appelle, on touche le jour et l'heure, on valide : le client reçoit la date par e-mail, et un SMS tout prêt est proposé.
+  - « C'est payé », « C'est livré » et « Annuler » demandent toujours une confirmation. Une commande terminée peut être remise à faire.
+- `/gestion/essai` : la même appli avec des clients inventés, pour apprendre et pour la montrer. Rien n'est envoyé, rien n'est gardé.
 - La date limite est écrite sur chaque commande : 30 jours après l'achat, comme dans les conditions de vente.
 
 ## Réglages à faire dans Cloudflare (une seule fois)
@@ -41,7 +44,8 @@ La liste est dans `docs/avant-ouverture.md`.
 
 ## Les fichiers
 
-- `components/boutique/Commande.tsx`, `Merci.tsx`, `BonDeCommande.tsx`, `Suivi.tsx`, `Gestion.tsx` : les pages.
+- `components/boutique/Commande.tsx`, `Merci.tsx`, `BonDeCommande.tsx`, `Suivi.tsx` : les pages.
+- `components/patron/` : l'appli de la boutique (`Patron.tsx` la liste, `Fiche.tsx` une commande, `Entrer.tsx` le code, `Installer.tsx`). Style : `app/patron.css`. Son nom et ses icônes : `public/appli/`.
 - `lib/bon.ts` : ce que contient une commande, et le PDF. `lib/pdf.ts` : le petit moteur PDF. `public/bon/` et `data/bon-pdf.json` : le début du PDF, déjà préparé.
 - `functions/api/` : `commande.ts` (reçoit), `paiement.ts` (réponse de myPOS), `suivi.ts`, `gestion.ts`. Les prix sont toujours relus dans le catalogue, jamais pris dans le navigateur.
 

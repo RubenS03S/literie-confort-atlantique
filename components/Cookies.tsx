@@ -19,7 +19,7 @@ const MAQUETTE = process.env.NEXT_PUBLIC_DEMO === "1";
 /** tant que l'une d'elles est à l'écran, la carte reste cachée. La première est posée ici : c'est le premier écran de la page. */
 const SCENES = ".cookies-haut, .prom, .rappel, #lit-complet, .fauteuils, .jour, .affiche, .fi";
 /** pendant la commande, on ne dérange pas */
-const SANS = /^\/(commander|paiement-exemple)\b/;
+const SANS = /^\/(commander|paiement-exemple|gestion)\b/;
 /** la maquette et l'adresse de test (….pages.dev) montrent la carte, pour la juger, mais ne chargent rien */
 const essai = () => MAQUETTE || location.hostname.endsWith(".pages.dev");
 

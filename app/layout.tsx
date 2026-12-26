@@ -14,6 +14,7 @@ import "./qui.css";
 import "./faq.css";
 import "./lit.css";
 import "./achat.css";
+import "./patron.css";
 import Avance from "@/components/Avance";
 import Cookies from "@/components/Cookies";
 import Entete from "@/components/Entete";

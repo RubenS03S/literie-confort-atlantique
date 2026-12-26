@@ -1,8 +1,14 @@
-import type { Metadata } from "next";
-import Gestion from "@/components/boutique/Gestion";
+import type { Metadata, Viewport } from "next";
+import Patron from "@/components/patron/Patron";
 
-export const metadata: Metadata = { title: "Vos commandes", robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: "Commandes",
+  robots: { index: false, follow: false },
+  manifest: "/appli/commandes.webmanifest",
+  appleWebApp: { capable: true, title: "Commandes", statusBarStyle: "default" },
+};
+export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
 
 export default function PageGestion() {
-  return <Gestion />;
+  return <Patron />;
 }

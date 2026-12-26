@@ -25,6 +25,9 @@ export type Resume = {
   tel: string;
   /** les jours où le client est chez lui (vide : tous) */ jours?: string[];
   dispo?: string;
+  /** la photo du premier article */ slug?: string;
+  paye?: boolean;
+  /** pour le trajet du jour */ lieu?: string;
 };
 const DEUX_ANS = 63072000;
 export const numero = (s: string) => {
@@ -37,10 +40,14 @@ export const resume = (c: Commande): Resume => ({
   n: c.n,
   le: c.le,
   etat: c.etat,
-  nom: c.nom,
-  ville: c.ville,
+  // 1 024 octets au plus, tout compris (limite de Cloudflare) : les textes longs sont coupés
+  nom: c.nom.slice(0, 60),
+  ville: c.ville.slice(0, 50),
   total: c.total,
-  tel: c.telephone,
+  tel: c.telephone.slice(0, 20),
+  slug: c.lignes[0]?.slug,
+  paye: !!c.paye,
+  lieu: `${c.adresse}, ${c.cp} ${c.ville}`.slice(0, 120),
   ...(c.livraison ? { jour: c.livraison.jour, creneau: c.livraison.creneau } : { jours: c.jours, dispo: disponible(c) }),
 });
 export const ranger = (k: Magasin | undefined, c: Commande) =>

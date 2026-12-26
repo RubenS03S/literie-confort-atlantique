@@ -16,6 +16,7 @@ import "../app/qui.css";
 import "../app/faq.css";
 import "../app/lit.css";
 import "../app/achat.css";
+import "../app/patron.css";
 import "../app/composer.css";
 import "./demo.css";
 import "./gestion";
@@ -44,7 +45,7 @@ import PageArticle from "../components/PageArticle";
 import PageGuide from "../components/PageGuide";
 import PageRayon from "../components/PageRayon";
 import Pied from "../components/Pied";
-import Gestion from "../components/boutique/Gestion";
+import Patron from "../components/patron/Patron";
 import Merci from "../components/boutique/Merci";
 import { PanierFournisseur, usePanier } from "../components/boutique/Panier";
 import Suivi from "../components/boutique/Suivi";
@@ -60,7 +61,7 @@ const PageVille = lazy(() => import("../components/PageVille"));
 const GestionDemo = () => (
   <>
     <p className="demo-note demo-g">Maquette : la page privée du patron, sur son téléphone. Ces commandes sont inventées.</p>
-    <Gestion />
+    <Patron />
   </>
 );
 const FIXES: Record<string, React.ComponentType> = {

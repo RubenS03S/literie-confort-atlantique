@@ -177,7 +177,7 @@ export default function BonDeCommande({ c }: { c: Commande }) {
   );
 }
 
-export function BoutonBon({ c, classe = "bouton bouton-or" }: { c: Commande; classe?: string }) {
+export function BoutonBon({ c, classe = "bouton bouton-or", nom = "Télécharger mon bon" }: { c: Commande; classe?: string; nom?: string }) {
   const [e, setE] = useState<"" | "attente" | "rate">("");
   return (
     <>
@@ -195,7 +195,7 @@ export function BoutonBon({ c, classe = "bouton bouton-or" }: { c: Commande; cla
           }
         }}
       >
-        <DownloadSimple size={20} aria-hidden /> {e === "attente" ? "Préparation…" : "Télécharger mon bon"}
+        <DownloadSimple size={20} aria-hidden /> {e === "attente" ? "Préparation…" : nom}
       </button>
       {e === "rate" && (
         <p className="err" role="alert">
