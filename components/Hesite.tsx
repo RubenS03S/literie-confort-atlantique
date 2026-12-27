@@ -30,14 +30,15 @@ export function BlocHesite() {
         ))}
       </div>
       <div>
-        <h2 id="bloc-hes-titre">{fr("Vous hésitez ?")}</h2>
-        <p>{fr("Trois questions, et on vous montre le bon matelas. D'abord, c'est pour quel lit ?")}</p>
+        <div>
+          <h2 id="bloc-hes-titre">{fr("Vous hésitez ?")}</h2>
+          <p>{fr("3 questions, et on vous montre le bon matelas. C'est pour quel lit ?")}</p>
+        </div>
         <ul>
           {LITS.map((x) => (
             <li key={x.v}>
               <button type="button" onClick={() => hesiter(x.v)} aria-haspopup="dialog">
-                <strong>{x.t}</strong>
-                <small>{x.v}</small>
+                {x.t}
               </button>
             </li>
           ))}
@@ -142,7 +143,7 @@ export default function Hesite() {
           {!r ? (
             <ul className="hes-choix" key={et}>
               {(et === 0
-                ? LITS.map((x) => ({ t: x.t, d: `${x.v} cm`, on: dim === x.v, f: () => setDim(x.v) }))
+                ? LITS.map((x) => ({ t: x.t, d: "", on: dim === x.v, f: () => setDim(x.v) }))
                 : et === 1
                   ? GOUTS.map((x) => ({ t: x.t, d: x.d, on: gout === x.v, f: () => setGout(x.v) }))
                   : budgets(dim).map((x) => ({ t: x.t, d: x.d, on: false, f: () => setGamme(x.v) }))
@@ -158,7 +159,7 @@ export default function Hesite() {
                   >
                     <span>
                       <strong>{fr(x.t)}</strong>
-                      <small>{fr(x.d)}</small>
+                      {x.d && <small>{fr(x.d)}</small>}
                     </span>
                     <CaretRight size={18} weight="bold" aria-hidden />
                   </button>
