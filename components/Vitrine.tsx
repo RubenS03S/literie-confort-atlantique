@@ -327,8 +327,9 @@ export default function Vitrine() {
       </div>
       <i className="vi-lumiere" aria-hidden="true" />
       <div className="vi-titre">
-        <h1>{fr("Literie à Nantes : matelas et sommiers livrés et installés chez vous")}</h1>
-        <p>{fr("Les avantages des prix Internet, avec la qualité d'un service de proximité.")}</p>
+        {/* le slogan de William (27/12/2026) en gros ; le titre pour Google juste en dessous */}
+        <p>{fr("Le plaisir de bien dormir, au\u00a0meilleur\u00a0prix.")}</p>
+        <h1>{fr("Literie à Nantes : matelas et sommiers livrés et installés gratuitement chez vous")}</h1>
       </div>
       <div className="vi-scene">
         <div className="vi-mots" aria-hidden="true">
