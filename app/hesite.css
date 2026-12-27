@@ -104,9 +104,6 @@ body:has(.cookies.la, :is(input, textarea, select):focus) .hesite.la {
   background: var(--mer);
   color: #fff;
 }
-.bloc-hes > div:last-child {
-  display: contents;
-}
 .bloc.in > .bloc-hes {
   margin-bottom: 0;
 }
@@ -125,11 +122,12 @@ body:has(.cookies.la, :is(input, textarea, select):focus) .hesite.la {
   grid-column: 1 / -1;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+  min-height: 100px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.bloc-hes button {
+.bloc-hes li button {
   width: 100%;
   min-height: 46px;
   padding: 6px 8px;
@@ -141,8 +139,13 @@ body:has(.cookies.la, :is(input, textarea, select):focus) .hesite.la {
   cursor: pointer;
   transition: background 0.2s;
 }
-.bloc-hes button:is(:hover, :active) {
+.bloc-hes li button:active {
   background: var(--or);
+}
+@media (hover: hover) {
+  .bloc-hes li button:hover {
+    background: #ffe3a3;
+  }
 }
 .bloc-hes-pile {
   position: relative;
@@ -166,6 +169,133 @@ body:has(.cookies.la, :is(input, textarea, select):focus) .hesite.la {
 .bloc-hes-pile img:nth-child(3) {
   bottom: 38%;
 }
+.bloc-hes-tete {
+  min-height: 86px;
+  align-self: start;
+}
+.bloc-hes h2 {
+  outline: none;
+}
+.bloc-hes-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+/* les trois budgets, avec leur prix : aussi hauts que les quatre cadres d'avant, rien ne saute */
+.bloc-hes .q2 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.bloc-hes .q2 button {
+  height: 100%;
+  padding-inline: 4px;
+  font-size: clamp(0.875rem, 3.8vw, 1rem);
+}
+.bloc-hes .q2 small {
+  display: block;
+  margin-top: 5px;
+  color: var(--gris);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.bloc-hes .q2 button:active small {
+  color: var(--nuit);
+}
+.bloc-hes-prix strong {
+  color: var(--or);
+  font: 800 1.75rem/1.2 var(--titre);
+  letter-spacing: -0.03em;
+}
+.bloc-hes-fin {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  order: 2;
+}
+.bloc-hes-fin .bouton {
+  padding-inline: 6px;
+}
+.bloc-hes-fin a.bouton {
+  border-color: #fff;
+  background: none;
+  color: #fff;
+}
+.bloc-hes-autre {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--rb);
+  background: #fff;
+  color: var(--gris);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.bloc-hes-autre .petite-image {
+  flex: none;
+  width: 60px;
+  height: 45px;
+}
+.bloc-hes-autre span:not(.petite-image) {
+  flex: 1;
+}
+.bloc-hes-autre :is(strong, b) {
+  display: block;
+  color: var(--nuit);
+  font-size: 1rem;
+}
+.bloc-hes-pile .seul {
+  bottom: 18%;
+  left: -6%;
+  width: 112%;
+  max-width: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bloc-hes :is(.q1, .q2, .bloc-hes-fin) > * {
+    animation: hes-vient 0.32s var(--doux) both;
+  }
+  .bloc-hes :is(.q1, .q2, .bloc-hes-fin) > :nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .bloc-hes :is(.q1, .q2, .bloc-hes-fin) > :nth-child(n + 3) {
+    animation-delay: 0.1s;
+  }
+  /* le bon matelas tombe à la place de la pile */
+  .bloc-hes-pile .seul {
+    animation: hes-tombe 0.6s both;
+  }
+}
+@keyframes hes-vient {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+@keyframes hes-tombe {
+  0% {
+    opacity: 0;
+    transform: translateY(-70%) rotate(-6deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  78% {
+    transform: translateY(-5%);
+  }
+}
 @media (min-width: 900px) {
   .bloc-hes {
     grid-template-columns: 1fr 176px;
@@ -178,6 +308,20 @@ body:has(.cookies.la, :is(input, textarea, select):focus) .hesite.la {
   .bloc-hes ul {
     grid-column: 1;
     grid-template-columns: repeat(4, 1fr);
+    min-height: 56px;
+  }
+  .bloc-hes-tete {
+    min-height: 78px;
+  }
+  .bloc-hes-fin {
+    grid-column: 1;
+    grid-template-columns: auto auto 1fr;
+  }
+  .bloc-hes-fin .bouton {
+    padding-inline: 22px;
+  }
+  .bloc-hes-autre {
+    grid-column: auto;
   }
   .bloc-hes-pile {
     grid-column: 2;

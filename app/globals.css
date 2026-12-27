@@ -1159,26 +1159,26 @@ textarea::placeholder {
   border-color: var(--nuit);
 }
 /* « Être rappelé », dans la feuille « Le prix de votre lit » et dans la feuille « Une question ? » */
-:is(.feuille-lit, .joindre) form {
+.joindre form {
   display: grid;
   gap: 12px;
   margin-top: 16px;
 }
-:is(.feuille-lit, .joindre) label {
+.joindre label {
   display: grid;
   gap: 6px;
   font-weight: 600;
 }
-:is(.feuille-lit, .joindre) input {
+.joindre input {
   min-height: 48px;
 }
-:is(.feuille-lit, .joindre) .bouton {
+.joindre .bouton {
   min-height: 50px;
 }
-:is(.feuille-lit, .joindre) .err {
+.joindre .err {
   margin: 0;
 }
-:is(.feuille-lit, .joindre) .rappel-ok {
+.joindre .rappel-ok {
   color: var(--vert);
 }
 .etapes ul {

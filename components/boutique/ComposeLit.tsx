@@ -2,11 +2,10 @@
 // « Composez votre lit » : le lit change sous les yeux à chaque choix. Une question à la fois, le prix toujours visible.
 // Tout est fait d'images préparées (public/lit-net) : aussi net sur un téléphone que sur un grand écran, et rien à calculer.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Bed, Check, MagnifyingGlassPlus, X } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, Bed, Check, MagnifyingGlassPlus } from "@phosphor-icons/react/dist/ssr";
 import { euros } from "@/data/catalogue";
 import { apresLesPhotos } from "@/lib/avance";
 import { TAILLES_LIT, taille } from "@/lib/boutique";
-import { ouvrirFenetre } from "@/lib/fenetre";
 import { DEPART, MATELAS, enImages, OREILLER, SOMMIER, SUR, lignesDe, normaliser, ticketDe, type Config } from "@/lib/lits";
 import { volerPhoto } from "@/lib/voler";
 import { FormulaireRappel } from "../Rappel";
@@ -47,17 +46,19 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
     [pres, setPres] = useState(false),
     [vu, setVu] = useState(false),
     [part, setPart] = useState(false),
-    [pret, setPret] = useState(false);
+    [pret, setPret] = useState(false),
+    [demande, setDemande] = useState(false); // la question d'après les oreillers : le prénom et le téléphone
   const boite = useRef<HTMLElement>(null),
     cadre = useRef<HTMLDivElement>(null),
     st = useRef<Studio | null>(null),
-    feuille = useRef<HTMLDialogElement>(null);
+    panneau = useRef<HTMLDivElement>(null);
   const t = TAILLES_LIT.find((x) => x.dim === cf.dim)!,
     surOk = !!taille(SUR, cf.dim) && enImages(SUR.slug, cf.dim),
     lignes = useMemo(() => lignesDe(cf), [cf]),
     tk = useMemo(() => ticketDe(lignes), [lignes]);
   const change = useCallback((x: Partial<Config>) => {
     setPres(false);
+    setDemande(false);
     setCf((c) => normaliser({ ...c, ...x }));
   }, []);
   const prixDe = (p: typeof SUR, d = cf.dim, q = 1) => {
@@ -163,6 +164,16 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
       setPret(false);
     }
   }
+  // les cadres laissent la place au prénom et au téléphone, au même endroit
+  function demander() {
+    setDemande(true);
+    setTimeout(() => {
+      const p = panneau.current,
+        b = p?.getBoundingClientRect();
+      p?.querySelector("h2")?.focus({ preventScroll: true });
+      if (b && b.bottom > innerHeight - 16) scrollBy({ top: Math.min(b.bottom - innerHeight + 24, b.top - 80), behavior: "smooth" });
+    }, 60);
+  }
   // la photo du panier montre le lit choisi, sans la couette, qui n'est pas vendue avec
   const acheter = () => {
     const ph = fait ? undefined : photo();
@@ -248,116 +259,135 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
                 <li key={e}>
                   <button
                     type="button"
-                    aria-current={et === k ? "step" : undefined}
-                    className={k < et ? "fait" : ""}
+                    aria-current={et === k && !demande ? "step" : undefined}
+                    className={k < et || demande ? "fait" : ""}
                     onClick={() => {
                       setPres(false);
+                      setDemande(false);
                       setEt(k);
                     }}
                   >
-                    <b aria-hidden="true">{k < et ? <Check size={15} weight="bold" /> : k + 1}</b>
+                    <b aria-hidden="true">{k < et || demande ? <Check size={15} weight="bold" /> : k + 1}</b>
                     <span>{e}</span>
                   </button>
                 </li>
               ))}
             </ol>
-            <div className={"cn-q" + (et === 4 ? " cn-fin" : "")} key={et}>
-              <h2>{QUESTION[et]}</h2>
-              <p>{et === 3 && !surOk ? "Ici, en 140 ou en 160 de large." : AIDE[et]}</p>
-              <div className="cn-os" role="group" aria-label={ETAPES[et]}>
-                {et === 0 &&
-                  TAILLES_LIT.map((x) => (
-                    <Opt
-                      key={x.dim}
-                      on={cf.dim === x.dim}
-                      clic={() => change({ dim: x.dim })}
-                      titre={x.dim}
-                      detail={x.places === 2 ? `${x.l / 2} cm chacun` : "Une personne"}
-                      img={vig(`t-${x.l}`)}
-                    />
-                  ))}
-                {et === 1 &&
-                  MATELAS.map((p) => {
-                    const d = taille(p, cf.dim),
-                      l = p.slug.includes("premium");
-                    return (
-                      <Opt
-                        key={p.slug}
-                        on={cf.mat === p.slug}
-                        off={!d || !enImages(p.slug, cf.dim)}
-                        clic={() => change({ mat: p.slug })}
-                        titre={l ? "Premium, spécial dos" : "Mousse 19 cm"}
-                        detail={d && enImages(p.slug, cf.dim) ? prixDe(p) : "À partir de 140"}
-                        img={vig(l ? "m-lat" : "m-mou")}
-                      />
-                    );
-                  })}
-                {et === 2 && (
-                  <>
-                    <Opt on={cf.som} clic={() => change({ som: true })} titre="Avec sommier" detail={prixDe(SOMMIER)} img={vig("s-1")} />
-                    <Opt on={!cf.som} clic={() => change({ som: false })} titre="J'ai le mien" detail="Matelas seul" img={vig("s-0")} />
-                  </>
-                )}
-                {et === 3 && (
-                  <>
-                    <Opt on={!cf.sur} clic={() => change({ sur: false })} titre="Non merci" detail="Le matelas suffit" img={vig("u-0")} />
-                    {surOk && <Opt on={cf.sur} clic={() => change({ sur: true })} titre="Royal Palace" detail={prixDe(SUR)} img={vig("u-1")} />}
-                  </>
-                )}
-                {et === 4 &&
-                  ([0, 1, 2] as const)
-                    .filter((n) => n <= t.places)
-                    .map((n) => (
-                      <Opt
-                        key={n}
-                        on={cf.ore === n}
-                        clic={() => change({ ore: n })}
-                        titre={n === 0 ? "Aucun" : n === 1 ? "1 oreiller" : "2 oreillers"}
-                        detail={n && OREILLER.tailles[0].prix !== null ? prixDe(OREILLER, OREILLER.tailles[0].dimensions, n) : undefined}
-                        img={vig(`o-${n}`)}
-                      />
-                    ))}
+            {demande ? (
+              <div className="cn-q cn-demande" ref={panneau}>
+                <h2 tabIndex={-1}>On vous donne le prix</h2>
+                <p>{resume[0].toUpperCase() + resume.slice(1)}. Livré, monté, ancien lit repris.</p>
+                <FormulaireRappel
+                  id="lit"
+                  message={`Demande de prix depuis « Composez votre lit » : ${resume}`}
+                  bouton="Recevoir le prix"
+                  merci="C'est noté, on vous rappelle avec le prix."
+                />
+                <button type="button" className="cn-retour" onClick={() => setDemande(false)}>
+                  <ArrowLeft size={17} weight="bold" aria-hidden /> Changer mon lit
+                </button>
               </div>
-            </div>
-            {et === 4 && (
-              <p className="cn-resume">
-                Votre lit : <strong>{resume}</strong>.
-              </p>
-            )}
-            <div className={"cn-bas" + (tk.complet ? "" : " sans-prix")}>
-              {tk.complet && (
-                <div className="cn-prix">
-                  <span>
-                    Livré et installé{exemple && <small>Prix d'exemple</small>}
-                    <Eco n={tk.eco} />
-                  </span>
-                  <strong>
-                    <Prix n={tk.total} />
-                  </strong>
+            ) : (
+              <>
+                <div className={"cn-q" + (et === 4 ? " cn-fin" : "")} key={et}>
+                  <h2>{QUESTION[et]}</h2>
+                  <p>{et === 3 && !surOk ? "Ici, en 140 ou en 160 de large." : AIDE[et]}</p>
+                  <div className="cn-os" role="group" aria-label={ETAPES[et]}>
+                    {et === 0 &&
+                      TAILLES_LIT.map((x) => (
+                        <Opt
+                          key={x.dim}
+                          on={cf.dim === x.dim}
+                          clic={() => change({ dim: x.dim })}
+                          titre={x.dim}
+                          detail={x.places === 2 ? `${x.l / 2} cm chacun` : "Une personne"}
+                          img={vig(`t-${x.l}`)}
+                        />
+                      ))}
+                    {et === 1 &&
+                      MATELAS.map((p) => {
+                        const d = taille(p, cf.dim),
+                          l = p.slug.includes("premium");
+                        return (
+                          <Opt
+                            key={p.slug}
+                            on={cf.mat === p.slug}
+                            off={!d || !enImages(p.slug, cf.dim)}
+                            clic={() => change({ mat: p.slug })}
+                            titre={l ? "Premium, spécial dos" : "Mousse 19 cm"}
+                            detail={d && enImages(p.slug, cf.dim) ? prixDe(p) : "À partir de 140"}
+                            img={vig(l ? "m-lat" : "m-mou")}
+                          />
+                        );
+                      })}
+                    {et === 2 && (
+                      <>
+                        <Opt on={cf.som} clic={() => change({ som: true })} titre="Avec sommier" detail={prixDe(SOMMIER)} img={vig("s-1")} />
+                        <Opt on={!cf.som} clic={() => change({ som: false })} titre="J'ai le mien" detail="Matelas seul" img={vig("s-0")} />
+                      </>
+                    )}
+                    {et === 3 && (
+                      <>
+                        <Opt on={!cf.sur} clic={() => change({ sur: false })} titre="Non merci" detail="Le matelas suffit" img={vig("u-0")} />
+                        {surOk && <Opt on={cf.sur} clic={() => change({ sur: true })} titre="Royal Palace" detail={prixDe(SUR)} img={vig("u-1")} />}
+                      </>
+                    )}
+                    {et === 4 &&
+                      ([0, 1, 2] as const)
+                        .filter((n) => n <= t.places)
+                        .map((n) => (
+                          <Opt
+                            key={n}
+                            on={cf.ore === n}
+                            clic={() => change({ ore: n })}
+                            titre={n === 0 ? "Aucun" : n === 1 ? "1 oreiller" : "2 oreillers"}
+                            detail={n && OREILLER.tailles[0].prix !== null ? prixDe(OREILLER, OREILLER.tailles[0].dimensions, n) : undefined}
+                            img={vig(`o-${n}`)}
+                          />
+                        ))}
+                  </div>
                 </div>
-              )}
-              {et < 4 ? (
-                <button
-                  type="button"
-                  className="bouton bouton-or"
-                  onClick={() => {
-                    setPres(false);
-                    setEt(et + 1);
-                  }}
-                >
-                  Suivant : {SUITE[et]}
-                </button>
-              ) : tk.complet ? (
-                <button type="button" className="bouton bouton-or" onClick={acheter} disabled={part}>
-                  Ajouter ce lit au panier
-                </button>
-              ) : (
-                <button type="button" className="bouton bouton-or" onClick={() => finir(() => ouvrirFenetre(feuille.current))} aria-haspopup="dialog">
-                  Recevoir le prix de ce lit
-                </button>
-              )}
-            </div>
-            {fait && (
+                {et === 4 && (
+                  <p className="cn-resume">
+                    Votre lit : <strong>{resume}</strong>.
+                  </p>
+                )}
+                <div className={"cn-bas" + (tk.complet ? "" : " sans-prix")}>
+                  {tk.complet && (
+                    <div className="cn-prix">
+                      <span>
+                        Livré et installé{exemple && <small>Prix d'exemple</small>}
+                        <Eco n={tk.eco} />
+                      </span>
+                      <strong>
+                        <Prix n={tk.total} />
+                      </strong>
+                    </div>
+                  )}
+                  {et < 4 ? (
+                    <button
+                      type="button"
+                      className="bouton bouton-or"
+                      onClick={() => {
+                        setPres(false);
+                        setEt(et + 1);
+                      }}
+                    >
+                      Suivant : {SUITE[et]}
+                    </button>
+                  ) : tk.complet ? (
+                    <button type="button" className="bouton bouton-or" onClick={acheter} disabled={part}>
+                      Ajouter ce lit au panier
+                    </button>
+                  ) : (
+                    <button type="button" className="bouton bouton-or" onClick={() => finir(demander)}>
+                      Recevoir le prix de ce lit
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
+            {fait && !demande && (
               <p className="cn-note">
                 {cf.ore < t.places
                   ? "La couette et les oreillers sont là pour l'image, ils ne sont pas comptés."
@@ -368,31 +398,6 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
         </div>
         <Vague bas />
       </section>
-      <dialog
-        ref={feuille}
-        className="feuille feuille-lit"
-        aria-labelledby="feuille-lit"
-        onClick={(e) => e.target === feuille.current && feuille.current?.close()}
-      >
-        <div className="feuille-in">
-          <header>
-            <div>
-              <h2 id="feuille-lit">Le prix de votre lit</h2>
-              <p>{resume}</p>
-            </div>
-            <button type="button" className="rond" onClick={() => feuille.current?.close()} aria-label="Fermer">
-              <X size={22} aria-hidden />
-            </button>
-          </header>
-          <FormulaireRappel
-            id="lit"
-            message={`Demande de prix depuis « Composez votre lit » : ${resume}`}
-            bouton="Recevoir le prix"
-            merci="C'est noté, on vous rappelle avec le prix."
-          />
-          <p className="feuille-aide">On vous rappelle avec le prix. La livraison, le montage et la reprise de l'ancien lit sont compris.</p>
-        </div>
-      </dialog>
     </>
   );
 }

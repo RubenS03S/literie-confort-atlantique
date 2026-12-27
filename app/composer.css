@@ -315,6 +315,55 @@
   color: var(--nuit-2);
   animation: pop 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
+/* après les oreillers : le prénom et le téléphone, à la place des cadres */
+.cn-demande h2 {
+  outline: none;
+}
+.cn-demande form {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 12px 10px;
+  max-width: 470px;
+}
+.cn-demande form > :is(button, .err) {
+  grid-column: 1 / -1;
+}
+.cn-demande label {
+  display: grid;
+  gap: 5px;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.cn-demande input {
+  min-width: 0;
+  border-color: #fff;
+  color: var(--encre);
+}
+.cn-demande .err {
+  min-height: 0;
+  margin: 0;
+  color: #ffd7d2;
+}
+.cn-demande .rappel-ok {
+  margin: 14px 0;
+  color: #fff;
+  font-size: 1.0625rem;
+}
+.cn-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
 .cn-bas {
   display: flex;
   flex-wrap: wrap;
