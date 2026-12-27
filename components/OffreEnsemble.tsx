@@ -9,10 +9,10 @@ import Francais from "./Francais";
 import Vague from "./Vague";
 
 const PRIX: [string, number | null][] = [
-  ["70 × 190", 519],
+  ["70 × 190", 499],
   ["90 × 190", 279],
   ["120 × 190", 519],
-  ["130 × 190", 519],
+  ["130 × 190", 529],
   ["140 × 190", 279],
   ["160 × 200", null], // ⚠️ prix à demander à William
   ["180 × 200", 706],
