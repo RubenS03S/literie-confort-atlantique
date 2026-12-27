@@ -1,5 +1,6 @@
 // L'accueil, dans l'ordre : la vitrine (tout ce qui se vend, un article à la fois), les quatre promesses, le catalogue du lit
 // et de quoi nous joindre, « Composez votre lit », les deux fauteuils en grand, la livraison, qui sommes-nous, les questions.
+import { PRODUITS } from "@/data/catalogue";
 import { SITE } from "@/data/site";
 import { CARTE_VILLES } from "@/lib/carte";
 import CommentCaSePasse from "./CommentCaSePasse";
@@ -13,19 +14,10 @@ import Vitrine from "./Vitrine";
 import Zone from "./Zone";
 import ComposeLit from "./boutique/ComposeLit";
 
-const POUR_LE_LIT = [
-  "matelas-mousse-21-cm",
-  "matelas-confort-25-cm",
-  "matelas-premium-special-dos",
-  "matelas-latex",
-  "matelas-grand-luxe-30-cm",
-  "matelas-terre-d-origine",
-  "sommier-cadre-a-lattes",
-  "sommier",
-  "sommier-luxe",
-  "surmatelas-royal-palace",
-  "oreiller-confort",
-];
+/** les matelas puis les sommiers, du moins cher au plus cher (l'ordre du catalogue), puis le reste du lit */
+const POUR_LE_LIT = ["matelas", "sommiers", "accessoires-literie", "oreillers-couettes"].flatMap((r) =>
+  PRODUITS.filter((p) => p.rayon === r).map((p) => p.slug),
+);
 
 const FAQ = [
   {
@@ -51,8 +43,12 @@ const FAQ = [
       : "On vous rappelle pour confirmer votre commande et le paiement par carte, avant la livraison.",
   },
   {
+    q: "Et si j'ai un problème après l'achat ?",
+    a: "Vous nous appelez. On vous répond au téléphone et, si besoin, on se déplace chez vous pour le suivi de votre garantie. La facture et le certificat de garantie vous sont remis à la livraison.",
+  },
+  {
     q: "Avez-vous un magasin ?",
-    a: "Nous vendons en direct, sans magasin : c'est ce qui nous permet de garder des prix bas. On vous conseille au téléphone et on vous livre à domicile. Nos premiers matelas ont été vendus en 2001.",
+    a: "Non, nous vendons en direct, uniquement sur Internet et par téléphone : c'est ce qui nous permet de garder des prix bas. On vous conseille au téléphone et on vous livre à domicile. Nos premiers matelas ont été vendus en 2001.",
   },
 ];
 

@@ -100,8 +100,9 @@ export default function Vitrine() {
     const e = m.current;
     if (e.raf) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      e.pos = e.cible;
       e.vit = 0;
+      e.pos = e.cible = e.saut ? e.saut.vers : tour(e.cible);
+      e.saut = null;
       placer();
       return;
     }
@@ -325,7 +326,10 @@ export default function Vitrine() {
         ))}
       </div>
       <i className="vi-lumiere" aria-hidden="true" />
-      <h1 className="vi-titre">{fr("Literie à Nantes : matelas et sommiers livrés et installés chez vous")}</h1>
+      <div className="vi-titre">
+        <h1>{fr("Literie à Nantes : matelas et sommiers livrés et installés chez vous")}</h1>
+        <p>{fr("Les avantages des prix Internet, avec la qualité d'un service de proximité.")}</p>
+      </div>
       <div className="vi-scene">
         <div className="vi-mots" aria-hidden="true">
           {EN_VITRINE.map((a, i) => (

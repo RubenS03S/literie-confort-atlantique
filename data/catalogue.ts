@@ -204,7 +204,7 @@ export const RAYONS: Rayon[] = [
   },
 ];
 
-export const PRODUITS: Produit[] = [
+const LISTE: Produit[] = [
   // Liste donnée par William le 21/12/2026. Prix : seul « matelas mousse dès 149 € TTC » est connu.
   // ⚠️ À compléter avec William : tailles et prix de chaque produit, garantie de chaque modèle, photos.
   {
@@ -550,4 +550,7 @@ export const prixDepuis = (p: Produit) => {
   const prix = p.tailles.map((t) => t.prix).filter((x): x is number => x !== null);
   return prix.length ? Math.min(...prix) : null;
 };
+/** rayon par rayon, du moins cher au plus cher (demande de William, 27/12/2026) ; sans prix : à la fin. Un prix change, l'ordre suit tout seul. */
+const RANG = [...new Set(LISTE.map((p) => p.rayon))];
+export const PRODUITS = [...LISTE].sort((a, b) => RANG.indexOf(a.rayon) - RANG.indexOf(b.rayon) || (prixDepuis(a) ?? 1e9) - (prixDepuis(b) ?? 1e9));
 export const euros = (n: number) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });

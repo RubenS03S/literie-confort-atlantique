@@ -3,23 +3,22 @@
 import { Phone } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
 import { fr } from "@/lib/typo";
-import { Drapeau } from "./Francais";
 import Titre from "./Titre";
 import Vague from "./Vague";
 
 const FAITS = [
   {
-    titre: "On vous conseille vraiment",
-    texte: "Quelques questions simples sur votre sommeil, et on vous dit quel modèle prendre, sans pousser au plus cher.",
+    titre: "On vous conseille au téléphone",
+    texte: "Avant, pendant et après votre achat. Quelques questions sur votre sommeil, et on vous dit quel modèle prendre.",
   },
   {
-    titre: "On vous livre nous-mêmes",
-    texte: "On monte le lit dans la chambre, puis on repart avec l'ancien et les cartons. Gratuitement, à 100 km autour de Nantes.",
+    titre: "Un souci ? On vient chez vous",
+    texte: "Vous nous appelez et, si besoin, on se déplace à votre domicile pour le suivi de votre garantie.",
   },
   {
-    drapeau: true,
-    titre: "Fabrication française",
-    texte: "Matelas garantis de 2 à 5 ans, sommiers jusqu'à 10 ans, avec un certificat remis à la livraison. Le drapeau sur la fiche dit lesquels sont fabriqués en France.",
+    titre: "Garantie et facture fournies",
+    texte:
+      "Matelas garantis de 2 à 5 ans, sommiers jusqu'à 10 ans, avec un certificat et la facture. Le drapeau sur la fiche dit lesquels sont fabriqués en France.",
   },
 ];
 
@@ -40,10 +39,10 @@ export default function QuiSommesNous() {
         </picture>
         <div className="in">
           <Titre id="qui-titre">Qui sommes-nous</Titre>
-          <p className="qui-fort">{fr("Un magasin de literie à Nantes, sans le magasin.")}</p>
+          <p className="qui-fort">{fr("Pas de magasin, moins de frais, plus de confort !")}</p>
           <p className="qui-histoire">
             {fr(
-              `Nos premiers matelas ont été vendus en 2001. Aujourd'hui, on vend la literie en direct, depuis notre bureau du ${SITE.adresse.rue.replace(/^Bureau \d+, /, "")}, à Nantes. Pas de vitrine à payer : c'est ce qui nous permet de garder des prix bas.`,
+              `Nos premiers matelas ont été vendus en 2001. Aujourd'hui, on vend la literie en direct, uniquement sur Internet et par téléphone, depuis notre bureau du ${SITE.adresse.rue.replace(/^Bureau \d+, /, "")}, à Nantes. Pas de magasin à payer : c'est ce qui nous permet de garder des prix bas toute l'année.`,
             )}
           </p>
         </div>
@@ -52,9 +51,7 @@ export default function QuiSommesNous() {
         <ul>
           {FAITS.map((f) => (
             <li key={f.titre}>
-              <h3>
-                {f.drapeau && <Drapeau />} {f.titre}
-              </h3>
+              <h3>{f.titre}</h3>
               <p>{fr(f.texte)}</p>
             </li>
           ))}
