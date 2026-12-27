@@ -222,7 +222,7 @@ const LISTE: Produit[] = [
       "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
     ],
     caracteristiques: ["Mousse haute densité", "Confort ferme", "Épaisseur 19 cm", "Fabrication française", "Garantie 2 ans"],
-    // William, soir du 27/12/2026. 70, 120 et 130 : sa grille de 21 h 14. 180 : 516 €, confirmé à 21 h 48.
+    // William, soir du 27/12/2026. 70, 120 et 130 : sa grille de 21 h 14. 180 : 516 €, sa liste du soir (les 480 € viennent d'une liste remplacée depuis).
     tailles: [
       { dimensions: "70 × 190", prix: 309 },
       { dimensions: "90 × 190", prix: 89 },
