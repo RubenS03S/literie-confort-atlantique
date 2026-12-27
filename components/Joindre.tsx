@@ -1,6 +1,6 @@
 "use client";
 // Joindre la boutique de partout, en un geste.
-// 1. Dans l'en-tête, le téléphone ouvre la feuille « Une question ? » : appeler, ou laisser son numéro.
+// 1. Dans l'en-tête d'un ordinateur (et partout pendant la commande), le téléphone ouvre la feuille « Une question ? » : appeler, ou laisser son numéro.
 // 2. Au téléphone, une pastille avec le numéro reste en bas de l'écran : on la touche, ça appelle.
 //    Elle se retire là où elle gênerait : le haut de l'accueil, « Tout est compris », « Composez votre lit », « Comment ça se passe »,
 //    la case du rappel, le pied de page (GENE, plus bas), et tant qu'on voit les cookies, la barre d'achat ou le clavier (app/joindre.css).
@@ -15,9 +15,9 @@ import { FormulaireRappel } from "./Rappel";
 
 const GENE = ".vi, .prom, #lit-complet, .jour, .fi-bas, .affiche-achat, .rappel, .contact, .pied";
 /** les pages où l'on est déjà en train de remplir quelque chose */
-const SANS = /^\/(commander|merci|suivi|gestion|contact|retractation|paiement-exemple)\b/;
+export const SANS = /^\/(commander|merci|suivi|gestion|contact|retractation|paiement-exemple)\b/;
 
-/** Dans l'en-tête : le dessin seul au téléphone, avec le numéro sur un ordinateur. */
+/** Dans l'en-tête : avec le numéro sur un ordinateur. Au téléphone, la loupe prend sa place, sauf sur les pages SANS pastille. */
 export function BoutonJoindre() {
   if (!SITE.telephone) return null;
   return (

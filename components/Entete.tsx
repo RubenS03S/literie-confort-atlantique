@@ -6,7 +6,7 @@ import { CATEGORIES } from "@/data/images";
 import { SITE } from "@/data/site";
 import { CREUX } from "@/lib/vague";
 import { BoutonPanier } from "./boutique/Panier";
-import { BoutonJoindre } from "./Joindre";
+import { BoutonJoindre, SANS } from "./Joindre";
 import { Drapeau } from "./Francais";
 import Menu from "./Menu";
 import { Loupe } from "./Recherche";
@@ -35,7 +35,7 @@ export default function Entete() {
               </Link>
             ))}
           </nav>
-          <div className="entete-droite">
+          <div className={"entete-droite" + (SANS.test(ici) ? " avec-tel" : "")}>
             <Loupe />
             <BoutonJoindre />
             <BoutonPanier />
