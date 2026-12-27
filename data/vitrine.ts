@@ -87,6 +87,19 @@ export const ARTICLES: Article[] = [
     horsVitrine: true,
   },
   {
+    // l'offre matelas + sommier : seulement pour le panier et les e-mails
+    slug: "ensemble-mousse-sommier",
+    nom: "Matelas mousse + sommier",
+    mot: "",
+    monde: "monde-mousse",
+    img: "ensemble",
+    l: 1500,
+    h: 1141,
+    dit: "Le matelas mousse 19 cm et son sommier à lattes.",
+    quoi: "Matelas mousse et sommier à lattes",
+    horsVitrine: true,
+  },
+  {
     slug: "sommier-cadre-a-lattes",
     nom: "Sommier cadre à lattes",
     mot: "LATTES",

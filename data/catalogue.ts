@@ -610,4 +610,30 @@ export const vedette = (p: Produit): Taille | null => {
 /** rayon par rayon, du moins cher au plus cher (demande de William, 27/12/2026) ; sans prix : à la fin. Un prix change, l'ordre suit tout seul. */
 const RANG = [...new Set(LISTE.map((p) => p.rayon))];
 export const PRODUITS = [...LISTE].sort((a, b) => RANG.indexOf(a.rayon) - RANG.indexOf(b.rayon) || (vedette(a)?.prix ?? 1e9) - (vedette(b)?.prix ?? 1e9));
+/** L'offre matelas + sommier : elle s'achète comme un article, mais elle n'a pas sa page et n'est pas dans les rayons.
+ *  William laisse Ruben fixer ces prix (27/12/2026 au soir) : toujours un peu moins cher que les deux articles séparés.
+ *  140 et 160 : ses prix à lui. Les autres : environ 5 % de moins que séparément. */
+export const ENSEMBLE: Produit = {
+  slug: "ensemble-mousse-sommier",
+  francais: true,
+  rayon: "matelas",
+  nom: "Ensemble matelas mousse 19 cm et sommier à lattes",
+  accroche: "Le matelas et son sommier, un seul prix.",
+  description: [],
+  caracteristiques: [],
+  garantieAns: 2,
+  stock: true,
+  depart: "140 × 190",
+  tailles: [
+    { dimensions: "70 × 190", prix: 399 },
+    { dimensions: "90 × 190", prix: 199 },
+    { dimensions: "120 × 190", prix: 429 },
+    { dimensions: "130 × 190", prix: 449 },
+    { dimensions: "140 × 190", prix: 279 },
+    { dimensions: "160 × 200", prix: 516 },
+    { dimensions: "180 × 200", prix: 649 },
+  ],
+};
+/** tout ce qui peut aller dans un panier */
+export const A_VENDRE = [...PRODUITS, ENSEMBLE];
 export const euros = (n: number) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });

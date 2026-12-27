@@ -14,6 +14,7 @@ import "./qui.css";
 import "./faq.css";
 import "./lit.css";
 import "./achat.css";
+import "./recherche.css";
 import "./patron.css";
 import Avance from "@/components/Avance";
 import Cookies from "@/components/Cookies";
@@ -22,6 +23,7 @@ import Joindre from "@/components/Joindre";
 import Passage from "@/components/Passage";
 import { FeuilleTailleFournisseur } from "@/components/FeuilleTaille";
 import { MaTailleFournisseur } from "@/components/MaTaille";
+import Recherche from "@/components/Recherche";
 import Pied from "@/components/Pied";
 import { JsonLd } from "@/components/ui";
 import { PanierFournisseur } from "@/components/boutique/Panier";
@@ -54,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </PanierFournisseur>
         </MaTailleFournisseur>
         <Joindre />
+        <Recherche />
         <Cookies />
         <Passage />
         <Avance />

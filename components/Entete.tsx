@@ -9,6 +9,7 @@ import { BoutonPanier } from "./boutique/Panier";
 import { BoutonJoindre } from "./Joindre";
 import { Drapeau } from "./Francais";
 import Menu from "./Menu";
+import { Loupe } from "./Recherche";
 
 export default function Entete() {
   const ici = usePathname();
@@ -35,6 +36,7 @@ export default function Entete() {
             ))}
           </nav>
           <div className="entete-droite">
+            <Loupe />
             <BoutonJoindre />
             <BoutonPanier />
           </div>

@@ -3,7 +3,7 @@
 // 3. envoyée à la maison par e-mail avec le bon en PDF ; 4. puis, selon le cas, le client part payer chez myPOS ou reçoit sa confirmation.
 // Réglages dans Cloudflare (Settings > Variables and secrets, et Bindings) : voir docs/achat.md.
 import "../../lib/serveur";
-import { PRODUITS } from "../../data/catalogue";
+import { A_VENDRE } from "../../data/catalogue";
 import { type Commande, type LigneBon, MOMENTS, numeroNeuf, SEMAINE } from "../../lib/bon";
 import { ranger } from "../../lib/commandes";
 import { esc, quand, siteDe, type Env } from "../../lib/courriel";
@@ -47,7 +47,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     const brut: unknown = JSON.parse(String(f.get("panier") || "[]").slice(0, 4000));
     if (Array.isArray(brut))
       lignes = brut.slice(0, 20).flatMap((l) => {
-        const p = PRODUITS.find((x) => x.slug === l?.slug),
+        const p = A_VENDRE.find((x) => x.slug === l?.slug),
           t = p?.tailles.find((x) => x.dimensions === l?.dim),
           qte = Math.floor(Number(l?.qte));
         return p && t && t.prix !== null && qte >= 1 && qte <= 9
@@ -83,7 +83,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   }
 
   // Une vraie commande. Des oreillers sans literie : on en parle d'abord au téléphone (le site ne propose pas de les commander).
-  if (lignes.every((l) => PRODUITS.find((p) => p.slug === l.slug)?.rayon === "oreillers-couettes")) return rep({ erreur: "champs" }, 400, "/commander");
+  if (lignes.every((l) => A_VENDRE.find((p) => p.slug === l.slug)?.rayon === "oreillers-couettes")) return rep({ erreur: "champs" }, 400, "/commander");
   const cp = v("cp", 5),
     z = verifierCp(cp),
     liste = (k: string, ok: string[]) =>

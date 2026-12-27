@@ -11,6 +11,7 @@ import { SITE } from "@/data/site";
 import { TAILLES_LIT } from "@/lib/boutique";
 import { ouvrirFenetre } from "@/lib/fenetre";
 import { DEBOUT } from "@/lib/vague";
+import { ChampRecherche } from "./Recherche";
 import Vignette from "./Vignette";
 
 const AIDE = [
@@ -97,6 +98,9 @@ export default function Menu() {
           </svg>
         ))}
         <div className="menu-in">
+          <div style={rang(0)}>
+            <ChampRecherche avant={fermer} />
+          </div>
           <ul className="menu-rayons">
             {CATEGORIES.map((c, i) => (
               <li key={c.slug} style={rang(i)}>

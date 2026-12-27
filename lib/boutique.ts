@@ -1,7 +1,7 @@
 // Règles communes de la boutique : tailles, prix, envoi des formulaires.
-import { PRODUITS, vedette, type Produit, type Taille } from "@/data/catalogue";
+import { A_VENDRE, vedette, type Produit, type Taille } from "@/data/catalogue";
 
-export const trouver = (slug: string) => PRODUITS.find((p) => p.slug === slug);
+export const trouver = (slug: string) => A_VENDRE.find((p) => p.slug === slug);
 export const taille = (p: Produit, dim: string): Taille | undefined => p.tailles.find((t) => t.dimensions === dim);
 /** Des oreillers sans literie : ils voyagent avec une livraison, on en parle d'abord au téléphone (c'est écrit sur le rayon). */
 export const oreillersSeuls = (l: { slug: string }[]) => l.length > 0 && l.every((x) => trouver(x.slug)?.rayon === "oreillers-couettes");
