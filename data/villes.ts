@@ -324,7 +324,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Je travaille en semaine à Nantes, comment fixer la livraison ?",
-        a: "Vous cochez vos jours habituels en commandant, puis on vous appelle pour choisir la date ensemble. On répond du lundi au samedi, de 7 h à 23 h.",
+        a: "Vous cochez vos jours habituels en commandant, puis on vous appelle pour choisir la date ensemble. On répond du lundi au samedi, de 7 h à 20 h.",
       },
       {
         q: "Peut-on changer de taille après avoir commandé ?",
@@ -599,7 +599,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Je travaille en horaires décalés à l'aéroport, peut-on s'arranger ?",
-        a: "Oui. On répond au téléphone du lundi au samedi, de 7 h à 23 h, et la date se choisit avec vous.",
+        a: "Oui. On répond au téléphone du lundi au samedi, de 7 h à 20 h, et la date se choisit avec vous.",
       },
       {
         q: "Qui doit être là le jour de la livraison ?",
@@ -833,7 +833,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Je travaille en trois-huit au chantier, à quelle heure vous joindre ?",
-        a: "Du lundi au samedi, de 7 h à 23 h. Dites-nous quand vous dormez, on n'appellera pas à ce moment-là.",
+        a: "Du lundi au samedi, de 7 h à 20 h. Dites-nous quand vous dormez, on n'appellera pas à ce moment-là.",
       },
       {
         q: "Livrez-vous un logement loué pour une mission de quelques mois ?",
@@ -984,7 +984,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Notre maison est vide en semaine, quand livrez-vous ?",
-        a: "Le samedi est possible, et nous répondons jusqu'à 23 h pour en parler tranquillement. Donnez-nous vos prochains week-ends sur place et on choisit ensemble celui qui convient.",
+        a: "Le samedi est possible, et nous répondons jusqu'à 20 h pour en parler tranquillement. Donnez-nous vos prochains week-ends sur place et on choisit ensemble celui qui convient.",
       },
     ],
   },
@@ -2218,7 +2218,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Je prends le train à Savenay tous les matins, quand appelez-vous ?",
-        a: "Quand ça vous arrange. On joint les clients du lundi au samedi, entre 7 h et 23 h, donc aussi le soir.",
+        a: "Quand ça vous arrange. On joint les clients du lundi au samedi, entre 7 h et 20 h, donc aussi en fin de journée.",
       },
       {
         q: "Livrez-vous les hameaux du côté des marais ?",

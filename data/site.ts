@@ -27,8 +27,8 @@ export const SITE = {
     pays: "FR",
   },
   geo: { lat: 47.2112, lng: -1.5664 }, // place Jean V, Nantes (approximatif)
-  horaires: "Du lundi au samedi, de 7 h à 23 h",
-  horairesSchema: ["Mo-Sa 07:00-23:00"],
+  horaires: "Du lundi au samedi, de 7 h à 20 h",
+  horairesSchema: ["Mo-Sa 07:00-20:00"],
   rayonKm: 100,
   // Paiement en ligne : myPOS Checkout (compte de William). Tant que ce n'est pas branché,
   // la commande part par e-mail et William rappelle le client pour confirmer et faire payer.
