@@ -5,6 +5,9 @@ import DONNEES from "@/data/lit-net.json";
 /** Dossier des images du studio. */
 export const IMG = process.env.NEXT_PUBLIC_DEMO === "1" ? "lit-net/" : "/lit-net/";
 
+/** le temps que met la couette à tomber et à se poser */
+export const COUETTE = 860;
+
 export type EtatLit = {
   T: 90 | 140 | 160;
   mat: "mou" | "lat";
@@ -139,6 +142,11 @@ export class Studio {
   prevoir(l: EtatLit[]) {
     for (const e of l) for (const n of calques(e)) if (n) new Image().src = this.src(n);
   }
+  /** Attend que les images d'un lit soient là, mais jamais plus d'une seconde et demie. */
+  pret(e: EtatLit) {
+    const im = calques(e).flatMap((n) => (n ? [Object.assign(new Image(), { src: this.src(n) }).decode()] : []));
+    return Promise.race([Promise.allSettled(im), new Promise((ok) => setTimeout(ok, 1500))]);
+  }
 
   async regler(e: EtatLit) {
     const id = ++this.num,
@@ -243,16 +251,27 @@ export class Studio {
           );
         } else neuf?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
       } else if (k === 7) {
-        if (neuf)
+        // la couette tombe de haut, gonfle un peu en se posant, puis se tasse ; le lit s'enfonce à peine sous elle
+        if (neuf) {
+          const z = D.z[n!];
+          neuf.style.transformOrigin = z ? `${(z[0] + z[2] / 2) * 100}% ${(z[1] + z[3]) * 100}%` : "50% 80%";
           neuf.animate(
             [
-              { clipPath: "inset(0 0 78% 0)", transform: "translateY(-5%)", opacity: 0 },
-              { opacity: 1, offset: 0.25 },
-              { clipPath: "inset(0 0 0 0)", transform: "none", opacity: 1 },
+              { transform: "translateY(-46%) rotate(-5deg) scale(1.05, .84)", opacity: 0, easing: "cubic-bezier(.4, 0, .8, .55)" },
+              { opacity: 1, offset: 0.16 },
+              { transform: "translateY(0) rotate(0deg) scale(1.025, .955)", offset: 0.56, easing: "cubic-bezier(.2, .7, .4, 1)" },
+              { transform: "translateY(0) rotate(0deg) scale(.995, 1.03)", offset: 0.76, easing: "cubic-bezier(.5, 0, .5, 1)" },
+              { transform: "translateY(0) rotate(0deg) scale(1, 1)" },
             ],
-            { duration: 560, easing: "cubic-bezier(.3, .1, .2, 1)" },
+            { duration: COUETTE, delay: 160, fill: "backwards" },
           );
-        else if (vieux) {
+          for (const j of [2, 3, 5, 6])
+            this.vus[j]?.animate([{ translate: "0 0" }, { translate: "0 .7%", offset: 0.4 }, { translate: "0 0" }], {
+              duration: 340,
+              delay: 160 + COUETTE * 0.53,
+              easing: "ease-out",
+            });
+        } else if (vieux) {
           duree = 300;
           vieux.animate(
             [

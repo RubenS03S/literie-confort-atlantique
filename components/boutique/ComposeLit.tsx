@@ -12,7 +12,7 @@ import { volerPhoto } from "@/lib/voler";
 import { FormulaireRappel } from "../Rappel";
 import { usePanier } from "./Panier";
 import LitStudio from "./net/LitStudio";
-import { IMG, PRES, ZOOM, type EtatLit, type Studio } from "./net/studio";
+import { COUETTE, IMG, PRES, ZOOM, type EtatLit, type Studio } from "./net/studio";
 import Prix from "./Prix";
 import Eco from "./Eco";
 import Titre, { Ruban } from "../Titre";
@@ -46,7 +46,8 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
     [fait, setFait] = useState(false),
     [pres, setPres] = useState(false),
     [vu, setVu] = useState(false),
-    [part, setPart] = useState(false);
+    [part, setPart] = useState(false),
+    [pret, setPret] = useState(false);
   const boite = useRef<HTMLElement>(null),
     cadre = useRef<HTMLDivElement>(null),
     st = useRef<Studio | null>(null),
@@ -109,6 +110,7 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
             ? [c({ sur: !cf.sur })]
             : ([0, 1, 2] as const).map((n) => c({ ore: n })),
     );
+    if (et === 4) s.prevoir([etatDe(cf, true)]); // la couette, pour le dernier bouton
   }, [et, cf, fait]);
   useEffect(() => {
     const f = (e: Event) => {
@@ -119,20 +121,59 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
     return () => window.removeEventListener("lca-lit", f);
   }, [change]);
 
-  async function acheter() {
+  const photo = () => {
+    try {
+      return st.current?.photo();
+    } catch {
+      return undefined; // sans photo
+    }
+  };
+  /** Le dernier bouton : la couette tombe sur le lit, « Votre lit est prêt », et la suite s'ouvre. */
+  async function coucher() {
+    const s = st.current,
+      c = cadre.current,
+      dort = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+    setPres(false);
+    if (!s || !c) return;
+    if (s.reduit) return setFait(true);
+    // au téléphone, le lit est au-dessus du bouton : on le remet sous les yeux
+    const r = c.getBoundingClientRect(),
+      vu = Math.min(r.bottom, innerHeight) - Math.max(r.top, 70);
+    const charge = s.pret(etatDe(cf, true));
+    if (vu < r.height * 0.75) {
+      scrollBy({ top: r.top - Math.max(70, (innerHeight - r.height) / 2), behavior: "smooth" });
+      await dort(480);
+    }
+    await charge;
+    if (!fait) {
+      setFait(true);
+      await dort(160 + COUETTE * 0.8);
+    }
+    setPret(true);
+    await dort(1050);
+  }
+  async function finir(suite: () => void | Promise<void>) {
     if (part) return;
     setPart(true);
-    let ph: string | undefined;
     try {
-      ph = st.current?.photo();
-    } catch {
-      /* sans photo */
+      await coucher();
+      await suite();
+    } finally {
+      setPart(false);
+      setPret(false);
     }
-    await volerPhoto(ph, cadre.current?.getBoundingClientRect());
-    ajouter(lignes, ph);
-    setPart(false);
-    setEt(0);
   }
+  // la photo du panier montre le lit choisi, sans la couette, qui n'est pas vendue avec
+  const acheter = () => {
+    const ph = fait ? undefined : photo();
+    return finir(async () => {
+      const beau = photo();
+      await volerPhoto(beau, cadre.current?.getBoundingClientRect());
+      ajouter(lignes, ph ?? beau);
+      setEt(0);
+      setFait(false);
+    });
+  };
   const macro = et === 2 && cf.som ? "som" : et === 4 && cf.ore ? "ore" : cf.sur ? "sur" : cf.mat.includes("premium") ? "lat" : "mou",
     [px, py] = PRES[`${macro}-${t.l}`],
     z = (ZOOM as unknown as Record<string, number>)[macro];
@@ -175,6 +216,13 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
               draggable={false}
             />
           )}
+          <p className={"cn-pret" + (pret ? " la" : "")} role="status">
+            {pret && (
+              <>
+                <Check size={22} weight="bold" aria-hidden /> Votre lit est prêt
+              </>
+            )}
+          </p>
           <div className="cn-vues">
             <button
               type="button"
@@ -304,7 +352,7 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
                   Ajouter ce lit au panier
                 </button>
               ) : (
-                <button type="button" className="bouton bouton-or" onClick={() => ouvrirFenetre(feuille.current)} aria-haspopup="dialog">
+                <button type="button" className="bouton bouton-or" onClick={() => finir(() => ouvrirFenetre(feuille.current))} aria-haspopup="dialog">
                   Recevoir le prix de ce lit
                 </button>
               )}
