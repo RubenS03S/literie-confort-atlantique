@@ -10,6 +10,7 @@ import { PAGES, type PageArticle as Page, type Trait } from "@/data/pages-articl
 import { SITE } from "@/data/site";
 import { articleDe, imagesDe, type Article } from "@/data/vitrine";
 import { TAILLES_LIT } from "@/lib/boutique";
+import { enImages } from "@/lib/lits";
 import { fr } from "@/lib/typo";
 import Avantages from "./Avantages";
 import FauteuilPositions from "./FauteuilPositions";
@@ -135,11 +136,13 @@ export default function PageArticle({ p }: { p: Produit }) {
 function Tailles({ p, d }: { p: Produit; d: ReturnType<typeof useDimension> }) {
   return (
     <div className="propre-tailles" role="group" aria-label="Voir le lit dans une autre taille">
-      {p.tailles.map((t) => (
-        <button key={t.dimensions} type="button" aria-pressed={d.dim === t.dimensions} onClick={() => d.prendre(t.dimensions)}>
-          {t.dimensions}
-        </button>
-      ))}
+      {p.tailles
+        .filter((t) => enImages(p.slug, t.dimensions) && TAILLES_LIT.some((x) => x.dim === t.dimensions))
+        .map((t) => (
+          <button key={t.dimensions} type="button" aria-pressed={d.dim === t.dimensions} onClick={() => d.prendre(t.dimensions)}>
+            {t.dimensions}
+          </button>
+        ))}
     </div>
   );
 }

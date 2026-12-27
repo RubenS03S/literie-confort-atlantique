@@ -2,6 +2,8 @@
 // Le lit en direct, sur la page d'un produit : quand le client change de taille, le lit grandit sous ses yeux, dans la même chambre.
 import { useEffect, useRef, useState } from "react";
 import type { Produit } from "@/data/catalogue";
+import { TAILLES_LIT } from "@/lib/boutique";
+import { enImages } from "@/lib/lits";
 import LitStudio from "./boutique/net/LitStudio";
 import { IMG, type EtatLit, type Studio } from "./boutique/net/studio";
 
@@ -17,7 +19,10 @@ const etatDe = (p: Produit, dim: string): EtatLit => {
   };
 };
 
-export default function LitEnDirect({ p, dim, alt }: { p: Produit; dim: string; alt: string }) {
+export default function LitEnDirect({ p, dim: voulue, alt }: { p: Produit; dim: string; alt: string }) {
+  // le lit est photographié en trois largeurs : pour une autre taille, on garde le 140, avec ses vraies mesures écrites dessus
+  const vues = TAILLES_LIT.map((x) => x.dim).filter((d) => enImages(p.slug, d) && p.tailles.some((t) => t.dimensions === d));
+  const dim = vues.includes(voulue) ? voulue : "140 × 190";
   const studio = useRef<Studio | null>(null);
   const boite = useRef<HTMLDivElement>(null);
   // une vingtaine d'images : elles se chargent quand on approche, pas à l'ouverture de la page
@@ -30,9 +35,9 @@ export default function LitEnDirect({ p, dim, alt }: { p: Produit; dim: string; 
   // les autres tailles se préparent d'avance : le lit change dès qu'on appuie
   useEffect(() => {
     if (!proche) return;
-    const t = setTimeout(() => studio.current?.prevoir(p.tailles.map((x) => etatDe(p, x.dimensions))), 900);
+    const t = setTimeout(() => studio.current?.prevoir(vues.map((x) => etatDe(p, x))), 900);
     return () => clearTimeout(t);
-  }, [p, proche]);
+  }, [p, proche]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="direct" ref={boite}>
       {proche && (

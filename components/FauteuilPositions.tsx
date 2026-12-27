@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowUp, Armchair } from "@phosphor-icons/react/dist/ssr";
-import { PRODUITS, prixDepuis } from "@/data/catalogue";
+import { PRODUITS, vedette } from "@/data/catalogue";
 import { POSES, type Mat, type Poses } from "@/data/fauteuil-poses";
 import Prix from "./boutique/Prix";
 import Titre from "./Titre";
@@ -91,7 +91,7 @@ export default function FauteuilPositions({ modele }: { modele?: Nom }) {
   const m = MOD[mod],
     P = POSES[mod],
     p = PRODUITS.find((x) => x.slug === m.slug)!,
-    prix = prixDepuis(p);
+    prix = vedette(p)?.prix ?? null;
   const peindre = useCallback(() => {
     const Q = POSES[modR.current],
       r = calculer(Q, v.current);

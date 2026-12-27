@@ -175,7 +175,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Je commande un lit pour une chambre d'enfant à Saint-Herblain, quelle taille prendre ?",
-        a: "Le 90 × 190 est la taille d'une place la plus courante. Notre matelas mousse de 19 cm existe dans cette taille, à 149 €.",
+        a: "Le 90 × 190 est la taille d'une place la plus courante. Notre matelas mousse de 19 cm existe dans cette taille, à 89 €.",
       },
       {
         q: "Peut-on payer quand le lit arrive ?",
@@ -645,7 +645,7 @@ export const VILLES: Ville[] = [
     conseil: {
       titre: "Le provisoire qui dure, version chambre",
       texte:
-        "Le matelas prêté par un cousin, la planche glissée sous le creux : on s'habitue à tout, sauf à mal dormir. Un matelas mousse neuf commence à 149 € en une place.",
+        "Le matelas prêté par un cousin, la planche glissée sous le creux : on s'habitue à tout, sauf à mal dormir. Un matelas mousse neuf commence à 89 € en une place.",
       lien: "Voir le matelas mousse",
       url: "/produit/matelas-mousse-19-cm",
     },
@@ -758,7 +758,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Quel matelas prendre pour moins de 200 € ?",
-        a: "Le matelas mousse de 19 cm, à 149 € en 90 × 190. Pour un lit deux places, demandez-nous le prix.",
+        a: "Le matelas mousse de 19 cm : 89 € en 90 × 190, et 149 € en 140 × 190 pour un lit deux places.",
       },
       {
         q: "Pouvez-vous descendre l'ancien lit d'un escalier très raide ?",
@@ -933,7 +933,7 @@ export const VILLES: Ville[] = [
     },
     conseil: {
       titre: "Des petits-enfants tout l'été ?",
-      texte: "Deux lits de 90 côte à côte servent aux enfants en juillet et aux amis en septembre. Le matelas mousse une place est à 149 €.",
+      texte: "Deux lits de 90 côte à côte servent aux enfants en juillet et aux amis en septembre. Le matelas mousse une place est à 89 €.",
       lien: "Voir le matelas 90 × 190",
       url: "/matelas-90x190",
     },
@@ -1231,7 +1231,7 @@ export const VILLES: Ville[] = [
     conseil: {
       titre: "Étudiant à Angers, un vrai lit pour l'année",
       texte:
-        "Avec environ 47 000 étudiants, la ville a son lot de canapés-lits. Un matelas une place à 149 €, livré et installé, coûte moins cher qu'un dos en vrac au moment des partiels.",
+        "Avec environ 47 000 étudiants, la ville a son lot de canapés-lits. Un matelas une place à 89 €, livré et installé, coûte moins cher qu'un dos en vrac au moment des partiels.",
       lien: "Voir le matelas 90 × 190",
       url: "/matelas-90x190",
     },
@@ -2879,7 +2879,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "On reçoit des joueurs pour le tournoi de Pâques, avez-vous des lits simples ?",
-        a: "Oui, le matelas mousse en 90 × 190 est à 149 €. Appelez-nous plusieurs semaines avant pour qu'on puisse fixer une date.",
+        a: "Oui, le matelas mousse en 90 × 190 est à 89 €. Appelez-nous plusieurs semaines avant pour qu'on puisse fixer une date.",
       },
       {
         q: "Montaigu est en Vendée, livrez-vous depuis Nantes sans frais ?",

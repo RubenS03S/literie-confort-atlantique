@@ -270,8 +270,26 @@
   gap: 8px;
   margin-bottom: 14px;
 }
+/* sept ou huit tailles : bien rangées, quatre par ligne */
+.rangs.rangs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.rangs.rangs :is(button, label > span) {
+  padding-inline: 2px;
+  font-size: clamp(0.8125rem, 3.7vw, 1rem);
+}
+.rangs.rangs select {
+  appearance: none;
+  padding-inline: 2px;
+  text-align: center;
+  text-align-last: center;
+  font-size: clamp(0.8125rem, 3.7vw, 1rem);
+}
 /* les tailles, sur le bleu : ici, sur la page d'un article et à côté du lit */
 .affiche-tailles button,
+.ens-tailles button,
 .fi-choix label > span,
 .propre-tailles button {
   display: grid;

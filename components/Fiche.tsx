@@ -9,7 +9,7 @@ import { euros, garantieDe, STOCK, type Produit } from "@/data/catalogue";
 import { FAUTEUILS } from "@/data/images";
 import { SITE } from "@/data/site";
 import { articleDe } from "@/data/vitrine";
-import { TAILLES_LIT, enCm } from "@/lib/boutique";
+import { enBoutons, enCm } from "@/lib/boutique";
 import { fr } from "@/lib/typo";
 import { DEBOUT, MER } from "@/lib/vague";
 import Eco from "./boutique/Eco";
@@ -39,8 +39,7 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
   const fauteuil = FAUTEUILS[p.slug];
   const unique = p.tailles.length === 1;
   const t = p.tailles.find((x) => x.dimensions === dim) || p.tailles[0];
-  // beaucoup de tailles : les plus demandées en boutons, les autres dans une liste
-  const chips = p.tailles.length > 5 ? p.tailles.filter((x) => TAILLES_LIT.some((y) => y.dim === x.dimensions)) : p.tailles;
+  const chips = enBoutons(p);
   const reste = p.tailles.filter((x) => !chips.includes(x));
   // le fauteuil de l'affiche prend la couleur choisie
   const c = fauteuil?.vues[dim];
@@ -116,7 +115,7 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
             </p>
           )}
           {!unique && (
-            <fieldset className={"fi-choix" + (fauteuil ? " couleurs" : "")}>
+            <fieldset className={"fi-choix" + (fauteuil ? " couleurs" : chips.length > 4 ? " rangs" : "")}>
               <legend className="visually-hidden">{fauteuil ? "La couleur du tissu" : "La taille"}</legend>
               {chips.map((x) => (
                 <label key={x.dimensions}>
@@ -143,7 +142,7 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
                   value={reste.some((x) => x.dimensions === dim) ? dim : ""}
                   onChange={(e) => e.target.value && prendre(e.target.value)}
                 >
-                  <option value="">Autre taille</option>
+                  <option value="">Autres…</option>
                   {reste.map((x) => (
                     <option key={x.dimensions}>{x.dimensions}</option>
                   ))}

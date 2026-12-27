@@ -4,7 +4,7 @@ import Link from "next/link";
 import { garantieDe, PRODUITS, STOCK, type Produit } from "@/data/catalogue";
 import { articleDe } from "@/data/vitrine";
 import { fr } from "@/lib/typo";
-import { offre, TAILLES_LIT } from "@/lib/boutique";
+import { enBoutons, offre } from "@/lib/boutique";
 import { MER, DEBOUT } from "@/lib/vague";
 import { BoutonAchat } from "./Achat";
 import Eco from "./boutique/Eco";
@@ -22,9 +22,8 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
   const ph = usePhotos(p.slug);
   const a = articleDe(p.slug);
   const prise = o.choisie?.dimensions;
-  // beaucoup de tailles : les plus demandées ici, toutes les autres sur la page de l'article
-  const beaucoup = p.tailles.length > 5;
-  const tailles = beaucoup ? p.tailles.filter((t) => TAILLES_LIT.some((x) => x.dim === t.dimensions)) : p.tailles;
+  const tailles = enBoutons(p);
+  const beaucoup = tailles.length < p.tailles.length;
   return (
     <article className={`affiche ${a.monde}`}>
       <div className="affiche-scene">
@@ -53,7 +52,7 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
             <Garanti p={p} />
           </p>
         )}
-        <div className="affiche-tailles" role="group" aria-label={`La taille : ${a.nom}`}>
+        <div className={"affiche-tailles" + (tailles.length > 4 ? " rangs" : "")} role="group" aria-label={`La taille : ${a.nom}`}>
           {tailles.map((t) => (
             <button key={t.dimensions} type="button" aria-pressed={prise === t.dimensions} onClick={() => choisir(taille === t.dimensions ? "" : t.dimensions)}>
               {t.dimensions}

@@ -1781,6 +1781,21 @@ input[role="switch"]:checked::after {
   font-size: 1.125rem;
   font-weight: 700;
 }
+.ens-prix .sans-prix {
+  font-size: clamp(2rem, 9vw, 3rem);
+  line-height: 1.3;
+}
+.ens-tailles {
+  margin: 0 0 14px;
+}
+.ens .ens-tailles button {
+  border-color: rgba(13, 33, 70, 0.55);
+}
+.ens .ens-tailles button[aria-pressed="true"] {
+  border-color: var(--nuit-2);
+  background: var(--nuit-2);
+  color: #fff;
+}
 .ens-taille {
   margin: 0 0 10px;
   font-weight: 700;

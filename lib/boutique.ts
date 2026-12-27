@@ -1,5 +1,5 @@
 // Règles communes de la boutique : tailles, prix, envoi des formulaires.
-import { PRODUITS, type Produit, type Taille } from "@/data/catalogue";
+import { PRODUITS, vedette, type Produit, type Taille } from "@/data/catalogue";
 
 export const trouver = (slug: string) => PRODUITS.find((p) => p.slug === slug);
 export const taille = (p: Produit, dim: string): Taille | undefined => p.tailles.find((t) => t.dimensions === dim);
@@ -11,6 +11,10 @@ export const TAILLES_LIT = [
   { dim: "140 × 190", l: 140, L: 190, places: 2, nom: "2 personnes" },
   { dim: "160 × 200", l: 160, L: 200, places: 2, nom: "2 personnes, au large" },
 ];
+
+/** Les tailles montrées en boutons : toutes, ou, au-delà de huit, celles qui ont un prix et les plus demandées (les autres vont dans une liste). */
+export const enBoutons = (p: Produit) =>
+  p.tailles.length > 8 ? p.tailles.filter((t) => t.prix !== null || TAILLES_LIT.some((x) => x.dim === t.dimensions)) : p.tailles;
 
 /** « 90, 140 ou 160 de large » pour un lit, « Beige ou gris » pour un fauteuil, « 60 × 60 cm » quand il n'y a pas le choix */
 export function taillesDites(p: Produit) {
@@ -59,15 +63,15 @@ export function offre(p: Produit, voulue?: string) {
   const choisie = p.tailles.length === 1 ? p.tailles[0] : lit ? p.tailles.find((t) => t.dimensions === voulue) : undefined;
   const absente = lit && !!voulue && !choisie;
   const connus = p.tailles.filter((t) => t.prix !== null);
-  const moins = connus.length ? connus.reduce((a, b) => (b.prix! < a.prix! ? b : a)) : null;
-  const montre = choisie || moins; // ce que dit le prix affiché
+  const phare = vedette(p);
+  const montre = choisie || phare; // ce que dit le prix affiché
   return {
     lit,
     choisie,
     absente,
     montre,
     connu: connus.length > 0,
-    varie: !choisie && connus.some((t) => t.prix !== moins!.prix), // « dès » : une autre taille a un autre prix
+    varie: !choisie && !lit && connus.some((t) => t.prix !== phare!.prix), // « dès » : inutile pour un lit, la taille du prix est écrite à côté
     pour: lit && montre?.prix != null ? enCm(montre.dimensions) : "", // la taille de ce prix, écrite à côté (demande de William, 27/12/2026)
     adresse: `/produit/${p.slug}${choisie && p.tailles.length > 1 ? `?taille=${encodeURIComponent(choisie.dimensions)}` : ""}`,
     detail: absente

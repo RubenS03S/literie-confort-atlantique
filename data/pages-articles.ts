@@ -57,7 +57,7 @@ export const PAGES: Record<string, PageArticle> = {
     },
     titre: "Épais, ferme, et au meilleur prix",
     faits: [
-      { gros: "3 tailles", petit: "90, 140 et 160 de large" },
+      { gros: "7 tailles", petit: "de 70 à 180 de large" },
       { gros: "Ferme", petit: "un soutien régulier" },
       { gros: "15 jours", petit: "pour l'essayer chez vous" },
       { gros: "France", petit: "c'est là qu'il est fabriqué" },
@@ -110,7 +110,7 @@ export const PAGES: Record<string, PageArticle> = {
         q: "Quelle différence avec le matelas mousse 19 cm ?",
         a: "Il est plus épais et il a une couche à mémoire de forme en plus. L'accueil est plus doux. Le matelas mousse 19 cm est plus ferme et moins cher.",
       },
-      { q: "Convient-il pour dormir à deux ?", a: "Oui. Il existe en 140 × 190 et en 160 × 200, et la mémoire de forme amortit les mouvements de l'autre." },
+      { q: "Convient-il pour dormir à deux ?", a: "Oui. Prenez-le en 140, en 160 ou en 180 de large : la mémoire de forme amortit les mouvements de l'autre." },
       SOMMIER,
       GARANTIE5,
       REPRISE,
@@ -130,7 +130,7 @@ export const PAGES: Record<string, PageArticle> = {
     faits: [
       { gros: "24 cm", petit: "d'épaisseur" },
       { gros: "5 cm", petit: "de mémoire de forme" },
-      { gros: "14 tailles", petit: "de 70 à 200 de large" },
+      { gros: "15 tailles", petit: "de 70 à 200 de large" },
       { gros: "Lavable", petit: "la housse passe en machine" },
     ],
     propre: {
@@ -222,7 +222,7 @@ export const PAGES: Record<string, PageArticle> = {
       { gros: "30 cm", petit: "d'épaisseur" },
       { gros: "Ressorts", petit: "ensachés, chacun dans sa poche" },
       { gros: "Surmatelas", petit: "à mémoire de forme intégré" },
-      { gros: "3 tailles", petit: "140, 160 et 180 de large" },
+      { gros: "7 tailles", petit: "de 70 à 180 de large" },
     ],
     propre: {
       titre: "Un matelas et son surmatelas",

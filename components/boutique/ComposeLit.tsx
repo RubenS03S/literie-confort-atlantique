@@ -52,7 +52,7 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
     st = useRef<Studio | null>(null),
     feuille = useRef<HTMLDialogElement>(null);
   const t = TAILLES_LIT.find((x) => x.dim === cf.dim)!,
-    surOk = !!taille(SUR, cf.dim),
+    surOk = !!taille(SUR, cf.dim) && enImages(SUR.slug, cf.dim),
     lignes = useMemo(() => lignesDe(cf), [cf]),
     tk = useMemo(() => ticketDe(lignes), [lignes]);
   const change = useCallback((x: Partial<Config>) => {
@@ -215,7 +215,7 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
             </ol>
             <div className={"cn-q" + (et === 4 ? " cn-fin" : "")} key={et}>
               <h2>{QUESTION[et]}</h2>
-              <p>{et === 3 && !surOk ? "Il existe en 140 × 190 et en 160 × 200." : AIDE[et]}</p>
+              <p>{et === 3 && !surOk ? "Ici, en 140 ou en 160 de large." : AIDE[et]}</p>
               <div className="cn-os" role="group" aria-label={ETAPES[et]}>
                 {et === 0 &&
                   TAILLES_LIT.map((x) => (

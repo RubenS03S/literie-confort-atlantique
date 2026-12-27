@@ -6,7 +6,7 @@ export type Rep = { commandes?: Resume[]; commande?: Commande; ok?: boolean; env
 const il = (h: number) => new Date(Date.now() - h * 36e5).toISOString(),
   num = (h: number, n: number) => `LCA-${il(h).slice(2, 10).replace(/-/g, "")}-${n}`,
   P: Record<string, LigneBon> = {
-    mousse: { slug: "matelas-mousse-19-cm", nom: "Matelas mousse 19 cm", dim: "90 × 190", qte: 2, prix: 149 },
+    mousse: { slug: "matelas-mousse-19-cm", nom: "Matelas mousse 19 cm", dim: "90 × 190", qte: 2, prix: 89 },
     royal: { slug: "surmatelas-royal-palace", nom: "Surmatelas Royal Palace", dim: "140 × 190", qte: 1, prix: 499 },
     paris: { slug: "fauteuil-relax-paris", nom: "Fauteuil relax releveur Paris", dim: "Gris", qte: 1, prix: 1590 },
     bordeaux: { slug: "fauteuil-relax-bordeaux", nom: "Fauteuil relax releveur Bordeaux", dim: "Beige", qte: 1, prix: 1990 },

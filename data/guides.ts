@@ -46,7 +46,7 @@ export const GUIDES: Guide[] = [
       },
       {
         h2: "Les tailles",
-        p: ["Notre Confort Premium à mémoire de forme se fait en 14 tailles, de 70 × 190 à 200 × 200 cm."],
+        p: ["Notre Confort Premium à mémoire de forme se fait en 15 tailles, de 70 × 190 à 200 × 200 cm."],
       },
     ],
     faq: [
@@ -132,7 +132,7 @@ export const GUIDES: Guide[] = [
         h2: "Quel matelas quand on a mal au dos ?",
         p: [
           "Ni trop dur, ni trop mou. Un matelas trop ferme crée des points de pression aux épaules et aux hanches ; un matelas trop mou laisse le bassin s'enfoncer et cambre le bas du dos. Il faut un soutien ferme, avec un accueil qui épouse le corps.",
-          "C'est ce que fait notre Confort Premium : une mousse haute densité tient le dos sur toute sa longueur, et 5 cm de mémoire de forme prennent la forme du corps. Il est mi-ferme et se fait en 14 tailles, de 70 à 200 cm de large.",
+          "C'est ce que fait notre Confort Premium : une mousse haute densité tient le dos sur toute sa longueur, et 5 cm de mémoire de forme prennent la forme du corps. Il est mi-ferme et se fait en 15 tailles, de 70 à 200 cm de large.",
         ],
       },
       {

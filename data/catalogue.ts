@@ -65,7 +65,7 @@ export const RAYONS: Rayon[] = [
       {
         h2: "Les tailles disponibles",
         p: [
-          "Une place : 90 × 190 cm. Deux places : 140 × 190 cm, 160 × 200 cm (queen size) et 180 × 200 cm (king size). Notre Confort Premium spécial dos se fait en 14 tailles, de 70 × 190 à 200 × 200 cm.",
+          "Une place : 90 × 190 cm. Deux places : 140 × 190 cm, 160 × 200 cm (queen size) et 180 × 200 cm (king size). On fait aussi les tailles moins courantes : 70, 120 ou 130 de large, et jusqu'à 200 × 200 cm pour notre Confort Premium spécial dos.",
         ],
       },
       {
@@ -212,6 +212,7 @@ const LISTE: Produit[] = [
   // ⚠️ À compléter avec William : tailles et prix de chaque produit, garantie de chaque modèle, photos.
   {
     slug: "matelas-mousse-19-cm",
+    depart: "140 × 190",
     francais: true,
     rayon: "matelas",
     nom: "Matelas mousse 19 cm",
@@ -221,10 +222,15 @@ const LISTE: Produit[] = [
       "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
     ],
     caracteristiques: ["Mousse haute densité", "Confort ferme", "Épaisseur 19 cm", "Fabrication française", "Garantie 2 ans"],
+    // William, soir du 27/12/2026. ⚠️ Deux prix reçus en 70 (99 € et 329 €) et en 180 (480 € et 516 €) : à trancher avec lui.
     tailles: [
-      { dimensions: "90 × 190", prix: 149 },
-      { dimensions: "140 × 190", prix: null },
-      { dimensions: "160 × 200", prix: null },
+      { dimensions: "70 × 190", prix: null },
+      { dimensions: "90 × 190", prix: 89 },
+      { dimensions: "120 × 190", prix: 329 },
+      { dimensions: "130 × 190", prix: 329 },
+      { dimensions: "140 × 190", prix: 149 },
+      { dimensions: "160 × 200", prix: 270 },
+      { dimensions: "180 × 200", prix: null },
     ],
     photo: "/photos/matelas-mousse-19-cm-nantes.webp",
     garantieAns: 2,
@@ -235,6 +241,7 @@ const LISTE: Produit[] = [
   // ⚠️ Prix à confirmer avec lui : tant qu'un prix est à null, le site écrit « Prix sur demande ».
   {
     slug: "matelas-confort-25-cm",
+    depart: "140 × 190",
     francais: true,
     rayon: "matelas",
     nom: "Matelas Confort 25 cm",
@@ -253,9 +260,15 @@ const LISTE: Produit[] = [
       "Fabrication française",
     ],
     garantieAns: 5,
+    // William, soir du 27/12/2026
     tailles: [
-      { dimensions: "140 × 190", prix: 499 }, // William, 27/12/2026 ; l'autre taille : sur demande pour l'instant
-      { dimensions: "160 × 200", prix: null },
+      { dimensions: "70 × 190", prix: 589 },
+      { dimensions: "90 × 190", prix: 349 },
+      { dimensions: "120 × 190", prix: 589 },
+      { dimensions: "130 × 190", prix: 589 },
+      { dimensions: "140 × 190", prix: 499 },
+      { dimensions: "160 × 200", prix: 729 },
+      { dimensions: "180 × 200", prix: 776 },
     ],
     photo: "/photos/matelas-confort-entier.webp",
   },
@@ -286,19 +299,20 @@ const LISTE: Produit[] = [
     garantieAns: 2,
     depart: "140 × 190",
     tailles: [
-      { dimensions: "70 × 190", prix: null },
+      { dimensions: "70 × 190", prix: 789 },
       { dimensions: "80 × 190", prix: null },
       { dimensions: "80 × 200", prix: null },
-      { dimensions: "90 × 190", prix: null },
+      { dimensions: "90 × 190", prix: 549 },
       { dimensions: "90 × 200", prix: null },
       { dimensions: "100 × 190", prix: null },
       { dimensions: "100 × 200", prix: null },
-      { dimensions: "120 × 190", prix: null },
+      { dimensions: "120 × 190", prix: 789 },
       { dimensions: "120 × 200", prix: null },
+      { dimensions: "130 × 190", prix: 789 },
       { dimensions: "140 × 190", prix: 699 },
       { dimensions: "140 × 200", prix: null },
       { dimensions: "160 × 200", prix: null },
-      { dimensions: "180 × 200", prix: null },
+      { dimensions: "180 × 200", prix: 976 },
       { dimensions: "200 × 200", prix: null },
     ],
     photo: "/photos/matelas-premium-special-dos-nantes.webp",
@@ -326,15 +340,21 @@ const LISTE: Produit[] = [
     ],
     garantieAns: 2,
     depart: "140 × 190",
+    // William, soir du 27/12/2026 ; il manque le 160
     tailles: [
-      { dimensions: "90 × 190", prix: null },
+      { dimensions: "70 × 190", prix: 989 },
+      { dimensions: "90 × 190", prix: 749 },
+      { dimensions: "120 × 190", prix: 989 },
+      { dimensions: "130 × 190", prix: 989 },
       { dimensions: "140 × 190", prix: 899 },
       { dimensions: "160 × 200", prix: null },
+      { dimensions: "180 × 200", prix: 1176 },
     ],
     photo: "/photos/matelas-latex-entier.webp",
   },
   {
     slug: "matelas-grand-luxe-30-cm",
+    depart: "140 × 190",
     francais: true,
     rayon: "matelas",
     nom: "Matelas Grand Luxe 30 cm",
@@ -356,10 +376,15 @@ const LISTE: Produit[] = [
       "Garantie 2 ans",
     ],
     garantieAns: 2,
+    // William, soir du 27/12/2026 ; il manque le 160
     tailles: [
-      { dimensions: "140 × 190", prix: null }, // ⚠️ William a envoyé deux prix le 27/12/2026, 799 € et 1 499 € : à trancher avec lui
+      { dimensions: "70 × 190", prix: 1589 },
+      { dimensions: "90 × 190", prix: 1349 },
+      { dimensions: "120 × 190", prix: 1589 },
+      { dimensions: "130 × 190", prix: 1589 },
+      { dimensions: "140 × 190", prix: 1499 },
       { dimensions: "160 × 200", prix: null },
-      { dimensions: "180 × 200", prix: null },
+      { dimensions: "180 × 200", prix: 1776 },
     ],
     photo: "/photos/matelas-grand-luxe-entier.webp",
   },
@@ -461,6 +486,7 @@ const LISTE: Produit[] = [
   },
   {
     slug: "surmatelas-royal-palace",
+    depart: "140 × 190",
     rayon: "accessoires-literie",
     nom: "Surmatelas Royal Palace grand confort",
     accroche: "7 cm de mémoire de forme pour transformer votre lit.",
@@ -476,9 +502,15 @@ const LISTE: Produit[] = [
       "Déhoussable, lavable en machine à 30 °C (pas de sèche-linge)",
       "4 attaches",
     ],
+    // William, soir du 27/12/2026 ; il manque le 160
     tailles: [
+      { dimensions: "70 × 190", prix: 589 },
+      { dimensions: "90 × 190", prix: 349 },
+      { dimensions: "120 × 190", prix: 589 },
+      { dimensions: "130 × 190", prix: 589 },
       { dimensions: "140 × 190", prix: 499 },
       { dimensions: "160 × 200", prix: null },
+      { dimensions: "180 × 200", prix: 776 },
     ],
     photo: "/photos/surmatelas-royal-palace-entier.webp",
   },
@@ -550,11 +582,12 @@ const LISTE: Produit[] = [
   },
 ];
 
-export const prixDepuis = (p: Produit) => {
-  const prix = p.tailles.map((t) => t.prix).filter((x): x is number => x !== null);
-  return prix.length ? Math.min(...prix) : null;
+/** le prix qu'on met en avant : celui du 140 × 190 (William, 27/12/2026), sinon le plus bas connu */
+export const vedette = (p: Produit): Taille | null => {
+  const connus = p.tailles.filter((t) => t.prix !== null);
+  return connus.find((t) => t.dimensions === "140 × 190") || (connus.length ? connus.reduce((a, b) => (b.prix! < a.prix! ? b : a)) : null);
 };
 /** rayon par rayon, du moins cher au plus cher (demande de William, 27/12/2026) ; sans prix : à la fin. Un prix change, l'ordre suit tout seul. */
 const RANG = [...new Set(LISTE.map((p) => p.rayon))];
-export const PRODUITS = [...LISTE].sort((a, b) => RANG.indexOf(a.rayon) - RANG.indexOf(b.rayon) || (prixDepuis(a) ?? 1e9) - (prixDepuis(b) ?? 1e9));
+export const PRODUITS = [...LISTE].sort((a, b) => RANG.indexOf(a.rayon) - RANG.indexOf(b.rayon) || (vedette(a)?.prix ?? 1e9) - (vedette(b)?.prix ?? 1e9));
 export const euros = (n: number) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
