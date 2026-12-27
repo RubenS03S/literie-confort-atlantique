@@ -8,21 +8,20 @@ import { euros, STOCK } from "@/data/catalogue";
 import Francais from "./Francais";
 import Vague from "./Vague";
 
-const PRIX: [string, number | null][] = [
+const PRIX: [string, number][] = [
   ["70 × 190", 499],
   ["90 × 190", 279],
   ["120 × 190", 519],
   ["130 × 190", 529],
   ["140 × 190", 279],
-  ["160 × 200", null], // ⚠️ prix à demander à William
+  ["160 × 200", 509],
   ["180 × 200", 706],
 ];
 
 export default function OffreEnsemble() {
   const [taille, setTaille] = useState("140 × 190");
   const prix = PRIX.find(([t]) => t === taille)![1];
-  const demander = () =>
-    dispatchEvent(new CustomEvent("joindre", { detail: `Matelas mousse + sommier à lattes ${taille}${prix ? ` à ${prix} €` : ", prix à me donner"}` }));
+  const demander = () => dispatchEvent(new CustomEvent("joindre", { detail: `Matelas mousse + sommier à lattes ${taille} à ${prix} €` }));
   return (
     <section className="ens avec-vague" aria-labelledby="ens-titre">
       <Vague />
@@ -39,7 +38,7 @@ export default function OffreEnsemble() {
         <div className="ens-txt">
           <h2 id="ens-titre">Matelas + sommier</h2>
           <p className="ens-prix" aria-live="polite">
-            <strong className={prix ? "" : "sans-prix"}>{prix ? euros(prix) : "Prix sur demande"}</strong> {prix && <span>TTC, livraison incluse</span>}
+            <strong>{euros(prix)}</strong> <span>TTC, livraison incluse</span>
           </p>
           <div className="ens-tailles rangs" role="group" aria-label="La taille du lit">
             {PRIX.map(([t]) => (
@@ -53,7 +52,7 @@ export default function OffreEnsemble() {
           <p className="ens-stock">{STOCK}</p>
           <p className="ens-achat">
             <button type="button" className="bouton" onClick={demander} aria-haspopup="dialog">
-              {prix ? "Je veux cette offre" : "Demander le prix"}
+              Je veux cette offre
             </button>
             <a href={`tel:${SITE.telephoneLien}`}>{SITE.telephone}</a>
           </p>

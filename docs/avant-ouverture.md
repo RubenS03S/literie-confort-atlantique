@@ -21,7 +21,7 @@ Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles s
 
 ## Photos
 - [ ] Vérifier avec la maison que chaque photo montre bien le modèle vendu : les cinq matelas, surmatelas, oreiller.
-- [ ] Prix à confirmer, taille par taille : matelas mousse en 180 (deux prix reçus), tous les matelas en 160 sauf le mousse et le Confort, sommiers, oreiller. Ils se remplissent dans `data/catalogue.ts` (`prix: null` = « Prix sur demande »).
+- [ ] Prix à confirmer, taille par taille : matelas mousse en 180 (deux prix reçus), sommiers, oreiller. Ils se remplissent dans `data/catalogue.ts` (`prix: null` = « Prix sur demande »).
 - [ ] Offre matelas + sommier à 285 € : quelle taille de lit ? À écrire dans `components/OffreEnsemble.tsx` (`TAILLE`).
 - [ ] Terre d'Origine : est-il fabriqué en France ? Si oui, `francais: true` dans `data/catalogue.ts` et le drapeau s'affiche. S'il ne l'est pas, revoir les phrases « Matelas français » du site.
 - [ ] Confirmer que les 15 tailles du Confort Premium se commandent toutes chez le fabricant.

@@ -229,7 +229,7 @@ const LISTE: Produit[] = [
       { dimensions: "120 × 190", prix: 329 },
       { dimensions: "130 × 190", prix: 339 },
       { dimensions: "140 × 190", prix: 149 },
-      { dimensions: "160 × 200", prix: 270 },
+      { dimensions: "160 × 200", prix: 379 },
       { dimensions: "180 × 200", prix: null },
     ],
     photo: "/photos/matelas-mousse-19-cm-nantes.webp",
@@ -311,7 +311,7 @@ const LISTE: Produit[] = [
       { dimensions: "130 × 190", prix: 799 },
       { dimensions: "140 × 190", prix: 699 },
       { dimensions: "140 × 200", prix: null },
-      { dimensions: "160 × 200", prix: null },
+      { dimensions: "160 × 200", prix: 929 },
       { dimensions: "180 × 200", prix: 976 },
       { dimensions: "200 × 200", prix: null },
     ],
@@ -340,14 +340,14 @@ const LISTE: Produit[] = [
     ],
     garantieAns: 2,
     depart: "140 × 190",
-    // William, soir du 27/12/2026 ; il manque le 160
+    // William, soir du 27/12/2026
     tailles: [
       { dimensions: "70 × 190", prix: 969 },
       { dimensions: "90 × 190", prix: 749 },
       { dimensions: "120 × 190", prix: 989 },
       { dimensions: "130 × 190", prix: 999 },
       { dimensions: "140 × 190", prix: 899 },
-      { dimensions: "160 × 200", prix: null },
+      { dimensions: "160 × 200", prix: 1129 },
       { dimensions: "180 × 200", prix: 1176 },
     ],
     photo: "/photos/matelas-latex-entier.webp",
@@ -376,14 +376,14 @@ const LISTE: Produit[] = [
       "Garantie 2 ans",
     ],
     garantieAns: 2,
-    // William, soir du 27/12/2026 ; il manque le 160
+    // William, soir du 27/12/2026
     tailles: [
       { dimensions: "70 × 190", prix: 1569 },
       { dimensions: "90 × 190", prix: 1349 },
       { dimensions: "120 × 190", prix: 1589 },
       { dimensions: "130 × 190", prix: 1599 },
       { dimensions: "140 × 190", prix: 1499 },
-      { dimensions: "160 × 200", prix: null },
+      { dimensions: "160 × 200", prix: 1729 },
       { dimensions: "180 × 200", prix: 1776 },
     ],
     photo: "/photos/matelas-grand-luxe-entier.webp",
@@ -502,14 +502,14 @@ const LISTE: Produit[] = [
       "Déhoussable, lavable en machine à 30 °C (pas de sèche-linge)",
       "4 attaches",
     ],
-    // William, soir du 27/12/2026 ; il manque le 160
+    // William, soir du 27/12/2026
     tailles: [
       { dimensions: "70 × 190", prix: 569 },
       { dimensions: "90 × 190", prix: 349 },
       { dimensions: "120 × 190", prix: 589 },
       { dimensions: "130 × 190", prix: 599 },
       { dimensions: "140 × 190", prix: 499 },
-      { dimensions: "160 × 200", prix: null },
+      { dimensions: "160 × 200", prix: 729 },
       { dimensions: "180 × 200", prix: 776 },
     ],
     photo: "/photos/surmatelas-royal-palace-entier.webp",
