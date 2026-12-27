@@ -339,7 +339,7 @@ export const PAGES: Record<string, PageArticle> = {
     },
     titre: "Il soutient bien le dos du matelas",
     faits: [
-      { gros: "Dès 227 €", petit: "livré et monté dans votre chambre" },
+      { gros: "Dès 249 €", petit: "livré et monté dans votre chambre" },
       { gros: "Renforcé", petit: "des lattes de soutien renforcé" },
       { gros: "Inclus", petit: "les pieds sont compris dans le prix" },
       { gros: "10 ans", petit: "de garantie, avec un certificat" },

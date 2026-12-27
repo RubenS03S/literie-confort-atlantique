@@ -222,7 +222,7 @@ const LISTE: Produit[] = [
       "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
     ],
     caracteristiques: ["Mousse haute densité", "Confort ferme", "Épaisseur 19 cm", "Fabrication française", "Garantie 2 ans"],
-    // William, soir du 27/12/2026. 70, 120 et 130 : sa grille de 21 h 14. ⚠️ Deux prix reçus en 180 (480 € et 516 €) : à trancher avec lui.
+    // William, soir du 27/12/2026. 70, 120 et 130 : sa grille de 21 h 14. 180 : 516 €, confirmé à 21 h 48.
     tailles: [
       { dimensions: "70 × 190", prix: 309 },
       { dimensions: "90 × 190", prix: 89 },
@@ -230,7 +230,7 @@ const LISTE: Produit[] = [
       { dimensions: "130 × 190", prix: 339 },
       { dimensions: "140 × 190", prix: 149 },
       { dimensions: "160 × 200", prix: 379 },
-      { dimensions: "180 × 200", prix: null },
+      { dimensions: "180 × 200", prix: 516 },
     ],
     photo: "/photos/matelas-mousse-19-cm-nantes.webp",
     garantieAns: 2,
@@ -488,11 +488,19 @@ const LISTE: Produit[] = [
       "Le plus beau de nos sommiers. Il est entièrement habillé : un tissu gris foncé tout autour, un dessus plat et clair où le matelas se pose bien à plat, et des pieds ronds en bois clair.",
       "On le livre, on le monte dans votre chambre et on repart avec votre ancien sommier, gratuitement.",
     ],
-    caracteristiques: ["Dessus plat, entièrement habillé", "Tissu gris foncé", "Pieds ronds en bois clair", "Montage compris"],
+    caracteristiques: ["Dessus plat, entièrement habillé", "Tissu gris foncé", "Pieds ronds en bois clair, inclus", "Montage compris"],
     garantieAns: 10,
+    // grille de William, 27/12/2026 à 21 h 46
+    depart: "140 × 190",
     tailles: [
+      { dimensions: "70 × 190", prix: 539 },
+      { dimensions: "80 × 190", prix: 549 },
+      { dimensions: "90 × 190", prix: 559 },
+      { dimensions: "120 × 190", prix: 569 },
+      { dimensions: "130 × 190", prix: 579 },
       { dimensions: "140 × 190", prix: 589 },
-      { dimensions: "160 × 200", prix: null },
+      { dimensions: "160 × 200", prix: 619 },
+      { dimensions: "180 × 200", prix: 649 },
     ],
     photo: "/photos/sommier-luxe-entier.webp",
   },
