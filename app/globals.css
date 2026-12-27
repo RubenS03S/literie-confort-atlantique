@@ -1781,14 +1781,6 @@ input[role="switch"]:checked::after {
   font-size: 1.125rem;
   font-weight: 700;
 }
-.ens-gain {
-  width: fit-content;
-  margin: 0 0 14px;
-  padding: 5px 14px;
-  border-radius: 99px;
-  background: #fff;
-  font-weight: 700;
-}
 .ens-tailles {
   margin: 0 0 14px;
 }

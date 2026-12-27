@@ -9,14 +9,10 @@ import { usePanier } from "./boutique/Panier";
 import Francais from "./Francais";
 import Vague from "./Vague";
 
-/** ce que coûtent le matelas et le sommier achetés chacun de leur côté, aux prix du catalogue */
-const separes = (dim: string) => ["matelas-mousse-19-cm", "sommier-cadre-a-lattes"].reduce((n, slug) => n + (taille(trouver(slug)!, dim)?.prix ?? 0), 0);
-
 export default function OffreEnsemble() {
   const { ajouter } = usePanier();
   const [dim, setDim] = useState("140 × 190");
   const prix = taille(ENSEMBLE, dim)!.prix!;
-  const gain = separes(dim) - prix;
   return (
     <section id="offre" className="ens avec-vague" aria-labelledby="ens-titre">
       <Vague />
@@ -35,7 +31,6 @@ export default function OffreEnsemble() {
           <p className="ens-prix" aria-live="polite">
             <strong>{euros(prix)}</strong> <span>TTC, livraison incluse</span>
           </p>
-          {gain > 0 && <p className="ens-gain">{euros(gain)} de moins que séparément</p>}
           <div className="ens-tailles rangs" role="group" aria-label="La taille du lit">
             {ENSEMBLE.tailles.map(({ dimensions: t }) => (
               <button key={t} type="button" aria-pressed={t === dim} onClick={() => setDim(t)}>

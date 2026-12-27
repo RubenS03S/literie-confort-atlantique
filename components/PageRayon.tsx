@@ -5,6 +5,7 @@ import { PRODUITS, RAYONS } from "@/data/catalogue";
 import { GUIDES } from "@/data/guides";
 import { AVEC } from "@/data/images";
 import { fr } from "@/lib/typo";
+import { BlocHesite } from "./Hesite";
 import LesMatelas from "./Affiche";
 import Avantages from "./Avantages";
 import FauteuilPositions from "./FauteuilPositions";
@@ -47,6 +48,11 @@ export default function PageRayon({ slug }: { slug: string }) {
       <div className="avec-vague fin-bleue">
         <Vague />
       </div>
+      {slug === "matelas" && (
+        <div className="bloc in">
+          <BlocHesite />
+        </div>
+      )}
       {(slug === "matelas" || slug === "sommiers") && <OffreEnsemble />}
       {produits.length > 1 && slug !== "sommiers" && (
         <div className="bloc in">

@@ -1,4 +1,4 @@
-/* « Vous hésitez ? » : la petite carte, le bouton du catalogue, et les trois questions. */
+/* « Vous hésitez ? » : la petite carte, le grand bloc, et les trois questions. */
 .hesite {
   position: fixed;
   z-index: 16;
@@ -92,23 +92,102 @@ body:has(.cookies.la, :is(input, textarea, select):focus) .hesite.la {
   }
 }
 
-.b-hesite {
-  min-height: 44px;
-  margin: -10px 0 18px;
+/* le grand bloc : bleu comme la vague, une pile de matelas, et la première question à toucher */
+.bloc-hes {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+  padding: 22px 16px 18px;
+  border-radius: var(--r);
+  background: var(--mer);
+  color: #fff;
+}
+.bloc.in > .bloc-hes {
+  margin-bottom: 0;
+}
+.bloc-hes h2 {
+  margin: 0;
+  color: var(--or);
+  font: 900 clamp(1.875rem, 8.4vw, 2.75rem) / 1.05 var(--titre);
+  letter-spacing: -0.035em;
+}
+.bloc-hes p {
+  margin: 8px 0 16px;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.bloc-hes ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
   padding: 0;
+  list-style: none;
+}
+.bloc-hes button {
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 12px;
   border: 0;
-  background: none;
-  color: var(--mer);
+  border-radius: var(--rb);
+  background: #fff;
+  color: var(--nuit);
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: background 0.2s;
 }
-.b-hesite svg {
-  vertical-align: -2px;
-  color: var(--or-2);
+.bloc-hes button strong {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.25;
 }
-.b-hesite:hover {
-  text-decoration: underline;
+.bloc-hes button small {
+  color: var(--gris);
+  font-size: 0.9375rem;
+}
+.bloc-hes button:is(:hover, :active) {
+  background: var(--or);
+}
+.bloc-hes button:is(:hover, :active) small {
+  color: var(--nuit);
+}
+.bloc-hes-pile {
+  position: relative;
+  height: 176px;
+  margin: 0 auto 10px;
+  width: 232px;
+}
+.bloc-hes-pile img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+.bloc-hes-pile img:nth-child(2) {
+  bottom: 21%;
+}
+.bloc-hes-pile img:nth-child(3) {
+  bottom: 38%;
+}
+@media (min-width: 900px) {
+  .bloc-hes {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    align-items: center;
+    gap: 40px;
+    padding: 30px 40px;
+  }
+  .bloc-hes-pile {
+    order: 2;
+    width: 300px;
+    height: 226px;
+    margin: 0;
+  }
+  .bloc-hes ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .hes header {

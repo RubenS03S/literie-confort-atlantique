@@ -2,7 +2,7 @@
 // Joindre la boutique de partout, en un geste.
 // 1. Dans l'en-tête d'un ordinateur (et partout pendant la commande), le téléphone ouvre la feuille « Une question ? » : appeler, ou laisser son numéro.
 // 2. Au téléphone, une pastille avec le numéro reste en bas de l'écran : on la touche, ça appelle.
-//    Elle se retire là où elle gênerait : le haut de l'accueil, « Tout est compris », « Composez votre lit », « Comment ça se passe »,
+//    Elle se retire là où elle gênerait : le haut de l'accueil, « Tout est compris », « Vous hésitez ? », « Composez votre lit », « Comment ça se passe »,
 //    la case du rappel, le pied de page (GENE, plus bas), et tant qu'on voit les cookies, la barre d'achat ou le clavier (app/joindre.css).
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -13,7 +13,7 @@ import { ouvrirFenetre } from "@/lib/fenetre";
 import { fr } from "@/lib/typo";
 import { FormulaireRappel } from "./Rappel";
 
-const GENE = ".vi, .prom, #lit-complet, .jour, .fi-bas, .affiche-achat, .rappel, .contact, .pied";
+const GENE = ".vi, .prom, .bloc-hes, #lit-complet, .jour, .fi-bas, .affiche-achat, .rappel, .contact, .pied";
 /** les pages où l'on est déjà en train de remplir quelque chose */
 export const SANS = /^\/(commander|merci|suivi|gestion|contact|retractation|paiement-exemple)\b/;
 

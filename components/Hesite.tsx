@@ -1,7 +1,7 @@
 "use client";
 // « Vous hésitez ? » Trois questions, et on montre le bon matelas avec son prix. Les règles sont dans lib/conseil.ts.
 // Une petite carte le propose une seule fois, au bout de quarante secondes passées à regarder les matelas. Elle ne vient pas si le panier est déjà rempli,
-// si une fenêtre est ouverte ou si on est en train d'écrire. Le même outil s'ouvre avec le bouton du catalogue (BoutonHesite).
+// si une fenêtre est ouverte ou si on est en train d'écrire. Le même outil s'ouvre avec le grand bloc (BlocHesite), sur l'accueil et la page des matelas.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,13 +18,34 @@ import Vignette from "./Vignette";
 const CLE = "lca-hesite";
 const OU = /^\/($|matelas|produit\/matelas|comment-choisir)/;
 const APRES = 40; // secondes
-export const hesiter = () => dispatchEvent(new Event("hesiter"));
+export const hesiter = (dim?: string) => dispatchEvent(new CustomEvent("hesiter", { detail: dim }));
 
-export const BoutonHesite = () => (
-  <button type="button" className="b-hesite" onClick={hesiter} aria-haspopup="dialog">
-    <strong>{fr("Vous hésitez ?")}</strong> 3 questions pour trouver votre matelas <CaretRight size={16} weight="bold" aria-hidden />
-  </button>
-);
+/** Le grand bloc, au-dessus des matelas : la première question est déjà là. On touche son lit, la feuille s'ouvre sur la deuxième. */
+export function BlocHesite() {
+  return (
+    <section className="bloc-hes" aria-labelledby="bloc-hes-titre">
+      <div className="bloc-hes-pile" aria-hidden="true">
+        {["luxe", "latex", "mousse"].map((n) => (
+          <img key={n} src={`/vitrine/m/${n}.webp`} alt="" loading="lazy" decoding="async" />
+        ))}
+      </div>
+      <div>
+        <h2 id="bloc-hes-titre">{fr("Vous hésitez ?")}</h2>
+        <p>{fr("Trois questions, et on vous montre le bon matelas. D'abord, c'est pour quel lit ?")}</p>
+        <ul>
+          {LITS.map((x) => (
+            <li key={x.v}>
+              <button type="button" onClick={() => hesiter(x.v)} aria-haspopup="dialog">
+                <strong>{x.t}</strong>
+                <small>{x.v}</small>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 export default function Hesite() {
   const ici = usePathname();
@@ -47,9 +68,12 @@ export default function Hesite() {
     }
   };
   useEffect(() => {
-    const f = () => {
+    const f = (e: Event) => {
+      const lit = e instanceof CustomEvent && typeof e.detail === "string" ? e.detail : "";
       vu();
-      setEt(0);
+      setDim(lit);
+      setGout("");
+      setEt(lit ? 1 : 0);
       ouvrirFenetre(d.current);
     };
     addEventListener("hesiter", f);
@@ -67,6 +91,8 @@ export default function Hesite() {
       if (document.hidden) return;
       temps.current++;
       if (temps.current < APRES || document.querySelector("dialog[open], .cookies.la, :is(input, textarea, select):focus") || scrollY < 300) return;
+      const b = document.querySelector(".bloc-hes")?.getBoundingClientRect();
+      if (b && b.top < innerHeight && b.bottom > 0) return; // le grand bloc est déjà sous les yeux
       clearInterval(t);
       setLa(true);
     }, 1000);
@@ -83,7 +109,7 @@ export default function Hesite() {
   return (
     <>
       <aside className={"hesite" + (la ? " la" : "")} inert={!la} aria-label="Aide pour choisir">
-        <button type="button" className="hesite-oui" onClick={hesiter} aria-haspopup="dialog">
+        <button type="button" className="hesite-oui" onClick={() => hesiter()} aria-haspopup="dialog">
           <Vignette slug="matelas-confort-25-cm" />
           <span>
             <strong>{fr("Vous hésitez ?")}</strong>3 questions, et on vous montre le bon matelas.
