@@ -20,6 +20,7 @@ export type Produit = {
   /** la taille montrée en premier, quand ce n'est pas la première de la liste */ depart?: string;
   gamme?: string; // sommiers : Premier prix, Confort, Luxe
   garantieAns?: number; // matelas : 5 ans pour les plus chers, 2 ans pour les autres ; sommiers : 10 ans, sauf le premier prix, 2 ans (affiche de William, 26/12/2026). Certificat remis à la livraison.
+  stock?: boolean; // « dans la limite des stocks disponibles », écrit sous le prix (William, 27/12/2026)
   essaiGratuit?: boolean; // gamme concernée par l'essai satisfait ou remboursé
   exemple?: boolean;
 };
@@ -39,6 +40,8 @@ export type Rayon = {
 /** Au-delà des 2 ans de la loi. Pour un matelas, les 5 ans valent sur un sommier adapté ; la garantie légale, elle, n'a pas de condition. */
 export const garantieDe = (p: Produit) =>
   p.garantieAns && p.garantieAns > 2 ? `Garanti ${p.garantieAns} ans${p.rayon === "matelas" ? ", sur un sommier adapté" : ""}` : "";
+
+export const STOCK = "Offre valable dans la limite des stocks disponibles.";
 
 export const RAYONS: Rayon[] = [
   {
@@ -208,22 +211,24 @@ const LISTE: Produit[] = [
   // Liste donnée par William le 21/12/2026. Prix : seul « matelas mousse dès 149 € TTC » est connu.
   // ⚠️ À compléter avec William : tailles et prix de chaque produit, garantie de chaque modèle, photos.
   {
-    slug: "matelas-mousse-21-cm",
+    slug: "matelas-mousse-19-cm",
     francais: true,
     rayon: "matelas",
-    nom: "Matelas mousse 21 cm",
+    nom: "Matelas mousse 19 cm",
     accroche: "Un vrai matelas épais et confortable, au meilleur prix.",
     description: [
-      "Notre matelas en mousse de 21 cm d'épaisseur : un soutien ferme et régulier, un bon accueil, et un prix qui reste accessible. Fabriqué en France.",
+      "Notre matelas en mousse haute densité de 19 cm d'épaisseur : un soutien ferme et régulier, un bon accueil, et un prix qui reste accessible. Fabriqué en France.",
       "Livré et installé gratuitement chez vous à 100 km autour de Nantes, avec reprise de votre ancien matelas.",
     ],
-    caracteristiques: ["Mousse", "Épaisseur 21 cm", "Fabrication française"],
+    caracteristiques: ["Mousse haute densité", "Confort ferme", "Épaisseur 19 cm", "Fabrication française", "Garantie 2 ans"],
     tailles: [
       { dimensions: "90 × 190", prix: 149 },
       { dimensions: "140 × 190", prix: null },
       { dimensions: "160 × 200", prix: null },
     ],
-    photo: "/photos/matelas-mousse-21-cm-nantes.webp",
+    photo: "/photos/matelas-mousse-19-cm-nantes.webp",
+    garantieAns: 2,
+    stock: true,
     essaiGratuit: true, // matelas premier prix : essai 15 jours
   },
   // La gamme complète (26/12/2026). Matières, épaisseurs et photos : la fiche du fabricant de chaque modèle.
@@ -249,8 +254,8 @@ const LISTE: Produit[] = [
     ],
     garantieAns: 5,
     tailles: [
-      { dimensions: "140 × 190", prix: 1550 },
-      { dimensions: "160 × 200", prix: 1750 },
+      { dimensions: "140 × 190", prix: 499 }, // William, 27/12/2026 ; l'autre taille : sur demande pour l'instant
+      { dimensions: "160 × 200", prix: null },
     ],
     photo: "/photos/matelas-confort-entier.webp",
   },
@@ -290,7 +295,7 @@ const LISTE: Produit[] = [
       { dimensions: "100 × 200", prix: null },
       { dimensions: "120 × 190", prix: null },
       { dimensions: "120 × 200", prix: null },
-      { dimensions: "140 × 190", prix: 630 },
+      { dimensions: "140 × 190", prix: 699 },
       { dimensions: "140 × 200", prix: null },
       { dimensions: "160 × 200", prix: null },
       { dimensions: "180 × 200", prix: null },
@@ -323,7 +328,7 @@ const LISTE: Produit[] = [
     depart: "140 × 190",
     tailles: [
       { dimensions: "90 × 190", prix: null },
-      { dimensions: "140 × 190", prix: 880 },
+      { dimensions: "140 × 190", prix: 899 },
       { dimensions: "160 × 200", prix: null },
     ],
     photo: "/photos/matelas-latex-entier.webp",
@@ -352,7 +357,7 @@ const LISTE: Produit[] = [
     ],
     garantieAns: 2,
     tailles: [
-      { dimensions: "140 × 190", prix: 460 },
+      { dimensions: "140 × 190", prix: null }, // ⚠️ William a envoyé deux prix le 27/12/2026, 799 € et 1 499 € : à trancher avec lui
       { dimensions: "160 × 200", prix: null },
       { dimensions: "180 × 200", prix: null },
     ],
@@ -471,9 +476,8 @@ const LISTE: Produit[] = [
       "Déhoussable, lavable en machine à 30 °C (pas de sèche-linge)",
       "4 attaches",
     ],
-    // 890 € : le prix de la fiche envoyée par William. L'étiquette de la photo du fournisseur porte le même prix, en 140 × 190.
     tailles: [
-      { dimensions: "140 × 190", prix: 890 },
+      { dimensions: "140 × 190", prix: 499 },
       { dimensions: "160 × 200", prix: null },
     ],
     photo: "/photos/surmatelas-royal-palace-entier.webp",

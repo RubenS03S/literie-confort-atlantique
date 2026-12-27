@@ -40,7 +40,7 @@ const chambre = (nom: string, alt: string, dit: string, calculee = false): Vue =
   calculee,
 });
 export const CHAMBRE: Record<string, Vue> = {
-  "matelas-mousse-21-cm": chambre("mousse", "Le matelas mousse posé sur un sommier gris, dans une chambre bleue", "Dans la chambre"),
+  "matelas-mousse-19-cm": chambre("mousse", "Le matelas mousse posé sur un sommier gris, dans une chambre bleue", "Dans la chambre"),
   "matelas-premium-special-dos": chambre("premium", "Le matelas Confort Premium posé sur un sommier gris, dans une chambre jaune", "Dans la chambre"),
   "matelas-confort-25-cm": chambre("confort", "Le matelas Confort 25 cm posé sur un sommier gris, dans une chambre jaune", "Dans la chambre"),
   "matelas-latex": chambre("latex", "Le matelas latex posé sur un sommier gris, dans une chambre bleue", "Dans la chambre"),
@@ -55,10 +55,10 @@ export const CHAMBRE: Record<string, Vue> = {
 export const LIT_COMPLET = chambre("lit", "Un lit complet : le sommier, le matelas et deux oreillers", "Le lit complet", true);
 
 export const VUES: Record<string, Vue[]> = {
-  "matelas-mousse-21-cm": [
-    photo("matelas-mousse-21-cm-coin", "Le coin du matelas mousse, avec son liseré rayé", "Le liseré rayé, cousu tout autour", 840, 560),
-    photo("matelas-mousse-21-cm-poignee", "La poignée noire du matelas mousse, de près", "Les poignées, pour le déplacer", 1500, 1000),
-    photo("matelas-mousse-21-cm-tissu", "Le tissu matelassé du matelas mousse, de près", "Le tissu, matelassé en vagues", 600, 400),
+  "matelas-mousse-19-cm": [
+    photo("matelas-mousse-19-cm-coin", "Le coin du matelas mousse, avec son liseré rayé", "Le liseré rayé, cousu tout autour", 840, 560),
+    photo("matelas-mousse-19-cm-poignee", "La poignée noire du matelas mousse, de près", "Les poignées, pour le déplacer", 1500, 1000),
+    photo("matelas-mousse-19-cm-tissu", "Le tissu matelassé du matelas mousse, de près", "Le tissu, matelassé en vagues", 600, 400),
   ],
   "matelas-premium-special-dos": [
     photo("matelas-premium-coin", "Le coin du matelas Confort Premium, avec son tissu en relief", "Le bord, et sa bande qui laisse passer l'air", 1500, 1000),
@@ -147,7 +147,7 @@ export const FAUTEUILS: Record<string, { modele: string; vues: Record<string, { 
 
 // Les catégories : le mot court du menu, et l'article qui la montre (data/vitrine.ts).
 export const CATEGORIES = [
-  { slug: "matelas", nom: "Matelas", article: "matelas-mousse-21-cm" },
+  { slug: "matelas", nom: "Matelas", article: "matelas-mousse-19-cm" },
   { slug: "sommiers", nom: "Sommiers", article: "sommier" },
   { slug: "accessoires-literie", nom: "Surmatelas", article: "surmatelas-royal-palace" },
   { slug: "oreillers-couettes", nom: "Oreillers", article: "oreiller-confort" },
@@ -156,17 +156,17 @@ export const CATEGORIES = [
 
 // « Pour aller avec » : ce qu'on propose sous chaque produit, avec la case « Le lit complet ».
 export const AVEC: Record<string, string[]> = {
-  "matelas-mousse-21-cm": ["sommier-cadre-a-lattes", "surmatelas-royal-palace", "oreiller-confort"],
+  "matelas-mousse-19-cm": ["sommier-cadre-a-lattes", "surmatelas-royal-palace", "oreiller-confort"],
   "matelas-confort-25-cm": ["sommier-luxe", "surmatelas-royal-palace", "oreiller-confort"],
   "matelas-premium-special-dos": ["sommier", "surmatelas-royal-palace", "oreiller-confort"],
   "matelas-latex": ["sommier", "oreiller-confort", "matelas-premium-special-dos"],
   "matelas-terre-d-origine": ["sommier-luxe", "oreiller-confort", "matelas-grand-luxe-30-cm"],
   "matelas-grand-luxe-30-cm": ["sommier", "oreiller-confort", "matelas-premium-special-dos"],
-  "sommier-cadre-a-lattes": ["matelas-mousse-21-cm", "matelas-confort-25-cm", "oreiller-confort"],
+  "sommier-cadre-a-lattes": ["matelas-mousse-19-cm", "matelas-confort-25-cm", "oreiller-confort"],
   sommier: ["matelas-premium-special-dos", "matelas-latex", "oreiller-confort"],
   "sommier-luxe": ["matelas-confort-25-cm", "matelas-terre-d-origine", "oreiller-confort"],
-  "surmatelas-royal-palace": ["matelas-mousse-21-cm", "sommier", "oreiller-confort"],
-  "oreiller-confort": ["matelas-mousse-21-cm", "matelas-premium-special-dos", "sommier"],
+  "surmatelas-royal-palace": ["matelas-mousse-19-cm", "sommier", "oreiller-confort"],
+  "oreiller-confort": ["matelas-mousse-19-cm", "matelas-premium-special-dos", "sommier"],
   "fauteuil-relax-paris": ["fauteuil-relax-bordeaux"],
   "fauteuil-relax-bordeaux": ["fauteuil-relax-paris"],
 };

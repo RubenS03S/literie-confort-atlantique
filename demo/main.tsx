@@ -121,7 +121,7 @@ function Barre() {
           onClick={() => {
             if (u === "/commander" && !lignes.length) {
               ajouter([
-                { slug: "matelas-mousse-21-cm", dim: "140 × 190", qte: 1 },
+                { slug: "matelas-mousse-19-cm", dim: "140 × 190", qte: 1 },
                 { slug: "oreiller-confort", dim: "60 × 60", qte: 2 },
               ]);
               ouvrir(false);

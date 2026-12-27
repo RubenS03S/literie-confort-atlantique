@@ -85,7 +85,7 @@ export const VILLES: Ville[] = [
       titre: "Quel lit pour une maison toute en hauteur ?",
       texte: [
         "Dans une maison à trois niveaux, on change rarement de chambre. Autant choisir un lit que vous garderez : un sommier en deux parties se monte plus facilement qu'un grand cadre d'un seul tenant, et il se redescendra aussi bien le jour où vous déménagerez.",
-        "Sous une toiture, la place manque surtout en hauteur. Asseyez-vous à l'endroit de l'oreiller et levez la tête : si vous touchez la pente, tournez le lit d'un quart. Un ensemble un peu plus bas, sommier fin et matelas de 21 cm, règle souvent le problème sans toucher aux murs.",
+        "Sous une toiture, la place manque surtout en hauteur. Asseyez-vous à l'endroit de l'oreiller et levez la tête : si vous touchez la pente, tournez le lit d'un quart. Un ensemble un peu plus bas, sommier fin et matelas de 19 cm, règle souvent le problème sans toucher aux murs.",
       ],
     },
     faq: [
@@ -175,7 +175,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Je commande un lit pour une chambre d'enfant à Saint-Herblain, quelle taille prendre ?",
-        a: "Le 90 × 190 est la taille d'une place la plus courante. Notre matelas mousse de 21 cm existe dans cette taille, à 149 €.",
+        a: "Le 90 × 190 est la taille d'une place la plus courante. Notre matelas mousse de 19 cm existe dans cette taille, à 149 €.",
       },
       {
         q: "Peut-on payer quand le lit arrive ?",
@@ -610,7 +610,7 @@ export const VILLES: Ville[] = [
         a: "La reprise gratuite concerne le matelas et le sommier que l'on remplace. Pour un autre meuble, demandez-nous avant.",
       },
       {
-        q: "Un matelas de 21 cm d'épaisseur va-t-il sur mon cadre de lit ?",
+        q: "Un matelas de 19 cm d'épaisseur va-t-il sur mon cadre de lit ?",
         a: "Oui dans la plupart des cas. Vérifiez que la tête de lit reste assez haute une fois le matelas posé.",
       },
       {
@@ -647,7 +647,7 @@ export const VILLES: Ville[] = [
       texte:
         "Le matelas prêté par un cousin, la planche glissée sous le creux : on s'habitue à tout, sauf à mal dormir. Un matelas mousse neuf commence à 149 € en une place.",
       lien: "Voir le matelas mousse",
-      url: "/produit/matelas-mousse-21-cm",
+      url: "/produit/matelas-mousse-19-cm",
     },
     autour: "On livre toute la commune, du bourg aux lotissements de l'ouest, puis Thouaré-sur-Loire, Carquefou et l'autre rive à Basse-Goulaine.",
     secteur: {
@@ -758,7 +758,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Quel matelas prendre pour moins de 200 € ?",
-        a: "Le matelas mousse de 21 cm, à 149 € en 90 × 190. Pour un lit deux places, demandez-nous le prix.",
+        a: "Le matelas mousse de 19 cm, à 149 € en 90 × 190. Pour un lit deux places, demandez-nous le prix.",
       },
       {
         q: "Pouvez-vous descendre l'ancien lit d'un escalier très raide ?",
@@ -793,7 +793,7 @@ export const VILLES: Ville[] = [
       titre: "Un sommeil de marin, chambre de passage",
       texte: "Pour un logement que l'on occupe quelques mois, pour un contrat ou un stage, un bon matelas mousse et un sommier simple suffisent largement.",
       lien: "Voir le matelas mousse",
-      url: "/produit/matelas-mousse-21-cm",
+      url: "/produit/matelas-mousse-19-cm",
     },
     autour: "On livre le centre, Ville-Port, Penhoët, Méan, l'Immaculée et Saint-Marc-sur-Mer, puis Trignac, Montoir-de-Bretagne et Saint-André-des-Eaux.",
     secteur: {
@@ -1158,9 +1158,9 @@ export const VILLES: Ville[] = [
     conseil: {
       titre: "Une ville de tissu sait reconnaître une bonne housse",
       texte:
-        "Regardez les coutures, passez la main à plat, tirez un peu : une housse de qualité ne gondole pas. Et prenez un drap-housse à la bonne hauteur, au moins 25 cm de bonnet pour un matelas de 21 cm.",
-      lien: "Voir le matelas mousse 21 cm",
-      url: "/produit/matelas-mousse-21-cm",
+        "Regardez les coutures, passez la main à plat, tirez un peu : une housse de qualité ne gondole pas. Et prenez un drap-housse à la bonne hauteur, au moins 25 cm de bonnet pour un matelas de 19 cm.",
+      lien: "Voir le matelas mousse 19 cm",
+      url: "/produit/matelas-mousse-19-cm",
     },
     autour:
       "On livre tous les quartiers de Cholet, du centre au Val de Moine, puis La Séguinière, Le May-sur-Èvre, La Tessoualle, Maulévrier et Mortagne-sur-Sèvre.",
@@ -1184,7 +1184,7 @@ export const VILLES: Ville[] = [
         a: "Oui. Cholet, 49300, est à environ 56 km de Nantes à vol d'oiseau. Livraison, montage et reprise de l'ancien lit sont compris.",
       },
       {
-        q: "Quel drap-housse pour un matelas de 21 cm ?",
+        q: "Quel drap-housse pour un matelas de 19 cm ?",
         a: "Un bonnet d'au moins 25 cm. Avec un surmatelas de 7 cm par-dessus, prenez plutôt 30 à 35 cm.",
       },
       {
@@ -1406,7 +1406,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Quelle hauteur de lit pour une personne qui a mal aux genoux ?",
-        a: "Autour de 55 cm, matelas compris. On additionne la hauteur du sommier, des pieds et les 21 cm du matelas mousse avec vous.",
+        a: "Autour de 55 cm, matelas compris. On additionne la hauteur du sommier, des pieds et les 19 cm du matelas mousse avec vous.",
       },
       {
         q: "Vous livrez les maisons du marais breton autour de Challans ?",
@@ -1552,7 +1552,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Un matelas mousse convient-il à un enfant ?",
-        a: "Oui, s'il est assez ferme pour bien le porter. Le nôtre fait 21 cm d'épaisseur, avec un soutien ferme et régulier.",
+        a: "Oui, s'il est assez ferme pour bien le porter. Le nôtre fait 19 cm d'épaisseur, avec un soutien ferme et régulier.",
       },
       {
         q: "Thouaré partage son code postal avec Carquefou, ça pose problème ?",
@@ -1571,7 +1571,7 @@ export const VILLES: Ville[] = [
         a: "Oui, avec une alèse imperméable sous le drap. Prenez-en deux, pour en avoir toujours une sèche.",
       },
       {
-        q: "Un lit superposé accepte-t-il un matelas de 21 cm ?",
+        q: "Un lit superposé accepte-t-il un matelas de 19 cm ?",
         a: "Regardez la notice : le lit du haut impose souvent une épaisseur maximale, pour que la barrière reste assez haute. En bas, il n'y a pas de limite. En cas de doute, ne prenez pas le risque et appelez-nous.",
       },
     ],
@@ -2815,7 +2815,7 @@ export const VILLES: Ville[] = [
       },
       {
         q: "Avez-vous des matelas plus fermes que d'autres ?",
-        a: "Oui : la mousse de 21 cm est la plus ferme, le latex est plus souple aux épaules. On vous aide à trancher au téléphone.",
+        a: "Oui : la mousse de 19 cm est la plus ferme, le latex est plus souple aux épaules. On vous aide à trancher au téléphone.",
       },
       {
         q: "Faut-il ouvrir la fenêtre même quand il y a du brouillard ?",

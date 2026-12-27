@@ -1785,6 +1785,11 @@ input[role="switch"]:checked::after {
   margin: 0 0 10px;
   font-weight: 700;
 }
+.ens-stock {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
 .ens-achat {
   display: flex;
   flex-wrap: wrap;

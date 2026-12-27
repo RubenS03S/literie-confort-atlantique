@@ -1,4 +1,4 @@
-// L'accueil, dans l'ordre : la vitrine (tout ce qui se vend, un article à la fois), les quatre promesses, le catalogue du lit
+// L'accueil, dans l'ordre : la vitrine (tout ce qui se vend, un article à la fois), pourquoi ces prix, les quatre promesses, l'offre, le catalogue du lit
 // et de quoi nous joindre, « Composez votre lit », les deux fauteuils en grand, la livraison, qui sommes-nous, les questions.
 import { PRODUITS } from "@/data/catalogue";
 import { SITE } from "@/data/site";
@@ -8,6 +8,7 @@ import Fauteuils from "./Fauteuils";
 import Grille from "./Grille";
 import QuiSommesNous from "./QuiSommesNous";
 import OffreEnsemble from "./OffreEnsemble";
+import PourquoiCesPrix from "./PourquoiCesPrix";
 import Promesses from "./Promesses";
 import Questions from "./Questions";
 import Vitrine from "./Vitrine";
@@ -56,6 +57,7 @@ export default function Accueil() {
   return (
     <>
       <Vitrine />
+      <PourquoiCesPrix />
       <Promesses />
       <OffreEnsemble />
       <Grille titre="Tout pour votre lit" produits={POUR_LE_LIT} litComplet vague />

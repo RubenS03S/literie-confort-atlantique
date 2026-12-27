@@ -52,7 +52,7 @@ export const VISUELS: Record<string, VisuelGuide> = {
     alt: "",
     dim: ["140 × 190"],
     produits: [
-      "matelas-mousse-21-cm",
+      "matelas-mousse-19-cm",
       "matelas-confort-25-cm",
       "matelas-premium-special-dos",
       "matelas-latex",
@@ -69,7 +69,7 @@ export const VISUELS: Record<string, VisuelGuide> = {
     alt: "",
     dim: ["160 × 200", "180 × 200"],
     produits: [
-      "matelas-mousse-21-cm",
+      "matelas-mousse-19-cm",
       "matelas-confort-25-cm",
       "matelas-premium-special-dos",
       "matelas-latex",
@@ -85,7 +85,7 @@ export const VISUELS: Record<string, VisuelGuide> = {
     img: "lit-90",
     alt: "",
     dim: ["90 × 190"],
-    produits: ["matelas-mousse-21-cm", "matelas-premium-special-dos", "matelas-latex", "sommier"],
+    produits: ["matelas-mousse-19-cm", "matelas-premium-special-dos", "matelas-latex", "sommier"],
     titre: "En 90 × 190",
     outil: "chambre",
   },
@@ -105,7 +105,7 @@ export const VISUELS: Record<string, VisuelGuide> = {
     sorte: "eclate",
     img: "eclate",
     alt: "",
-    produits: ["matelas-mousse-21-cm", "matelas-premium-special-dos", "sommier-cadre-a-lattes", "sommier"],
+    produits: ["matelas-mousse-19-cm", "matelas-premium-special-dos", "sommier-cadre-a-lattes", "sommier"],
     titre: "Choisissez les deux",
     outil: "composer",
   },
@@ -113,7 +113,7 @@ export const VISUELS: Record<string, VisuelGuide> = {
     img: "lit-neuf",
     alt: "Un lit complet : le matelas blanc posé sur son sommier gris, entre deux tables de nuit",
     produits: [
-      "matelas-mousse-21-cm",
+      "matelas-mousse-19-cm",
       "matelas-confort-25-cm",
       "matelas-premium-special-dos",
       "matelas-latex",
@@ -126,7 +126,7 @@ export const VISUELS: Record<string, VisuelGuide> = {
   "destockage-literie-nantes": {
     img: "pile",
     alt: "Une pile de matelas neufs",
-    produits: ["matelas-mousse-21-cm", "matelas-premium-special-dos", "sommier"],
+    produits: ["matelas-mousse-19-cm", "matelas-premium-special-dos", "sommier"],
     titre: "Et toute l'année dans la boutique",
   },
 };

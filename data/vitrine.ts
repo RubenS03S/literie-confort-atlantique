@@ -18,15 +18,15 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
-    slug: "matelas-mousse-21-cm",
-    nom: "Matelas mousse 21 cm",
+    slug: "matelas-mousse-19-cm",
+    nom: "Matelas mousse 19 cm",
     mot: "MOUSSE",
     monde: "monde-mousse",
     img: "mousse",
     l: 1798,
     h: 904,
-    dit: "Ferme. 15 jours pour l'essayer chez vous.",
-    quoi: "Ferme, à petit prix",
+    dit: "Mousse haute densité, confort ferme. Garantie 2 ans, 15 jours pour l'essayer.",
+    quoi: "Mousse haute densité, ferme",
   },
   {
     slug: "matelas-grand-luxe-30-cm",

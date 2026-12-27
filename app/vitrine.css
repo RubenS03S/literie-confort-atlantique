@@ -292,8 +292,8 @@
 }
 .vi-prix small {
   display: block;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 700;
 }
 .vi .bouton {
   flex: none;
@@ -848,5 +848,56 @@
   .vi-titre p {
     margin-top: 3px;
     line-height: 1.2;
+  }
+}
+
+/* pourquoi ces prix : dans le même bleu, entre la vitrine et « Tout est compris » */
+.pq {
+  position: relative;
+  padding-block: 26px 14px;
+  background: var(--mer);
+  color: #fff;
+}
+.pq h2 {
+  margin: 0 0 8px;
+  color: var(--or);
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+.pq p {
+  margin: 0;
+  color: #dbe6f8;
+}
+.stock {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+}
+@media (min-width: 900px) {
+  .pq {
+    padding-block: 34px 26px;
+  }
+  .pq .in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: 56px;
+  }
+  .pq h2 {
+    margin: 0;
+    font-size: 1.875rem;
+  }
+  .pq p {
+    font-size: 1.125rem;
+  }
+}
+/* ordinateur : la phrase sur les stocks passe sous le prix sans pousser le nom dans la vague */
+@media (min-width: 900px) {
+  .vi-info {
+    position: relative;
+  }
+  .vi-info .stock {
+    position: absolute;
+    top: 100%;
+    white-space: nowrap;
   }
 }

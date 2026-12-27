@@ -57,17 +57,18 @@ export function AchatCarte({ p, taille, children }: { p: Produit; taille?: strin
     <>
       <div>
         {children}
-        <p className="carte-tailles">{o.choisie ? enCm(o.choisie.dimensions) : taillesDites(p)}</p>
+        <p className="carte-tailles">{o.choisie && !o.pour ? enCm(o.choisie.dimensions) : taillesDites(p)}</p>
       </div>
       <p className="carte-prix">
         {o.montre?.prix != null ? (
           <strong>
             {o.varie && <small>dès </small>}
-            {euros(o.montre.prix)}
+            {euros(o.montre.prix)} <small>TTC</small>
           </strong>
         ) : (
           <strong className="sans-prix">Prix sur demande</strong>
         )}
+        {o.pour && <small className="carte-pour">en {o.pour}</small>}
         {o.montre?.exemple && <small className="exemple">prix d'exemple</small>}
       </p>
       <BoutonAchat p={p} o={o} />

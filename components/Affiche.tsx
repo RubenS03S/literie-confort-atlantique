@@ -1,12 +1,12 @@
 "use client";
 // La page des matelas : chaque matelas en grand, chez soi, posé sur la vague du logo. On fait glisser ses photos, on touche sa taille, le prix suit, on ajoute au panier.
 import Link from "next/link";
-import { garantieDe, PRODUITS, type Produit } from "@/data/catalogue";
+import { garantieDe, PRODUITS, STOCK, type Produit } from "@/data/catalogue";
 import { articleDe } from "@/data/vitrine";
 import { fr } from "@/lib/typo";
-import { TAILLES_LIT } from "@/lib/boutique";
+import { offre, TAILLES_LIT } from "@/lib/boutique";
 import { MER, DEBOUT } from "@/lib/vague";
-import { BoutonAchat, useOffre } from "./Achat";
+import { BoutonAchat } from "./Achat";
 import Eco from "./boutique/Eco";
 import Prix from "./boutique/Prix";
 import Francais, { Garanti } from "./Francais";
@@ -16,8 +16,9 @@ import Vague from "./Vague";
 
 /** `suite` : au téléphone, elle vient sous une autre, et la vague du dessus descend sur elle */
 export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?: boolean }) {
-  const o = useOffre(p);
-  const { choisir } = useMaTaille();
+  const { taille, choisir } = useMaTaille();
+  // rien de choisi : la taille dont on montre le prix est déjà prise, bien visible sur son bouton
+  const o = offre(p, taille || offre(p).montre?.dimensions);
   const ph = usePhotos(p.slug);
   const a = articleDe(p.slug);
   const prise = o.choisie?.dimensions;
@@ -54,7 +55,7 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
         )}
         <div className="affiche-tailles" role="group" aria-label={`La taille : ${a.nom}`}>
           {tailles.map((t) => (
-            <button key={t.dimensions} type="button" aria-pressed={prise === t.dimensions} onClick={() => choisir(prise === t.dimensions ? "" : t.dimensions)}>
+            <button key={t.dimensions} type="button" aria-pressed={prise === t.dimensions} onClick={() => choisir(taille === t.dimensions ? "" : t.dimensions)}>
               {t.dimensions}
             </button>
           ))}
@@ -63,8 +64,8 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
           <p className="affiche-prix" aria-live="polite">
             {o.montre?.prix != null ? (
               <strong>
-                {o.varie && <span>dès </span>}
-                <Prix n={o.montre.prix} />
+                {o.varie && <span className="des">dès </span>}
+                <Prix n={o.montre.prix} /> <span className="ttc">TTC</span>
               </strong>
             ) : (
               <strong className="sans-prix">Prix sur demande</strong>
@@ -74,6 +75,7 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
           </p>
           <BoutonAchat p={p} o={o} />
         </div>
+        {p.stock && <p className="stock">{STOCK}</p>}
         <Vignettes ph={ph} />
         <p className="voir-page">
           <Link href={o.adresse}>{beaucoup ? `Voir les ${p.tailles.length} tailles et toutes les photos` : "Voir toutes les photos et les détails"}</Link>

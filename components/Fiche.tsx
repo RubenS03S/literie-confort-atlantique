@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Phone } from "@phosphor-icons/react/dist/ssr";
-import { euros, garantieDe, type Produit } from "@/data/catalogue";
+import { euros, garantieDe, STOCK, type Produit } from "@/data/catalogue";
 import { FAUTEUILS } from "@/data/images";
 import { SITE } from "@/data/site";
 import { articleDe } from "@/data/vitrine";
@@ -153,12 +153,21 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
           )}
           <div className="fi-achat" ref={achat}>
             <p className="fi-prix" aria-live="polite">
-              <strong className={t.prix === null ? "sans-prix" : ""}>{t.prix !== null ? <Prix n={t.prix} /> : "Prix sur demande"}</strong>
+              <strong className={t.prix === null ? "sans-prix" : ""}>
+                {t.prix !== null ? (
+                  <>
+                    <Prix n={t.prix} /> <span className="ttc">TTC</span>
+                  </>
+                ) : (
+                  "Prix sur demande"
+                )}
+              </strong>
               {t.exemple ? <small>prix d'exemple</small> : <small>{unique ? `en ${enCm(dim)}` : fauteuil ? "livré et branché" : "livré et installé"}</small>}
               <Eco n={t.eco} />
             </p>
             {bouton}
           </div>
+          {p.stock && <p className="stock">{STOCK}</p>}
           <p className="fi-plus">
             <span>Livré gratuitement à 100 km de Nantes.</span> <span>{p.essaiGratuit ? "15 jours pour l'essayer." : "14 jours pour changer d'avis."}</span>
           </p>

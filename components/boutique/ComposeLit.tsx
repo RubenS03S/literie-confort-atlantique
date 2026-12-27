@@ -140,7 +140,7 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
     exemple = tk.lignes.some((l) => l.exemple);
   const resume = [
     `lit ${cf.dim}`,
-    cf.mat.includes("premium") ? "matelas Confort Premium" : "matelas mousse 21 cm",
+    cf.mat.includes("premium") ? "matelas Confort Premium" : "matelas mousse 19 cm",
     cf.som && "sommier",
     cf.sur && "surmatelas Royal Palace",
     cf.ore > 0 && `${cf.ore} oreiller${cf.ore > 1 ? "s" : ""}`,
@@ -238,7 +238,7 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
                         on={cf.mat === p.slug}
                         off={!d || !enImages(p.slug, cf.dim)}
                         clic={() => change({ mat: p.slug })}
-                        titre={l ? "Premium, spécial dos" : "Mousse 21 cm"}
+                        titre={l ? "Premium, spécial dos" : "Mousse 19 cm"}
                         detail={d && enImages(p.slug, cf.dim) ? prixDe(p) : "À partir de 140"}
                         img={vig(l ? "m-lat" : "m-mou")}
                       />

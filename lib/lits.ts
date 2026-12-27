@@ -7,7 +7,7 @@ export type LigneTicket = { cle: string; nom: string; detail?: string; prix: num
 export type Config = { dim: string; mat: string; som: boolean; sur: boolean; ore: 0 | 1 | 2 };
 // « Composez votre lit » montre des images préparées : seulement les matelas qui en ont
 export const enImages = (slug: string, dim: string) => slug !== "matelas-premium-special-dos" || dim !== "90 × 190";
-export const MATELAS = PRODUITS.filter((p) => ["matelas-mousse-21-cm", "matelas-premium-special-dos"].includes(p.slug)),
+export const MATELAS = PRODUITS.filter((p) => ["matelas-mousse-19-cm", "matelas-premium-special-dos"].includes(p.slug)),
   SOMMIER = PRODUITS.find((p) => p.slug === "sommier")!,
   SUR = PRODUITS.find((p) => p.slug === "surmatelas-royal-palace")!,
   OREILLER = PRODUITS.find((p) => p.rayon === "oreillers-couettes")!;

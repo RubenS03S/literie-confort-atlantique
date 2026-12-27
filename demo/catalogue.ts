@@ -2,7 +2,7 @@
 import * as R from "../data/catalogue";
 export * from "../data/catalogue";
 const EX: Record<string, Record<string, number>> = {
-  "matelas-mousse-21-cm": { "140 × 190": 229, "160 × 200": 279 },
+  "matelas-mousse-19-cm": { "140 × 190": 229, "160 × 200": 279 },
   "matelas-premium-special-dos": { "140 × 190": 690, "160 × 200": 790 },
   sommier: { "90 × 190": 179, "140 × 190": 229, "160 × 200": 279 },
   "surmatelas-royal-palace": { "160 × 200": 990 },

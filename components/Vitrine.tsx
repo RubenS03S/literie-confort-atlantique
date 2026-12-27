@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CaretLeft, CaretRight, HandSwipeLeft } from "@phosphor-icons/react/dist/ssr";
-import { euros } from "@/data/catalogue";
+import { euros, STOCK } from "@/data/catalogue";
 import Francais from "./Francais";
 import { EN_VITRINE, imagesDe, type Article } from "@/data/vitrine";
 import { trouver } from "@/lib/boutique";
@@ -424,10 +424,11 @@ function Info({ a, actif }: { a: Article; actif: boolean }) {
       {p.francais && <Francais />}
       <div className="vi-achat">
         <p className="vi-prix">
+          {o.pour && <small>{o.pour}</small>}
           {o.montre?.prix != null ? (
             <strong>
               {o.varie && <span>dès </span>}
-              {euros(o.montre.prix)}
+              {euros(o.montre.prix)} <span>TTC</span>
             </strong>
           ) : (
             <strong className="sans-prix">Prix sur demande</strong>
@@ -436,6 +437,7 @@ function Info({ a, actif }: { a: Article; actif: boolean }) {
         </p>
         <BoutonAchat p={p} o={o} />
       </div>
+      {p.stock && <p className="stock">{STOCK}</p>}
     </div>
   );
 }

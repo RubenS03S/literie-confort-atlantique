@@ -67,7 +67,8 @@ export function offre(p: Produit, voulue?: string) {
     absente,
     montre,
     connu: connus.length > 0,
-    varie: !choisie && p.tailles.some((t) => t.prix !== moins?.prix), // « dès » : une autre taille a un autre prix, ou pas encore de prix
+    varie: !choisie && connus.some((t) => t.prix !== moins!.prix), // « dès » : une autre taille a un autre prix
+    pour: lit && montre?.prix != null ? enCm(montre.dimensions) : "", // la taille de ce prix, écrite à côté (demande de William, 27/12/2026)
     adresse: `/produit/${p.slug}${choisie && p.tailles.length > 1 ? `?taille=${encodeURIComponent(choisie.dimensions)}` : ""}`,
     detail: absente
       ? `en ${p.tailles.map((t) => t.dimensions.split(" ")[0]).join(" et ")} de large`

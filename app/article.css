@@ -321,7 +321,7 @@
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
-.affiche-prix strong > span:first-child:not(:last-child) {
+.affiche-prix .des {
   font-size: 1.0625rem;
   letter-spacing: 0;
 }
@@ -335,6 +335,11 @@
   display: block;
   font-size: 0.8125rem;
   font-weight: 600;
+}
+.affiche-prix .ttc,
+.fi-prix .ttc {
+  font-size: 1.0625rem;
+  letter-spacing: 0;
 }
 .voir-page {
   margin: 12px 0 0;
@@ -464,6 +469,12 @@
 .carte-prix strong.sans-prix {
   font-size: 1rem;
   letter-spacing: -0.01em;
+}
+.carte-prix .carte-pour {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--encre);
 }
 .carte-prix .exemple {
   font-size: 0.8125rem;

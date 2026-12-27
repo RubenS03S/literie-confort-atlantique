@@ -44,12 +44,12 @@ const SOMMIER = {
 };
 
 export const PAGES: Record<string, PageArticle> = {
-  "matelas-mousse-21-cm": {
+  "matelas-mousse-19-cm": {
     mesure: {
       cadre: [-40, 0, 1880, 900],
       pres: [430, 60, 950, 830],
       traits: [
-        { de: [905, 558], a: [905, 726], dit: "21 cm", ou: [905, 864], cale: "middle" },
+        { de: [905, 558], a: [905, 726], dit: "19 cm", ou: [905, 864], cale: "middle" },
         { de: [62, 316], a: [760, 720], dit: "longueur", ou: [370, 626], cale: "end", large: true },
         { de: [1052, 727], a: [1598, 432], dit: "largeur", ou: [1372, 690], cale: "start", large: true },
       ],
@@ -107,8 +107,8 @@ export const PAGES: Record<string, PageArticle> = {
     },
     faq: [
       {
-        q: "Quelle différence avec le matelas mousse 21 cm ?",
-        a: "Il est plus épais et il a une couche à mémoire de forme en plus. L'accueil est plus doux. Le matelas mousse 21 cm est plus ferme et moins cher.",
+        q: "Quelle différence avec le matelas mousse 19 cm ?",
+        a: "Il est plus épais et il a une couche à mémoire de forme en plus. L'accueil est plus doux. Le matelas mousse 19 cm est plus ferme et moins cher.",
       },
       { q: "Convient-il pour dormir à deux ?", a: "Oui. Il existe en 140 × 190 et en 160 × 200, et la mémoire de forme amortit les mouvements de l'autre." },
       SOMMIER,
