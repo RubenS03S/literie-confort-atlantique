@@ -107,6 +107,15 @@ export default function Recherche() {
                   {x}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  fermer();
+                  dispatchEvent(new Event("hesiter"));
+                }}
+              >
+                Quel matelas pour moi ?
+              </button>
             </div>
           ) : r.length ? (
             <ul className="rech-liste">

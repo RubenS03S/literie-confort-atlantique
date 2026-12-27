@@ -1,0 +1,234 @@
+/* « Vous hésitez ? » : la petite carte, le bouton du catalogue, et les trois questions. */
+.hesite {
+  position: fixed;
+  z-index: 16;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  max-width: 400px;
+  margin-inline: auto;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(21, 48, 95, 0.1),
+    0 10px 34px rgba(13, 33, 70, 0.32);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.25s,
+    visibility 0.35s;
+}
+.hesite.la {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+/* la barre d'achat est là : la carte se pose au-dessus. Le numéro, lui, laisse la place. */
+body:has(.barre-achat.vue) .hesite {
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+body:has(.hesite.la) .pastille.pastille {
+  visibility: hidden;
+  opacity: 0;
+}
+body:has(.cookies.la, :is(input, textarea, select):focus) .hesite.la {
+  visibility: hidden;
+  opacity: 0;
+}
+.hesite-oui {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 0 10px 10px;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.hesite-oui .petite-image {
+  flex: none;
+  width: 72px;
+  height: 56px;
+}
+.hesite-oui strong {
+  display: block;
+  color: var(--mer);
+  font: 800 1.125rem/1.2 var(--titre);
+  letter-spacing: -0.02em;
+}
+.hesite-non {
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--gris);
+  cursor: pointer;
+}
+@media (min-width: 900px) {
+  .hesite {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    width: 380px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hesite {
+    transform: none;
+    transition: none;
+  }
+}
+
+.b-hesite {
+  min-height: 44px;
+  margin: -10px 0 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mer);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.b-hesite svg {
+  vertical-align: -2px;
+  color: var(--or-2);
+}
+.b-hesite:hover {
+  text-decoration: underline;
+}
+
+.hes header {
+  align-items: center;
+}
+.hes header h2 {
+  flex: 1;
+  outline: none;
+}
+.hes-pas {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.hes-pas i {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--trait);
+}
+.hes-pas .fait {
+  background: var(--or);
+}
+.hes-pas .la {
+  background: var(--mer);
+}
+.hes .hes-choix small {
+  display: block;
+  color: var(--gris);
+  font-size: 0.9375rem;
+}
+.hes .hes-choix button {
+  justify-content: space-between;
+  min-height: 66px;
+}
+.hes-choix strong {
+  display: block;
+  color: var(--mer);
+  font-size: 1.0625rem;
+}
+.hes-choix svg {
+  flex: none;
+  color: var(--or-2);
+}
+.hes-choix [aria-pressed="true"] {
+  border-color: var(--mer);
+}
+.hes-un {
+  display: block;
+  margin-top: 14px;
+  color: var(--mer);
+  text-decoration: none;
+}
+.hes-un .petite-image {
+  width: 100%;
+  height: clamp(92px, 19dvh, 168px);
+  margin-bottom: 12px;
+}
+.hes-un strong {
+  font: 800 1.375rem/1.15 var(--titre);
+  letter-spacing: -0.025em;
+}
+.hes-fin p {
+  margin: 4px 0 0;
+}
+.hes-fin .hes-prix {
+  margin-top: 8px;
+}
+.hes-prix strong {
+  font: 800 1.75rem/1.1 var(--titre);
+  letter-spacing: -0.03em;
+}
+.hes-prix span {
+  color: var(--gris);
+}
+.hes-b {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.hes-b .bouton {
+  padding-inline: 8px;
+}
+.hes-deux {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--trait);
+  color: var(--encre);
+  text-decoration: none;
+}
+.hes-deux .petite-image {
+  flex: none;
+  width: 64px;
+  height: 48px;
+}
+.hes-deux span {
+  flex: 1;
+  line-height: 1.25;
+}
+.hes-deux small {
+  display: block;
+  color: var(--gris);
+}
+.hes-deux strong {
+  color: var(--mer);
+}
+.hes-fin .hes-tel {
+  margin-top: 14px;
+  text-align: center;
+}
+.hes-tel a {
+  color: var(--mer);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hes-tel svg {
+  vertical-align: -2px;
+}

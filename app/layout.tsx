@@ -15,10 +15,12 @@ import "./faq.css";
 import "./lit.css";
 import "./achat.css";
 import "./recherche.css";
+import "./hesite.css";
 import "./patron.css";
 import Avance from "@/components/Avance";
 import Cookies from "@/components/Cookies";
 import Entete from "@/components/Entete";
+import Hesite from "@/components/Hesite";
 import Joindre from "@/components/Joindre";
 import Passage from "@/components/Passage";
 import { FeuilleTailleFournisseur } from "@/components/FeuilleTaille";
@@ -52,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Entete />
               <main id="contenu">{children}</main>
               <Pied />
+              <Hesite />
             </FeuilleTailleFournisseur>
           </PanierFournisseur>
         </MaTailleFournisseur>

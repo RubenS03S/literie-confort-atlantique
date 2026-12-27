@@ -5,6 +5,7 @@ import { LIT_COMPLET } from "@/data/images";
 import { trouver } from "@/lib/boutique";
 import Carte, { CartePhoto } from "./Carte";
 import { ChampRecherche } from "./Recherche";
+import { BoutonHesite } from "./Hesite";
 import Rappel from "./Rappel";
 import Titre from "./Titre";
 import Vague from "./Vague";
@@ -36,7 +37,12 @@ export default function Grille({ titre, produits, taille, litComplet, vite, vagu
       {vague && <Vague />}
       <div className="in">
         <Titre>{titre}</Titre>
-        {litComplet && vague && titre.startsWith("Tout") && <ChampRecherche />}
+        {litComplet && vague && titre.startsWith("Tout") && (
+          <>
+            <ChampRecherche />
+            <BoutonHesite />
+          </>
+        )}
         <div className={"grille" + (n === 1 ? " une" : n % 4 === 0 ? " par-quatre" : "")}>
           {lits.map((p, i) => (
             <Carte key={p.slug} p={p} taille={taille} vite={vite && i < 2} />
