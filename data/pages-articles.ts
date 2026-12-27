@@ -300,9 +300,9 @@ export const PAGES: Record<string, PageArticle> = {
     },
     titre: "Simple, solide, à petit prix",
     faits: [
-      { gros: "Dès 136 €", petit: "livré et monté dans votre chambre" },
+      { gros: "Dès 110 €", petit: "livré et monté dans votre chambre" },
       { gros: "Inclus", petit: "les pieds sont compris dans le prix" },
-      { gros: "2 tailles", petit: "140 × 190 et 160 × 200" },
+      { gros: "8 tailles", petit: "de 70 à 180 de large" },
       { gros: "France", petit: "c'est là qu'il est fabriqué" },
     ],
     propre: {
