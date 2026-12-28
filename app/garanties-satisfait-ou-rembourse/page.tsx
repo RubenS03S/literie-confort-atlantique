@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PageService from "@/components/PageService";
+import TexteSav from "@/components/TexteSav";
 import { meta } from "@/lib/seo";
 
 export const metadata = meta({
@@ -55,6 +56,10 @@ export default function Garanties() {
         Et dans tous les cas, 14 jours pour changer d'avis (retour à vos frais) et 2 ans de garantie par la loi.{" "}
         <Link href="/garantie-legale">Voir la notice officielle</Link>.
       </p>
+      <div className="sav">
+        <h2>Garanties et service après-vente</h2>
+        <TexteSav />
+      </div>
     </PageService>
   );
 }

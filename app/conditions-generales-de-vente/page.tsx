@@ -1,6 +1,7 @@
 import Link from "next/link";
 import EncadreGaranties from "@/components/EncadreGaranties";
 import Legal from "@/components/Legal";
+import TexteSav from "@/components/TexteSav";
 import { ACompleter } from "@/components/ui";
 import { SITE } from "@/data/site";
 import { meta } from "@/lib/seo";
@@ -99,7 +100,7 @@ export default function Cgv() {
         rendez, à vos frais, et on vous rembourse. Cet engagement s'ajoute au droit de changer d'avis, il ne le remplace pas.
       </p>
 
-      <h2>9. Les garanties</h2>
+      <h2>9. Garanties et service après-vente</h2>
       <p>
         Le vendeur répond des défauts de conformité et des vices cachés, à l'adresse et au téléphone indiqués en haut de cette page.{" "}
         <Link href="/garantie-legale">Voir la notice officielle</Link>.
@@ -110,6 +111,7 @@ export default function Cgv() {
         produit. La garantie de 5 ans vaut pour un matelas posé sur un sommier adapté, à sa taille et en bon état. Sa durée, ce qu'elle couvre et la façon de
         s'en servir sont écrits sur le certificat remis à la livraison. Elle s'ajoute aux garanties de la loi, qui s'appliquent dans tous les cas.
       </p>
+      <TexteSav />
 
       <h2>10. Vos données</h2>
       <p>

@@ -1203,6 +1203,13 @@ textarea::placeholder {
 .etapes-suite {
   margin-top: 22px !important;
 }
+.sav {
+  max-width: 72ch;
+  margin-top: 32px;
+}
+.sav p + p {
+  margin-top: 10px;
+}
 .zones .in {
   display: grid;
   gap: 22px;
