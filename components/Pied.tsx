@@ -1,5 +1,6 @@
 // Le bas de toutes les pages : le logo dans le blanc, comme en haut, puis la vague d'or et le bleu.
 // Le téléphone d'abord, la boutique et l'aide, les villes livrées, les pages légales, et « Bonne nuit. » pour finir.
+import { Heures } from "./Direct";
 import Lien from "next/link";
 import { CATEGORIES } from "@/data/images";
 import { SITE } from "@/data/site";
@@ -45,7 +46,9 @@ export default function Pied() {
                 {SITE.telephone.replace(/ /g, "\u00a0")}
               </a>
             )}
-            <p>{fr(SITE.horaires)}</p>
+            <p>
+              <Heures />
+            </p>
             <Francais texte="Matelas et sommiers français" />
             <address>
               {SITE.adresse.rue},{" "}

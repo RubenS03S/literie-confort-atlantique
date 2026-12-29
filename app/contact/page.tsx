@@ -1,3 +1,4 @@
+import { Heures } from "@/components/Direct";
 import Link from "next/link";
 import { Phone } from "@phosphor-icons/react/dist/ssr";
 import FormulaireContact from "@/components/FormulaireContact";
@@ -24,7 +25,9 @@ export default function Contact() {
               <Phone size={24} weight="fill" aria-hidden /> {SITE.telephone}
             </a>
           )}
-          <p>{SITE.horaires}</p>
+          <p>
+            <Heures />
+          </p>
         </div>
         <FormulaireContact />
         <address>

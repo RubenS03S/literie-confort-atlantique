@@ -1,5 +1,6 @@
 // Qui sommes-nous : l'année des premiers matelas vendus, en matelas, contre le mur de la chambre. Et trois choses vraies, sans détour.
 // Rien d'inventé ici : pas de photo d'équipe, pas de chiffre qu'on ne peut pas prouver.
+import { Heures } from "./Direct";
 import { Phone } from "@phosphor-icons/react/dist/ssr";
 import { SITE } from "@/data/site";
 import { fr } from "@/lib/typo";
@@ -61,7 +62,9 @@ export default function QuiSommesNous() {
             <a className="bouton" href={`tel:${SITE.telephoneLien}`}>
               <Phone size={20} aria-hidden /> {SITE.telephone}
             </a>
-            <span>{fr(SITE.horaires)}</span>
+            <span>
+              <Heures />
+            </span>
           </p>
         )}
       </div>

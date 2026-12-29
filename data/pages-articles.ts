@@ -309,7 +309,12 @@ export const PAGES: Record<string, PageArticle> = {
     },
     titre: "Simple, solide, à petit prix",
     faits: [
-      { gros: desPrix("sommier-cadre-a-lattes"), petit: "livré et monté dans votre chambre" },
+      {
+        get gros() {
+          return desPrix("sommier-cadre-a-lattes");
+        },
+        petit: "livré et monté dans votre chambre",
+      },
       { gros: "Inclus", petit: "les pieds sont compris dans le prix" },
       { gros: "8 tailles", petit: "de 70 à 180 de large" },
       { gros: "France", petit: "c'est là qu'il est fabriqué" },
@@ -348,7 +353,12 @@ export const PAGES: Record<string, PageArticle> = {
     },
     titre: "Il soutient bien le dos du matelas",
     faits: [
-      { gros: desPrix("sommier"), petit: "livré et monté dans votre chambre" },
+      {
+        get gros() {
+          return desPrix("sommier");
+        },
+        petit: "livré et monté dans votre chambre",
+      },
       { gros: "Renforcé", petit: "des lattes de soutien renforcé" },
       { gros: "Inclus", petit: "les pieds sont compris dans le prix" },
       { gros: "10 ans", petit: "de garantie, avec un certificat" },

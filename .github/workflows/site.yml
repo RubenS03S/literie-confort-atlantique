@@ -4,9 +4,7 @@ name: Site (mise en ligne)
 on:
   push:
     branches: [main]
-  workflow_dispatch:
-    inputs:
-      attendu: { description: "Le changement de la boutique à attendre (rempli tout seul)", required: false }
+  workflow_dispatch: {}
 concurrency: { group: site, cancel-in-progress: false }
 jobs:
   site:
@@ -18,7 +16,6 @@ jobs:
       - run: npm ci
       - run: npm run build
         env: # Google Analytics et Google Ads (Settings > Secrets and variables > Actions > Variables). Vides, rien ne se charge.
-          REGLAGES_ATTENDUS: ${{ inputs.attendu }}
           NEXT_PUBLIC_GA_ID: ${{ vars.GA_ID }}
           NEXT_PUBLIC_ADS_ID: ${{ vars.ADS_ID }}
           NEXT_PUBLIC_ADS_APPEL: ${{ vars.ADS_APPEL }}

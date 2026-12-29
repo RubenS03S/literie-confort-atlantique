@@ -47,10 +47,10 @@ Tout tient dans l'offre gratuite de Cloudflare : une commande demande moins de 1
 Dans `/gestion`, onglet « Boutique » : le prix de chaque taille, « Épuisé » pour un article, le message de la bande jaune, les horaires, et « Votre accès » (couper l'ancien lien et en recevoir un neuf).
 
 - **Ses réglages passent avant `data/catalogue.ts`.** Pour changer un prix qu'elle a déjà touché, il faut le faire dans `/gestion`, pas dans le code. Ce qu'elle a réglé se lit sur `/api/reglages`.
-- Gardés dans Cloudflare (`COMMANDES`, clé `reglages`). À chaque changement, la page demande à GitHub de refaire le site (clé `GITHUB_DEPART` dans Cloudflare : Actions en écriture, sur ce dépôt seulement). Sans cette clé, `.github/workflows/reglages.yml` le fait, mais GitHub ne passe que quelques fois par jour ; `outils/reglages.mjs` les recopie dans `data/reglages.json` juste avant. Le fichier du dépôt reste vide.
+- Gardés dans Cloudflare (`COMMANDES`, clé `reglages`). Chaque page les lit en s'ouvrant (`components/Direct.tsx`) : un prix changé est sur le site en une minute au plus, sans refaire le site et sans aucune clé. Quelques fois par jour, `.github/workflows/reglages.yml` refait quand même le site s'il y a du nouveau, pour Google et pour les prix cités dans les textes des villes ; `outils/reglages.mjs` les recopie dans `data/reglages.json` juste avant. Le fichier du dépôt reste vide.
 - Un e-mail part à la boutique à chaque changement, avec l'ancien et le nouveau prix.
 - Si un prix change pendant qu'un client commande, sa commande est arrêtée et on lui montre le nouveau prix.
-- Le code : `components/patron/Boutique.tsx` (l'écran), `lib/reglages.ts`, `lib/reglages-serveur.ts` (vérifie et garde), `functions/api/reglages.ts` (la lecture).
+- Le code : `components/patron/Boutique.tsx` (l'écran), `lib/reglages.ts`, `lib/direct.ts` (pose les réglages sur le catalogue), `lib/reglages-serveur.ts` (vérifie et garde), `functions/api/reglages.ts` (la lecture).
 
 ## Avant d'ouvrir la boutique
 

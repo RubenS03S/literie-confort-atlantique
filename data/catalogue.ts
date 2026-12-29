@@ -610,14 +610,12 @@ const LISTE: Produit[] = [
 const regler = (p: Produit, avecEpuise = true): Produit => {
   const siens = REGLAGES.prix?.[p.slug],
     epuise = avecEpuise && !!REGLAGES.epuise?.[p.slug];
-  return siens || epuise
-    ? {
-        ...p,
-        epuise,
-        stock: p.stock && !epuise,
-        tailles: p.tailles.map((t) => ({ ...t, prix: epuise ? null : siens && t.dimensions in siens ? siens[t.dimensions] : t.prix })),
-      }
-    : p;
+  return {
+    ...p,
+    epuise,
+    stock: p.stock && !epuise,
+    tailles: p.tailles.map((t) => ({ ...t, prix: epuise ? null : siens && t.dimensions in siens ? siens[t.dimensions] : t.prix })),
+  };
 };
 /** Les articles et leurs prix, même épuisés : ce que la boutique voit dans /gestion. */
 export const tarifs = () => [...LISTE.map((p) => regler(p, false)), regler(ENSEMBLE_BASE, false)];
@@ -638,9 +636,8 @@ export const vedette = (p: Produit): Taille | null => {
 };
 /** rayon par rayon, du moins cher au plus cher (demande de William, 27/12/2026) ; sans prix : à la fin. Un prix change, l'ordre suit tout seul. */
 const RANG = [...new Set(LISTE.map((p) => p.rayon))];
-export const PRODUITS = LISTE.map((p) => regler(p)).sort(
-  (a, b) => RANG.indexOf(a.rayon) - RANG.indexOf(b.rayon) || (vedette(a)?.prix ?? 1e9) - (vedette(b)?.prix ?? 1e9),
-);
+const parPrix = (a: Produit, b: Produit) => RANG.indexOf(a.rayon) - RANG.indexOf(b.rayon) || (vedette(a)?.prix ?? 1e9) - (vedette(b)?.prix ?? 1e9);
+export const PRODUITS = LISTE.map((p) => regler(p)).sort(parPrix);
 /** L'offre matelas + sommier : elle s'achète comme un article, mais elle n'a pas sa page et n'est pas dans les rayons.
  *  William laisse Ruben fixer ces prix (27/12/2026 au soir) : toujours un peu moins cher que les deux articles séparés.
  *  140 et 160 : ses prix à lui. Les autres : environ 5 % de moins que séparément. */
@@ -666,11 +663,21 @@ const ENSEMBLE_BASE: Produit = {
   ],
 };
 /** Si le matelas ou le sommier est épuisé, l'ensemble l'est aussi. */
-const ENS = regler(ENSEMBLE_BASE),
-  MANQUE = ["matelas-mousse-19-cm", "sommier-cadre-a-lattes"].some((s) => REGLAGES.epuise?.[s]);
-export const ENSEMBLE: Produit = MANQUE ? { ...ENS, epuise: true, tailles: ENS.tailles.map((t) => ({ ...t, prix: null })) } : ENS;
+const reglerEnsemble = (): Produit => {
+  const e = regler(ENSEMBLE_BASE);
+  return ["matelas-mousse-19-cm", "sommier-cadre-a-lattes"].some((s) => REGLAGES.epuise?.[s])
+    ? { ...e, epuise: true, tailles: e.tailles.map((t) => ({ ...t, prix: null })) }
+    : e;
+};
+export const ENSEMBLE: Produit = reglerEnsemble();
 /** tout ce qui peut aller dans un panier */
 export const A_VENDRE = [...PRODUITS, ENSEMBLE];
+/** Repose les réglages du moment, sans changer les objets : tout ce qui les tient déjà voit les nouveaux prix (lib/direct.ts). */
+export function rafraichir() {
+  for (const p of PRODUITS) Object.assign(p, regler(LISTE.find((x) => x.slug === p.slug)!));
+  Object.assign(ENSEMBLE, reglerEnsemble());
+  PRODUITS.sort(parPrix);
+}
 export function euros(n: number) {
   return n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 }

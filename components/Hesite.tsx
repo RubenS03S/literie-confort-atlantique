@@ -253,7 +253,8 @@ export default function Hesite() {
               </Link>
               <p>{fr(r.choix.pourquoi)}</p>
               <p className="hes-prix">
-                <strong>{r.choix.prix !== null ? euros(r.choix.prix) : sansPrix(trouver(r.choix.slug))}</strong> <span>{fr(`en ${dim} cm, livré et installé`)}</span>
+                <strong>{r.choix.prix !== null ? euros(r.choix.prix) : sansPrix(trouver(r.choix.slug))}</strong>{" "}
+                <span>{fr(`en ${dim} cm, livré et installé`)}</span>
               </p>
               <div className="hes-b">
                 {r.choix.prix !== null && (

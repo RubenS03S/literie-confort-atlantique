@@ -75,27 +75,14 @@ export function differences(avant: Reglages, apres: Reglages) {
   return l;
 }
 
-/** Demande à GitHub de refaire le site tout de suite. Sans clé, ou si GitHub ne répond pas, le passage régulier (reglages.yml) s'en charge plus tard. */
-const relancer = (env: Env, attendu: string) =>
-  env.GITHUB_DEPART
-    ? fetch(env.GITHUB_URL || "https://api.github.com/repos/RubenS03S/literie-confort-atlantique/actions/workflows/site.yml/dispatches", {
-        method: "POST",
-        headers: { Authorization: "Bearer " + env.GITHUB_DEPART, Accept: "application/vnd.github+json", "User-Agent": "literie-confort-atlantique" },
-        body: JSON.stringify({ ref: "main", inputs: { attendu } }),
-      })
-        .then((r) => r.ok)
-        .catch(() => false)
-    : Promise.resolve(false);
-
 /** Garde le changement et prévient la boutique. Si ce n'est pas elle, elle le sait tout de suite. */
 export async function changer(k: Magasin, d: Record<string, unknown>, env: Env, site: string) {
   const avant = await lus(k),
     apres = fusionner(avant, d);
   if (!apres) return null;
   const l = differences(avant, apres);
-  if (!l.length) return { r: avant, vite: false };
+  if (!l.length) return avant;
   await k.put("reglages", JSON.stringify(apres));
-  const vite = await relancer(env, apres.v!);
   await envoyer(env, {
     from: env.CONTACT_FROM,
     to: [env.CONTACT_TO],
@@ -111,10 +98,10 @@ export async function changer(k: Magasin, d: Record<string, unknown>, env: Env, 
       site,
       bandeau: "m-boutique",
       corps:
-        p("C'est enregistré. Votre site se met à jour tout seul.") +
+        p("C'est enregistré. Votre site affiche le changement d'ici une minute.") +
         boite("Ce qui change", lignes(...l.map(([a, b]) => ligne(esc(a), esc(b))))) +
         petit("Ce n'est pas vous ? Ouvrez votre page, onglet Boutique, puis « Votre accès », et coupez les autres accès."),
     }),
   }).catch(() => null);
-  return { r: apres, vite };
+  return apres;
 }

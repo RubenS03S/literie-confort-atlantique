@@ -5,7 +5,7 @@ import "../../lib/serveur";
 import { type Commande } from "../../lib/bon";
 import { lire, numero, pareil, permis, ranger, signer, toutes } from "../../lib/commandes";
 import { changer, lus } from "../../lib/reglages-serveur";
-import { REGLAGES } from "../../lib/reglages";
+import { appliquer } from "../../lib/direct";
 import { bouton, cadre, type Env, envoyer, p, petit, siteDe } from "../../lib/courriel";
 import { auClient, piece } from "../../lib/courriels-commande";
 
@@ -76,7 +76,7 @@ export const onRequest = async ({ request, env: env0 }: { request: Request; env:
       const c = await lire(k, numero(n));
       return c ? dit({ commande: c }) : dit({ erreur: "inconnue" }, 404);
     }
-    if (new URL(request.url).searchParams.has("reglages")) return dit({ reglages: await lus(k), enLigne: REGLAGES.v || "" });
+    if (new URL(request.url).searchParams.has("reglages")) return dit({ reglages: await lus(k) });
     // chaque visite repousse la fermeture : la maison ne se reconnecte que si elle n'est pas venue depuis un mois
     return dit({ commandes: await toutes(k) }, 200, Number(t.slice(0, 13)) < Date.now() + (MOIS - 86400) * 1000 ? await entrer(env) : {});
   }
@@ -103,10 +103,11 @@ export const onRequest = async ({ request, env: env0 }: { request: Request; env:
   }
   if (d.action === "reglages") {
     const r = await changer(k, d, env, siteDe(request.url));
-    return r ? dit({ reglages: r.r, enLigne: REGLAGES.v || "", vite: r.vite }) : dit({ erreur: "prix" }, 400);
+    return r ? dit({ reglages: r }) : dit({ erreur: "prix" }, 400);
   }
   const c = await lire(k, numero(String(d.n || "")));
   if (!c) return dit({ erreur: "inconnue" }, 404);
+  await lus(k).then(appliquer, () => {}); // les horaires écrits dans l'e-mail au client
   let x: Commande = c,
     mail: "jour" | "annulee" | "payee" | null = null;
   if (d.action === "jour" && /^\d{4}-\d{2}-\d{2}$/.test(String(d.jour)) && String(d.creneau || "").trim()) {

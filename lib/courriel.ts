@@ -12,11 +12,9 @@ export interface Env {
   MYPOS_TEST?: string;
   /** les commandes gardées (KV), pour le suivi et la gestion */ COMMANDES?: Magasin;
   /** facultatif : le changer change le lien de /gestion */ GESTION_MDP?: string;
-  /** facultatif : une clé GitHub qui ne peut que relancer ce site (Actions : write). Avec elle, un changement de prix est en ligne en 2 à 3 minutes */ GITHUB_DEPART?: string;
   /** interne à /gestion : le dernier « couper les autres accès » */ tour?: string;
   /** les fichiers du site, fourni par Cloudflare */ ASSETS?: { fetch(u: string): Promise<Response> };
   /** pour les essais seulement */ RESEND_URL?: string;
-  GITHUB_URL?: string;
 }
 
 export const NOM = "Literie Confort Atlantique";

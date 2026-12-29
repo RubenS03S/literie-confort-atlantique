@@ -1,4 +1,4 @@
-// Fonction Cloudflare Pages : les réglages de la boutique, lus par GitHub pour refaire le site quand ils changent.
+// Fonction Cloudflare Pages : les réglages de la boutique, lus par chaque page qui s'ouvre (components/Direct.tsx), et par GitHub pour refaire le site.
 // Rien de privé : ce sont les prix, le message et les horaires, déjà affichés sur le site. Pour les changer, il faut passer par /gestion.
 import "../../lib/serveur";
 import type { Env } from "../../lib/courriel";

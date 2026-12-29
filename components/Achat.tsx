@@ -2,7 +2,7 @@
 // Ce que le haut de l'accueil, les cases du catalogue et la page des matelas ont en commun : le prix à montrer, et le bouton « Ajouter au panier ».
 import Link from "next/link";
 import { demander, euros, sansPrix, type Produit } from "@/data/catalogue";
-import { enCm, offre, taillesDites, type Offre } from "@/lib/boutique";
+import { ajour, enCm, offre, taillesDites, type Offre } from "@/lib/boutique";
 import { usePanier } from "./boutique/Panier";
 import { useFeuilleTaille } from "./FeuilleTaille";
 import { useMaTaille } from "./MaTaille";
@@ -50,7 +50,8 @@ export function BoutonAchat({ p, o }: { p: Produit; o: Offre }) {
 
 /** Dans une case du catalogue : les tailles, le prix et le bouton. Si le client a déjà donné sa taille, les trois parlent de celle-là.
  *  `children` : ce qui vient au-dessus, la photo et le nom. */
-export function AchatCarte({ p, taille, children }: { p: Produit; taille?: string; children: React.ReactNode }) {
+export function AchatCarte({ p: dHier, taille, children }: { p: Produit; taille?: string; children: React.ReactNode }) {
+  const p = ajour(dHier);
   const { taille: mienne } = useMaTaille();
   const o = offre(p, taille || mienne);
   return (

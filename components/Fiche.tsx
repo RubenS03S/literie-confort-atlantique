@@ -9,7 +9,7 @@ import { demander, euros, garantieDe, sansPrix, STOCK, type Produit } from "@/da
 import { FAUTEUILS } from "@/data/images";
 import { SITE } from "@/data/site";
 import { articleDe } from "@/data/vitrine";
-import { enBoutons, enCm } from "@/lib/boutique";
+import { ajour, enBoutons, enCm } from "@/lib/boutique";
 import { fr } from "@/lib/typo";
 import { DEBOUT, MER } from "@/lib/vague";
 import Eco from "./boutique/Eco";
@@ -211,5 +211,6 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
 
 /** Le même bloc, seul, sur la page d'une catégorie. */
 export function FicheSeule({ p }: { p: Produit }) {
-  return <Fiche p={p} d={useDimension(p)} niveau="h2" seule />;
+  const a = ajour(p);
+  return <Fiche p={a} d={useDimension(a)} niveau="h2" seule />;
 }

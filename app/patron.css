@@ -552,22 +552,6 @@ main:has(> .patron) {
   background: var(--drap);
   color: var(--mer);
 }
-.pa-etat {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--or);
-  color: var(--nuit-2);
-  font-weight: 700;
-}
-.pa-etat.ok {
-  padding: 0;
-  background: none;
-  color: var(--vert);
-}
 .pa-bascule {
   display: grid;
   grid-template-columns: auto 1fr;

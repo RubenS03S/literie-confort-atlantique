@@ -5,6 +5,8 @@
 import "../../lib/serveur";
 import { A_VENDRE } from "../../data/catalogue";
 import { type Commande, type LigneBon, MOMENTS, numeroNeuf, SEMAINE } from "../../lib/bon";
+import { appliquer } from "../../lib/direct";
+import { lus } from "../../lib/reglages-serveur";
 import { ranger } from "../../lib/commandes";
 import { esc, quand, siteDe, type Env } from "../../lib/courriel";
 import { aLaMaison, auClient, piece } from "../../lib/courriels-commande";
@@ -41,6 +43,8 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     mail = MAIL.test(v("email")) ? v("email") : "",
     type = v("type");
   if (tel.replace(/\D/g, "").length < 9) return rep({ erreur: "champs" }, 400, (type === "commande" ? "/commander" : "/contact") + "?erreur=tel");
+  // les prix de la boutique, à l'instant même
+  if (env.COMMANDES) await lus(env.COMMANDES).then(appliquer, () => {});
   // Le panier : on ne garde que les produits et les tailles qui existent, avec leur vrai prix.
   let lignes: LigneBon[] = [];
   try {

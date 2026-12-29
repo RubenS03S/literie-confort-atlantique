@@ -9,7 +9,7 @@ import { AVEC, CATEGORIES, FAUTEUILS, VUES } from "@/data/images";
 import { PAGES, type PageArticle as Page, type Trait } from "@/data/pages-articles";
 import { SITE } from "@/data/site";
 import { articleDe, imagesDe, type Article } from "@/data/vitrine";
-import { TAILLES_LIT } from "@/lib/boutique";
+import { ajour, TAILLES_LIT } from "@/lib/boutique";
 import { enImages } from "@/lib/lits";
 import { fr } from "@/lib/typo";
 import Avantages from "./Avantages";
@@ -23,7 +23,8 @@ import Titre from "./Titre";
 import { FilAriane } from "./ui";
 import Vague from "./Vague";
 
-export default function PageArticle({ p }: { p: Produit }) {
+export default function PageArticle({ p: dHier }: { p: Produit }) {
+  const p = ajour(dHier);
   const d = useDimension(p);
   const a = articleDe(p.slug);
   const c = PAGES[p.slug];

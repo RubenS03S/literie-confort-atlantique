@@ -1,8 +1,8 @@
 name: Réglages de la boutique
-# La boutique change ses prix dans /gestion et le site se refait tout de suite (clé GITHUB_DEPART dans Cloudflare). Ici, le filet de sécurité : on regarde régulièrement si le site en ligne est à jour, et sinon on le refait.
-# Gratuit : quelques secondes par passage, dans un dépôt public.
+# La boutique change ses prix dans /gestion et le site les lit en direct (components/Direct.tsx). Ici, quelques fois par jour, on refait
+# le site si besoin : c'est pour ce que Google lit sans ouvrir la page, et pour les prix cités dans les textes des villes.
 on:
-  schedule: [{ cron: "*/5 * * * *" }]
+  schedule: [{ cron: "23 */3 * * *" }]
   workflow_dispatch: {}
 permissions: { actions: write }
 concurrency: { group: reglages, cancel-in-progress: true }
@@ -20,7 +20,7 @@ jobs:
           echo "demandé : ${voulu:-rien} ; en ligne : ${la:-rien}"
           if [ -n "$voulu" ] && [ "$voulu" != "$la" ]; then
             en_cours=$(gh run list --workflow site.yml --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length')
-            if [ "$en_cours" = 0 ]; then gh workflow run site.yml --ref main -f attendu="$voulu"; else echo "déjà en train de se refaire"; fi
+            if [ "$en_cours" = 0 ]; then gh workflow run site.yml --ref main; else echo "déjà en train de se refaire"; fi
           fi
       # GitHub arrête les passages réguliers d'un dépôt où rien ne bouge pendant 60 jours : les rallumer remet le compteur à zéro
       - run: gh workflow enable reglages.yml || true

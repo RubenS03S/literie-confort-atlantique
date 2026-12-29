@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CaretRight, MagnifyingGlass, Phone, X } from "@phosphor-icons/react/dist/ssr";
-import { euros } from "@/data/catalogue";
+import { ENSEMBLE, euros, PRODUITS, vedette } from "@/data/catalogue";
 import { SITE } from "@/data/site";
 import { ouvrirFenetre } from "@/lib/fenetre";
 import { fr } from "@/lib/typo";
@@ -13,10 +13,19 @@ import { chercher, type Fiche, type Trouve } from "@/lib/recherche";
 
 const IDEES = ["Matelas 140 × 190", "Mal de dos", "Sommier", "Fauteuil releveur", "Suivre ma commande"];
 const ouvrir = () => dispatchEvent(new Event("chercher"));
+/** le fichier de la recherche est fabriqué d'avance : on y remet les prix du moment */
+const duMoment = (f: Fiche): Fiche[] => {
+  if (f.u === "/#offre") return vedette(ENSEMBLE) ? [f] : [];
+  const p = f.i && PRODUITS.find((x) => f.u === `/produit/${x.slug}`);
+  if (!p) return [f];
+  const v = vedette(p);
+  return [{ ...f, p: v?.prix ?? null, v: v?.dimensions, x: p.tailles.map((t) => [t.dimensions, t.prix]), e: p.epuise }];
+};
 let fiches: Promise<Fiche[]> | null = null;
 const charger = () =>
   (fiches ??= fetch("/recherche.json")
     .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((l: Fiche[]) => l.flatMap(duMoment))
     .catch(() => {
       fiches = null; // on réessaiera à la prochaine lettre
       return [];

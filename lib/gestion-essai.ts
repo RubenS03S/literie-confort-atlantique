@@ -11,8 +11,6 @@ export type Rep = {
   envoye?: boolean;
   erreur?: string;
   reglages?: Reglages;
-  /** le réglage déjà sur le site */ enLigne?: string;
-  /** le site est déjà en train de se refaire */ vite?: boolean;
 };
 const il = (h: number) => new Date(Date.now() - h * 36e5).toISOString(),
   num = (h: number, n: number) => `LCA-${il(h).slice(2, 10).replace(/-/g, "")}-${n}`,
@@ -106,13 +104,13 @@ let R: Reglages = REGLAGES;
 let L: Commande[] | null = null;
 /** Répond comme functions/api/gestion.ts. `en_plus` : une commande passée pour de vrai dans la maquette. */
 export function pourDeFaux(corps?: Record<string, unknown>, q = "", enPlus?: Commande | null): Rep {
-  if (q === "?reglages") return { reglages: R, enLigne: R.v };
+  if (q === "?reglages") return { reglages: R };
   if (corps?.action === "couper") return { ok: true };
   if (corps?.action === "reglages") {
     const x = fusionner(R, corps);
     if (!x) return { erreur: "prix" };
     R = x;
-    return { reglages: R, enLigne: REGLAGES.v || "", vite: true };
+    return { reglages: R };
   }
   L ??= depart();
   if (enPlus && enPlus.etat !== "attente" && !L.some((x) => x.n === enPlus.n)) L.unshift(structuredClone(enPlus));

@@ -1,8 +1,8 @@
 "use client";
 // L'onglet « Boutique » de /gestion : William change ses prix, met un article en épuisé, écrit un message en haut du site, change ses horaires.
-// Rien ne part au premier toucher : il voit d'abord « avant → après », puis il valide. Le site se refait ensuite tout seul (.github/workflows/reglages.yml).
+// Rien ne part au premier toucher : il voit d'abord « avant → après », puis il valide. Le site lit ces réglages en direct (components/Direct.tsx).
 import { useCallback, useEffect, useState } from "react";
-import { CaretRight, Check, ClockCounterClockwise, Clock, LockKey, Megaphone } from "@phosphor-icons/react/dist/ssr";
+import { CaretRight, Check, Clock, LockKey, Megaphone } from "@phosphor-icons/react/dist/ssr";
 import { euros, tarifs, type Produit } from "@/data/catalogue";
 import { HORAIRES } from "@/data/site";
 import { articleDe } from "@/data/vitrine";
@@ -26,21 +26,17 @@ const dire = (n: number | null) => (n === null ? "sur demande" : euros(n));
 
 export default function Boutique({ api, onglets }: { api: Api; onglets: React.ReactNode }) {
   const [r, setR] = useState<Reglages | null>(null),
-    [enLigne, setEnLigne] = useState(""),
     [ecran, setEcran] = useState(""), // un article, « message », « horaires » ou « acces »
     [annule, setAnnule] = useState<Corps | null>(null), // après un changement : de quoi le défaire
-    [vite, setVite] = useState(false),
     [att, setAtt] = useState(false),
     [err, setErr] = useState("");
   const lit = useCallback(async () => {
     const x = await api(undefined, "?reglages");
     if (x.reglages) {
       setR(x.reglages);
-      setEnLigne(x.enLigne || "");
       setErr("");
     } else setErr(x.erreur || "reseau");
   }, [api]);
-  const attend = !!r?.v && r.v > enLigne;
   useEffect(() => {
     lit();
     const recule = () => {
@@ -51,11 +47,6 @@ export default function Boutique({ api, onglets }: { api: Api; onglets: React.Re
     if (!DEMO) addEventListener("popstate", recule);
     return () => removeEventListener("popstate", recule);
   }, [lit]);
-  useEffect(() => {
-    if (!attend) return;
-    const i = setInterval(() => document.visibilityState === "visible" && lit(), 30000);
-    return () => clearInterval(i);
-  }, [attend, lit]);
 
   const va = (x: string) => {
       if (!DEMO) {
@@ -77,8 +68,6 @@ export default function Boutique({ api, onglets }: { api: Api; onglets: React.Re
     setAtt(false);
     if (!x.reglages) return setErr(x.erreur || "reseau");
     setR(x.reglages);
-    setEnLigne(x.enLigne || "");
-    setVite(!!x.vite);
     setErr("");
     if (defaire) setAnnule(defaire);
     else retour();
@@ -114,9 +103,7 @@ export default function Boutique({ api, onglets }: { api: Api; onglets: React.Re
             <Check size={52} weight="bold" aria-hidden />
           </span>
           <p className="pa-grand" role="status">
-            {fr(
-              `${vite ? "Ce sera sur le site dans 3 minutes environ." : "Ce sera sur le site dans la journée."} L'onglet Boutique vous dit quand c'est fait.`,
-            )}
+            {fr("Le nouveau est sur votre site d'ici une minute.")}
           </p>
           {erreur}
           <button type="button" className="pa-b bleu" onClick={retour}>
@@ -138,12 +125,6 @@ export default function Boutique({ api, onglets }: { api: Api; onglets: React.Re
     <>
       <Haut titre="Votre boutique" sous="Touchez ce que vous voulez changer." />
       <div className="pa-corps">
-        {r.v && (
-          <p className={"pa-etat" + (attend ? "" : " ok")} role="status">
-            {attend ? <ClockCounterClockwise size={22} weight="bold" aria-hidden /> : <Check size={22} weight="bold" aria-hidden />}
-            {attend ? "Votre changement arrive sur le site." : "Le site est à jour."}
-          </p>
-        )}
         {erreur}
         <section className="pa-jour">
           <h2>Vos prix</h2>
@@ -163,7 +144,7 @@ export default function Boutique({ api, onglets }: { api: Api; onglets: React.Re
             {r.message || "Congés, offre du moment…"}
           </Carte>
           <Carte ouvre={() => va("horaires")} image={<Clock size={34} aria-hidden />} titre="Vos horaires">
-            {direHoraires(r.horaires || HORAIRES)}
+            {direHoraires(r.horaires || HORAIRES())}
           </Carte>
           <Carte ouvre={() => va("acces")} image={<LockKey size={34} aria-hidden />} titre="Votre accès">
             Vous seul avez le lien
@@ -346,7 +327,7 @@ function Message({ r, att, erreur, garde, retour }: Ecran) {
 
 const LISTE_HEURES = Array.from({ length: 35 }, (_, i) => 6 + i / 2); // de 6 h à 23 h
 function Heures({ r, att, erreur, garde, retour }: Ecran) {
-  const avant = r.horaires || HORAIRES,
+  const avant = r.horaires || HORAIRES(),
     [h, setH] = useState<Horaires>(avant),
     ok = h.au >= h.du && h.a > h.de;
   const choix = (k: keyof Horaires, nom: string, l: [number, string][]) => (

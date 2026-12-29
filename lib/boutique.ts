@@ -2,6 +2,8 @@
 import { A_VENDRE, vedette, type Produit, type Taille } from "@/data/catalogue";
 
 export const trouver = (slug: string) => A_VENDRE.find((p) => p.slug === slug);
+/** Le même article, avec ses prix du moment : une page fabriquée d'avance peut en donner un d'hier (components/Direct.tsx). */
+export const ajour = (p: Produit) => trouver(p.slug) || p;
 export const taille = (p: Produit, dim: string): Taille | undefined => p.tailles.find((t) => t.dimensions === dim);
 /** Des oreillers sans literie : ils voyagent avec une livraison, on en parle d'abord au téléphone (c'est écrit sur le rayon). */
 export const oreillersSeuls = (l: { slug: string }[]) => l.length > 0 && l.every((x) => trouver(x.slug)?.rayon === "oreillers-couettes");

@@ -19,6 +19,7 @@ import "./hesite.css";
 import "./patron.css";
 import Avance from "@/components/Avance";
 import Cookies from "@/components/Cookies";
+import Direct from "@/components/Direct";
 import Entete from "@/components/Entete";
 import Hesite from "@/components/Hesite";
 import Joindre from "@/components/Joindre";
@@ -48,18 +49,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="vers-contenu" href="#contenu">
           Aller au contenu
         </a>
-        <MaTailleFournisseur>
-          <PanierFournisseur>
-            <FeuilleTailleFournisseur>
-              <Entete />
-              <main id="contenu">{children}</main>
-              <Pied />
-              <Hesite />
-            </FeuilleTailleFournisseur>
-          </PanierFournisseur>
-        </MaTailleFournisseur>
-        <Joindre />
-        <Recherche />
+        <Direct>
+          <MaTailleFournisseur>
+            <PanierFournisseur>
+              <FeuilleTailleFournisseur>
+                <Entete />
+                <main id="contenu">{children}</main>
+                <Pied />
+                <Hesite />
+              </FeuilleTailleFournisseur>
+            </PanierFournisseur>
+          </MaTailleFournisseur>
+          <Joindre />
+          <Recherche />
+        </Direct>
         <Cookies />
         <Passage />
         <Avance />
