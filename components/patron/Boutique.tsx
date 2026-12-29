@@ -29,6 +29,7 @@ export default function Boutique({ api, onglets }: { api: Api; onglets: React.Re
     [enLigne, setEnLigne] = useState(""),
     [ecran, setEcran] = useState(""), // un article, « message », « horaires » ou « acces »
     [annule, setAnnule] = useState<Corps | null>(null), // après un changement : de quoi le défaire
+    [vite, setVite] = useState(false),
     [att, setAtt] = useState(false),
     [err, setErr] = useState("");
   const lit = useCallback(async () => {
@@ -77,6 +78,7 @@ export default function Boutique({ api, onglets }: { api: Api; onglets: React.Re
     if (!x.reglages) return setErr(x.erreur || "reseau");
     setR(x.reglages);
     setEnLigne(x.enLigne || "");
+    setVite(!!x.vite);
     setErr("");
     if (defaire) setAnnule(defaire);
     else retour();
@@ -112,7 +114,9 @@ export default function Boutique({ api, onglets }: { api: Api; onglets: React.Re
             <Check size={52} weight="bold" aria-hidden />
           </span>
           <p className="pa-grand" role="status">
-            {fr("Le site se met à jour tout seul, en général en moins d'une demi-heure. L'onglet Boutique vous dit quand c'est fait.")}
+            {fr(
+              `${vite ? "Ce sera sur le site dans 3 minutes environ." : "Ce sera sur le site dans la journée."} L'onglet Boutique vous dit quand c'est fait.`,
+            )}
           </p>
           {erreur}
           <button type="button" className="pa-b bleu" onClick={retour}>

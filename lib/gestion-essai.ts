@@ -12,6 +12,7 @@ export type Rep = {
   erreur?: string;
   reglages?: Reglages;
   /** le réglage déjà sur le site */ enLigne?: string;
+  /** le site est déjà en train de se refaire */ vite?: boolean;
 };
 const il = (h: number) => new Date(Date.now() - h * 36e5).toISOString(),
   num = (h: number, n: number) => `LCA-${il(h).slice(2, 10).replace(/-/g, "")}-${n}`,
@@ -111,7 +112,7 @@ export function pourDeFaux(corps?: Record<string, unknown>, q = "", enPlus?: Com
     const x = fusionner(R, corps);
     if (!x) return { erreur: "prix" };
     R = x;
-    return { reglages: R, enLigne: REGLAGES.v || "" };
+    return { reglages: R, enLigne: REGLAGES.v || "", vite: true };
   }
   L ??= depart();
   if (enPlus && enPlus.etat !== "attente" && !L.some((x) => x.n === enPlus.n)) L.unshift(structuredClone(enPlus));

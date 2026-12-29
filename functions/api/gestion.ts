@@ -103,7 +103,7 @@ export const onRequest = async ({ request, env: env0 }: { request: Request; env:
   }
   if (d.action === "reglages") {
     const r = await changer(k, d, env, siteDe(request.url));
-    return r ? dit({ reglages: r, enLigne: REGLAGES.v || "" }) : dit({ erreur: "prix" }, 400);
+    return r ? dit({ reglages: r.r, enLigne: REGLAGES.v || "", vite: r.vite }) : dit({ erreur: "prix" }, 400);
   }
   const c = await lire(k, numero(String(d.n || "")));
   if (!c) return dit({ erreur: "inconnue" }, 404);

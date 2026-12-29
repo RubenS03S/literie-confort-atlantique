@@ -4,9 +4,11 @@
 import fs from "node:fs";
 const SOURCE = process.env.REGLAGES_URL || "https://literie-confort-atlantique.pages.dev/api/reglages";
 const strict = !!process.env.CI || !!process.env.REGLAGES_URL;
+// un changement met jusqu'à une minute à être visible partout chez Cloudflare : on attend celui qui a lancé la fabrication
+const attendu = process.env.REGLAGES_ATTENDUS || "";
 let derniere;
-for (let i = 0; i < (strict ? 4 : 1); i++) {
-  if (i) await new Promise((r) => setTimeout(r, 5000));
+for (let i = 0; i < (attendu ? 14 : strict ? 4 : 1); i++) {
+  if (i) await new Promise((r) => setTimeout(r, attendu ? 10000 : 5000));
   try {
     const r = await fetch(SOURCE, { signal: AbortSignal.timeout(strict ? 15000 : 4000) });
     if (r.status === 404) {
@@ -15,6 +17,7 @@ for (let i = 0; i < (strict ? 4 : 1); i++) {
     }
     const { reglages } = r.ok ? await r.json() : {};
     if (!reglages || typeof reglages !== "object") throw new Error("réponse " + r.status);
+    if ((reglages.v || "") < attendu) throw new Error("le changement du " + attendu + " n'est pas encore visible");
     fs.writeFileSync("data/reglages.json", JSON.stringify(reglages, null, 2) + "\n");
     console.log("Réglages de la boutique : " + (reglages.v ? "du " + reglages.v : "aucun changement de sa part"));
     process.exit(0);
