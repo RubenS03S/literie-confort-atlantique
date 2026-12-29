@@ -1,6 +1,11 @@
 // Configuration centrale du site Literie Confort Atlantique.
 // Toutes les infos de l'entreprise sont ici : une seule source pour tout le site.
 
+import { direHoraires, REGLAGES, schemaHoraires, type Horaires } from "../lib/reglages";
+
+// William change ses horaires lui-même dans /gestion ; sans réglage de sa part, ce sont ceux-ci : du lundi au samedi, de 7 h à 20 h.
+export const HORAIRES: Horaires = REGLAGES.horaires || { du: 0, au: 5, de: 7, a: 20 };
+
 export const SITE = {
   url: "https://www.literie-confort-atlantique.fr",
   nom: "Literie Confort Atlantique",
@@ -27,8 +32,8 @@ export const SITE = {
     pays: "FR",
   },
   geo: { lat: 47.2112, lng: -1.5664 }, // place Jean V, Nantes (approximatif)
-  horaires: "Du lundi au samedi, de 7 h à 20 h",
-  horairesSchema: ["Mo-Sa 07:00-20:00"],
+  horaires: direHoraires(HORAIRES),
+  horairesSchema: schemaHoraires(HORAIRES),
   rayonKm: 100,
   // Paiement en ligne : myPOS Checkout (compte de William). Tant que ce n'est pas branché,
   // la commande part par e-mail et William rappelle le client pour confirmer et faire payer.

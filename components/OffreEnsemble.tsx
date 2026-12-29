@@ -4,15 +4,17 @@
 import { useState } from "react";
 import { SITE } from "@/data/site";
 import { ENSEMBLE, euros, STOCK } from "@/data/catalogue";
-import { taille, trouver } from "@/lib/boutique";
+import { taille } from "@/lib/boutique";
 import { usePanier } from "./boutique/Panier";
 import Francais from "./Francais";
 import Vague from "./Vague";
 
 export default function OffreEnsemble() {
   const { ajouter } = usePanier();
-  const [dim, setDim] = useState("140 × 190");
-  const prix = taille(ENSEMBLE, dim)!.prix!;
+  const vendues = ENSEMBLE.tailles.filter((t) => t.prix !== null);
+  const [dim, setDim] = useState((vendues.find((t) => t.dimensions === "140 × 190") || vendues[0])?.dimensions || "");
+  const prix = taille(ENSEMBLE, dim)?.prix;
+  if (prix == null) return null; // plus de prix, ou épuisé : l'offre s'efface
   return (
     <section id="offre" className="ens avec-vague" aria-labelledby="ens-titre">
       <Vague />
@@ -32,7 +34,7 @@ export default function OffreEnsemble() {
             <strong>{euros(prix)}</strong> <span>TTC, livraison incluse</span>
           </p>
           <div className="ens-tailles rangs" role="group" aria-label="La taille du lit">
-            {ENSEMBLE.tailles.map(({ dimensions: t }) => (
+            {vendues.map(({ dimensions: t }) => (
               <button key={t} type="button" aria-pressed={t === dim} onClick={() => setDim(t)}>
                 {t}
               </button>

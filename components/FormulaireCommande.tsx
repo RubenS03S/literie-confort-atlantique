@@ -80,9 +80,13 @@ export default function FormulaireCommande() {
       </label>
       <Erreur id="demande-err" etat={etat} />
       <button type="submit" className="bouton" disabled={etat === "envoi"}>
-        {etat === "envoi" ? "Envoi…" : "Demander le prix"}
+        {etat === "envoi" ? "Envoi…" : p?.epuise ? "Être rappelé" : "Demander le prix"}
       </button>
-      <p className="mention">On vous rappelle avec le prix, livraison et installation comprises. Cette demande ne vous engage à rien.</p>
+      <p className="mention">
+        {p?.epuise
+          ? "Cet article est épuisé pour le moment. On vous rappelle pour vous dire s'il revient, ou lequel lui ressemble."
+          : "On vous rappelle avec le prix, livraison et installation comprises. Cette demande ne vous engage à rien."}
+      </p>
     </form>
   );
 }

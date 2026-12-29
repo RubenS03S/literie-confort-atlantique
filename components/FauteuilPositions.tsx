@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowUp, Armchair } from "@phosphor-icons/react/dist/ssr";
-import { PRODUITS, vedette } from "@/data/catalogue";
+import { PRODUITS, sansPrix, vedette } from "@/data/catalogue";
 import { POSES, type Mat, type Poses } from "@/data/fauteuil-poses";
 import Prix from "./boutique/Prix";
 import Titre from "./Titre";
@@ -300,7 +300,7 @@ export default function FauteuilPositions({ modele }: { modele?: Nom }) {
         {!modele && (
           <>
             <p className="fau-prix">
-              <strong>{prix !== null ? <Prix n={prix} /> : "Prix sur demande"}</strong> livré, installé et branché
+              <strong>{prix !== null ? <Prix n={prix} /> : sansPrix(p)}</strong> livré, installé et branché
             </p>
             <Link className="bouton" href={`/produit/${m.slug}`}>
               Voir le fauteuil {m.nom}

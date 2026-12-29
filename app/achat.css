@@ -1440,3 +1440,12 @@
   background: var(--nuit);
   color: #fff;
 }
+.cmd .err button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

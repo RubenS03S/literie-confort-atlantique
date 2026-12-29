@@ -89,7 +89,7 @@ export const ebauche = (c: Coord, l: Ligne[]): Commande => {
 };
 
 export type Retour =
-  { commande: Commande; paiement?: Paiement; /** l'e-mail au client est parti */ confirme?: boolean } | { erreur: "reseau" | "zone" | "champs" };
+  { commande: Commande; paiement?: Paiement; /** l'e-mail au client est parti */ confirme?: boolean } | { erreur: "reseau" | "zone" | "champs" | "prix" };
 export async function commander(f: FormData, c: Coord, l: Ligne[], enLigne: boolean): Promise<Retour> {
   if (DEMO) {
     await new Promise((r) => setTimeout(r, 650));

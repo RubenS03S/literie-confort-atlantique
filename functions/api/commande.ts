@@ -58,6 +58,10 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     /* panier illisible : on traite comme une demande de conseil */
   }
 
+  // la boutique a changé un prix pendant que le client commandait : il doit payer celui qu'il a vu, donc on lui montre le nouveau d'abord
+  if (type === "commande" && f.has("total") && Number(v("total")) !== lignes.reduce((s, l) => s + l.prix * l.qte, 0))
+    return rep({ erreur: "prix" }, 409, "/commander");
+
   // Une demande : message, rappel, ou produit sans prix.
   if (type !== "commande" || !lignes.length) {
     const z = CP_ZONE[v("cp", 5)],

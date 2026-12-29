@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CATEGORIES } from "@/data/images";
 import { SITE } from "@/data/site";
+import { REGLAGES } from "@/lib/reglages";
+import { fr } from "@/lib/typo";
 import { CREUX } from "@/lib/vague";
 import { BoutonPanier } from "./boutique/Panier";
 import { BoutonJoindre, SANS } from "./Joindre";
@@ -15,8 +17,14 @@ export default function Entete() {
   const ici = usePathname();
   return (
     <>
-      <aside className="annonce" aria-label="Fabrication et livraison">
-        <Drapeau /> Matelas français. Livraison et installation gratuites
+      <aside className="annonce" aria-label={REGLAGES.message ? "Message de la boutique" : "Fabrication et livraison"}>
+        {REGLAGES.message ? (
+          fr(REGLAGES.message)
+        ) : (
+          <>
+            <Drapeau /> Matelas français. Livraison et installation gratuites
+          </>
+        )}
       </aside>
       <header className="entete">
         <div className="in entete-in">

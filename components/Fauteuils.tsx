@@ -4,7 +4,7 @@
 // public/fauteuils/<modele>-<couleur>-<position>.webp, et les mêmes en petit dans m/.
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { euros } from "@/data/catalogue";
+import { demander, euros, sansPrix } from "@/data/catalogue";
 import { FAUTEUILS } from "@/data/images";
 import { apresLesPhotos } from "@/lib/avance";
 import { trouver } from "@/lib/boutique";
@@ -110,7 +110,7 @@ function Affiche({ m, suite }: { m: Modele; suite?: boolean }) {
           <h3>
             <Link href={`/produit/${m.slug}`}>{m.nom}</Link>
           </h3>
-          <p>{t.prix !== null ? euros(t.prix) : "Prix sur demande"}</p>
+          <p>{t.prix !== null ? euros(t.prix) : sansPrix(p)}</p>
         </div>
         <p className="fa-dit">{fr(m.dit)}</p>
         <div className="fa-couleurs" role="group" aria-label="La couleur du tissu">
@@ -128,7 +128,7 @@ function Affiche({ m, suite }: { m: Modele; suite?: boolean }) {
             </button>
           ) : (
             <Link className="bouton bouton-or" href={`/commander?produit=${p.slug}&taille=${encodeURIComponent(couleur)}`}>
-              Demander le prix
+              {demander(p)}
             </Link>
           )}
           <small>Livré, installé et branché chez vous.</small>

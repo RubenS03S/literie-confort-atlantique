@@ -1,5 +1,5 @@
 // /llms.txt : la boutique en une page de texte, pour ChatGPT, Perplexity, Claude… Tout vient de data/, rien n'est écrit à la main ici.
-import { PRODUITS, RAYONS } from "@/data/catalogue";
+import { PRODUITS, RAYONS, sansPrix } from "@/data/catalogue";
 import { GUIDES } from "@/data/guides";
 import { ENGAGEMENTS, SITE as S } from "@/data/site";
 import { VILLES } from "@/data/villes";
@@ -23,7 +23,7 @@ ${ENGAGEMENTS.map((e) => `- ${e.titre} : ${e.texte}`).join("\n")}
 
 ## Les articles et leurs prix
 
-${PRODUITS.map((p) => `- [${p.nom}](${S.url}/produit/${p.slug}) : ${p.tailles.map((x) => `${x.dimensions}, ${x.prix ? eur(x.prix) : "prix sur demande"}`).join(" ; ")}`).join("\n")}
+${PRODUITS.map((p) => `- [${p.nom}](${S.url}/produit/${p.slug}) : ${p.tailles.map((x) => `${x.dimensions}, ${x.prix ? eur(x.prix) : sansPrix(p).toLowerCase()}`).join(" ; ")}`).join("\n")}
 
 ## Les rayons
 

@@ -46,7 +46,7 @@ export default function Commande() {
     [et, setEt] = useState(0),
     [err, setErr] = useState<Record<string, string>>({}),
     [cgv, setCgv] = useState(false);
-  const [etat, setEtat] = useState<"" | "envoi" | "reseau" | "zone" | "champs">(""),
+  const [etat, setEtat] = useState<"" | "envoi" | "reseau" | "zone" | "champs" | "prix">(""),
     [demande, setDemande] = useState(false),
     [annule, setAnnule] = useState(false),
     [sugg, setSugg] = useState<Adresse[]>([]);
@@ -155,6 +155,7 @@ export default function Commande() {
     }
     const d = new FormData(f);
     d.set("panier", JSON.stringify(lignes));
+    d.set("total", String(total)); // le prix qu'il a sous les yeux : si la boutique vient de le changer, on le prévient au lieu de facturer l'autre
     for (const [k, v] of Object.entries(c)) d.set(k, Array.isArray(v) ? v.join(",") : v);
     setEtat("envoi");
     const r = await commander(d, c, lignes, carte);
@@ -496,6 +497,14 @@ export default function Commande() {
                 )}
               </button>
               <p className="err" role="alert">
+                {etat === "prix" && (
+                  <>
+                    Un prix vient de changer.{" "}
+                    <button type="button" onClick={() => location.reload()}>
+                      Voir le nouveau prix
+                    </button>
+                  </>
+                )}
                 {etat === "reseau"
                   ? "La commande n'est pas partie. Réessayez dans une minute, tout est gardé."
                   : etat === "zone"

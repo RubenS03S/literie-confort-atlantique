@@ -3,7 +3,7 @@
 // Tout est fait d'images préparées (public/lit-net) : aussi net sur un téléphone que sur un grand écran, et rien à calculer.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Bed, Check, MagnifyingGlassPlus } from "@phosphor-icons/react/dist/ssr";
-import { euros } from "@/data/catalogue";
+import { euros, sansPrix } from "@/data/catalogue";
 import { apresLesPhotos } from "@/lib/avance";
 import { TAILLES_LIT, taille } from "@/lib/boutique";
 import { DEPART, MATELAS, enImages, OREILLER, SOMMIER, SUR, lignesDe, normaliser, ticketDe, type Config } from "@/lib/lits";
@@ -63,7 +63,7 @@ export default function ComposeLit({ depart, titre: H = "h2" }: { depart?: strin
   }, []);
   const prixDe = (p: typeof SUR, d = cf.dim, q = 1) => {
     const x = taille(p, d)?.prix;
-    return x == null ? "Prix sur demande" : euros(x * q);
+    return x == null ? sansPrix(p) : euros(x * q);
   };
 
   // les autres tailles se préparent quand la section approche, après les photos de la page

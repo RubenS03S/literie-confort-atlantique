@@ -1,0 +1,27 @@
+name: Réglages de la boutique
+# La boutique change ses prix dans /gestion : ici, on regarde régulièrement si le site en ligne est à jour, et sinon on le refait.
+# Gratuit : quelques secondes par passage, dans un dépôt public.
+on:
+  schedule: [{ cron: "*/5 * * * *" }]
+  workflow_dispatch: {}
+permissions: { actions: write }
+concurrency: { group: reglages, cancel-in-progress: true }
+jobs:
+  regarder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          r=$(curl -fsS --retry 2 --max-time 20 https://literie-confort-atlantique.pages.dev/api/reglages)
+          voulu=$(jq -r '.reglages.v // ""' <<<"$r"); la=$(jq -r '.enLigne // ""' <<<"$r")
+          echo "demandé : ${voulu:-rien} ; en ligne : ${la:-rien}"
+          if [ -n "$voulu" ] && [ "$voulu" != "$la" ]; then
+            en_cours=$(gh run list --workflow site.yml --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length')
+            if [ "$en_cours" = 0 ]; then gh workflow run site.yml --ref main; else echo "déjà en train de se refaire"; fi
+          fi
+      # GitHub arrête les passages réguliers d'un dépôt où rien ne bouge pendant 60 jours : les rallumer remet le compteur à zéro
+      - run: gh workflow enable reglages.yml || true
+        if: always()

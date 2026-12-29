@@ -1,7 +1,7 @@
 "use client";
 // Ce que le haut de l'accueil, les cases du catalogue et la page des matelas ont en commun : le prix à montrer, et le bouton « Ajouter au panier ».
 import Link from "next/link";
-import { euros, type Produit } from "@/data/catalogue";
+import { demander, euros, sansPrix, type Produit } from "@/data/catalogue";
 import { enCm, offre, taillesDites, type Offre } from "@/lib/boutique";
 import { usePanier } from "./boutique/Panier";
 import { useFeuilleTaille } from "./FeuilleTaille";
@@ -21,7 +21,7 @@ export function BoutonAchat({ p, o }: { p: Produit; o: Offre }) {
   if (!o.connu || (choisie && choisie.prix === null))
     return (
       <Link className="bouton bouton-ligne" href={`/commander?produit=${p.slug}${choisie ? `&taille=${encodeURIComponent(choisie.dimensions)}` : ""}`}>
-        Demander le prix
+        {demander(p)}
       </Link>
     );
   if (choisie)
@@ -66,7 +66,7 @@ export function AchatCarte({ p, taille, children }: { p: Produit; taille?: strin
             {euros(o.montre.prix)} <small>TTC</small>
           </strong>
         ) : (
-          <strong className="sans-prix">Prix sur demande</strong>
+          <strong className="sans-prix">{sansPrix(p)}</strong>
         )}
         {o.pour && <small className="carte-pour">en {o.pour}</small>}
         {o.montre?.exemple && <small className="exemple">prix d'exemple</small>}

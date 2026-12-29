@@ -12,6 +12,7 @@ export interface Env {
   MYPOS_TEST?: string;
   /** les commandes gardées (KV), pour le suivi et la gestion */ COMMANDES?: Magasin;
   /** facultatif : le changer change le lien de /gestion */ GESTION_MDP?: string;
+  /** interne à /gestion : le dernier « couper les autres accès » */ tour?: string;
   /** les fichiers du site, fourni par Cloudflare */ ASSETS?: { fetch(u: string): Promise<Response> };
   /** pour les essais seulement */ RESEND_URL?: string;
 }
@@ -153,6 +154,7 @@ const BANDEAUX = {
   "m-refus": "Paiement annulé",
   "m-retrait": "Rétractation",
   "m-liste": "Vos commandes",
+  "m-boutique": "Votre boutique",
 };
 type Cadre = {
   bandeau: keyof typeof BANDEAUX;

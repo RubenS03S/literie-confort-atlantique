@@ -6,9 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, CaretRight, Phone, X } from "@phosphor-icons/react/dist/ssr";
-import { euros } from "@/data/catalogue";
+import { euros, sansPrix } from "@/data/catalogue";
 import { SITE } from "@/data/site";
 import { articleDe } from "@/data/vitrine";
+import { trouver } from "@/lib/boutique";
 import { ouvrirFenetre } from "@/lib/fenetre";
 import { budgets, conseil, GOUTS, LITS, type Gout } from "@/lib/conseil";
 import { fr } from "@/lib/typo";
@@ -73,7 +74,7 @@ export function BlocHesite() {
           <>
             <p>{fr(r.choix.pourquoi)}</p>
             <p className="bloc-hes-prix">
-              <strong>{r.choix.prix !== null ? euros(r.choix.prix) : "Prix sur demande"}</strong> {fr(`en ${dim} cm`)}
+              <strong>{r.choix.prix !== null ? euros(r.choix.prix) : sansPrix(trouver(r.choix.slug))}</strong> {fr(`en ${dim} cm`)}
             </p>
           </>
         )}
@@ -252,7 +253,7 @@ export default function Hesite() {
               </Link>
               <p>{fr(r.choix.pourquoi)}</p>
               <p className="hes-prix">
-                <strong>{r.choix.prix !== null ? euros(r.choix.prix) : "Prix sur demande"}</strong> <span>{fr(`en ${dim} cm, livré et installé`)}</span>
+                <strong>{r.choix.prix !== null ? euros(r.choix.prix) : sansPrix(trouver(r.choix.slug))}</strong> <span>{fr(`en ${dim} cm, livré et installé`)}</span>
               </p>
               <div className="hes-b">
                 {r.choix.prix !== null && (

@@ -29,6 +29,7 @@ export const ERR: Record<string, string> = {
   attendre: "Trop d'essais. Attendez un quart d'heure.",
   lien: "Ce lien ne marche plus. Demandez-en un nouveau.",
   mail: "L'e-mail n'est pas parti. Réessayez dans une minute.",
+  prix: "Un prix n'est pas bon. Vérifiez les chiffres.",
   ferme: "La page n'est pas encore branchée.",
   reseau: "Pas de connexion. Réessayez.",
 };

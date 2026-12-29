@@ -1,7 +1,7 @@
 "use client";
 // La page des matelas : chaque matelas en grand, chez soi, posé sur la vague du logo. On fait glisser ses photos, on touche sa taille, le prix suit, on ajoute au panier.
 import Link from "next/link";
-import { garantieDe, PRODUITS, STOCK, type Produit } from "@/data/catalogue";
+import { garantieDe, PRODUITS, sansPrix, STOCK, type Produit } from "@/data/catalogue";
 import { articleDe } from "@/data/vitrine";
 import { fr } from "@/lib/typo";
 import { enBoutons, offre } from "@/lib/boutique";
@@ -67,7 +67,7 @@ export function Affiche({ p, vite, suite }: { p: Produit; vite?: boolean; suite?
                 <Prix n={o.montre.prix} /> <span className="ttc">TTC</span>
               </strong>
             ) : (
-              <strong className="sans-prix">Prix sur demande</strong>
+              <strong className="sans-prix">{sansPrix(p)}</strong>
             )}
             {o.absente ? <small>{o.detail}</small> : o.montre?.exemple && <small>prix d'exemple</small>}
             {o.choisie && <Eco n={o.choisie.eco} />}

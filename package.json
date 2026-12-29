@@ -4,7 +4,7 @@
   "description": "Boutique en ligne de literie, Nantes",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node outils/reglages.mjs && next build",
     "controle": "node outils/controle.mjs",
     "start": "npx serve out"
   },

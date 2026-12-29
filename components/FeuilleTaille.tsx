@@ -4,7 +4,7 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, X } from "@phosphor-icons/react/dist/ssr";
-import { euros, type Produit, type Taille } from "@/data/catalogue";
+import { euros, sansPrix, type Produit, type Taille } from "@/data/catalogue";
 import { articleDe } from "@/data/vitrine";
 import { TAILLES_LIT, enCm, oreillersSeuls, taille, trouver } from "@/lib/boutique";
 import { ouvrirFenetre } from "@/lib/fenetre";
@@ -129,7 +129,7 @@ export function FeuilleTailleFournisseur({ children }: { children: React.ReactNo
                         {lit && <small>{lit.nom}</small>}
                       </span>
                       <span className="feuille-prix">
-                        {t.prix !== null ? euros(t.prix) : "Prix sur demande"}
+                        {t.prix !== null ? euros(t.prix) : sansPrix(p)}
                         {t.exemple && <small>prix d'exemple</small>}
                       </span>
                     </>

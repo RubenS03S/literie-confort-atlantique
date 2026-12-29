@@ -1,19 +1,20 @@
 "use client";
 // La page de la boutique (/gestion), faite pour le téléphone et pour quelqu'un de pressé. Elle s'installe sur l'écran d'accueil, sous le nom « Commandes ».
-// Trois onglets : qui appeler, quoi livrer, ce qui est terminé. On touche un client, et l'écran ne montre que la prochaine chose à faire.
+// Quatre onglets : qui appeler, quoi livrer, ce qui est terminé, et sa boutique (prix, message, horaires : Boutique.tsx). On touche un client, et l'écran ne montre que la prochaine chose à faire.
 // `essai` (/gestion/essai) : les mêmes écrans avec des clients inventés, pour apprendre et pour montrer. Rien ne part. Styles : app/patron.css.
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CalendarCheck, CaretRight, CheckCircle, NavigationArrow, Phone } from "@phosphor-icons/react/dist/ssr";
+import { CalendarCheck, CaretRight, CheckCircle, NavigationArrow, Phone, Storefront } from "@phosphor-icons/react/dist/ssr";
 import { dateJour, eur, SEMAINE, type Commande } from "@/lib/bon";
 import type { Resume } from "@/lib/commandes";
 import { DEMO, preparerBon } from "@/lib/commander";
 import { requete } from "@/lib/nav";
 import { fr } from "@/lib/typo";
+import Boutique from "./Boutique";
 import Entrer from "./Entrer";
 import Fiche, { CestFait, type Fait } from "./Fiche";
 import { Appeler, carte, ERR, essai as fausse, Haut, Photo, vraie } from "./outils";
 
-type Onglet = "appeler" | "livrer" | "fini";
+type Onglet = "appeler" | "livrer" | "fini" | "boutique";
 const FINI = ["livree", "annulee"],
   jourDe = (j: number) => new Date(Date.now() + j * 864e5).toLocaleDateString("sv", { timeZone: "Europe/Paris" }),
   heure = (x: Resume) => Number(x.creneau?.match(/\d+/)?.[0] || 24),
@@ -23,6 +24,7 @@ const FINI = ["livree", "annulee"],
 const adresse = (n = "") => {
   const q = requete();
   q.delete("n");
+  q.delete("b");
   if (n) q.set("n", n);
   return location.pathname + (q.size ? "?" + q : "");
 };
@@ -150,6 +152,35 @@ export default function Patron({ essai = false }: { essai?: boolean }) {
       );
     if (fait) return <CestFait {...fait} retour={ferme} />;
     if (c) return <Fiche key={c.n} c={c} att={att} err={ERR[err] || err} agir={agir} retour={ferme} />;
+    const onglets = (
+      <nav className="pa-onglets" aria-label="Vos commandes">
+        {(
+          [
+            ["appeler", "À appeler", Phone, appeler.length],
+            ["livrer", "À livrer", CalendarCheck, livrer.length],
+            ["fini", "Terminées", CheckCircle, 0],
+            ["boutique", "Boutique", Storefront, 0],
+          ] as const
+        ).map(([k, t, I, nb]) => (
+          <button
+            key={k}
+            type="button"
+            aria-current={ong === k ? "page" : undefined}
+            onClick={() => {
+              setOng(k);
+              scrollTo(0, 0);
+            }}
+          >
+            <span>
+              <I size={26} weight={ong === k ? "fill" : "regular"} aria-hidden />
+              {nb > 0 && <b>{nb}</b>}
+            </span>
+            {t}
+          </button>
+        ))}
+      </nav>
+    );
+    if (ong === "boutique") return <Boutique api={api} onglets={onglets} />;
     const n = ong === "appeler" ? appeler.length : ong === "livrer" ? livrer.length : 0;
     return (
       <>
@@ -218,31 +249,7 @@ export default function Patron({ essai = false }: { essai?: boolean }) {
             })}
           {ong === "fini" && (fini.length ? fini.map((x) => <Client key={x.n} x={x} ouvre={ouvre} />) : <p className="pa-grand">Rien pour le moment.</p>)}
         </div>
-        <nav className="pa-onglets" aria-label="Vos commandes">
-          {(
-            [
-              ["appeler", "À appeler", Phone, appeler.length],
-              ["livrer", "À livrer", CalendarCheck, livrer.length],
-              ["fini", "Terminées", CheckCircle, 0],
-            ] as const
-          ).map(([k, t, I, nb]) => (
-            <button
-              key={k}
-              type="button"
-              aria-current={ong === k ? "page" : undefined}
-              onClick={() => {
-                setOng(k);
-                scrollTo(0, 0);
-              }}
-            >
-              <span>
-                <I size={26} weight={ong === k ? "fill" : "regular"} aria-hidden />
-                {nb > 0 && <b>{nb}</b>}
-              </span>
-              {t}
-            </button>
-          ))}
-        </nav>
+        {onglets}
       </>
     );
   };

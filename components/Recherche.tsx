@@ -133,7 +133,7 @@ export default function Recherche() {
                     </span>
                     {f.i ? (
                       <span className="rech-prix">
-                        {prix(f) != null ? <strong>{euros(prix(f)!)}</strong> : <small>Prix sur demande</small>}
+                        {prix(f) != null ? <strong>{euros(prix(f)!)}</strong> : <small>{f.e ? "Épuisé" : "Prix sur demande"}</small>}
                         {prix(f) != null && /^\d/.test(f.taille || f.v || "") && <small>en {f.taille || f.v}</small>}
                       </span>
                     ) : (

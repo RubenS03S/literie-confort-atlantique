@@ -1,5 +1,7 @@
 // La page de chaque article : ses mesures, ses chiffres, ce qui le rend différent, ses questions.
 // Rien d'inventé : tout vient du catalogue (data/catalogue.ts) et de la fiche du fournisseur pour le même article.
+import { euros, PRODUITS } from "./catalogue";
+
 export type Trait = {
   /** une ligne de mesure posée sur la photo, en pixels de la photo */
   de: [number, number];
@@ -22,6 +24,13 @@ export type PageArticle = {
   /** la partie qui n'appartient qu'à lui */
   propre: { titre: string; texte: string; lignes?: [string, string][]; img?: { src: string; petite: string; alt: string; l: number; h: number; dit?: string } };
   faq: { q: string; a: string }[];
+};
+
+/** « Dès 110 € » : le plus petit prix du moment */
+const desPrix = (slug: string) => {
+  const p = PRODUITS.find((x) => x.slug === slug)!,
+    l = p.tailles.flatMap((t) => (t.prix === null ? [] : [t.prix]));
+  return l.length ? `Dès ${euros(Math.min(...l))}` : p.epuise ? "Épuisé" : "Sur demande";
 };
 
 const REPRISE = {
@@ -300,7 +309,7 @@ export const PAGES: Record<string, PageArticle> = {
     },
     titre: "Simple, solide, à petit prix",
     faits: [
-      { gros: "Dès 110 €", petit: "livré et monté dans votre chambre" },
+      { gros: desPrix("sommier-cadre-a-lattes"), petit: "livré et monté dans votre chambre" },
       { gros: "Inclus", petit: "les pieds sont compris dans le prix" },
       { gros: "8 tailles", petit: "de 70 à 180 de large" },
       { gros: "France", petit: "c'est là qu'il est fabriqué" },
@@ -339,7 +348,7 @@ export const PAGES: Record<string, PageArticle> = {
     },
     titre: "Il soutient bien le dos du matelas",
     faits: [
-      { gros: "Dès 249 €", petit: "livré et monté dans votre chambre" },
+      { gros: desPrix("sommier"), petit: "livré et monté dans votre chambre" },
       { gros: "Renforcé", petit: "des lattes de soutien renforcé" },
       { gros: "Inclus", petit: "les pieds sont compris dans le prix" },
       { gros: "10 ans", petit: "de garantie, avec un certificat" },

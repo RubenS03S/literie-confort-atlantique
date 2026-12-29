@@ -15,7 +15,7 @@ Des oreillers sans literie : le panier demande d'appeler (règle écrite sur le 
 
 - Un e-mail à chaque commande, avec le bon en PDF, l'adresse, l'étage, et les jours où le client est chez lui.
 - `/gestion` : l'appli « Commandes » de la boutique, à mettre sur l'écran d'accueil du téléphone. La boutique a un lien à elle (`/gestion?cle=…`) : elle l'ouvre, elle met la page sur l'écran d'accueil, et l'appli s'ouvre ensuite toute seule. Ni mot de passe ni code. Pour obtenir ce lien : ouvrir `/gestion` et toucher « Recevoir mon lien », il part à `CONTACT_TO`. Lien perdu ou vu par quelqu'un d'autre : changer `GESTION_MDP` dans Cloudflare, l'ancien ne marche plus.
-  - Trois onglets : « À appeler », « À livrer » (jour par jour, avec le trajet), « Terminées ». Dans une commande, on appelle, on touche le jour et l'heure, on valide : le client reçoit la date par e-mail, et un SMS tout prêt est proposé.
+  - Quatre onglets : « À appeler », « À livrer » (jour par jour, avec le trajet), « Terminées », et « Boutique » (voir plus bas). Dans une commande, on appelle, on touche le jour et l'heure, on valide : le client reçoit la date par e-mail, et un SMS tout prêt est proposé.
   - « C'est payé », « C'est livré » et « Annuler » demandent toujours une confirmation. Une commande terminée peut être remise à faire.
 - `/gestion/essai` : la même appli avec des clients inventés, pour apprendre et pour la montrer. Rien n'est envoyé, rien n'est gardé.
 - La date limite est écrite sur chaque commande : 30 jours après l'achat, comme dans les conditions de vente.
@@ -41,6 +41,16 @@ Côté myPOS : Stores > eCommerce > créer une boutique (nom, adresse du site, e
 Ensuite, dans `data/site.ts`, passer `paiementEnLigne` à `true` : c'est ce qui affiche le paiement par carte.
 
 Tout tient dans l'offre gratuite de Cloudflare : une commande demande moins de 10 ms de calcul, et le PDF est fabriqué sans bibliothèque.
+
+## Ce que la boutique change elle-même
+
+Dans `/gestion`, onglet « Boutique » : le prix de chaque taille, « Épuisé » pour un article, le message de la bande jaune, les horaires, et « Votre accès » (couper l'ancien lien et en recevoir un neuf).
+
+- **Ses réglages passent avant `data/catalogue.ts`.** Pour changer un prix qu'elle a déjà touché, il faut le faire dans `/gestion`, pas dans le code. Ce qu'elle a réglé se lit sur `/api/reglages`.
+- Gardés dans Cloudflare (`COMMANDES`, clé `reglages`). `.github/workflows/reglages.yml` regarde régulièrement s'il y a du nouveau et refait le site ; `outils/reglages.mjs` les recopie dans `data/reglages.json` juste avant. Le fichier du dépôt reste vide.
+- Un e-mail part à la boutique à chaque changement, avec l'ancien et le nouveau prix.
+- Si un prix change pendant qu'un client commande, sa commande est arrêtée et on lui montre le nouveau prix.
+- Le code : `components/patron/Boutique.tsx` (l'écran), `lib/reglages.ts`, `lib/reglages-serveur.ts` (vérifie et garde), `functions/api/reglages.ts` (la lecture).
 
 ## Avant d'ouvrir la boutique
 

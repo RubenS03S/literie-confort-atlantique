@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Phone } from "@phosphor-icons/react/dist/ssr";
-import { euros, garantieDe, STOCK, type Produit } from "@/data/catalogue";
+import { demander, euros, garantieDe, sansPrix, STOCK, type Produit } from "@/data/catalogue";
 import { FAUTEUILS } from "@/data/images";
 import { SITE } from "@/data/site";
 import { articleDe } from "@/data/vitrine";
@@ -78,7 +78,7 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
       </button>
     ) : (
       <Link className="bouton bouton-or" href={`/commander?produit=${p.slug}&taille=${encodeURIComponent(dim)}`}>
-        Demander le prix
+        {demander(p)}
       </Link>
     );
 
@@ -158,10 +158,14 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
                     <Prix n={t.prix} /> <span className="ttc">TTC</span>
                   </>
                 ) : (
-                  "Prix sur demande"
+                  sansPrix(p)
                 )}
               </strong>
-              {t.exemple ? <small>prix d'exemple</small> : <small>{unique ? `en ${enCm(dim)}` : fauteuil ? "livré et branché" : "livré et installé"}</small>}
+              {t.exemple ? (
+                <small>prix d'exemple</small>
+              ) : p.epuise ? null : (
+                <small>{unique ? `en ${enCm(dim)}` : fauteuil ? "livré et branché" : "livré et installé"}</small>
+              )}
               <Eco n={t.eco} />
             </p>
             {bouton}
@@ -196,7 +200,7 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
           )}
           <p>
             <strong>{t.prix !== null ? euros(t.prix) : unique ? a.nom : enCm(dim)}</strong>
-            <span>{t.prix === null ? "Prix sur demande" : unique ? a.nom : enCm(dim)}</span>
+            <span>{t.prix === null ? sansPrix(p) : unique ? a.nom : enCm(dim)}</span>
           </p>
           {bouton}
         </div>

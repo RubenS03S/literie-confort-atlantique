@@ -1,8 +1,18 @@
 // La page de la boutique, pour de faux : des clients inventés, rien ne part. Sert à l'essai (/gestion/essai) et à la maquette.
 import { prochaines, type Commande, type LigneBon } from "./bon";
+import { fusionner } from "./reglages-serveur";
+import { REGLAGES, type Reglages } from "./reglages";
 import { resume, type Resume } from "./commandes";
 
-export type Rep = { commandes?: Resume[]; commande?: Commande; ok?: boolean; envoye?: boolean; erreur?: string };
+export type Rep = {
+  commandes?: Resume[];
+  commande?: Commande;
+  ok?: boolean;
+  envoye?: boolean;
+  erreur?: string;
+  reglages?: Reglages;
+  /** le réglage déjà sur le site */ enLigne?: string;
+};
 const il = (h: number) => new Date(Date.now() - h * 36e5).toISOString(),
   num = (h: number, n: number) => `LCA-${il(h).slice(2, 10).replace(/-/g, "")}-${n}`,
   P: Record<string, LigneBon> = {
@@ -91,9 +101,18 @@ const depart = (): Commande[] => {
     }),
   ];
 };
+let R: Reglages = REGLAGES;
 let L: Commande[] | null = null;
 /** Répond comme functions/api/gestion.ts. `en_plus` : une commande passée pour de vrai dans la maquette. */
 export function pourDeFaux(corps?: Record<string, unknown>, q = "", enPlus?: Commande | null): Rep {
+  if (q === "?reglages") return { reglages: R, enLigne: R.v };
+  if (corps?.action === "couper") return { ok: true };
+  if (corps?.action === "reglages") {
+    const x = fusionner(R, corps);
+    if (!x) return { erreur: "prix" };
+    R = x;
+    return { reglages: R, enLigne: REGLAGES.v || "" };
+  }
   L ??= depart();
   if (enPlus && enPlus.etat !== "attente" && !L.some((x) => x.n === enPlus.n)) L.unshift(structuredClone(enPlus));
   if (!corps && !q) return { commandes: L.map(resume).sort((a, b) => b.le.localeCompare(a.le)) };

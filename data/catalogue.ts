@@ -1,5 +1,8 @@
 // Catalogue : rayons et produits.
+// ⚠️ La boutique change ses prix elle-même dans /gestion : ses réglages (lib/reglages.ts) passent avant les prix écrits ici.
 // Produits réels de William (liste du 21/12/2026). Tailles, prix et photos à compléter.
+
+import { REGLAGES } from "../lib/reglages";
 
 export type Taille = {
   dimensions: string;
@@ -20,6 +23,7 @@ export type Produit = {
   /** la taille montrée en premier, quand ce n'est pas la première de la liste */ depart?: string;
   gamme?: string; // sommiers : Premier prix, Confort, Luxe
   garantieAns?: number; // matelas : 5 ans pour les plus chers, 2 ans pour les autres ; sommiers : 10 ans, sauf le premier prix, 2 ans (affiche de William, 26/12/2026). Certificat remis à la livraison.
+  /** la boutique l'a mis en « épuisé » dans /gestion : aucun prix, on ne peut pas l'acheter */ epuise?: boolean;
   stock?: boolean; // « dans la limite des stocks disponibles », écrit sous le prix (William, 27/12/2026)
   essaiGratuit?: boolean; // gamme concernée par l'essai satisfait ou remboursé
   exemple?: boolean;
@@ -602,6 +606,31 @@ const LISTE: Produit[] = [
   },
 ];
 
+/** Les réglages de la boutique, posés sur un article. */
+const regler = (p: Produit, avecEpuise = true): Produit => {
+  const siens = REGLAGES.prix?.[p.slug],
+    epuise = avecEpuise && !!REGLAGES.epuise?.[p.slug];
+  return siens || epuise
+    ? {
+        ...p,
+        epuise,
+        stock: p.stock && !epuise,
+        tailles: p.tailles.map((t) => ({ ...t, prix: epuise ? null : siens && t.dimensions in siens ? siens[t.dimensions] : t.prix })),
+      }
+    : p;
+};
+/** Les articles et leurs prix, même épuisés : ce que la boutique voit dans /gestion. */
+export const tarifs = () => [...LISTE.map((p) => regler(p, false)), regler(ENSEMBLE_BASE, false)];
+/** À la place du prix, quand il n'y en a pas. */
+export const sansPrix = (p?: Produit) => (p?.epuise ? "Épuisé pour le moment" : "Prix sur demande");
+export const demander = (p?: Produit) => (p?.epuise ? "Nous demander" : "Demander le prix");
+/** Un prix cité dans une phrase (pages des villes) : le prix du moment, ou le dernier connu si l'article n'en a plus. */
+export const prixDit = (slug: string, dim: string) => {
+  const p = LISTE.find((x) => x.slug === slug)!,
+    lu = (x: Produit) => x.tailles.find((t) => t.dimensions === dim)?.prix;
+  return euros(lu(regler(p, false)) ?? lu(p) ?? 0);
+};
+
 /** le prix qu'on met en avant : celui du 140 × 190 (William, 27/12/2026), sinon le plus bas connu */
 export const vedette = (p: Produit): Taille | null => {
   const connus = p.tailles.filter((t) => t.prix !== null);
@@ -609,11 +638,13 @@ export const vedette = (p: Produit): Taille | null => {
 };
 /** rayon par rayon, du moins cher au plus cher (demande de William, 27/12/2026) ; sans prix : à la fin. Un prix change, l'ordre suit tout seul. */
 const RANG = [...new Set(LISTE.map((p) => p.rayon))];
-export const PRODUITS = [...LISTE].sort((a, b) => RANG.indexOf(a.rayon) - RANG.indexOf(b.rayon) || (vedette(a)?.prix ?? 1e9) - (vedette(b)?.prix ?? 1e9));
+export const PRODUITS = LISTE.map((p) => regler(p)).sort(
+  (a, b) => RANG.indexOf(a.rayon) - RANG.indexOf(b.rayon) || (vedette(a)?.prix ?? 1e9) - (vedette(b)?.prix ?? 1e9),
+);
 /** L'offre matelas + sommier : elle s'achète comme un article, mais elle n'a pas sa page et n'est pas dans les rayons.
  *  William laisse Ruben fixer ces prix (27/12/2026 au soir) : toujours un peu moins cher que les deux articles séparés.
  *  140 et 160 : ses prix à lui. Les autres : environ 5 % de moins que séparément. */
-export const ENSEMBLE: Produit = {
+const ENSEMBLE_BASE: Produit = {
   slug: "ensemble-mousse-sommier",
   francais: true,
   rayon: "matelas",
@@ -634,6 +665,12 @@ export const ENSEMBLE: Produit = {
     { dimensions: "180 × 200", prix: 649 },
   ],
 };
+/** Si le matelas ou le sommier est épuisé, l'ensemble l'est aussi. */
+const ENS = regler(ENSEMBLE_BASE),
+  MANQUE = ["matelas-mousse-19-cm", "sommier-cadre-a-lattes"].some((s) => REGLAGES.epuise?.[s]);
+export const ENSEMBLE: Produit = MANQUE ? { ...ENS, epuise: true, tailles: ENS.tailles.map((t) => ({ ...t, prix: null })) } : ENS;
 /** tout ce qui peut aller dans un panier */
 export const A_VENDRE = [...PRODUITS, ENSEMBLE];
-export const euros = (n: number) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+export function euros(n: number) {
+  return n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+}

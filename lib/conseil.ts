@@ -34,7 +34,7 @@ export const budgets = (dim: string) =>
     return {
       v: k,
       t: ["Le petit prix", "Un bon confort", "Le grand confort"][k],
-      d: k === 1 && a !== b ? `De ${euros(a)} à ${euros(b)}` : k === 2 ? `À partir de ${euros(a)}` : euros(a),
+      d: !p.length ? "Sur demande" : k === 1 && a !== b ? `De ${euros(a)} à ${euros(b)}` : k === 2 ? `À partir de ${euros(a)}` : euros(a),
     };
   });
 
@@ -62,5 +62,6 @@ export function conseil(dim: string, gout: Gout, gamme: number) {
     autre = carte(deux);
   if (un === MOUSSE && gout !== "ferme") c.pourquoi = "C'est notre matelas à petit prix. Il est ferme.";
   if (un === CONFORT && gout === "ferme") c.pourquoi = "Le mieux tenu de cette gamme : il est mi-ferme, doux juste en surface.";
+  if (c.prix === null && autre.prix !== null) return { choix: autre, autre: null }; // épuisé, ou sans prix : on montre celui qu'on peut acheter
   return { choix: c, autre: autre.prix === null ? null : autre };
 }

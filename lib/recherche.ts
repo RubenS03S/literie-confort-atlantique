@@ -7,6 +7,7 @@ export type Fiche = {
   /** les autres mots qui la trouvent */ k: string;
   /** produits : l'image, sa couleur, le prix en avant, sa taille, et le prix de chaque taille */ i?: string;
   m?: string;
+  /** épuisé */ e?: boolean;
   p?: number | null;
   v?: string;
   x?: [string, number | null][];
