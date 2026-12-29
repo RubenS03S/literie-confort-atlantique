@@ -23,7 +23,7 @@ export const SITE = {
   // ⚠️ Nouveau numéro de William à venir : tant qu'il est vide, les boutons « Appeler » sont masqués.
   telephone: "06 37 25 11 92",
   telephoneLien: "+33637251192",
-  email: "williamchasagrande44@gmail.com", // à remplacer par contact@literie-confort-atlantique.fr une fois la boîte OVH activée
+  email: "contact@literie-confort-atlantique.fr", // redirection OVH vers la boîte de la boutique ; ne jamais supprimer les MX OVH
   adresse: {
     rue: "Bureau 3, 2 place Jean V",
     codePostal: "44000",

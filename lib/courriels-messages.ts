@@ -1,5 +1,6 @@
 // Les e-mails qui ne sont pas des commandes : un rappel, un message, une demande de prix, une rétractation.
 // À chaque fois deux e-mails : un pour la boutique (quoi faire, et le bouton pour appeler), un pour le client s'il a laissé son adresse.
+import { SITE } from "../data/site";
 import { PRODUITS } from "../data/catalogue";
 import { enCm } from "./bon";
 import {
@@ -114,7 +115,7 @@ export function messageClient(m: Message, env: Env, site: string) {
     envoyer(env, {
       from: env.CONTACT_FROM,
       to: [m.mail],
-      reply_to: env.CONTACT_TO,
+      reply_to: SITE.email,
       subject: `${m.prix ? "On prépare votre prix" : "Votre message est bien arrivé"} - ${NOM}`,
       html: cadre({
         bandeau: m.prix ? "c-prix" : "c-message",
@@ -162,7 +163,7 @@ export async function retractation(d: { nom: string; commande: string; produits:
     envoyer(env, {
       from: env.CONTACT_FROM,
       to: [d.mail],
-      reply_to: env.CONTACT_TO,
+      reply_to: SITE.email,
       subject: `Accusé de réception de votre rétractation - ${NOM}`,
       html: cadre({
         bandeau: "c-retrait",

@@ -208,7 +208,7 @@ export async function auClient(c: Commande, env: Env, pj: Pj, quoi: "recue" | "p
     envoyer(env, {
       from: env.CONTACT_FROM,
       to: [c.email],
-      reply_to: env.CONTACT_TO,
+      reply_to: S.email,
       subject: `${t.objet} - ${NOM}`,
       attachments: quoi === "annulee" || quoi === "jour" ? [] : pj,
       html: cadre({ bandeau: t.bandeau, titre: t.titre, apercu: t.apercu, corps: t.corps, site }),
