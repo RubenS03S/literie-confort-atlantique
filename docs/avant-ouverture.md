@@ -2,7 +2,7 @@
 
 Les quatre premières lignes se remplissent dans `data/site.ts`. Tant qu'elles sont vides, elles s'affichent en jaune sur les pages légales, et `npm run controle` les rappelle.
 
-- [ ] **Le jour de l'ouverture : enlever le bloc `/*` noindex en haut de `public/_headers`**, sinon le site reste invisible sur Google.
+- [ ] **Le jour de l'ouverture : enlever la ligne `X-Robots-Tag: noindex` en haut de `public/_headers` (elle seule, le reste du bloc protège le site)**, sinon le site reste invisible sur Google.
 - [ ] (RNE mis en attendant ; à remplacer par le RCS dès que la vente de literie est ajoutée) `immatriculation` : le numéro et la ville du registre, écrits sur l'extrait d'immatriculation.
 - [ ] `mediateur` : le nom, l'adresse et le site du médiateur de la consommation. Obligatoire pour vendre à des particuliers.
 - [x] (client à ses frais, dit par William ; il manque une estimation du prix, sinon la boutique risque de devoir payer) `retours` : qui paie le retour quand un client change d'avis, et combien.
