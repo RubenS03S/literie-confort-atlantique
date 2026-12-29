@@ -1,6 +1,13 @@
-# AVANT L'OUVERTURE : tout le site est caché de Google, même sur le vrai domaine. Enlever ces trois lignes le jour de l'ouverture.
+# Sécurité : le site ne s'ouvre qu'en https, et aucun autre site ne peut l'afficher dans un cadre.
+# AVANT L'OUVERTURE : la ligne « X-Robots-Tag » juste en dessous cache tout le site de Google. Enlever seulement cette ligne-là le jour de l'ouverture.
 /*
   X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
 
 # L'adresse provisoire *.pages.dev ne doit pas être indexée par Google (contenu en double avec le vrai domaine)
 https://:project.pages.dev/*
@@ -40,12 +47,3 @@ https://:version.:project.pages.dev/*
   Cache-Control: no-store
 /appli/*
   Cache-Control: public, max-age=86400
-
-# Sécurité : le site ne s'ouvre que chez lui et en https, et aucun autre site ne peut l'afficher dans un cadre
-/*
-  X-Content-Type-Options: nosniff
-  X-Frame-Options: SAMEORIGIN
-  Referrer-Policy: strict-origin-when-cross-origin
-  Strict-Transport-Security: max-age=31536000
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
