@@ -40,3 +40,12 @@ https://:version.:project.pages.dev/*
   Cache-Control: no-store
 /appli/*
   Cache-Control: public, max-age=86400
+
+# Sécurité : le site ne s'ouvre que chez lui et en https, et aucun autre site ne peut l'afficher dans un cadre
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'

@@ -47,7 +47,10 @@ const envoyerLien = async (env: Env, url: string) =>
 export const onRequest = async ({ request, env: env0 }: { request: Request; env: Env }) => {
   const k = env0.COMMANDES;
   if (!k || !env0.RESEND_API_KEY) return dit({ erreur: "ferme" }, 503);
-  const env = { ...env0, tour: String((await k.get("acces").catch(() => "")) || "") };
+  // si Cloudflare ne répond pas, on ferme : un lien coupé ne doit jamais se rouvrir à cause d'une panne
+  const tour = await k.get("acces").catch(() => false as const);
+  if (tour === false) return dit({ erreur: "reseau" }, 503);
+  const env = { ...env0, tour: String(tour || "") };
   const t = (request.headers.get("cookie") || "").match(/(?:^|;\s*)lca_g=([0-9a-f.]+)/)?.[1] || "",
     ouvert = await valable(env, t),
     non = () => dit({ erreur: "connexion" }, 401);

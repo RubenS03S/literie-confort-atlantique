@@ -7,7 +7,7 @@ import { A_VENDRE } from "../../data/catalogue";
 import { type Commande, type LigneBon, MOMENTS, numeroNeuf, SEMAINE } from "../../lib/bon";
 import { appliquer } from "../../lib/direct";
 import { lus } from "../../lib/reglages-serveur";
-import { ranger } from "../../lib/commandes";
+import { permis, ranger } from "../../lib/commandes";
 import { esc, quand, siteDe, type Env } from "../../lib/courriel";
 import { aLaMaison, auClient, piece } from "../../lib/courriels-commande";
 import { type Message, messageClient, messageMaison, pageDe, retractation } from "../../lib/courriels-messages";
@@ -22,6 +22,9 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   const va = (p: string) => Response.redirect(new URL(p, request.url).toString(), 303),
     rep = (o: unknown, status: number, p: string) => (json ? Response.json(o, { status, headers: { "Cache-Control": "no-store" } }) : va(p));
   if (f.get("site_web")) return rep({ erreur: "champs" }, 400, "/merci"); // robot
+  // un robot ne peut pas inonder la boutique de fausses demandes : 15 par heure et par adresse
+  if (env.COMMANDES && !(await permis(env.COMMANDES, "o:" + (request.headers.get("cf-connecting-ip") || "?"), 15, 3600)))
+    return rep({ erreur: "reseau" }, 429, "/contact?erreur=1");
   const v = (k: string, max = 160) =>
     String(f.get(k) || "")
       .replace(/\s+/g, " ")
