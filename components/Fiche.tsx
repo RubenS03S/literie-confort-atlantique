@@ -4,7 +4,7 @@
 // Sert aussi sur les catégories qui n'ont qu'un article : surmatelas, oreillers.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Phone } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUUpLeft, Phone, ShieldCheck, Truck, Wrench } from "@phosphor-icons/react/dist/ssr";
 import { demander, euros, garantieDe, sansPrix, STOCK, type Produit } from "@/data/catalogue";
 import { FAUTEUILS } from "@/data/images";
 import { SITE } from "@/data/site";
@@ -15,7 +15,7 @@ import { DEBOUT, MER } from "@/lib/vague";
 import Eco from "./boutique/Eco";
 import { usePanier } from "./boutique/Panier";
 import Prix from "./boutique/Prix";
-import Francais, { Garanti } from "./Francais";
+import Francais from "./Francais";
 import { useDimension, type Dimension } from "./MaTaille";
 import { Piste, usePhotos, Vignettes } from "./Photos";
 import type { PhotoPoster } from "./Poster";
@@ -108,10 +108,9 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
           {p.gamme && <p className="gamme">{p.gamme}</p>}
           <H>{a.nom}</H>
           <p className="fi-dit">{fr(a.dit)}</p>
-          {(p.francais || garantieDe(p)) && (
+          {p.francais && (
             <p className="surs">
-              {p.francais && <Francais />}
-              <Garanti p={p} />
+              <Francais />
             </p>
           )}
           {!unique && (
@@ -161,19 +160,33 @@ export default function Fiche({ p, d, niveau: H = "h1", fil, seule }: Props) {
                   sansPrix(p)
                 )}
               </strong>
-              {t.exemple ? (
-                <small>prix d'exemple</small>
-              ) : p.epuise ? null : (
-                <small>{unique ? `en ${enCm(dim)}` : fauteuil ? "livré et branché" : "livré et installé"}</small>
-              )}
+              {t.exemple ? <small>prix d'exemple</small> : p.epuise ? null : <small>{unique ? `en ${enCm(dim)}` : "livraison gratuite"}</small>}
               <Eco n={t.eco} />
             </p>
             {bouton}
           </div>
           {p.stock && <p className="stock">{STOCK}</p>}
-          <p className="fi-plus">
-            <span>Livré gratuitement à 100 km de Nantes.</span> <span>{p.essaiGratuit ? "15 jours pour l'essayer." : "14 jours pour changer d'avis."}</span>
-          </p>
+          <ul className="fi-plus">
+            <li>
+              <Truck size={26} aria-hidden />
+              <b>Livraison gratuite</b> à 100 km de Nantes
+            </li>
+            {garantieDe(p) ? (
+              <li>
+                <ShieldCheck size={26} aria-hidden />
+                <b>Garanti {p.garantieAns} ans</b> {p.rayon === "matelas" ? "sur un sommier adapté" : "avec un certificat"}
+              </li>
+            ) : (
+              <li>
+                <Wrench size={26} aria-hidden />
+                <b>{fauteuil ? "Installé et branché" : "Installé chez vous"}</b> gratuitement
+              </li>
+            )}
+            <li>
+              <ArrowUUpLeft size={26} aria-hidden />
+              <b>{p.essaiGratuit ? "15 jours" : "14 jours"}</b> {p.essaiGratuit ? "pour l'essayer" : "pour changer d'avis"}
+            </li>
+          </ul>
           {seule && vignettes}
           {SITE.telephone && (
             <p className="fi-question">

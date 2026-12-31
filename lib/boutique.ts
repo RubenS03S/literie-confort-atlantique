@@ -86,3 +86,11 @@ export function offre(p: Produit, voulue?: string) {
   };
 }
 export type Offre = ReturnType<typeof offre>;
+
+/** Le sommier proposé avec un matelas : l'offre pour le matelas mousse, le Luxe pour les plus beaux, le Confort pour les autres. */
+export const sommierPour = (matelas: string) =>
+  matelas === "matelas-mousse-19-cm"
+    ? "ensemble-mousse-sommier"
+    : ["matelas-grand-luxe-30-cm", "matelas-terre-d-origine"].includes(matelas)
+      ? "sommier-luxe"
+      : "sommier";

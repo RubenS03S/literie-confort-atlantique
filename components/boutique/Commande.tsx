@@ -244,7 +244,7 @@ export default function Commande() {
           <details className="cmd-res">
             <summary>
               <span>
-                {nombre} article{nombre > 1 ? "s" : ""}, livré{nombre > 1 ? "s" : ""} et installé{nombre > 1 ? "s" : ""}
+                {nombre} article{nombre > 1 ? "s" : ""}, <b>livraison gratuite</b>
               </span>
               <strong>{euros(total)}</strong>
               <CaretDown size={18} aria-hidden />
@@ -446,7 +446,7 @@ export default function Commande() {
                   <dt>À payer</dt>
                   <dd>
                     <strong>{euros(total)}</strong>
-                    <span>{c.reprise === "non" ? "TTC, livraison comprise" : "TTC, livraison et reprise comprises"}</span>
+                    <span>{c.reprise === "non" ? "TTC, livraison gratuite" : "TTC, livraison et reprise gratuites"}</span>
                   </dd>
                 </div>
               </dl>

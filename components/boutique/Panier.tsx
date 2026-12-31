@@ -3,9 +3,9 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ShoppingBag, X, Minus, Plus, Check } from "@phosphor-icons/react/dist/ssr";
-import { PRODUITS, euros } from "@/data/catalogue";
+import { ENSEMBLE, euros } from "@/data/catalogue";
 import { articleDe } from "@/data/vitrine";
-import { trouver, taille, enCm, oreillersSeuls } from "@/lib/boutique";
+import { trouver, taille, enCm, oreillersSeuls, sommierPour } from "@/lib/boutique";
 import { ouvrirFenetre } from "@/lib/fenetre";
 import { SITE } from "@/data/site";
 import { fr } from "@/lib/typo";
@@ -203,7 +203,7 @@ export function Recap() {
       {["Livraison à 100 km de Nantes", "Montage et installation", "Reprise de l'ancienne literie"].map((t) => (
         <div key={t}>
           <dt>{t}</dt>
-          <dd>0 €</dd>
+          <dd>Gratuit</dd>
         </div>
       ))}
       <div className="recap-total">
@@ -217,8 +217,43 @@ export function Recap() {
   );
 }
 
+/** Un matelas sans sommier : on propose le sommier de la même taille, une ligne et un bouton, rien de plus.
+ *  Avec le matelas mousse, c'est l'offre matelas + sommier qui prend sa place : elle est moins chère que les deux séparés. */
+export function AvecSommier() {
+  const { lignes, ajouter, changer } = usePanier();
+  if (lignes.some((l) => l.slug === ENSEMBLE.slug || trouver(l.slug)?.rayon === "sommiers")) return null;
+  const m = lignes.findLast((l) => trouver(l.slug)?.rayon === "matelas");
+  if (!m) return null;
+  const s = sommierPour(m.slug),
+    offre = s === ENSEMBLE.slug,
+    p = trouver(s),
+    prix = (p && taille(p, m.dim)?.prix) || 0,
+    plus = offre ? prix - prixLigne(m) : prix;
+  if (!prix || plus <= 0) return null;
+  return (
+    <div className="pan-idee">
+      <Vignette slug={offre ? "sommier-cadre-a-lattes" : s} dim={m.dim} />
+      <p>
+        <strong>Avec le sommier ?</strong>
+        <span>+ {euros(plus)}</span>
+      </p>
+      <button
+        type="button"
+        className="bouton bouton-ligne"
+        aria-label={`Ajouter le sommier en ${enCm(m.dim)}, ${euros(plus)}`}
+        onClick={() => {
+          ajouter([{ slug: s, dim: m.dim, qte: m.qte }]);
+          if (offre) changer(m.slug, m.dim, 0);
+        }}
+      >
+        Ajouter
+      </button>
+    </div>
+  );
+}
+
 function TiroirPanier() {
-  const { lignes, ouvert, ouvrir, ajouter, photo } = usePanier();
+  const { lignes, ouvert, ouvrir, photo } = usePanier();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -226,9 +261,7 @@ function TiroirPanier() {
     if (ouvert) ouvrirFenetre(d);
     if (!ouvert && d.open) d.close();
   }, [ouvert]);
-  // Idée d'ajout : le premier produit vendu à l'unité, pas encore dans le panier, qui va avec un lit.
   const lit = lignes.some((l) => ["matelas", "sommiers"].includes(trouver(l.slug)!.rayon));
-  const idee = lit ? PRODUITS.find((p) => p.rayon === "oreillers-couettes" && p.tailles[0].prix && !lignes.some((l) => l.slug === p.slug)) : undefined;
   return (
     <dialog
       ref={ref}
@@ -256,18 +289,7 @@ function TiroirPanier() {
             <div className="tiroir-corps">
               {lit && photo && <img className="pan-photo" src={photo} alt="Le lit que vous avez composé" width={360} height={240} />}
               <LignesPanier />
-              {idee && (
-                <div className="pan-idee">
-                  <p>
-                    <strong>On vous livre aussi l'oreiller ?</strong>
-                    <br />
-                    {fr(`${idee.nom}, ${enCm(idee.tailles[0].dimensions)}, ${euros(idee.tailles[0].prix!)}. Même livraison.`)}
-                  </p>
-                  <button type="button" className="bouton bouton-ligne" onClick={() => ajouter([{ slug: idee.slug, dim: idee.tailles[0].dimensions, qte: 1 }])}>
-                    Ajouter
-                  </button>
-                </div>
-              )}
+              <AvecSommier />
             </div>
             <footer>
               {oreillersSeuls(lignes) ? (

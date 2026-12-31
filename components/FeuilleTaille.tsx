@@ -3,12 +3,12 @@
 // Puis la même feuille confirme « C'est dans votre panier », avec un seul bouton doré : Commander. Rien d'autre ne s'ouvre.
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, X } from "@phosphor-icons/react/dist/ssr";
+import { Check, Truck, X } from "@phosphor-icons/react/dist/ssr";
 import { euros, sansPrix, type Produit, type Taille } from "@/data/catalogue";
 import { articleDe } from "@/data/vitrine";
 import { TAILLES_LIT, enCm, oreillersSeuls, taille, trouver } from "@/lib/boutique";
 import { ouvrirFenetre } from "@/lib/fenetre";
-import { usePanier } from "./boutique/Panier";
+import { AvecSommier, usePanier } from "./boutique/Panier";
 import { useMaTaille } from "./MaTaille";
 import Vignette from "./Vignette";
 
@@ -83,8 +83,10 @@ export function FeuilleTailleFournisseur({ children }: { children: React.ReactNo
                   {nombre} articles, <strong>{euros(total)}</strong>.{" "}
                 </>
               )}
-              {pris.rayon === "fauteuils-releveurs" ? "Livraison et branchement compris." : "Livraison, installation et reprise de l'ancien comprises."}
+              <Truck size={22} aria-hidden /> <b>Livraison gratuite</b>
+              {pris.rayon === "fauteuils-releveurs" ? ", installation et branchement compris." : ", installation et reprise de l'ancien comprises."}
             </p>
+            <AvecSommier />
             {oreillersSeuls(lignes) ? (
               <button
                 type="button"
