@@ -12,6 +12,7 @@ import { TAILLES_LIT } from "@/lib/boutique";
 import { ouvrirFenetre } from "@/lib/fenetre";
 import { DEBOUT } from "@/lib/vague";
 import { ChampRecherche } from "./Recherche";
+import Reseaux from "./Reseaux";
 import Vignette from "./Vignette";
 
 const AIDE = [
@@ -142,6 +143,7 @@ export default function Menu() {
             </ul>
           </div>
           <div style={rang(8)}>
+            <Reseaux />
             <ul className="menu-legal">
               {LEGAL.map(([nom, lien]) => (
                 <li key={lien}>

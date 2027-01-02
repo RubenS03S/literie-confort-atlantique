@@ -323,3 +323,30 @@ body:has(.cookies.la) .barre-achat {
     bottom: 20px;
   }
 }
+
+/* ---------- Facebook et TikTok : en bas des pages et dans le menu ---------- */
+ul.reseaux {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.menu ul.reseaux {
+  margin: 4px 0 16px;
+}
+.reseaux li a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--or);
+  color: var(--nuit-2);
+}
+.reseaux li a:hover {
+  background: #fff;
+  color: var(--nuit-2);
+}

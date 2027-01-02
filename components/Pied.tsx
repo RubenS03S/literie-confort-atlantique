@@ -9,6 +9,7 @@ import { VILLES, VILLES_PIED } from "@/data/villes";
 import GererCookies from "./GererCookies";
 import Titre from "./Titre";
 import Francais from "./Francais";
+import Reseaux from "./Reseaux";
 import Vague from "./Vague";
 
 // Une trentaine de liens : on ne charge pas ces pages d'avance, le téléphone du client a mieux à faire.
@@ -56,6 +57,7 @@ export default function Pied() {
                 {SITE.adresse.codePostal} {SITE.adresse.ville}
               </span>
             </address>
+            <Reseaux />
           </div>
           <nav aria-label="La boutique">
             <h2>Boutique</h2>

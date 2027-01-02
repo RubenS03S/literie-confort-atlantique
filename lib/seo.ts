@@ -39,6 +39,7 @@ export function schemaEntreprise() {
     ...(SITE.telephoneLien ? { telephone: SITE.telephoneLien } : {}),
     email: SITE.email,
     logo: SITE.url + "/logo.png",
+    sameAs: Object.values(SITE.reseaux),
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE.adresse.rue,

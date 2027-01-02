@@ -24,6 +24,11 @@ export const SITE = {
   telephone: "06 37 25 11 92",
   telephoneLien: "+33637251192",
   email: "contact@literie-confort-atlantique.fr", // redirection OVH vers la boîte de la boutique ; ne jamais supprimer les MX OVH
+  // Facebook : c'est un profil, pas une page. Si William crée une vraie page, changer l'adresse ici.
+  reseaux: {
+    facebook: "https://www.facebook.com/profile.php?id=61598597960475",
+    tiktok: "https://www.tiktok.com/@literieconfortatlantique",
+  },
   adresse: {
     rue: "Bureau 3, 2 place Jean V",
     codePostal: "44000",
